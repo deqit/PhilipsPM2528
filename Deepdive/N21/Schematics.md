@@ -15,7 +15,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Buffer** | xBuffer | The buffered signal-to-measure | TP2105
 | **Integrator** | – | The integrated signal-to-measure | TP2106
 | **Slope Amp** | – | Integrator voltage x -20.5, saturates at about +/- 13V | TP2107
-| **-2Vref** | x-2VRef | Negative reference | TP2102
+| **-2VRef** | x-2VRef | Negative reference | TP2102
 | **0Vmeas** | GND1 | Measuring zero (▽1 via ▽3) | TP2103
 
 ## Sections

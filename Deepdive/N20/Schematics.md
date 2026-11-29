@@ -71,7 +71,7 @@ This section generates the internal **xENC20** signal. In HSM-mode it sets **xEN
 | (70us after gate open) | **XC20** gate opens | R2002/C2008 --> **xERD** |
 | (**COMP** flips) | **xRDY** set --> **xSCP** --> counter gate closes | D2006 --> D2003 (**xRDY**) |
 | next falling | **xRD** cleared, **DN+** or **DN-** off | D2003 (**xRD**) |
-| next falling | **AZ** set --> CPU sees this, pulses **SAZ** after 67us | D2009 (**xAZ**) |
+| next falling | **AZ** set --> CPU sees this, pulses **SAZ** after 67µs | D2009 (**xAZ**) |
 
 ---
 N20 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)

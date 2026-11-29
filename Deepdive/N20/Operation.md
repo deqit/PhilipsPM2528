@@ -85,7 +85,7 @@ See the first image in this section for reference.
 - The ADC Analog detected that de-integrating is ready by resetting the **COMP** signal.
 - The ADC Control then resets the **DN+** signal
 - The ADC Control closes the gate for the **CPC** signal, stopping the Counter.
-- The ADC Control asserts the **AZ** signal, signalling the CPU its job has been done and signaling the ADC Analog to select 0V (**yellow trace**) as input to the ADC logic.
+- The ADC Control asserts the **AZ** signal, signalling the CPU its job has been done and signaling the ADC Analog to select measuring zero (**yellow trace**) as input to the ADC logic.
 
 
 The CPU has enough info to calculate the voltage of the input-signal:

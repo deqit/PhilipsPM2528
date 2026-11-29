@@ -15,7 +15,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Demod** | Output of the demodulator V2402 | TP2402
 | **OffsetCorr** | Offset correction voltage (C2407), to gate 2 of V2404 | TP2403
 | **DriverBias** | Bias point of the output stage driver (V2410 gate, behind link JP1) | TP2404
-| **0V** | Zero | TP2405
+| **Supply zero** | ▽2 via ▽6 (pins 1/19) | TP2405
 | **ChopperAmpl** | Output of the chopper amplifier A2401 | TP2406
 
 ## Sections

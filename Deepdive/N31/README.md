@@ -36,7 +36,7 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Outguard ground | Mainboard | TP3101 |
+| 1 | 🟧 **Outguard zero** |  | GNDOG | Mainboard | TP3101 |
 | 2 | ⬛ - |  | Not connected |  |  |
 | 3 | ⬛ - |  | Not connected |  |  |
 | 4 | ⬛ - |  | Not connected |  |  |

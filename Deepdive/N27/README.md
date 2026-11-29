@@ -33,18 +33,20 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Supply zero (▽3) | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Mainboard |  |
 | 2 | 🟧 **-5V** |  | Supply | Mainboard |  |
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
 | 5 | 🟧 **+5V** |  | Supply | Mainboard |  |
-| 6 | 🟧 **Measuring zero** |  | Measuring zero (▽4) | Mainboard |  |
+| 6 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
 | 7 | 🟦 **IN** | I | AC signal | N24 (OUT) |  |
-| 8 | 🟧 **Measuring zero** |  | Measuring zero (▽4) | Mainboard |  |
+| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
 | 9 | 🟦 **X10** | I | Relay K2701: shorts the ÷10 divider | CPU (D1703 P73) |  |
-| 10 | 🟧 **0V** |  | Supply zero (▽6) | Mainboard |  |
+| 10 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard |  |
 | 11 | 🟦 **SEL** | I | Peak select: 0 = high peak (Û), 1 = low peak (Ǔ) | CPU (D1703 P50) |  |
 | 12 | 🟦 **OUT** | O | Held peak value | ADC input selector | TP2703 |
 | 13 | ⬛ - |  | Not connected |  |  |
@@ -53,7 +55,7 @@ flowchart LR
 | 16 | 🟦 **/STADC** | O | Start ADC: the peak is captured and stable | CPU (D1703 P42) |  |
 | 17 | ⬛ - |  | Not connected |  |  |
 | 18 | ⬛ - |  | Not connected |  |  |
-| 19 | 🟧 **Measuring zero** |  | Measuring zero (▽5) | Mainboard | TP2702 |
+| 19 | 🟧 **Measuring zero** |  | ▽1 via ▽5 | Mainboard | TP2702 |
 
 ## More about this board
 - [Operation](Operation.md): a peak measurement, step by step

@@ -40,6 +40,8 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
 | 1 | 🟦 **DA0** | O | Serial data to the option boards (outguard) | N31; N32 or N34 via X1901 |  |
@@ -49,10 +51,10 @@ flowchart LR
 | 5 | 🟦 **DLEN2** | O | Device select 2 (outguard) | N32 or N34 via X1901 |  |
 | 6 | 🟦 **DLEN1** | O | Device select 1 (outguard) | N31 |  |
 | 7 | 🟧 **+5V outguard** |  | Outguard supply | Mainboard |  |
-| 8 | 🟧 **0V outguard** |  | Outguard zero | Mainboard |  |
+| 8 | 🟧 **Outguard zero** |  | GNDOG | Mainboard |  |
 | 9 | ⬛ - |  | Not connected |  |  |
 | 10 | ⬛ - |  | Not connected |  |  |
-| 11 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 11 | 🟧 **Supply zero** |  | ▽2 | Mainboard |  |
 | 12 | 🟧 **-5V** |  | Supply | Mainboard |  |
 | 13 | ⬛ - |  | Not connected |  |  |
 | 14 | 🟦 **D7** | I/O | CPU data bus bit 7 | CPU |  |

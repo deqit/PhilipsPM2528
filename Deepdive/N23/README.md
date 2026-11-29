@@ -34,16 +34,18 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Mainboard |  |
 | 2 | ⬛ - |  | Not connected |  |  |
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
 | 5 | ⬛ - |  | Not connected |  |  |
 | 6 | ⬛ - |  | Not connected |  |  |
-| 7 | 🟧 **0V** |  | Supply zero | Mainboard |  |
-| 8 | 🟧 **Zero** |  | Reference zero | Mainboard | TP2306 |
+| 7 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
+| 8 | 🟧 **Measuring zero** |  | ▽1, reference zero (to N21 pin 8) | Mainboard | TP2306 |
 | 9 | 🟦 **+2VRef** | I | 2 V reference | N21 | TP2307 |
 | 10 | 🟦 **REL2301** | I | Relay K2301 (200 Ω tap) | CPU (D1701) |  |
 | 11 | 🟦 **REL2302** | I | Relay K2302 (2000 Ω tap) | CPU (D1701) |  |
@@ -53,7 +55,7 @@ flowchart LR
 | 15 | 🟦 **REL2306** | I | Relay K2306 (MΩ ranges: shunt and divider) | CPU (D1701) |  |
 | 16 | 🟦 **REL2307** | I | Relay K2307 (1 MΩ divider in parallel) | CPU (D1701) |  |
 | 17 | 🟦 **Filter** | I | Filter return: C2305 (1.33 nF) from the output node to the DC amplifier output (Fig 7.22: "FILTER N22/15") | N22 pin 15 (HIOUT2) |  |
-| 18 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard | TP2302 |
+| 18 | 🟧 **Measuring zero** |  | ▽1 | Mainboard | TP2302 |
 | 19 | 🟦 **Iout** | O | Measuring current to the Ω input | Input relays K1301/K1302 | TP2308 |
 
 ## More about this board

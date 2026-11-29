@@ -39,18 +39,20 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
 | 2 | 🟧 **-5V** |  | Supply | Mainboard |  |
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
 | 5 | 🟧 **+5V** |  | Supply | Mainboard |  |
-| 6 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard |  |
+| 6 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
 | 7 | 🟦 **+2VRef** | O | 2V Reference | Mainboard | TP2101 |
-| 8 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard |  |
+| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
 | 9 | 🟦 **INPUT** | I | Conditioned input-signal (inverted) | Mainboard | TP2108 |
-| 10 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard |  |
+| 10 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
 | 11 | 🟦 **DN-** | I | RampDown phase, for -pol input signals | ADC Control |  |
 | 12 | 🟦 **AZ** | I | AutoZero active | ADC Control |  |
 | 13 | 🟦 **DN+** | I | RampDown phase, for +pol input signals | ADC Control |  |
@@ -58,7 +60,7 @@ flowchart LR
 | 15 | ⬛ - |  | Not connected |  |  |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | ⬛ - |  | Not connected |  |  |
-| 18 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 18 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
 | 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector) | ADC Control | TP2109 |
 
 ## More about this board

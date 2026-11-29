@@ -12,11 +12,11 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | Name | Description | Testpoint |
 | - | - | - |
 | **200Ω** | Ladder tap for the 200 Ω range (K2301) | TP2301
-| **MeasZero** | Measuring zero | TP2302
+| **Measuring zero** | ▽1 (pin 18) | TP2302
 | **K2301 contact** | Ladder node at the K2301 contact | TP2303
 | **Shunt** | Top of the MΩ shunt R2326 + R2327 (K2306) | TP2304
 | **V2301 emitter** | Current source node at V2301 emitter (C2303, R2306) | TP2305
-| **+2VRefZero** | Reference zero | TP2306
+| **+2VRefZero** | Zero of the 2 V reference: measuring zero, ▽1 (pin 8) | TP2306
 | **+2VRef** | 2 V reference | TP2307
 | **Iout** | Output current | TP2308
 

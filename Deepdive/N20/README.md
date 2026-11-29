@@ -39,9 +39,11 @@ flowchart LR
 ## Edge connector
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 | Mainboard |  |
 | 2 | 🟧 **-5V** |  | Supply | Mainboard |  |
 | 3 | 🟦 **RC** | O | Reset Counter | Counter | TP2003 |
 | 4 | 🟦 **CPC** | O | ClockPulses for Counter | Counter | TP2011 |

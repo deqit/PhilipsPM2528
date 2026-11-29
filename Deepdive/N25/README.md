@@ -32,22 +32,24 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Mainboard |  |
 | 2 | ⬛ - |  | Not connected |  |  |
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
 | 5 | 🟧 **+5V** |  | Supply (output clamp) | Mainboard |  |
 | 6 | ⬛ - |  | Not connected |  |  |
 | 7 | 🟦 **IN** | I | AC signal | N24 (OUT) | TP2505 |
-| 8 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard |  |
+| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
 | 9 | ⬛ - |  | Not connected |  |  |
 | 10 | ⬛ - |  | Not connected |  |  |
-| 11 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard |  |
-| 12 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard |  |
+| 11 | 🟧 **Measuring zero** |  | ▽1 via ▽5 | Mainboard |  |
+| 12 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
 | 13 | 🟦 **OUT** | O | DC voltage = RMS value of IN | ADC input selector (D1101) | TP2503 |
-| 14 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 14 | 🟧 **Supply zero** |  | ▽2 via ▽6 (relay) | Mainboard |  |
 | 15 | 🟦 **REL2501** | I | Relay K2501 (÷10) | CPU (D1703) |  |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | ⬛ - |  | Not connected |  |  |

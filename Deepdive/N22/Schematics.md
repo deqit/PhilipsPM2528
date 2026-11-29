@@ -15,7 +15,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Demodulator** | Output of the synchronous demodulator V2212 | TP2202
 | **Chopper Ampl** | Output of the chopper amplifier A2202 | TP2203
 | **Hi Out** | Amplifier output (= HIOUT1) | TP2204
-| **MeasZero** | Measuring zero | TP2205
+| **Measuring zero** | ▽1 via ▽4 (pin 7) | TP2205
 
 ## Sections
 ### AC (fast path)

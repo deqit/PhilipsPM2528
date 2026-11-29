@@ -34,6 +34,8 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to |
 | -: | - | :-: | - | - |
 | 1 | 🟦 **/PS2** | I | Select the digit shift registers | Mainboard (D1803A) |
@@ -44,7 +46,7 @@ flowchart LR
 | 6 | 🟦 **INTX** | O | Key pressed (interrupt) | Mainboard (interrupt controller) |
 | 7 | ⬛ - |  | Not connected |  |
 | 8 | 🟧 **-10V coarse** |  | Unregulated supply | Mainboard |
-| 9 | 🟧 **0V** |  | Supply zero | Mainboard |
+| 9 | 🟧 **Supply zero** |  | ▽2 | Mainboard |
 | 10 | ⬛ - |  | Not connected |  |
 | 11 | 🟦 **P21** | I/O | Expander bus bit 1 | CPU |
 | 12 | 🟦 **P23** | I/O | Expander bus bit 3 | CPU |

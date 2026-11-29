@@ -14,7 +14,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Oscillator** | 100 kHz, about 15 mV (Philips drawing) | TP2601
 | **Control** | Control voltage from the integrator (N22), about 0 to -0.3 V in Vhf | TP2602
 | **100 kHz out** | Carrier at the output stage | TP2603
-| **0V** | Measuring zero | TP2604
+| **Measuring zero** | ▽1 via ▽3 (pin 18) | TP2604
 
 ## Sections
 ### Oscillator

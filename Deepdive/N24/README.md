@@ -38,27 +38,29 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Supply zero (▽6) | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard |  |
 | 2 | 🟧 **-5V** |  | Supply | Mainboard |  |
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
 | 5 | 🟧 **+5V** |  | Supply (not used on the card) | Mainboard |  |
-| 6 | 🟧 **Zero** |  | Zero (▽3) | Mainboard |  |
+| 6 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Mainboard |  |
 | 7 | ⬛ - |  | Not connected |  |  |
 | 8 | ⬛ - |  | Not connected |  |  |
-| 9 | 🟧 **Zero** |  | Zero (▽4) | Mainboard |  |
+| 9 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
 | 10 | 🟦 **IN** | I | AC input signal, from the input network | Mainboard (K1404-K1406) |  |
-| 11 | 🟧 **Zero** |  | Zero (▽4) | Mainboard |  |
+| 11 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
 | 12 | ⬛ - |  | Not connected |  |  |
-| 13 | 🟧 **Zero** |  | Zero (▽5) | Mainboard |  |
+| 13 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Mainboard |  |
 | 14 | 🟦 **CFI** | O | Crest Factor Indicator: 0 V at rest, pulled towards -15 V when the signal is too high | CFI latch D1801 (CPU) |  |
 | 15 | ⬛ - |  | Not connected |  |  |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | 🟦 **OUT** | O | Amplified AC signal | N25 (IN), N27 (IN), K1403 | TP2407 |
 | 18 | ⬛ - |  | Not connected |  |  |
-| 19 | 🟧 **0V** |  | Supply zero (▽6) | Mainboard |  |
+| 19 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard |  |
 
 ## More about this board
 - [Operation](Operation.md): signal path, offset servo and crest factor indicator

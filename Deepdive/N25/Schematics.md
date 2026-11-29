@@ -17,7 +17,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **FAST/SLOW** | Averaging node, at switch S2501A | TP2502
 | **Rectifier** | Half-wave node (V2508 cathode, OM529 pin 14) | TP2504
 | **-2 Vbe** | Emitters of V2505 (about -1.2 V) | TP2507
-| **0V** | Measuring zero | TP2506
+| **Measuring zero** | ▽1 | TP2506
 
 ## Sections
 ### Rectifier

@@ -16,7 +16,7 @@ flowchart LR
     BUF -- "Buffer (TP2105)" --> INT["Integrator<br/>V2101 + A2102"]
     INT -- "Integrator (TP2106)" --> SLOPE["Slope amplifier<br/>A2103, ×-20.5"]
     SLOPE -- "SlopeAmp (TP2107)" --> CMP["Comparator<br/>A2104"]
-    BUF -. "R2104" .-> CMP
+    BUF -. "xBuffer via R2103/R2104 (DBZ)" .-> CMP
     CMP --> COMP(["COMP (pin 19)<br/>to N20"])
     SLOPE -. "during AZ: V2102" .-> AZC["Auto-zero<br/>C2104"]
     AZC -. "offset correction" .-> INT

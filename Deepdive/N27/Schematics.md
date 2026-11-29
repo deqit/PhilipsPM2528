@@ -12,7 +12,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | Name | Description | Testpoint |
 | - | - | - |
 | **Selected peak** | Output of the selected input amplifier, input of the comparator A2703 | TP2701
-| **MeasZero** | Measuring zero | TP2702
+| **Measuring zero** | ▽1 via ▽5 (pin 19) | TP2702
 | **SEL_UD** | Peak select, level-shifted by D2703 (HEF4104) to drive the D2701 switches | |
 
 ## Sections

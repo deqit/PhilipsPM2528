@@ -55,7 +55,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 6 | ⬛ - |  | Not connected |  |
 | 7 | ⬛ - |  | Not connected |  |
 | 8 | 🟦 **STDO** | O | Start request: drives the LED of optocoupler B1801 | Mainboard: B1801 pin 1 (shared with EXT START) |
-| 9 | 🟧 **0V** |  | Outguard zero (GNDOG) | Mainboard |
+| 9 | 🟧 **Outguard zero** |  | GNDOG | Mainboard |
 | 10 | 🟧 **+5V** |  | Outguard supply (+5VOG) | Mainboard |
 
 ### X3402: BCD socket (back panel)
@@ -75,7 +75,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 46 | 🟦 **START DVM** | I | Start a measurement: a low pulse of 15 µs to 100 ms |
 | 48 | 🟦 **PRINT** | O | About 900 µs low after every reading |
 | 49 | 🟧 **+12…+15V** | I | External supply for the output high level (jumper JP2) |
-| 50 | 🟧 **0V** |  | Outguard zero |
+| 50 | 🟧 **Outguard zero** |  | GNDOG |
 | 19-25, 44, 45, 47 | ⬛ - |  | Not connected |
 
 > [!NOTE]

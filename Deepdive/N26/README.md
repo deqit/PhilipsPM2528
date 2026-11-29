@@ -38,9 +38,11 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **0V** |  | Supply zero | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Mainboard |  |
 | 2 | ⬛ - |  | Not connected |  |  |
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
@@ -57,8 +59,8 @@ flowchart LR
 | 15 | 🟦 **-VDC** | I | Rectified signal from the probe | Probe socket |  |
 | 16 | 🟦 **+VDC** | I | Rectified signal from the probe | Probe socket |  |
 | 17 | 🟧 **0V probe** |  | Probe zero | Probe socket |  |
-| 18 | 🟧 **Measuring zero** |  | Measuring zero | Mainboard | TP2604 |
-| 19 | 🟧 **0V** |  | Relay zero | Mainboard |  |
+| 18 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard | TP2604 |
+| 19 | 🟧 **Supply zero** |  | ▽2 via ▽4 (relay) | Mainboard |  |
 
 > [!NOTE]
 > The edge connector is called K1 in my schematic, X2601 on the mainboard.

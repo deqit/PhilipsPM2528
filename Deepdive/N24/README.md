@@ -42,7 +42,7 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard | TP2405 |
 | 2 | 🟧 **-5V** |  | Supply | Mainboard |  |
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |

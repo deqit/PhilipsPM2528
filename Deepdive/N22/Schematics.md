@@ -56,7 +56,7 @@ C2211 couples the amplified square wave to R2229. The synchronous demodulator V2
 ![N22 Demodulator](assets/N22_Section_Demodulator.png "N22 Demodulator")
 
 ### Spike compensation
-**SPIKE** (R2209) taps a divider on **xChopper**, the opposite clock phase of the chopper drive: R2208 (20k5), R2209, R2210 (1k47) and R2237/R2236 (1k27 each) to zero. C2203 (8p2) feeds that into the chopper input to cancel the switching spikes of V2205. The jumpers A and B (JP2201/JP2202) short R2237/R2236 to select the trim range.
+**Spike** (R2209) taps a divider on **xChopper**, the opposite clock phase of the chopper drive: R2208 (20k5), R2209, R2210 (1k47) and R2237/R2236 (1k27 each) to zero. C2203 (8p2) feeds that into the chopper input to cancel the switching spikes of V2205. The jumpers A and B (JP2201/JP2202) short R2237/R2236 to select the trim range.
 
 ![N22 Spike compensation](assets/N22_Section_SpikeCompensation.png "N22 Spike compensation")
 

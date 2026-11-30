@@ -11,7 +11,7 @@ flowchart LR
     HOW --> LADDER["Resistor ladder<br/>K2301-K2304: tap"]
     LADDER --> K2305{"K2305 / K2306"}
     K2305 -- "low ranges" --> IOUT(["Iout (pin 19)"])
-    K2305 -- "MΩ ranges" --> DIV["Shunt 901 Ω +<br/>9.09 MΩ / 1 MΩ"] --> IOUT
+    K2305 -- "MΩ ranges" --> DIV["Shunt 901 Ω +<br/>9.01 MΩ / 1 MΩ"] --> IOUT
     CPU(["CPU relay lines<br/>pins 10-16"]) --> LADDER
     CPU --> K2305
 ```
@@ -20,7 +20,7 @@ flowchart LR
 A2301 and V2301 form a Howland current source. A2301 holds the voltage across the ladder, between the selected tap and V2301's emitter, at 2 × Vref = 4 V (R2306 : R2303 = 2 : 1). The taps give 10 mA, 1 mA, 100 µA or 10 µA.
 
 - V2301 is a PNP with its collector on -15 V, so the source can only sink current: it pulls current out of the Ω input, and the voltage across the resistor is negative.
-- In the MΩ ranges, K2305 opens and K2306 puts R2326 + R2327 (901 Ω) as a shunt to measuring zero. Only a small part flows to the output: through R2328-R2330 (9.09 MΩ), or with K2307 also through R2331-R2333 (1 MΩ) in parallel. That divides by 10⁴ or 10³.
+- In the MΩ ranges, K2305 opens and K2306 puts R2326 + R2327 (901 Ω) as a shunt to measuring zero. Only a small part flows to the output: through R2328-R2330 (9.01 MΩ), or with K2307 also through R2331-R2333 (1 MΩ) in parallel. That divides by 10⁴ or 10³.
 
 | Range | Relays (from the firmware) | Current, Rx = 0 | Voltage at full scale |
 | - | - | -: | -: |

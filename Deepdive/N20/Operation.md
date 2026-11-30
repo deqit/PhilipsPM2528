@@ -1,36 +1,50 @@
 # ADC Control (Expansionboard N20) · Operation
 N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
-This page describes in detail how the N20 takes it role as the conductor of a measurement.
+This page describes in detail how N20 conducts a measurement.
 
 ## Block diagram
+The blocks are the sections on the [Schematics](Schematics.md#sections) page.
+
 ```mermaid
 flowchart LR
     CPU(["SRUP, SAZ, CP, HSM<br/>from the CPU"])
     CIN(["C20000<br/>from the Counter"])
     CMPI(["COMP<br/>from N21"])
-    CC["Counter control"]
+    INV["Invert counterpulses"]
+    CC["Counter-control"]
     UA["RampUp / AutoZero"]
     PR["Polarity / RampDown"]
-    GO["Gated counter overflow"]
+    GO["Gated counter-overflow"]
     EU["End of RampUp"]
+    IS["Internal signals"]
+    CPU -- "CP" --> INV
+    INV -- "x/CP" --> CC
+    INV -- "x/CP" --> UA
+    INV -- "x/CP" --> IS
     CPU -- "SRUP, SAZ, CP" --> CC
+    CPU -- "SRUP, SAZ, CP" --> UA
     CPU -- "HSM" --> EU
     CC -- "RC, CPC" --> CNT(["Counter"])
     CIN --> GO
     CC -- "xECP" --> GO
     UA -- "x/UP" --> GO
     GO -- "XC20" --> CPUO(["CPU"])
-    GO -- "xXC20" --> EU
-    EU -- "xEC20: end of RampUp" --> UA
+    GO -- "xXC20, xERD" --> EU
+    EU -- "xENC20" --> GO
+    GO -- "xEC20: end of RampUp" --> UA
+    GO -- "xEC20" --> PR
+    GO -- "xEC20" --> CC
     UA -- "UP, AZ" --> ANA(["N21"])
     UA -- "AZ" --> CPUO
-    UA -- "x/UP" --> PR
     CMPI --> PR
+    CMPI --> IS
+    PR -- "POL" --> IS
+    IS -- "xRD" --> PR
     PR -- "DN+, DN-" --> ANA
     PR -- "POL" --> CPUO
-    PR -- "xRD: RampDown start, xRDY: ready" --> CC
-    PR -- "xRD: end of RampDown" --> UA
+    IS -- "xSTD, xRDY" --> CC
+    IS -- "xRDY, x/RD" --> UA
 ```
 
 ## Scope traces
@@ -53,48 +67,47 @@ The next image shows an overview, including the most important signals.
 ![N20 Start RampUp](assets/N20_RampUp.png "N20 Start RampUp")
 - The measurement starts with a **SRUP**-pulse from the CPU
 - The ADC Control resets the counter via **RC**. The counter resets and sets the **C20000** signal high (it's active low)
-- The ADC Control opens the gate for the **CP** signals to passthrough to the Counter via the **CPC** signal.
+- The ADC Control opens the gate that lets the **CP** pulses through to the Counter as **CPC**.
 - The ADC Control raises the **UP** signal, which instructs the ADC Analog to select the input-signal (reverse polarity).
 - The **AZ** signal is set low by the ADC-control, indicating there's no auto-zeroing going on.
-- **COMP** goes high because the integrator on N21 rises (positive input)
+- **COMP** goes high because the integrator on N21 rises (positive input).
 
 ### @0-100ms: Ramp-up phase
 See the first image in this section for reference.
 - The Counter is busy counting, clocked by the **CPC** pulses.
 - The Counter sends the **C20000** pulses to indicate it overflows. As the Ramp-Up phase is a fixed time phase, the ADC Control swallows them.
-- Watch the clockpulses (**CP**) pulsing
-- The ADC (**purple trace**) is integrating
+- The clock pulses (**CP**) keep running.
+- The integrator on N21 (**purple trace**) is integrating.
 
 ### @100ms: The fixed-time Ramp-Up phase is finished, starting the Ramp-Down phase
 (please add 100ms to the time in the image)
 ![N20 Start RampDown](assets/N20_RampDown.png "N20 Start RampDown")
-- The ADC Control detected that the Ramp-Up phase has finished, as it has counted 200000 **CP** pulses.
+- The ADC Control detects that the Ramp-Up phase has finished: the counter has overflowed 10 times, which is 200.000 **CP** pulses.
 - The ADC Control resets **UP** to signal the ADC Analog Ramp-Up is finished.
-- The ADC Control sets **DN+** to indicate the ADC Analog we're now starting the Ramp-Down phase. The ADC Analog selects the positive reference-signal for de-integrating. For negative measure-signals, the ADC Analog would set **DN-** (not pictured).
+- The ADC Control sets **DN+** to tell the ADC Analog that the Ramp-Down phase starts. The ADC Analog selects the positive reference for de-integrating. For a negative input, the ADC Control would set **DN-** instead (not pictured).
 - The ADC Control resets the counter via **RC**. The counter resets and sets/keeps the **C20000** signal high (it's active low).
 
-Note: **CPC** pauses for about 4.5 µs around the RC pulse while **DN+** is already active, so about 9 clock pulses are not counted.
+> [!NOTE]
+> **CPC** pauses for about 4.5 µs around the **RC** pulse while **DN+** is already active, so about 9 clock pulses are not counted. On N21, the comparator trims this back (**DBZ**, see [N21 Comparator](../N21/Schematics.md#comparator)).
 
 ### @100-170ms: Ramp-down phase
 See the first image in this section for reference.
-- The ADC (**purple trace**) keeps draining
-- For every counter-overflow (rising edge of **C20000**), the ADC Control sends a pulse to the CPU (**XC20**).
+- The integrator on N21 (**purple trace**) keeps draining.
+- For every counter overflow (rising edge of **C20000**), the ADC Control sends a pulse to the CPU (**XC20**).
 
 ### @170ms: Measurement ready
 ![N20 Measurement Finished](assets/N20_Finished.png "N20 Measurement Finished")
-- The ADC Analog detected that de-integrating is ready by resetting the **COMP** signal.
-- The ADC Control then resets the **DN+** signal
+- The ADC Analog signals that de-integrating is ready: **COMP** goes low.
+- The ADC Control then resets **DN+**.
 - The ADC Control closes the gate for the **CPC** signal, stopping the Counter.
-- The ADC Control asserts the **AZ** signal, signalling the CPU its job has been done and signaling the ADC Analog to select measuring zero (**yellow trace**) as input to the ADC logic.
+- The ADC Control sets **AZ**. That tells the CPU the conversion is done, and the ADC Analog switches its input to measuring zero (**yellow trace**).
 
+The CPU now has everything it needs to calculate the input voltage:
+- Ramp-up phase = 200.000 counts (fixed)
+- Ramp-down phase = the number of **XC20** pulses × 20.000, plus the value left in the Counter. Here 135.100 counts (6 × 20.000 + 15.100), the same as the number of **CPC** pulses
+- Reference voltage = 2000 mV
 
-The CPU has enough info to calculate the voltage of the input-signal:
-- the current value of the Counter
-- Multiply the number of **XC20** pulses by 20.000
-- Ramp-up phase = 200.000 counts (=fixed)
-- Ramp-down phase = 135.100 counts (=6 x 20.000 from **XC20** + 15.100 from the Counter), which should be the same as the number of pulses **CPC**
-- Reference-voltage = 2000mV
->Vin = (Tdown / Tup) × Vref = (135.100 / 200.000) * 2000mV = 1351mV
+> Vin = (Tdown / Tup) × Vref = (135.100 / 200.000) × 2000 mV = 1351 mV
 
 ---
 N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

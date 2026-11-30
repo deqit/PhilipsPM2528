@@ -1,12 +1,13 @@
 # ADC Analog (Expansionboard N21)
 N21 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
-This expansion board realizes the actual Dual Slope Integrator.
+This expansion board is the analog half of the dual-slope ADC: the integrator, the comparator and the voltage reference.
 
 ## Functions
-- Providing a reference voltage
-- Realizing the actual Dual Slope Integrator
-- Selecting the right signal to be fed into the integrator
+- Making the ±2 V reference voltages
+- Selecting the signal to integrate: input, reference or zero
+- Integrating it, and detecting the zero crossing at the end of ramp-down
+- Correcting its own offset during auto-zero
 
 ## Signal flow
 N21 receives the conditioned input from the mainboard and is steered by the ADC Control (N20). The counter and the CPU on the mainboard turn the result into a reading.
@@ -48,7 +49,7 @@ flowchart LR
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
 | 5 | 🟧 **+5V** |  | Supply | Mainboard |  |
-| 6 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
+| 6 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard | TP2103 |
 | 7 | 🟦 **+2VRef** | O | 2V Reference | Mainboard | TP2101 |
 | 8 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
 | 9 | 🟦 **INPUT** | I | Conditioned input-signal (inverted) | Mainboard | TP2108 |
@@ -61,7 +62,7 @@ flowchart LR
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | ⬛ - |  | Not connected |  |  |
 | 18 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
-| 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector) | ADC Control | TP2109 |
+| 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector), 0/-5 V | ADC Control | TP2109 |
 
 ## More about this board
 - [Operation](Operation.md): a measurement cycle, step by step

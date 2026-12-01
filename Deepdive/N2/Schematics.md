@@ -6,27 +6,61 @@ I copied and redrew the schematics and PCB in KiCad, using the low‑res Philips
 ## Full schematic
 ![N2 Schematics](assets/N2_Schematics.png "N2 Schematics")
 
+## Internal signals
+The signals on the connector are listed on the [overview page](README.md#edge-connector). These are the local ones. N2 has no test points.
+
+| Function | Netname | Description | Testpoint |
+| - | - | - | - |
+| **Expander ports** | D201.P40 … D201.P73 | D201 ports 4-7: keyboard columns and rows, trigger and mode LEDs | |
+| **Expander ports** | D202.P40 … D202.P73 | D202 ports 4-7: unit and function decoders, sign lamps, decimal points | |
+| **Expander select** | – | D212A outputs 0A and 1A, into ~CS of D201 and D202 | |
+| **Digit clocks** | – | D213 outputs, into CP of D204/D205, D206/D207, D208 and D209 | |
+| **-5Vdisp** | -5Vdisp | Display supply from A201 | |
+
 ## Sections
-### Expanders
-![N2 Expanders](assets/N2_Section_Expanders.png "N2 Connector, select and I/O expanders")
-X201 is the connector to the motherboard. D212A (HEF4556) selects D201 or D202 when `/PS1` is active.
+X201 is the [connector](#connector) to the motherboard. The [I/O expanders](#io-expanders) drive the indicators and scan the keys; the [Digit clock select](#digit-clock-select) steers PROG to the shift registers of the [7-segment displays](#7-segment-displays). The [Indicators](#indicators) and the [Switch matrix](#switch-matrix) hang on the expander ports. [Power](#power) makes the display supply.
+
+### Connector
+X201 brings the expander bus P20-P23 with its strobe PROG, the device-select bits P24/P25 and the two peripheral selects ~PS1/~PS2 from the motherboard. ~INTX goes back to the interrupt controller. The board runs on the unregulated -10 V (pin 8) against supply zero ▽2 (pin 9).
+
+![N2 Connector](assets/N2_Section_Connector.png "N2 Connector")
+
+### I/O expanders
+D201 and D202 (8243) share P20-P23 and PROG. D212A (HEF4556B, 1-of-4 decoder) decodes P24/P25 into their chip selects while ~PS1 is low: code 00 selects D201, code 01 selects D202. Outputs 2A and 3A are unused. R201 pulls ~INTX up; a pressed key pulls it low. All 32 port lines go over the bus to the displays, indicators and keys.
+
+![N2 I/O expanders](assets/N2_Section_IOExpanders.png "N2 I/O expanders")
+
+### Digit clock select
+D212B decodes P24/P25 while ~PS2 is low. Its outputs are active low, so the OR gate of the selected group (D213) passes PROG; the other three stay high.
+
+| P25 P24 | D212B | Gate | Clocks | Digits |
+| - | - | - | - | - |
+| 0 0 | 0B | D213C | D204, D205 | H201, H202 |
+| 0 1 | 1B | D213D | D206, D207 | H203, H204 |
+| 1 0 | 2B | D213A | D208 | H205 |
+| 1 1 | 3B | D213B | D209 | H206 |
+
+![N2 Digit clock select](assets/N2_Section_ClockSelect.png "N2 Digit clock select")
 
 ### 7-segment displays
-![N2 Display](assets/N2_Section_Display.png "N2 7-segment displays")
-D212B selects one of the four shift-register groups when `/PS2` is active; D213 combines it with PROG into the shift clock.
+Each digit has a 74LS164 shift register. At each clock pulse it takes the bit on P20 (DSB, 1 = segment off). D204/D205 and D206/D207 are chained through Q7, so the first two groups load 16 bits. R214-R255 (300 Ω) limit the segment current of the common-anode HP5082-7750 displays. The decimal points of H202-H205 are driven from D202 port 7 through R210-R213 (274 Ω).
+
+![N2 7-segment displays](assets/N2_Section_Display.png "N2 7-segment displays")
 
 ### Indicators
-![N2 Indicators](assets/N2_Section_Indicators.png "N2 Indicators")
 D211 and D210 decode the unit and the function, D203 drives the sign lamps and the REM lamp.
 
-### Keyboard
-![N2 Keyboard](assets/N2_Section_Keyboard.png "N2 Keyboard")
+![N2 Indicators](assets/N2_Section_Indicators.png "N2 Indicators")
+
+### Switch matrix
 The diodes stop a pressed key from shorting two column lines.
 
 The function and mode LEDs (H301-H310, H390-H395) sit inside the keys and shine through a small window in the key cap. Only UP and DOWN have no LED.
 
+![N2 Switch matrix](assets/N2_Section_Keyboard.png "N2 Switch matrix")
+
 ### Power
-A201 (µA7905) makes the display supply (-5Vdisp) from the unregulated -10 V of the motherboard, so the display current doesn't load the logic supply.
+A201 (µA7905) makes the display supply (-5Vdisp) from the unregulated -10 V of the motherboard, so the display current doesn't load the logic supply. C204-C214 decouple the ICs, V206 protects the -5 V rail against a positive voltage. The supply pins of D212 and D213 are drawn here as separate units.
 
 ![N2 Power](assets/N2_Section_Power.png "N2 Power")
 

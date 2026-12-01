@@ -576,6 +576,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/4104c0da-eff4-4605-9107-012ac40bd876")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -1399,17 +1400,6 @@
 			(layer "F.Fab")
 			(uuid "08322126-f897-4cc2-ac7d-39fcc77115da")
 		)
-		(fp_text user "K"
-			(at 2.54 3.6 0)
-			(layer "F.SilkS")
-			(uuid "3f2843e4-484d-4cee-b71e-d8b459dc5885")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(fp_text user "${REFERENCE}"
 			(at 1.27 -4.01 0)
 			(layer "F.Fab")
@@ -1646,7 +1636,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(JP1-A)")
+			(net "Net-(V2408-C)")
 			(pintype "passive")
 			(uuid "60bb5186-a82a-4ea0-9ccb-3c77829a322c")
 		)
@@ -3387,6 +3377,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/3e95948d-5f77-4fd2-8151-eea358981d10")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -4660,17 +4651,6 @@
 		)
 		(fp_text user "K"
 			(at 0 -1.8 90)
-			(layer "F.SilkS")
-			(uuid "61a20061-9d46-4f06-8c5a-259fc240616d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -1.8 90)
 			(layer "F.Fab")
 			(uuid "293cc862-35a7-46b0-8b89-0d6fdcbbf3d2")
 			(effects
@@ -5210,6 +5190,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/ec1563e2-018c-4db9-aeac-974fcc8a7ee8")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -5608,7 +5589,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2405"
-			(at 0 -2.5 0)
+			(at -0.25 -3.01 0)
 			(layer "F.SilkS")
 			(uuid "56fbb0c2-5619-4bb4-843c-2aceb78d0f94")
 			(effects
@@ -5618,7 +5599,7 @@
 				)
 			)
 		)
-		(property "Value" "Supply zero"
+		(property "Value" "0Vsupply"
 			(at 0 -2.05 0)
 			(layer "F.Fab")
 			(uuid "ccf0f837-70f0-496b-a34c-60d9be28d800")
@@ -5839,7 +5820,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2404"
-			(at 0 -2.25 0)
+			(at -0.25 -2.76 0)
 			(layer "F.SilkS")
 			(uuid "710bcbf4-009d-4b78-a41f-0865f8d6096a")
 			(effects
@@ -6045,216 +6026,13 @@
 			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(JP1-B)")
+			(net "Net-(V2408-C)")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "917eb9b1-17e8-4d05-ae62-720bbe3040d2")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "TestPoint:TestPoint_Bridge_Pitch5.08mm_Drill0.7mm"
-		(layer "F.Cu")
-		(uuid "3843ec64-2ab0-46ec-8486-913478c2d961")
-		(at 90.25 39.34 90)
-		(descr "wire loop as test point, pitch 5.08mm, hole diameter 0.7mm, wire diameter 1.0mm")
-		(tags "test point wire loop")
-		(property "Reference" "JP1"
-			(at 2.8 1.9 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "14b4d29b-44da-4281-9208-8c6de585422f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "Jumper_2_Small_Bridged"
-			(at 1 -1.7 90)
-			(layer "F.Fab")
-			(uuid "9fb497c9-0d40-486e-9c94-d6c8af57984f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2093e6ec-9837-4a22-afe2-fc2b6da34c1d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Jumper, 2-pole, small symbol, bridged"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4cd60689-d3c7-485a-a031-b6d7cf4cff86")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
-		(path "/918c3513-0ef0-43f3-ac1b-667effffb574")
-		(sheetname "/")
-		(sheetfile "N24_ACAmplifier.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 6 -0.9)
-			(end 6 0.9)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8f7402f0-951c-46ac-9b76-be63f9df8186")
-		)
-		(fp_line
-			(start -0.9 -0.9)
-			(end 6 -0.9)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "3c50c0c2-6f01-4304-9b12-2314ae2d00da")
-		)
-		(fp_line
-			(start 6 0.9)
-			(end -0.9 0.9)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5f3424d2-3739-4117-b6bf-e3dc628e2b1c")
-		)
-		(fp_line
-			(start -0.9 0.9)
-			(end -0.9 -0.9)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5691077b-a58f-486b-869d-5f588c87d996")
-		)
-		(fp_line
-			(start -1.2 -1.2)
-			(end 6.28 -1.2)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "462eb394-a509-4d48-ac5a-6e992be7251b")
-		)
-		(fp_line
-			(start -1.2 -1.2)
-			(end -1.2 1.2)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "cadf5af2-d72c-4fd0-9dff-5a757e6d144e")
-		)
-		(fp_line
-			(start 6.28 1.2)
-			(end 6.28 -1.2)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "1ffdea93-3bc2-4296-a0b0-8ba07b6758eb")
-		)
-		(fp_line
-			(start 6.28 1.2)
-			(end -1.2 1.2)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "f6661eb1-e485-4b0b-a39c-f4a9fcca23eb")
-		)
-		(fp_line
-			(start 5.08 0)
-			(end 0 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "f506b8a7-5289-495b-b686-ba9956e31bd8")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.8 1.9 90)
-			(layer "F.Fab")
-			(uuid "7d75e304-02c5-4ac6-97c4-40b6b24f9aea")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0 90)
-			(size 1.4 1.4)
-			(drill 0.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(JP1-A)")
-			(pinfunction "A_1")
-			(pintype "passive")
-			(uuid "f8e8e5c5-170c-41ae-b12d-1d17aeb3083f")
-		)
-		(pad "1" thru_hole circle
-			(at 5.08 0 90)
-			(size 1.4 1.4)
-			(drill 0.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(JP1-A)")
-			(pinfunction "A_1")
-			(pintype "passive")
-			(uuid "34abe90a-6c77-4842-9bf7-c5e8adb4885f")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Bridge_Pitch5.08mm_Drill0.7mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7172,6 +6950,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/73086e36-696a-4fb5-8a8f-eb464105d7e7")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -7583,7 +7362,7 @@
 			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(JP1-B)")
+			(net "Net-(V2408-C)")
 			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "7b73d492-6d25-4fab-ac28-a1f749e3a3f1")
@@ -7844,7 +7623,7 @@
 		(at 147.25 31.01 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2415"
-			(at -2.02 2.81 180)
+			(at -2.01 3.06 180)
 			(layer "F.SilkS")
 			(uuid "a3751ba7-633d-4217-920d-76be02d0069a")
 			(effects
@@ -9019,7 +8798,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2402"
-			(at 0 -2 0)
+			(at -0.25 -2.26 0)
 			(layer "F.SilkS")
 			(uuid "3b2e1366-20b3-4544-a0d3-ef6709575413")
 			(effects
@@ -10340,7 +10119,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2403"
-			(at 0 -2.25 0)
+			(at -0.25 -2.51 0)
 			(layer "F.SilkS")
 			(uuid "c2938753-21da-4583-8b03-2330142444b8")
 			(effects
@@ -10984,7 +10763,7 @@
 				)
 			)
 		)
-		(property "Value" "ChopperAmpl"
+		(property "Value" "Chopper Amp"
 			(at 0 -2.05 0)
 			(layer "F.Fab")
 			(uuid "b03f2795-3472-48c2-a628-539c6f421d4c")
@@ -11412,9 +11191,9 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2401"
-			(at -0.5 -1.75 0)
+			(at -0.5 -2.01 0)
 			(layer "F.SilkS")
-			(uuid "7db3dc9e-72aa-4c37-be69-db1797254130")
+			(uuid "ee659bd7-d238-4236-a29e-31b8bc437765")
 			(effects
 				(font
 					(size 1 1)
@@ -11422,10 +11201,10 @@
 				)
 			)
 		)
-		(property "Value" "Fchop"
+		(property "Value" "Chopper"
 			(at 0 -2.05 0)
 			(layer "F.Fab")
-			(uuid "5170a7a8-23c9-4b90-b363-959735ba7607")
+			(uuid "203f99c8-58b1-4d49-8af7-ccab31b95946")
 			(effects
 				(font
 					(size 1 1)
@@ -11438,7 +11217,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "fec69133-4679-4c72-9d63-8fb0880bbe65")
+			(uuid "1bf4f54c-82d6-4b6a-a67a-ba038b08549c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11451,7 +11230,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ca881afd-61ef-4c83-9ebc-ed992e92181f")
+			(uuid "3824d4ff-ab0a-4106-9799-86891c2ff4f4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11618,7 +11397,7 @@
 			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2401-O)")
+			(net "/xChopper")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "75679d52-323f-4ba5-b25a-71c3edfb2703")
@@ -12625,6 +12404,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/f01f6ab9-b66c-45db-8c11-da231eb0965b")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -12987,7 +12767,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(JP1-A)")
+			(net "Net-(V2408-C)")
 			(pintype "passive")
 			(uuid "7ebc118f-a178-4ab2-a869-5aa78535a07b")
 		)
@@ -13667,7 +13447,7 @@
 			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2401-O)")
+			(net "/xChopper")
 			(pinfunction "G_3")
 			(pintype "input")
 			(uuid "3df91e0e-450d-448d-b425-19d9ae8e32ab")
@@ -13903,10 +13683,10 @@
 	(footprint "PhilipsPM2528:Trimmer vertical"
 		(layer "F.Cu")
 		(uuid "792350fd-8cfb-436d-84c8-5b9d81b2a48f")
-		(at 135.75 31.51 -90)
+		(at 135.75 31.01 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2406"
-			(at -2.266 2.486 180)
+			(at -2.01 2.736 180)
 			(layer "F.SilkS")
 			(uuid "cf4e6021-d99f-4656-b825-33eda2b3e0ac")
 			(effects
@@ -16284,7 +16064,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2401-O)")
+			(net "/xChopper")
 			(pinfunction "O_10")
 			(pintype "output")
 			(uuid "bf5bd8be-27ea-49a5-8ef3-24bf79f24262")
@@ -16295,7 +16075,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2401-~{O})")
+			(net "/x~{Chopper}")
 			(pinfunction "~{O}_11")
 			(pintype "output")
 			(uuid "10b44802-e371-4069-8730-8f3ea4ea1a34")
@@ -16426,6 +16206,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/79f16bbc-b1e8-4773-9424-e009e5dddf4d")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -17402,6 +17183,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/b5b94256-1434-4f3b-b7a9-bf720e78eb01")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -17754,7 +17536,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2401-O)")
+			(net "/xChopper")
 			(pintype "passive")
 			(uuid "2c319f11-9b07-4eda-9c17-d82e7d96a81a")
 		)
@@ -18057,6 +17839,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/997526ee-6a4e-4179-9af3-0afac58b9241")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -18189,7 +17972,7 @@
 			(drill 0.75)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(JP1-A)")
+			(net "Net-(V2408-C)")
 			(pinfunction "C_1")
 			(pintype "passive")
 			(uuid "afe15d75-379c-43ec-8448-a32bb32fc408")
@@ -18516,6 +18299,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/65f31822-083d-49aa-b5b1-b23dd6089a26")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
@@ -18978,7 +18762,7 @@
 			(drill 0.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2401-~{O})")
+			(net "/x~{Chopper}")
 			(pinfunction "G_2")
 			(pintype "input")
 			(uuid "62713885-0267-44c1-b3b4-558e19daa47c")
@@ -22768,7 +22552,7 @@
 			)
 		)
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*")
-		(path "/ed2d8d2c-71b7-407e-8c26-c28ace00090a")
+		(path "/d0bc0cfb-5556-4cb5-b256-bfae40c9d93f")
 		(sheetname "/")
 		(sheetfile "N24_ACAmplifier.kicad_sch")
 		(units
@@ -23683,17 +23467,6 @@
 		)
 		(fp_text user "K"
 			(at 0 -1.8 90)
-			(layer "F.SilkS")
-			(uuid "85ef90d4-c4e5-460b-85aa-becff9c3d0d2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -1.8 90)
 			(layer "F.Fab")
 			(uuid "180c613f-1aaa-41cd-af4e-ec2c337c8adc")
 			(effects
@@ -23997,17 +23770,6 @@
 			(fill no)
 			(layer "F.Fab")
 			(uuid "ab400587-702c-4bea-81bd-1c5f20203c0f")
-		)
-		(fp_text user "K"
-			(at 2.54 3.6 180)
-			(layer "F.SilkS")
-			(uuid "140dffee-5566-4f7d-8be7-8663e1d785bf")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
 		)
 		(fp_text user "${REFERENCE}"
 			(at 1.27 -4.01 180)
@@ -25296,10 +25058,10 @@
 	(footprint "PhilipsPM2528:Trimmer vertical"
 		(layer "F.Cu")
 		(uuid "f02d1f8a-9217-4b6f-ba52-8a3a74169c86")
-		(at 108 31.51 -90)
+		(at 108 31.01 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2422"
-			(at -2 2.25 180)
+			(at -2.01 2.5 180)
 			(layer "F.SilkS")
 			(uuid "4462aca9-a0c6-4055-a385-e5b6558e3fa7")
 			(effects
@@ -26501,7 +26263,7 @@
 		(uuid "912e3db0-549c-4643-beee-d5f964380dbc")
 	)
 	(gr_rect
-		(start 54.25 26.51)
+		(start 54.25 25.5)
 		(end 155.75 89.51)
 		(stroke
 			(width 0.05)
@@ -29397,7 +29159,7 @@
 		)
 	)
 	(gr_text "0V"
-		(at 76.25 28.26 0)
+		(at 76.25 27.76 0)
 		(layer "F.SilkS")
 		(uuid "752e8d99-afe2-464f-8436-da39226f7dd2")
 		(effects
@@ -29408,8 +29170,20 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "DriverBias"
+		(at 84.5 27.76 0)
+		(layer "F.SilkS")
+		(uuid "ac4a27e2-8242-4d17-8269-a289fefc74b5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
 	(gr_text "Ioff"
-		(at 104.25 28.26 0)
+		(at 104.25 27.76 0)
 		(layer "F.SilkS")
 		(uuid "36e0362d-0bfd-4774-86c7-29e3a0181ad8")
 		(effects
@@ -29420,8 +29194,32 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "OffsetCorr"
+		(at 114 27.76 0)
+		(layer "F.SilkS")
+		(uuid "7657f43c-c855-4cf4-878c-78065196704d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "Demod"
+		(at 123.5 27.76 0)
+		(layer "F.SilkS")
+		(uuid "60ac4578-e92d-48a5-98a3-64fd81ff7238")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
 	(gr_text "Voff"
-		(at 132 28.01 0)
+		(at 132 27.76 0)
 		(layer "F.SilkS")
 		(uuid "86c730ab-50bf-4f89-bede-fdeed1d8a9aa")
 		(effects

@@ -15,7 +15,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **/Chopper** | x/Chopper | Inverted chopper clock (D2401 /Q, pin 11). Drives the chopper V2401 | |
 | **Demod** | – | Output of the demodulator V2402 | TP2402
 | **OffsetCorr** | – | Offset correction (C2407), through R2424 to gate 2 of V2404 | TP2403
-| **DriverBias** | – | Gate of V2410: the output of the input amplifier, behind link JP1 | TP2404
+| **DriverBias** | – | Gate of V2410: the output of the input amplifier | TP2404
 | **Chopper Amp** | – | Output of the chopper amplifier A2401 | TP2406
 | **AC OUT** | OUT | Amplifier output (edge connector) | TP2407
 | **0Vsupply** | GND2 | Supply zero (▽2 via ▽6, pins 1/19) | TP2405
@@ -28,14 +28,14 @@ The wideband amplifier runs from IN to OUT through the [Input amplifier](#input-
 ### Input amplifier
 IN goes through C2411 (330 nF) to gate 1 of the dual FET V2404 (BFQ14); R2417 (10M) to zero sets its DC level. The sources share the tail resistor R2423 (46k4 to -15 V) through **Ioff** (R2422, 150 Ω), which balances the pair. Gate 2 gets the offset correction from the [Demodulator](#demodulator) through R2424 (10k).
 
-The drains (R2418/R2419, 46k4 to +15 V, with C2412 150 pF between them) drive the emitter followers V2405/V2406 (BC547B, R2420/R2421 8k25). These drive the PNP pair V2407/V2408 (BC557B, R2425 2k74 from +15 V). The collector of V2408 (R2426 1k78 to -15 V, R2427/C2414 to zero) is the output of this stage. It goes to the [Driver](#driver) through JP1.
+The drains (R2418/R2419, 46k4 to +15 V, with C2412 150 pF between them) drive the emitter followers V2405/V2406 (BC547B, R2420/R2421 8k25). These drive the PNP pair V2407/V2408 (BC557B, R2425 2k74 from +15 V). The collector of V2408 (R2426 1k78 to -15 V, R2427/C2414 to zero) is the output of this stage. It goes straight to the [Driver](#driver) (a wire bridge on the PCB).
 
 ![N24 Input amplifier](assets/N24_Section_InputAmplifier.png "N24 Input amplifier")
 
 ### Driver
 The BF199 pair V2411/V2412 gets two inputs:
 - V2409 (BFW11) takes the input signal straight from the node behind C2411, through C2415 (15 pF): a fast path for high frequencies. R2428 (10M) and the divider R2429/R2430 set its DC level.
-- V2410 (BFW11) takes the output of the [Input amplifier](#input-amplifier) through JP1 (**DriverBias**, TP2404): the accurate path for low frequencies.
+- V2410 (BFW11) takes the output of the [Input amplifier](#input-amplifier) (**DriverBias**, TP2404): the accurate path for low frequencies.
 
 V2413 (BC547B) is the tail current source of the pair: V2417 (BZX79-C3V0) and R2439 (215 Ω) set about 11 mA (calculated). The collector loads are R2433 (2k61, through the 2 V zener V2418) and R2434 (2k37) to +15 V; C2416/R2432 (12 pF/205 Ω) between the collectors shape the frequency response. The collector of V2411 drives the [Output stage](#output-stage).
 

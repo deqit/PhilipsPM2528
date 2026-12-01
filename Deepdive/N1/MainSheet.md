@@ -11,7 +11,7 @@ The motherboard is drawn on four sheets:
 
 | Sheet | Contents |
 | - | - |
-| Main sheet | Card sockets, input terminals, input relays, AC amplifier networks, probe socket and data hold |
+| Main sheet | Card sockets, input terminals, divider and shunts, AC amplifier networks, probe socket and data hold |
 | Digital | CPU, EPROMs, decoding, counter, interrupt controller, mains sync |
 | Analog | Relay drivers (the three 8243 expanders), ADC input multiplexer |
 | Power | Transformer, rectifiers and regulators |
@@ -19,24 +19,75 @@ The motherboard is drawn on four sheets:
 ## Full schematic
 ![N1 Schematics](assets/N1_Schematics.png "N1 Schematics - main sheet")
 
+## Internal signals
+The card sockets and the other sheets are connected through these nets.
+
+| Function | Netname | Description | Testpoint |
+| - | - | - | - |
+| **Input** | – | V/Ω input after the jack, to the AC amplifier and the divider | TP1401 (ACin) |
+| | – | A input after the fuse F1601 | TPA (Ainput) |
+| | – | 0 input (N22 LO side) | TPG (0Vinput) |
+| **DC amplifier** | N22_HI, N22_LO | Input of the DC amplifier N22 | |
+| | N22_HIOUT1 | N22 output, back to the current shunts and the probe | |
+| **Current source** | N23_Iout | Output of the current source N23 | TP1302 (N23_Iout) |
+| **AC amplifier** | N24_IN, N24_OUT, N24_CFI | Input, output and crest-factor flag of N24 | |
+| **HF unit / probe** | N26_HFA, N26_HFB, N26_0Vprobe, N26_DataHold | Probe lines between X2, N26 and the motherboard | |
+| | +Vprobe, -Vprobe | Supply for the probe | |
+
 ## Sections
-### Card sockets
+The [Plug-in cards](#plug-in-cards) and the [Outguard connector](#outguard-connector-x1901) connect the boards. The [input terminals](#input-terminals-and-a-input-protection) feed the [V/Ω input and divider](#vω-input-and-divider) and, through the [A input protection](#input-terminals-and-a-input-protection), the [Current shunts](#current-shunts). [Routing to N22](#routing-to-n22) and [I offset](#i-offset-) also end at the DC amplifier. The [AC amplifier input](#ac-amplifier-input) and [AC Gain](#ac-gain) are the networks around N24; [CFI input](#cfi-input) takes its crest-factor flag. The [Probe socket](#probe-socket-x2) with [External supply](#external-supply) and [Data hold](#data-hold) serves the probes, and the [N31 output jacks](#n31-output-jacks) sit on the back panel.
+
+### Plug-in cards
 Each expansion board plugs into its own 19-pin socket (X20-X27, X30, X31). The pinout of each card is described on the card's own page. Analog cards get 0 V, -5 V, -15 V, +15 V and +5 V on pins 1-5. N31 is an outguard board and gets the isolated outguard supply instead.
 
+![N1 Plug-in cards](assets/N1_Section_PlugInCards.png "N1 Plug-in cards")
+
+### Outguard connector (X1901)
 The IEC interface (N32) or the BCD output (N34) isn't a plug-in card: it connects with a 10-way flat cable to X1901. On the motherboard, X1901 is wired to the option bus of the N30 socket (DA0, DA1, CLOCK, DLEN2, DLEN3) and to the outguard supply; its pin 8 (STDO) goes to the start optocoupler B1801.
 
-### Input terminals
-![N1 Inputs](assets/N1_Section_Inputs.png "N1 Input terminals, divider and shunts")
-- **V/Ω input:** the high-voltage input. Relay K1401 sends it to the AC amplifier, K1201 to the DC divider.
-- **Divider R1201 (OM503):** a thick-film divider network. K1202-K1204 pick the tap for the DC ranges; R1202-R1204 are the trimmers.
-- **A input:** fused by F1601 (2.5 A). K1601-K1604 select the shunt taps (R1604 and the R1605-R1615 networks), so each current range gives a usable voltage.
+![N1 Outguard connector](assets/N1_Section_OutguardConnector.png "N1 Outguard connector (X1901)")
+
+### Input terminals and A input protection
+- **A input:** fused by F1601 (2.5 A); TPA sits right behind the fuse.
 - **Overload crowbar:** if the voltage across the shunt gets too high, V1601/V1602 fire the triac V1603. The triac shorts the A input to 0, so the fuse blows instead of the shunts burning.
-- **N22_HI / N22_LO:** the signal goes from here to the DC amplifier N22.
+- **0 input:** goes to N22 LO, the foot of the divider and the shunt R1604 (TPG).
 - **GUARD:** connected to the inner shell around the PCB and the transformer screen. There's no internal link to 0 or earth; the link between the GUARD and 0 sockets is fitted on the outside.
 
-### AC amplifier networks
-![N1 AC Amplifier Network](assets/N1_Section_ACAmplifierNetwork.png "N1 AC amplifier input and feedback networks")
-The AC amplifier itself sits on N24, but its input resistor and its feedback networks are on the motherboard. N24 is an inverting amplifier with an input resistance of R1404 + R1405 = 1.112 MΩ. The feedback networks set the gain, so every range gives 2 V full scale at N24's output:
+![N1 Input terminals and A input protection](assets/N1_Section_AInput.png "N1 Input terminals and A input protection")
+
+### V/Ω input and divider
+- **V/Ω input:** the high-voltage input. Relay K1401 sends it to the AC amplifier, K1201 (through R1205) straight to N22 HI and K1302 connects the current source N23 to it.
+- **Divider R1201 (OM503):** a thick-film divider network. K1202-K1204 pick the tap for the DC ranges; R1202-R1204 are the trimmers. K1303 ties the foot of the divider to measuring zero.
+
+![N1 V/Ω input and divider](assets/N1_Section_InputDivider.png "N1 V/Ω input and divider")
+
+### Current shunts
+K1601-K1603 select the taps of shunt R1604, so each mA range gives a usable voltage; K1604 passes it (through R1605) to N22 HI. For the µA ranges, K1606-K1608 and K1610 connect N22's output (N22_HIOUT1) to R1608-R1614, and K1605 passes the voltage at R1615 to N22 HI. K1304/K1305 tie the shunt networks to measuring zero, K1609 ties N22 LO (the 0 socket) to it. Both paths reach N22 HI through R1607 (20k5).
+
+![N1 Current shunts](assets/N1_Section_CurrentShunts.png "N1 Current shunts")
+
+### I offset (?)
+The front-panel trimmer R1207 (between +15 V and -15 V) feeds a small current through R1208 (1M) and R1210 (10M) into N22 HI. I think it compensates an input offset current; that still needs checking.
+
+![N1 I offset](assets/N1_Section_IOffset.png "N1 I offset")
+
+### Routing to N22
+- **K1301** connects the current source output (N23_Iout) to the probe line N26_HFB (X2 pin 2).
+- **K1306** connects N22's output (N22_HIOUT1) to the probe's 0 V line (N26_0Vprobe).
+- **K1307** connects +Vprobe, the 4-wire sense line, through R1301 to N22 HI.
+
+![N1 Routing to N22](assets/N1_Section_RoutingN22.png "N1 Routing to N22")
+
+### AC amplifier input
+The AC amplifier itself sits on N24, but its input resistor and its feedback networks are on the motherboard. N24 is an inverting amplifier with an input resistance of R1404 + R1405 = 1.112 MΩ.
+- K1402 bridges the input capacitor C1401 (with R1402) for the VDC+AC and Vpeak high/low functions; the others are AC coupled.
+- V1401 (BSV79) connects the HF unit N26 to the amplifier input in the Vhf function. It conducts only when K1401 is off (its gate is on K1401_DRV).
+- R1421-R1423 with trimmer R1422 ("A AC") and C1430-C1432 form the network below V1401.
+
+![N1 AC amplifier input](assets/N1_Section_ACInput.png "N1 AC amplifier input")
+
+### AC Gain
+The feedback networks set the gain, so every range gives 2 V full scale at N24's output:
 
 | Range | Relays on | Gain |
 | - | - | - |
@@ -46,16 +97,34 @@ The AC amplifier itself sits on N24, but its input resistor and its feedback net
 | 200 V | K1403, K1406 | ×0.01 |
 | 2000 V | K1403, K1406, plus K2501 on N25 | ×0.01 |
 
-- K1402 bridges the input capacitor C1401 (with R1402) for the VDC+AC and Vpeak high/low functions; the others are AC coupled.
-- The small trimmer capacitors flatten the frequency response. On my board, a few of them have one leg lifted (noted on the schematic).
-- V1401 (BSV79) connects the HF unit N26 to the amplifier input in the Vhf function. It conducts only when K1401 is off.
+The small trimmer capacitors flatten the frequency response. On my board, a few of them have one leg lifted (noted on the schematic).
 
-### Probe socket, data hold and external supply
-![N1 Probe Data Hold](assets/N1_Section_ProbeDataHold.png "N1 Probe socket, data hold and external supply")
-- **X2 (DIN):** the socket for the probes: the HF probe (N26), the PT100 probe and the probe with a data-hold button.
-- **External supply:** V1007 supplies +Vprobe to the probe, switched by `/ES` from expander D1702.
-- **Data hold:** the probe pulls line J (`N26_DataHold`). When the CPU drives `~DH_SAMPLE` low, V1806/V1805 switch on and V1804 puts the data-hold state on `~DATAHOLD`, which the CPU reads through expander D1703.
-- **SCFI:** V1808 turns the crest-factor flag of N24 (CFI) into a logic signal for the CFI latch on the digital sheet.
+![N1 AC Gain](assets/N1_Section_ACGain.png "N1 AC Gain")
+
+### CFI input
+V1808 (BC557B) turns the crest-factor flag of N24 (N24_CFI) into a logic signal (SCFI) for the [CFI latch](Digital.md#cfi-latch) on the digital sheet.
+
+![N1 CFI input](assets/N1_Section_CFIInput.png "N1 CFI input")
+
+### Probe socket (X2)
+X2 (DIN) is the socket for the probes: the HF probe (N26), the PT100 probe and the probe with a data-hold button.
+
+![N1 Probe socket](assets/N1_Section_ProbeSocket.png "N1 Probe socket (X2)")
+
+### External supply
+V1007 supplies +Vprobe to the probe, switched by `/ES` from expander D1702.
+
+![N1 External supply](assets/N1_Section_ExternalSupply.png "N1 External supply")
+
+### Data hold
+The probe pulls line J (`N26_DataHold`). When the CPU drives `~DH_SAMPLE` low, V1806/V1805 switch on and V1804 puts the data-hold state on `~DATAHOLD`, which the CPU reads through expander D1703.
+
+![N1 Data hold](assets/N1_Section_DataHold.png "N1 Data hold")
+
+### N31 output jacks
+X3199 (HI) and X3198 (LO) on the back panel carry the analog output of N31.
+
+![N1 N31 output jacks](assets/N1_Section_N31Output.png "N1 N31 output jacks")
 
 ---
 N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md)

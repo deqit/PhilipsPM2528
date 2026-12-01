@@ -5,7 +5,7 @@ The motherboard holds 27 of the relays, the ADC input multiplexer D1101 and the 
 
 ● = energised (closed) · blank = released (open)
 
-How the relays are driven (see [Analog sheet](Analog.md#relay-drivers)):
+How the relays are driven (see [Analog sheet](Analog.md#sections)):
 - **D1701** and **D1703**: directly, a relay is on when its port bit is 0.
 - **D1702**: through the ULN2003 D1704, a relay is on when its bit is 1. K1604 is the exception: it is on when its bit is 0.
 

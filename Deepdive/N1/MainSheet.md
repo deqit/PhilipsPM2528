@@ -54,7 +54,7 @@ The AC amplifier itself sits on N24, but its input resistor and its feedback net
 ![N1 Probe Data Hold](assets/N1_Section_ProbeDataHold.png "N1 Probe socket, data hold and external supply")
 - **X2 (DIN):** the socket for the probes: the HF probe (N26), the PT100 probe and the probe with a data-hold button.
 - **External supply:** V1007 supplies +Vprobe to the probe, switched by `/ES` from expander D1702.
-- **Data hold:** the probe pulls line J (`N26_Probe_0VA`). When the CPU drives `~DH_SAMPLE` low, V1806/V1805 switch on and V1804 puts the data-hold state on `~DATAHOLD`, which the CPU reads through expander D1703.
+- **Data hold:** the probe pulls line J (`N26_DataHold`). When the CPU drives `~DH_SAMPLE` low, V1806/V1805 switch on and V1804 puts the data-hold state on `~DATAHOLD`, which the CPU reads through expander D1703.
 - **SCFI:** V1808 turns the crest-factor flag of N24 (CFI) into a logic signal for the CFI latch on the digital sheet.
 
 ---

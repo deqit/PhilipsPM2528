@@ -25,7 +25,7 @@ flowchart LR
         DH["Data hold<br/>V1805"]
     end
     PROBE -. "+VDC, -VDC" .-> HF
-    HF -. "HF A, HF B (100 kHz)" .-> PROBE
+    HF -. "HF B (100 kHz)" .-> PROBE
     HF -. "DC AMPL INPUT" .-> N22
     N22 -. "DC AMPL OUTPUT" .-> HF
     HF -. "HF A" .-> NET
@@ -53,8 +53,8 @@ flowchart LR
 | 9 | 🟦 **REL2600A** | I | Relay K2601 | CPU (D1702) | TP2605 |
 | 10 | 🟦 **DC AMPL INPUT** | O | To the input of N22 | N22 (HI) |  |
 | 11 | 🟦 **DC AMPL OUTPUT** | I | From the output of N22 | N22 (HIOUT1) |  |
-| 12 | 🟦 **HF A** | O | 100 kHz sinewave | N24 input network, probe socket |  |
-| 13 | 🟦 **HF B** | O | 100 kHz sinewave | Probe socket |  |
+| 12 | 🟦 **HF A** | O | 100 kHz sinewave, only in Vhf (K2603) | N24 input network (K1610/R1614 junction) |  |
+| 13 | 🟦 **HF B** | O | 100 kHz sinewave | Probe socket (pin 2); in Ω4W/°C also the Pt100 current from N23 (K1301) |  |
 | 14 | 🟦 **Data hold (J)** | I/O | Data hold line J of the probe | Probe socket; DATA HOLD FET V1805 |  |
 | 15 | 🟦 **-VDC** | I | Rectified signal from the probe | Probe socket |  |
 | 16 | 🟦 **+VDC** | I | Rectified signal from the probe | Probe socket |  |

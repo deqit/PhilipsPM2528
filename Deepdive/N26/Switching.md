@@ -7,10 +7,10 @@ N26 has five relays on three drive lines. They connect the HF probe loop in Vhf,
 | Relay | Driven by | Switches |
 | - | - | - |
 | **K2601** | REL2600A (pin 9), D1702 P73 | Shorts the sum node (R2602/R2603) to zero |
-| **K2602** | REL2600B (pin 7), D1702 P72, with K2603 | Ties the data hold line J (Probe_0VA, pin 14) to zero |
-| **K2603** | REL2600B, with K2602 | Connects DataholdA (pin 12) to DataholdB (pin 13): the carrier also goes to pin 12 |
-| **K2604** | REL2600C (pin 6), D1702 P71, with K2605 | Feeds the sum through R2609 to N22 (DCAmp, pin 10), which then works as integrator |
-| **K2605** | REL2600C, with K2604 | Contacts not on the Philips drawing; probably R2631 |
+| **K2602** | REL2600B (pin 7), D1702 P72, with K2603 | Ties the data hold line J (DataHold, pin 14) to zero |
+| **K2603** | REL2600B, with K2602 | Connects HFA (pin 12) to HFB (pin 13): in Vhf the carrier also goes to pin 12 and so to the measuring path. Otherwise pin 12 belongs to N22's output (K1610) |
+| **K2604** | REL2600C (pin 6), D1702 P71, with K2605 | Feeds the sum through R2609 to N22 (DCAmpIn, pin 10), which then works as integrator |
+| **K2605** | REL2600C, with K2604 | Connects N22's output (DCAmpOut, pin 11) through R2630 to the control node, which closes the loop. Not on the Philips drawing; taken from the board layout (page 54) and the firmware |
 
 ## Per function and range
 ● = energised (closed) · blank = released (open)

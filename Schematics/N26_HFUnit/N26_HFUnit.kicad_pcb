@@ -100,7 +100,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2605"
-			(at 0 2.794 0)
+			(at 2.176 2.948 90)
 			(layer "F.SilkS")
 			(uuid "c4dabd55-e6f8-46c2-aa67-cf5520d55180")
 			(effects
@@ -389,6 +389,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "2.2nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8567bbe-34e4-4acf-b811-176d058d3fc7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/11c5ba25-31e2-4aa9-8029-d414dee6bc8a")
 		(sheetname "/")
@@ -523,7 +536,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2602"
-			(at 0.254 -2.286 0)
+			(at 0.25 -2.286 0)
 			(layer "F.SilkS")
 			(uuid "be2e65ed-c592-4637-a5c2-89137bcd3f47")
 			(effects
@@ -533,7 +546,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "Control"
 			(at -0.254 -3.302 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -719,7 +732,7 @@
 			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2607-A)")
+			(net "/xControl")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "3a37c0b1-7700-4d04-9d0e-3279911820af")
@@ -794,6 +807,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "591fca78-6b53-4b6a-bb0b-a4e5bf6e9856")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "15K4 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a8e4378-b912-4561-a475-c6095d7dab2b")
 			(effects
 				(font
 					(size 1 1)
@@ -983,6 +1009,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "10M 5% VR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2203a400-5eb4-43bc-a06e-48da37b54907")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/89b640ac-649d-48a6-bb16-8fd7309ec313")
 		(sheetname "/")
@@ -1165,6 +1204,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "10nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4845b36-33e6-4dbd-888c-8d0efde9cda1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/1cf30f18-e6f8-427d-9e01-3c8bdc1a3b60")
 		(sheetname "/")
@@ -1265,7 +1317,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "+Vprobe")
+			(net "/+Vprobe")
 			(pintype "passive")
 			(uuid "fddf57ce-11a5-4038-a534-50e53365687a")
 		)
@@ -1349,6 +1401,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "83ecc469-70b2-4531-b9f6-30b9a41247d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "15K4 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "04f50440-4f01-4692-ac62-1ba90add0397")
 			(effects
 				(font
 					(size 1 1)
@@ -1538,6 +1603,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "1M 1% MR30"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8aa7651-ece0-433a-b3e0-435358b8d849")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/da7460f7-f635-4c94-bf1b-f1baedb40afb")
 		(sheetname "/")
@@ -1629,7 +1707,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "-Vprobe")
+			(net "/-Vprobe")
 			(pintype "passive")
 			(uuid "c8e47573-b72f-4ed6-b5e7-f86cc35c61e3")
 		)
@@ -1713,6 +1791,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3109baaf-795b-4908-92eb-20e51a964926")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "10nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c577c5d3-3f3b-47a9-93a2-adb0c9a096be")
 			(effects
 				(font
 					(size 1 1)
@@ -1911,6 +2002,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "5K62 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "191228be-722b-43a5-bbdd-4e1ee12d43ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/1d48c1f5-aae8-46e5-9244-229d8c1d58bd")
 		(sheetname "/")
@@ -2012,7 +2116,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2607-A)")
+			(net "/xControl")
 			(pintype "passive")
 			(uuid "cf098e9e-92b9-4118-8d28-beb16918f061")
 		)
@@ -2086,6 +2190,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "73c2ab68-3488-4561-82af-133c92f12741")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "4.7nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a5c70d97-02ff-4d0b-b95b-2bc3b971cd73")
 			(effects
 				(font
 					(size 1 1)
@@ -2288,6 +2405,20 @@
 				)
 			)
 		)
+		(property "Philips_Value" "BC547B"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a86f21d9-e795-42a3-b67e-0a7eafb33c97")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO?92*")
 		(path "/fbee09d7-9a05-479c-a49e-497caf58878e")
 		(sheetname "/")
 		(sheetfile "N26_HFUnit.kicad_sch")
@@ -2513,6 +2644,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "68E1 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de671f8f-cd8a-416e-b083-5cfa6ec9ffc1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/7391b363-0e09-4864-b7a0-21ab2da0b272")
 		(sheetname "/")
@@ -2631,6 +2775,211 @@
 			)
 		)
 	)
+	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(layer "F.Cu")
+		(uuid "26f66260-64b7-4173-9e6d-63629f05e17b")
+		(at 119.975 32.575 -90)
+		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
+		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
+		(property "Reference" "R2631"
+			(at 5.08 0 90)
+			(layer "F.SilkS")
+			(uuid "d525ee1f-95b7-499a-9004-744be82b3b5e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "2k26"
+			(at 5.08 2.37 90)
+			(layer "F.Fab")
+			(uuid "ed7bb6ae-563e-478a-aa6b-69d3a83e1d3d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0828c714-973b-489b-bd72-284d348f3c63")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e73652cb-17ca-4b01-ac3d-108dac8c87db")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Philips_PN" "5322 116 50675"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d5b6ab6-6054-4798-8246-cc98a3f706d1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "2K26 1% MR25"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac465e0d-3ac9-42af-b961-3eba34464d6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/22e866b2-23fa-4bb7-afe6-6cf7978a931c")
+		(sheetname "/")
+		(sheetfile "N26_HFUnit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 1.04 0)
+			(end 1.81 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c58b44a4-9efe-44a5-a016-e021ba81850d")
+		)
+		(fp_line
+			(start 9.12 0)
+			(end 8.35 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d9b4a84d-be22-4a9c-a030-650a7f3f1a3c")
+		)
+		(fp_rect
+			(start 1.81 -1.37)
+			(end 8.35 1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "fa655b3a-6d91-4d29-92ca-6ba7dfdfcf85")
+		)
+		(fp_rect
+			(start -1.05 -1.5)
+			(end 11.21 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "7f9db9e4-10c4-4cee-849a-911d05680019")
+		)
+		(fp_line
+			(start 0 0)
+			(end 1.93 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2ac6069f-ff82-4d8f-9c26-aeb3adaea36e")
+		)
+		(fp_line
+			(start 10.16 0)
+			(end 8.23 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ad3e6081-ff26-4d28-b320-fb2037d6b20f")
+		)
+		(fp_rect
+			(start 1.93 -1.25)
+			(end 8.23 1.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6324f93e-4c11-403f-8390-91bbc32f107e")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 5.08 0 90)
+			(layer "F.Fab")
+			(uuid "2a302d3b-b663-4583-9157-7b93e6a562cd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0 270)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/xControl")
+			(pintype "passive")
+			(uuid "e74fc3a2-06ec-462d-8c50-0eb19cb0ec0b")
+		)
+		(pad "2" thru_hole circle
+			(at 10.16 0 270)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND2")
+			(pintype "passive")
+			(uuid "cad04353-c127-4b82-b5a2-665b6c820858")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_THT:CP_Axial_L10.0mm_D4.5mm_P15.00mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "271f386b-f099-4398-bce4-4b56e484fc7d")
@@ -2688,6 +3037,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0f68c90d-a681-41b9-b4f8-ec5e87f75f0b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "22uF 25V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d30e5f7a-0fe4-4a5f-8441-0dc1c1bf8622")
 			(effects
 				(font
 					(size 1 1)
@@ -3096,6 +3458,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "22uF 25V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4623a39-0124-4cde-9ef3-b3d58f9edc53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "CP_*")
 		(path "/4275d986-deef-45e2-ba05-128dfbbe3d79")
 		(sheetname "/")
@@ -3497,6 +3872,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "(no value)"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e3f931f-3e59-4427-bcb9-9d54267ed119")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/a351a11c-c351-400d-a75b-49d2087c42c2")
 		(sheetname "/")
@@ -3598,7 +3986,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2607-A)")
+			(net "/xControl")
 			(pintype "passive")
 			(uuid "e7118dbf-0c3c-4a6f-89c7-59e4961f9770")
 		)
@@ -3622,7 +4010,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2606"
-			(at 0 1.95 0)
+			(at -4.25 -0.11 0)
 			(layer "F.SilkS")
 			(uuid "613090de-3afa-404d-b68e-54e3b0ed873a")
 			(effects
@@ -3850,7 +4238,7 @@
 	(footprint "Diode_THT:D_DO-34_SOD68_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "38d98e5b-a713-4e3b-bc34-fe4601cf94b9")
-		(at 128.118 77.752 90)
+		(at 128.5 77.752 90)
 		(descr "Diode, DO-34_SOD68 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=3.04*1.6mm^2, https://www.nxp.com/docs/en/data-sheet/KTY83_SER.pdf")
 		(tags "Diode DO-34_SOD68 series Axial Horizontal pin pitch 10.16mm  length 3.04mm diameter 1.6mm")
 		(property "Reference" "V2609"
@@ -3930,6 +4318,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6630f2de-99e9-4a3a-bbc6-35a5bf229c53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "BAX12A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78f35513-7664-44a9-b75d-fe4c396a0619")
 			(effects
 				(font
 					(size 1 1)
@@ -4084,17 +4485,6 @@
 		)
 		(fp_text user "K"
 			(at 0 -2.1 90)
-			(layer "F.SilkS")
-			(uuid "3847ab20-8432-4322-9951-2c77ed5a50b9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -2.1 90)
 			(layer "F.Fab")
 			(uuid "4026b7e7-4fcc-4eea-b6c0-8dbd3384ce62")
 			(effects
@@ -4223,6 +4613,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "847238eb-3e28-4230-809a-3572f56fd1a2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "BAX12A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d946ef4b-9362-4761-80d1-dc51156d345a")
 			(effects
 				(font
 					(size 1 1)
@@ -4377,17 +4780,6 @@
 		)
 		(fp_text user "K"
 			(at 0 -2.1 90)
-			(layer "F.SilkS")
-			(uuid "0357e628-aa8e-4a31-a8fd-384a6614849e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -2.1 90)
 			(layer "F.Fab")
 			(uuid "a0c1d518-efd8-4ec8-b4ac-0b3d192e97ec")
 			(effects
@@ -4516,6 +4908,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cd918ab8-3b33-4dd0-bc51-035afebd04ab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "OA95"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87940695-d613-4819-8ecb-5423a2ef3f4c")
 			(effects
 				(font
 					(size 1 1)
@@ -4708,7 +5113,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2607-A)")
+			(net "/xControl")
 			(pinfunction "A_2")
 			(pintype "passive")
 			(uuid "4ad85e5e-6126-4ae8-8896-9e647c90d86c")
@@ -4783,6 +5188,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f3390336-1a0c-4225-91cc-d94362b990b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "5K62 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6ed9562-0345-4f4b-b4db-8f1b265f8658")
 			(effects
 				(font
 					(size 1 1)
@@ -4891,7 +5309,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2607-A)")
+			(net "/xControl")
 			(pintype "passive")
 			(uuid "9e7964a7-dd64-4a6a-ba8c-2c14a52e2665")
 		)
@@ -4911,7 +5329,7 @@
 	(footprint "PhilipsPM2528:Reed relay assy"
 		(layer "F.Cu")
 		(uuid "3fba737c-967d-4b89-abba-de8da2d8a43c")
-		(at 100.586 60.331)
+		(at 100.586 60.831)
 		(descr "Philips 5322 280 8049")
 		(property "Reference" "K2604"
 			(at -0.5 -7 0)
@@ -4970,6 +5388,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "39676a3d-4d40-48d2-95d6-09145a2e1959")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "reed relay assy"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2390c123-120c-4e11-8e4f-1fb4ac052ab2")
 			(effects
 				(font
 					(size 1 1)
@@ -5329,7 +5760,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
-			(net "/DCAmp")
+			(net "/DCAmpIn")
 			(pintype "passive")
 			(uuid "dbb52124-0bb6-4a64-b08a-b3a688c65eb2")
 		)
@@ -5379,7 +5810,7 @@
 	(footprint "PhilipsPM2528:Reed relay assy"
 		(layer "F.Cu")
 		(uuid "3fe4a104-1094-4b50-9753-3ef1b062ffb3")
-		(at 87.692 60.331)
+		(at 87.692 60.831)
 		(descr "Philips 5322 280 8049")
 		(property "Reference" "K2603"
 			(at -0.5 -7 0)
@@ -5438,6 +5869,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a4e3081e-1c46-4e7f-b117-3012eedee894")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "reed relay assy"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03034327-2e06-4552-b9ce-b313cc1c38a1")
 			(effects
 				(font
 					(size 1 1)
@@ -5797,7 +6241,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
-			(net "/DataholdA")
+			(net "/HFA")
 			(pintype "passive")
 			(uuid "5f176a4a-e668-4702-9f76-0110d72eb723")
 		)
@@ -5807,7 +6251,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/DataholdB")
+			(net "/HFB")
 			(pintype "passive")
 			(uuid "0d9f5e0c-88c9-4c26-8cbf-91d97215b90f")
 		)
@@ -5849,7 +6293,7 @@
 		(uuid "4751de2f-7ffb-415f-a57d-813ab73e68e5")
 		(at 59.03 81.308 90)
 		(property "Reference" "X2601"
-			(at -7 -4.5 90)
+			(at -4.192 -3.03 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5a0b0e3f-75d8-4d49-853e-9c3e16de7dcb")
@@ -6248,7 +6692,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/DCAmp")
+			(net "/DCAmpIn")
 			(pintype "passive")
 			(uuid "50fd51e3-8abf-4a2f-b03f-112859d03aef")
 		)
@@ -6260,7 +6704,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/OCAmp")
+			(net "/DCAmpOut")
 			(pintype "passive")
 			(uuid "929889bf-bc27-4d48-bc86-a4b17b5c7f7a")
 		)
@@ -6272,7 +6716,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/DataholdA")
+			(net "/HFA")
 			(pintype "passive")
 			(uuid "a4564384-5ae8-49e8-8a85-180a88756673")
 		)
@@ -6284,7 +6728,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/DataholdB")
+			(net "/HFB")
 			(pintype "passive")
 			(uuid "2d7aef3d-2986-4a0e-8d63-488306d01d91")
 		)
@@ -6296,7 +6740,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Probe_0VA")
+			(net "/DataHold")
 			(pintype "passive")
 			(uuid "ac9c2b6e-e4d5-4c28-a45a-e756ae873869")
 		)
@@ -6308,7 +6752,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "-Vprobe")
+			(net "/-Vprobe")
 			(pintype "passive")
 			(uuid "a50de0de-1f09-489d-878a-a7f4d00267b9")
 		)
@@ -6320,7 +6764,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "+Vprobe")
+			(net "/+Vprobe")
 			(pintype "passive")
 			(uuid "f7503216-5ecf-48e0-8945-5d0c308f2424")
 		)
@@ -6332,7 +6776,7 @@
 			)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Probe_0VB")
+			(net "/0Vprobe")
 			(pintype "passive")
 			(uuid "20b224ef-97f4-4c4b-b732-243c5240126b")
 		)
@@ -6422,6 +6866,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "327789d6-977a-40f2-b1e4-a6c28e4b0a5b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "8K25 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02178b6a-3abc-415b-9246-d4d299d3b77b")
 			(effects
 				(font
 					(size 1 1)
@@ -6550,10 +7007,10 @@
 	(footprint "PhilipsPM2528:Trimmer vertical"
 		(layer "F.Cu")
 		(uuid "4a73fcab-c57d-48fe-b0b1-0840f61be1dd")
-		(at 69.75 32.61 -90)
+		(at 69.75 33 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2603"
-			(at -2.54 2.54 180)
+			(at -2.676 2.54 180)
 			(layer "F.SilkS")
 			(uuid "9e8be765-ebe9-4c59-8376-7af858d369b7")
 			(effects
@@ -6644,6 +7101,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4ad91176-729c-4427-abc4-de923b10a81a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "47K 20% 0.5W"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e65d4252-3c4d-48c1-a9eb-ed5113e9cc80")
 			(effects
 				(font
 					(size 1 1)
@@ -6934,6 +7404,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "154E 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d7df9de-fde4-4138-a02a-8842bb51d2ac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/80aab397-36ef-4b95-92ee-d3cf51ecfbaa")
 		(sheetname "/")
@@ -7116,6 +7599,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "10nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3a6b12e-803b-42e9-99a3-71974cd02a46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/50bbc848-2d5b-4a79-b1dc-692d47d42bb0")
 		(sheetname "/")
@@ -7243,6 +7739,509 @@
 			)
 		)
 	)
+	(footprint "PhilipsPM2528:Reed relay assy"
+		(layer "F.Cu")
+		(uuid "59cf3e8c-7926-41ed-a157-678fc09890d3")
+		(at 113.4 61)
+		(descr "Philips 5322 280 8049")
+		(property "Reference" "K2605"
+			(at -0.5 -7 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(uuid "10899c31-ce9e-4c8e-9b68-5b26cfe4e994")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "~"
+			(at -10.985 -5.06 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(uuid "14ac7def-3b53-4d2a-be1e-40cba0c95320")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88159260-cefb-4b80-8d81-4e227e1e2c22")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fdf5ffa0-3dd6-47c8-b9d5-4dcd68557962")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_PN" "5322 280 80459"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "42056bb8-31a8-418d-9329-3c791387fadb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "reed relay assy"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2593a58e-d8b5-4cec-9a59-177173ab0e3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/19282dee-d4c0-4bd6-b3cd-6ba07dcd2d6e")
+		(sheetname "/")
+		(sheetfile "N26_HFUnit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "10" "6")
+			)
+			(unit
+				(name "B")
+				(pins "1" "5")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2.65 -6.05)
+			(end -2.65 15.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2948c547-7e09-4d31-8a06-e5263e216af0")
+		)
+		(fp_line
+			(start -2.65 -6.05)
+			(end 7.35 -6.05)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "a3c479b4-39ed-422b-b736-0d76e81e8313")
+		)
+		(fp_line
+			(start -2.65 -6)
+			(end -2.65 16)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "12ec37f4-ee36-4932-9d2f-087ef8d2d3a3")
+		)
+		(fp_line
+			(start -2.65 -6)
+			(end 7.35 -6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "0b8d3dcf-e95b-417d-a836-f1b3c6f001bb")
+		)
+		(fp_line
+			(start -2.65 15.95)
+			(end 7.35 15.95)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "fab46591-225b-4db8-a940-c43d6b4fd706")
+		)
+		(fp_line
+			(start -2.65 16)
+			(end 7.35 16)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "2294540d-4dee-41ec-947d-8acb5e135a42")
+		)
+		(fp_line
+			(start 0 4)
+			(end 0 5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "b79c17ca-a56e-42a5-99fd-07a9692bbbb8")
+		)
+		(fp_line
+			(start 0 5)
+			(end 0.5 5.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "9a9ab8e7-761a-4117-b064-719ce8ebc31c")
+		)
+		(fp_line
+			(start 0 6.5)
+			(end 0 5.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "a85d4b9c-f631-43e7-8362-f5f41776a227")
+		)
+		(fp_line
+			(start 7 4.5)
+			(end 7 5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "9a7966fe-87d2-4e85-9f43-5fbc28c7f5d2")
+		)
+		(fp_line
+			(start 7 5)
+			(end 8 5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "72d799fa-c0aa-4399-afe0-d451c6752953")
+		)
+		(fp_line
+			(start 7 5.5)
+			(end 7 6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "a00e5be3-7e4d-4639-8bb9-c053b18aec67")
+		)
+		(fp_line
+			(start 7 6)
+			(end 7.5 6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "f9006b1f-3f4c-47ca-a16d-24ffb5161298")
+		)
+		(fp_line
+			(start 7.35 -6.05)
+			(end 10.35 -2.55)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "2350cd60-61e8-4288-b248-64789871ea8a")
+		)
+		(fp_line
+			(start 7.35 -6)
+			(end 10.35 -2.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "e108acb2-1cc7-4463-ae61-8760b0126689")
+		)
+		(fp_line
+			(start 7.35 15.95)
+			(end 10.35 12.45)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "57ce4ee2-9e13-4c2c-a7b9-a424c372796f")
+		)
+		(fp_line
+			(start 7.35 16)
+			(end 10.35 12.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "7c3c2bbf-5d3f-4bfb-8e63-9c42cab51b1e")
+		)
+		(fp_line
+			(start 7.5 3.5)
+			(end 7.5 4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "b69065c2-e0bc-4d03-8450-f603aae05a35")
+		)
+		(fp_line
+			(start 7.5 4)
+			(end 8 4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "699e295b-b988-4cd4-902e-44a4fc6780e1")
+		)
+		(fp_line
+			(start 7.5 6)
+			(end 7.5 6.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "8bb8b027-68f3-449b-ab0e-46951687a8ca")
+		)
+		(fp_line
+			(start 8 4.5)
+			(end 7 4.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "42e37053-79d9-471c-9fb0-54e8eecf5981")
+		)
+		(fp_line
+			(start 8 4.5)
+			(end 8 4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "a1b9cb35-d604-49fc-bed4-7402cdd4786a")
+		)
+		(fp_line
+			(start 8 5)
+			(end 8 5.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "4e425403-afab-4235-b8cd-16eef22ecb6c")
+		)
+		(fp_line
+			(start 8 5.5)
+			(end 7 5.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "c200e183-dd98-4e60-8b31-3c8a20bbeea7")
+		)
+		(fp_line
+			(start 10.35 -2.55)
+			(end 10.35 12.45)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6e5b6be7-aa8d-49ec-9c1e-a71e899c7aaf")
+		)
+		(fp_line
+			(start 10.35 -2.5)
+			(end 10.35 12.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "abe51db0-a5ec-4e3c-8ca8-09df87e63012")
+		)
+		(fp_line
+			(start -2.8 -6.2)
+			(end 7.4 -6.2)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "a28fba4a-8481-4a98-a95a-2c855e3d173e")
+		)
+		(fp_line
+			(start -2.8 -5.8)
+			(end -2.8 -6.2)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "70affaf1-7277-45a8-a64c-a8ba23a53489")
+		)
+		(fp_line
+			(start -2.8 16.15)
+			(end -2.8 -5.8)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "f4bf82b8-f615-4095-a101-dc0d0c4292a6")
+		)
+		(fp_line
+			(start 7.4 -6.2)
+			(end 10.5 -2.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "d3df5ed4-68f8-4861-9015-ee4eb1e39d7e")
+		)
+		(fp_line
+			(start 7.4 16.15)
+			(end -2.8 16.15)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "7c23c50d-8f8a-4e9e-a781-a948f9554155")
+		)
+		(fp_line
+			(start 10.5 -2.55)
+			(end 10.5 12.5)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "c26c5a46-9230-4f04-b2ff-715dcdae55d4")
+		)
+		(fp_line
+			(start 10.5 12.5)
+			(end 7.4 16.15)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "279f52a8-df1c-47d6-aa36-2fe16a6c6b9f")
+		)
+		(fp_text user "${REFERENCE}"
+			(at -10.985 1.94 90)
+			(layer "F.Fab")
+			(uuid "7b143ea9-29db-4a70-8adb-21e4780463e3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 4.175 4.775 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(uuid "455a4c68-4de6-41a3-8dd4-ceddbbacaa0b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole roundrect
+			(at 0.1 0)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
+			(net "Net-(K2605-Pad1)")
+			(pintype "passive")
+			(uuid "56f1e2ab-1575-4408-b3aa-825adcdf7d37")
+		)
+		(pad "5" thru_hole circle
+			(at 0.1 10)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/DCAmpOut")
+			(pintype "passive")
+			(uuid "509ada98-5eae-4158-bc90-122ae1ce468b")
+		)
+		(pad "6" thru_hole circle
+			(at 7.6 10)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND2")
+			(pintype "passive")
+			(uuid "296f535a-2600-4f67-8abd-cbc7827fd9ae")
+		)
+		(pad "10" thru_hole circle
+			(at 7.6 0)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/REL2600C")
+			(pintype "passive")
+			(uuid "7dd566bf-ae40-4d02-9789-389723830d24")
+		)
+		(embedded_fonts no)
+		(model "${KICAD_DEQIT}/3DModels/ReedRelay.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "62d73007-376c-4d19-a0e8-bc3822532855")
@@ -7300,6 +8299,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "00470dd7-9dc3-49ba-b0d0-0dd27e8e466b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "22nF 40V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ee58215-79e6-4618-9dc3-c6a5b347ff5a")
 			(effects
 				(font
 					(size 1 1)
@@ -7498,6 +8510,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "4K02 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96935a0c-62e8-46f8-8cd3-af2d627d54c1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/db5de45f-76df-4bed-877e-d7adeb83e6a5")
 		(sheetname "/")
@@ -7599,7 +8624,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Probe_0VB")
+			(net "/0Vprobe")
 			(pintype "passive")
 			(uuid "6768b611-84de-4a32-8191-115320bf2a78")
 		)
@@ -7623,7 +8648,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2607"
-			(at 0 1.95 0)
+			(at 2.096 2.948 90)
 			(layer "F.SilkS")
 			(uuid "67de33ec-c545-4791-ab5a-d77b9406ede5")
 			(effects
@@ -7912,6 +8937,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "154E 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ab8b8ff-6c2e-40a5-8b6e-2eeb915c4fb2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/9d241ca9-f6b0-4dc1-bd4d-d64675e751ea")
 		(sheetname "/")
@@ -8098,6 +9136,20 @@
 				)
 			)
 		)
+		(property "Philips_Value" "BC547B"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec92e584-aeaf-44dd-b44b-668a2238a826")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO?92*")
 		(path "/5ec6cb24-83b8-4085-815d-d26e453806a0")
 		(sheetname "/")
 		(sheetfile "N26_HFUnit.kicad_sch")
@@ -8323,6 +9375,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "22nF 40V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "63979dd3-552b-4f56-9fcb-618cc2723882")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/c4e638e9-b6e2-4bf9-9a69-49de78a82202")
 		(sheetname "/")
@@ -8514,6 +9579,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "12K1 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01ad76d2-3095-475d-bfaa-c10aaee700dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/384ce584-22d4-42d4-b94f-23c0bd0f848f")
 		(sheetname "/")
@@ -8689,6 +9767,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a4c0f5b0-1997-4250-a366-f001c4b38e18")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "22nF 40V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c57dcdd9-33af-48fc-8bc7-997f859455c1")
 			(effects
 				(font
 					(size 1 1)
@@ -8887,6 +9978,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "15K4 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6c0359b-1799-431e-ab82-6342f753a191")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/c59e3a9b-10cb-480c-b1ce-7557f89b6603")
 		(sheetname "/")
@@ -9069,6 +10173,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "100E 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f76e2d67-2adc-4d44-9a43-77a860580665")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/47fc48eb-8b19-4959-a177-2c4ef271bde5")
 		(sheetname "/")
@@ -9190,7 +10307,7 @@
 	(footprint "PhilipsPM2528:Reed relay assy"
 		(layer "F.Cu")
 		(uuid "8ec510ee-a926-452d-8e60-071efd0ce3cc")
-		(at 74.484 60.331)
+		(at 74.484 60.831)
 		(descr "Philips 5322 280 8049")
 		(property "Reference" "K2602"
 			(at -0.5 -7 0)
@@ -9249,6 +10366,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "40cfefcd-8c8c-407b-9fc5-1fa0bfe81bdf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "reed relay assy"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c499952c-ce77-4a40-86fa-d2da5126a37f")
 			(effects
 				(font
 					(size 1 1)
@@ -9618,7 +10748,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Probe_0VA")
+			(net "/DataHold")
 			(pintype "passive")
 			(uuid "0c5e89c2-402b-4908-b594-f6255ad7e988")
 		)
@@ -9712,6 +10842,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3625b495-894e-4a39-aad0-a6f350af9e80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "4K64 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4289f12-e692-48b7-8a29-a8f5b9baa1de")
 			(effects
 				(font
 					(size 1 1)
@@ -9901,6 +11044,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "27K4 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8827b87b-3ddc-4c7d-8ff6-332c612dcbfc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/8fd69aac-5328-4c97-8639-cb4df9a4d686")
 		(sheetname "/")
@@ -10083,6 +11239,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "33K2 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bfb45a1f-a9d5-4ee5-b09b-6adfffa16362")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5ba9caf4-3bfd-4f62-bfa5-791bcb5e3cbe")
 		(sheetname "/")
@@ -10258,6 +11427,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e7b92f6d-ec58-41d6-82bb-553868e69b10")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "10K 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a092c57-e40f-414d-9c8b-f1fbdac890ac")
 			(effects
 				(font
 					(size 1 1)
@@ -10451,6 +11633,20 @@
 				)
 			)
 		)
+		(property "Philips_Value" "BC547B"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "394a0cbd-20b9-4269-8720-e5cfbbbe54aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO?92*")
 		(path "/1ed85bb7-d8fb-478f-ad96-f93854955172")
 		(sheetname "/")
 		(sheetfile "N26_HFUnit.kicad_sch")
@@ -10676,6 +11872,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "10nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a5a966e-c753-48a1-8f7d-a78a35334f41")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/f2385eeb-0bbd-4a52-b39b-e9ea73c96730")
 		(sheetname "/")
@@ -10867,6 +12076,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "1M 1% MR30"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe0638a1-c684-4a04-a3aa-421ca0e8a2f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/b3691b93-ffa8-48da-8612-2bd65ce64e11")
 		(sheetname "/")
@@ -10968,7 +12190,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "+Vprobe")
+			(net "/+Vprobe")
 			(pintype "passive")
 			(uuid "b82b1aa2-30f5-4c59-850f-f69aed63158d")
 		)
@@ -10988,10 +12210,10 @@
 	(footprint "PhilipsPM2528:Trimmer vertical"
 		(layer "F.Cu")
 		(uuid "a305d9c6-88c4-40d4-aa25-00b27dc097eb")
-		(at 84.938 33.11 -90)
+		(at 84.938 33 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2608"
-			(at -2.286 2.54 180)
+			(at -2.676 2.54 180)
 			(layer "F.SilkS")
 			(uuid "ed43ff4d-cc76-44a3-b3a9-def347832316")
 			(effects
@@ -11082,6 +12304,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7d9d89e3-ac47-4fd2-99a6-c174ce8e3d6e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "47K 20% 0.5W"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4de5e01-265b-4c43-a3f7-e120a4e4b5de")
 			(effects
 				(font
 					(size 1 1)
@@ -11372,6 +12607,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "3K83 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e0cbd8e-2e6c-4bd6-8253-2d9a111314d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/4f01fad4-ece8-4746-a301-742a18338680")
 		(sheetname "/")
@@ -11547,6 +12795,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c467bf09-bb35-4bef-aa4e-d7be5cb3edbe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "10K 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5199b091-92b9-4bba-a3d9-3707c369c190")
 			(effects
 				(font
 					(size 1 1)
@@ -11736,6 +12997,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "178E 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34ce198c-983c-425c-9e0f-e14fa72e7c71")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/2492947a-5318-4bfc-b0a7-73a826b6830b")
 		(sheetname "/")
@@ -11918,6 +13192,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "10nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6b8e1d2-7a01-4c18-a0cc-29c5750e18a5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/f9e864e1-0963-4828-b007-5f9cbfdbfc61")
 		(sheetname "/")
@@ -12028,7 +13315,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "-Vprobe")
+			(net "/-Vprobe")
 			(pintype "passive")
 			(uuid "56c7a578-3795-4d6a-a395-8cbfcc58e425")
 		)
@@ -12048,7 +13335,7 @@
 	(footprint "PhilipsPM2528:Reed relay assy"
 		(layer "F.Cu")
 		(uuid "ad9c8860-034b-4da6-9e8e-eb1d1ebbf579")
-		(at 61.844 60.331)
+		(at 61.844 60.831)
 		(descr "Philips 5322 280 8049")
 		(property "Reference" "K2601"
 			(at -0.5 -7 0)
@@ -12107,6 +13394,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6b24174f-3690-4cd5-95a3-41761be29fb5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "reed relay assy"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da6b11d3-1edc-4c9b-87a8-d8a08fdc2572")
 			(effects
 				(font
 					(size 1 1)
@@ -12577,6 +13877,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "15K4 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61311a1a-88ed-45bc-9f89-629d9764c136")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/07cd88f9-98be-4e51-b363-2938fcd98384")
 		(sheetname "/")
@@ -12763,6 +14076,20 @@
 				)
 			)
 		)
+		(property "Philips_Value" "BC547B"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e30adc47-55bc-45a1-8088-07ba9c2aa956")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO?92*")
 		(path "/337b8005-abea-4c0b-b536-a8b99ac5a9bd")
 		(sheetname "/")
 		(sheetfile "N26_HFUnit.kicad_sch")
@@ -12987,6 +14314,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "21.5nF 1% 63V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c50f8c2c-9c49-4ca5-8925-d4b98a8c6e75")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/cd585b3b-de46-4880-a77a-20f6c783eb5b")
 		(sheetname "/")
@@ -13078,7 +14418,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/DataholdB")
+			(net "/HFB")
 			(pintype "passive")
 			(uuid "ccc89327-9b20-428f-ac40-ef281ff1fb03")
 		)
@@ -13173,6 +14513,20 @@
 				)
 			)
 		)
+		(property "Philips_Value" "BC547B"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69b0197f-631c-4c53-8ca2-9c2eb6e77882")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO?92*")
 		(path "/9c518456-2bda-41cd-8bf2-442e2c6593e5")
 		(sheetname "/")
 		(sheetfile "N26_HFUnit.kicad_sch")
@@ -13341,7 +14695,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2604"
-			(at 0 -2.54 0)
+			(at 0 -2.286 0)
 			(layer "F.SilkS")
 			(uuid "5466f317-d83d-420c-a10a-7673a2a714e8")
 			(effects
@@ -13351,7 +14705,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "0Vmeas"
 			(at 0 -2.05 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13619,6 +14973,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "22nF 40V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4580373-7f9a-464d-ba2d-e86f0049af02")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/45c4e1f2-e698-4b90-9ee8-140f7c77f9f7")
 		(sheetname "/")
@@ -13753,7 +15120,7 @@
 		(descr "Inductor, Axial series, Axial, Horizontal, pin pitch=15.24mm, length*diameter=9.5*4mm^2, Fastron, SMCC, http://cdn-reichelt.de/documents/datenblatt/B400/DS_SMCC_NEU.pdf, http://cdn-reichelt.de/documents/datenblatt/B400/LEADEDINDUCTORS.pdf")
 		(tags "Inductor Axial series Axial Horizontal pin pitch 15.24mm  length 9.5mm diameter 4mm Fastron SMCC")
 		(property "Reference" "L2601"
-			(at 7.62 -3.12 90)
+			(at 7.11 -0.104 90)
 			(layer "F.SilkS")
 			(uuid "bb3c36ae-dcdf-416a-a274-9937b232e7e5")
 			(effects
@@ -13802,6 +15169,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c4af98b3-7464-4974-aa03-ca9eebf0262c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "coil 1mH"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14fa9ec5-b430-4014-a85e-515cffc76a75")
 			(effects
 				(font
 					(size 1 1)
@@ -14004,6 +15384,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "1M 1% MR30"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1c0877e-d5f0-461c-b6ee-de4dc6ae5953")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/77f4b40f-ec86-4382-a23c-0d68f882eec2")
 		(sheetname "/")
@@ -14129,7 +15522,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2601"
-			(at 0.508 -2.286 0)
+			(at 0.25 -2.286 0)
 			(layer "F.SilkS")
 			(uuid "342c9249-071c-45fd-b60d-6e7a42deb522")
 			(effects
@@ -14139,7 +15532,7 @@
 				)
 			)
 		)
-		(property "Value" "100kHz/15mV"
+		(property "Value" "Osc"
 			(at -0.254 -3.556 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14407,6 +15800,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "4.7nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31ad46c6-be68-4238-ba10-3359caa3de6b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/b1c7d8c6-cb63-4449-a682-659dc68af2b4")
 		(sheetname "/")
@@ -14591,6 +15997,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a04131ca-dc80-4f67-b1d8-9f94bf34b0cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "15K4 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c43c1e6-f785-4d90-8b8c-cef69ba1394a")
 			(effects
 				(font
 					(size 1 1)
@@ -14784,6 +16203,20 @@
 				)
 			)
 		)
+		(property "Philips_Value" "BC547B"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aac2d559-e9c4-4a98-a571-d2741e1ae1fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO?92*")
 		(path "/16978844-cd42-4644-a910-64d8ebf57f15")
 		(sheetname "/")
 		(sheetfile "N26_HFUnit.kicad_sch")
@@ -14948,11 +16381,11 @@
 	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
 		(layer "F.Cu")
 		(uuid "e238354e-a91e-4ffc-80fa-4bfd0f89b9a5")
-		(at 94.844 32.032)
+		(at 94.844 32.61)
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2603"
-			(at 0.508 -2.032 0)
+			(at 0.156 -2.286 0)
 			(layer "F.SilkS")
 			(uuid "1f07c98b-15a4-4d88-bae4-c2d4ca9a30d6")
 			(effects
@@ -14962,7 +16395,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "Carrier"
 			(at 0.254 -2.794 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15256,6 +16689,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "BAX12A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5a4464d-b999-4830-9ee4-755d9001fa81")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/0df85834-aaea-4e33-ae6a-c17e866f6d0a")
 		(sheetname "/")
@@ -15403,17 +16849,6 @@
 		)
 		(fp_text user "K"
 			(at 0 -2.1 90)
-			(layer "F.SilkS")
-			(uuid "8ed6acde-c355-41d2-b831-6af50e5dd2d0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -2.1 90)
 			(layer "F.Fab")
 			(uuid "91a20658-5ac5-4e36-b731-6c5420e2eb2c")
 			(effects
@@ -15523,6 +16958,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "2K26 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "103d0f9a-e6a9-4738-ab1d-aba09ea9a68a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/477c61c9-4249-4259-a13b-74eb6b5a8aa8")
 		(sheetname "/")
@@ -15614,7 +17062,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/OCAmp")
+			(net "Net-(K2605-Pad1)")
 			(pintype "passive")
 			(uuid "0f72933a-fd03-4a94-8bcb-8676eb37f964")
 		)
@@ -15624,7 +17072,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2607-A)")
+			(net "/xControl")
 			(pintype "passive")
 			(uuid "12077ef3-01d2-474a-bc3f-e89675c68be3")
 		)
@@ -15698,6 +17146,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7a483bef-6df0-4ebc-b169-06c947984085")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "2K26 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19042a1f-0a40-4888-a09a-764443550ef4")
 			(effects
 				(font
 					(size 1 1)
@@ -15823,474 +17284,6 @@
 			)
 		)
 	)
-	(footprint "PhilipsPM2528:Reed relay assy"
-		(layer "F.Cu")
-		(uuid "f198c056-a2d3-42fd-ab7d-b47f3744bff5")
-		(at 113.152 60.331)
-		(descr "Philips 5322 280 8049")
-		(property "Reference" "K2605"
-			(at -0.5 -7 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "b3e3f832-7400-4858-9dcb-a1c061c2b631")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "~"
-			(at -10.985 -5.06 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "46f4568e-1325-4309-8ed6-844ce6eb6dd8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d187e192-9614-4f6e-9ace-f50a9b0f4a1d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b63a3527-69b5-4e00-aef2-7b8552ccbb8f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Philips_PN" "5322 280 80459"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f3d4803c-8730-4cb1-925e-c0213374ba59")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/bc68d03e-d4f7-43aa-92eb-e1d193aceeeb")
-		(sheetname "/")
-		(sheetfile "N26_HFUnit.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "10" "6")
-			)
-			(unit
-				(name "B")
-				(pins "1" "5")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -2.65 -6.05)
-			(end -2.65 15.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2037ef99-49d5-4a02-b6eb-1662f305c958")
-		)
-		(fp_line
-			(start -2.65 -6.05)
-			(end 7.35 -6.05)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "03b5cab7-3496-412f-adbd-584bcb15ce5d")
-		)
-		(fp_line
-			(start -2.65 -6)
-			(end -2.65 16)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e83f3e2c-8d0e-494a-978d-bbfecf99a17c")
-		)
-		(fp_line
-			(start -2.65 -6)
-			(end 7.35 -6)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "da19bbd3-2609-42e1-b57e-4f3311ff52d1")
-		)
-		(fp_line
-			(start -2.65 15.95)
-			(end 7.35 15.95)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "ac9415d5-3b32-4604-81ab-1c581efb7ddb")
-		)
-		(fp_line
-			(start -2.65 16)
-			(end 7.35 16)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "f0b8c54d-c5bb-4c76-9921-7332d14296d1")
-		)
-		(fp_line
-			(start 0 4)
-			(end 0 5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "e11c971a-0ae8-4e90-86b9-6dbdeed81760")
-		)
-		(fp_line
-			(start 0 5)
-			(end 0.5 5.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "1e99ab35-9191-4422-8d0f-3f56905d1eeb")
-		)
-		(fp_line
-			(start 0 6.5)
-			(end 0 5.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "31d0f09f-c5e8-4e22-b4b7-fe87972deac0")
-		)
-		(fp_line
-			(start 7 4.5)
-			(end 7 5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "0d22f793-7f14-467c-8ac6-ba7db17d7843")
-		)
-		(fp_line
-			(start 7 5)
-			(end 8 5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "9751d6cc-e506-459a-a489-e8b6d02a3a02")
-		)
-		(fp_line
-			(start 7 5.5)
-			(end 7 6)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "f3997396-d272-481f-91c0-d8dd1f0390bc")
-		)
-		(fp_line
-			(start 7 6)
-			(end 7.5 6)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "48963244-1ff3-48bc-b415-9d25199c3582")
-		)
-		(fp_line
-			(start 7.35 -6.05)
-			(end 10.35 -2.55)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "6803df1c-c272-4586-bbca-8534fcdd5aec")
-		)
-		(fp_line
-			(start 7.35 -6)
-			(end 10.35 -2.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "539cc038-6775-4076-97ae-48bd074d2f05")
-		)
-		(fp_line
-			(start 7.35 15.95)
-			(end 10.35 12.45)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "33cb2c7a-593b-4957-9669-ccc55421c59b")
-		)
-		(fp_line
-			(start 7.35 16)
-			(end 10.35 12.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "d916fce4-dd5c-4575-aaa4-48121146a9b7")
-		)
-		(fp_line
-			(start 7.5 3.5)
-			(end 7.5 4)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "1c47a6ca-ab8b-46de-bb2d-e48ce0b972a5")
-		)
-		(fp_line
-			(start 7.5 4)
-			(end 8 4)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "9237a127-9515-49d0-ab5b-909ddcf9de67")
-		)
-		(fp_line
-			(start 7.5 6)
-			(end 7.5 6.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "a0086733-881f-4352-927f-44a16cc67752")
-		)
-		(fp_line
-			(start 8 4.5)
-			(end 7 4.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "5685e53f-6e5f-4c6d-bd76-37e6b3e1ee7a")
-		)
-		(fp_line
-			(start 8 4.5)
-			(end 8 4)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "ef0d2c80-2e89-46ac-b553-5e81954e9fa3")
-		)
-		(fp_line
-			(start 8 5)
-			(end 8 5.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "ee87084e-e104-48d6-8904-d14f08e6aa57")
-		)
-		(fp_line
-			(start 8 5.5)
-			(end 7 5.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "ec5bf179-2fc8-4727-8331-e5b9fdb0fe5f")
-		)
-		(fp_line
-			(start 10.35 -2.55)
-			(end 10.35 12.45)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5814d146-7bce-4782-ab32-7dfee587e60a")
-		)
-		(fp_line
-			(start 10.35 -2.5)
-			(end 10.35 12.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d47d7bcd-c87e-42c2-b794-4eaf25e47a3e")
-		)
-		(fp_line
-			(start -2.8 -6.2)
-			(end 7.4 -6.2)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "44cea56d-d2c1-4f7d-ab1d-46f4a48e99b0")
-		)
-		(fp_line
-			(start -2.8 -5.8)
-			(end -2.8 -6.2)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "06b7dcca-58d5-4443-8ced-8908adf587a5")
-		)
-		(fp_line
-			(start -2.8 16.15)
-			(end -2.8 -5.8)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "71506771-79d0-4463-8582-407844c60ccf")
-		)
-		(fp_line
-			(start 7.4 -6.2)
-			(end 10.5 -2.55)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "74dbdbd3-f5e1-4b65-bb72-39533b86a6f9")
-		)
-		(fp_line
-			(start 7.4 16.15)
-			(end -2.8 16.15)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "2f36f83b-6657-411c-9833-250cfe6d0232")
-		)
-		(fp_line
-			(start 10.5 -2.55)
-			(end 10.5 12.5)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "c0248833-be5f-4c09-be93-870f75c8e112")
-		)
-		(fp_line
-			(start 10.5 12.5)
-			(end 7.4 16.15)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "c4055b0b-8a17-48c1-86ed-61f2605740a8")
-		)
-		(pad "1" thru_hole roundrect
-			(at 0.1 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(roundrect_rratio 0.15625)
-			(net "unconnected-(K2605-Pad1)")
-			(pintype "passive+no_connect")
-			(uuid "6b25b0e8-820d-4f8c-b176-f5786b1e4f81")
-		)
-		(pad "5" thru_hole circle
-			(at 0.1 10)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "unconnected-(K2605-Pad5)")
-			(pintype "passive+no_connect")
-			(uuid "4a887ea1-2b4d-41ef-b5cf-39f8ba4e6a89")
-		)
-		(pad "6" thru_hole circle
-			(at 7.6 10)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "GND2")
-			(pintype "passive")
-			(uuid "176e3a16-3cbd-4d2a-a28a-c7e0cadc1a25")
-		)
-		(pad "10" thru_hole circle
-			(at 7.6 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/REL2600C")
-			(pintype "passive")
-			(uuid "19392019-3b82-4acf-b4bd-65b801bae119")
-		)
-		(embedded_fonts no)
-		(model "${KICAD_DEQIT}/3DModels/ReedRelay.wrl"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "f5de6c40-8201-4943-bd0a-824c5761a989")
@@ -16348,6 +17341,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f145de6f-d9a9-461d-9c9f-7583a2c9a3ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Philips_Value" "178E 1% MR25"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03015988-095c-4ec4-9ea7-048ac8974f7b")
 			(effects
 				(font
 					(size 1 1)
@@ -16537,6 +17543,19 @@
 				)
 			)
 		)
+		(property "Philips_Value" "2.2nF 100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6513709-00eb-4e32-8d2e-18186018267f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/9bc48cde-eab1-4a5e-85a8-1cee228b9fe4")
 		(sheetname "/")
@@ -16665,8 +17684,8 @@
 		)
 	)
 	(gr_rect
-		(start 54.458 26.698)
-		(end 155.55 85.308)
+		(start 55 26.698)
+		(end 154.5 89)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -21225,6 +22244,78 @@
 			"SUVORK5CYII="
 		)
 		(uuid "daa0584e-1c37-4c74-9895-1a68537c5ce5")
+	)
+	(gr_text "Cal2V"
+		(at 65.040952 29 0)
+		(layer "F.SilkS")
+		(uuid "df5ca78a-7b29-4649-8d93-d28a2bf7a779")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "0Vmeas"
+		(at 71.842857 29 0)
+		(layer "F.SilkS")
+		(uuid "c5191b66-b800-4ec4-bf5d-1d72a8e203f3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "Cal20mV"
+		(at 79.086095 29 0)
+		(layer "F.SilkS")
+		(uuid "0a9a1f37-fadc-4cf3-a8e9-3c0abb06f10c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "Carrier"
+		(at 92.402381 29 0)
+		(layer "F.SilkS")
+		(uuid "4d473ec9-9759-4054-b931-28dfc3811302")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "Control"
+		(at 115.235714 29 0)
+		(layer "F.SilkS")
+		(uuid "49a5c078-a95e-46f2-83f0-8adad9ed75bb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "Osc"
+		(at 131.092857 29 0)
+		(layer "F.SilkS")
+		(uuid "e5f4abfa-6b2b-41f8-baff-70f394d76da9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
 	)
 	(embedded_fonts no)
 )

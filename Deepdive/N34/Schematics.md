@@ -7,31 +7,30 @@ I drew this schematic in KiCad from the low‑res Philips docs (Fig. 7.46, with 
 ![N34 Schematics](assets/N34_Schematics.png "N34 Schematics")
 
 ## Internal signals
-The signals on the connectors are listed on the [overview page](README.md#connectors). These are the local ones.
+The signals on the connectors are listed on the [overview page](README.md#connectors). These are the local ones. N34 has no test points.
 
-| Name | Description |
-| - | - |
-| **10E0.1 … 10E5.8** | Result digits 10⁰ to 10⁵, bits 1, 2, 4, 8 |
-| **POL.x, FUNC.x, RANGE.x** | Polarity, function code and range code bits |
-| **D3401Q5-Q7** | D5 bit 0, D5 bit 1 and the overload flag, into the 10⁵ logic |
-| **Vc** | High level of the outputs: +5 V (JP1) or the external supply on pin 49 (JP2) |
-| **Vexternal** | External +12…+15 V from socket pin 49 |
+| Function | Netname | Description | Testpoint |
+| - | - | - | - |
+| **Digits** | 10E0.1 … 10E5.8 | Result digits 10⁰ to 10⁵, bits 1, 2, 4, 8 | |
+| **Codes** | POL.x, FUNC.x, RANGE.x | Polarity, function code and range code bits | |
+| **D5 and overload** | D3401Q5-Q7 | D5 bit 0, D5 bit 1 and the overload flag, into the 10⁵ logic | |
+| **Vc** | – | High level of the outputs: +5 V (JP1) or the external supply on pin 49 (JP2) | |
+| **Vexternal** | Vexternal | External +12…+15 V from socket pin 49 | |
 
 ## Sections
+The [Cable connector](#cable-connector) brings the serial bus from N30. The [Serial to parallel](#serial-to-parallel) converters latch the two words; the [Digit 10⁵](#digit-10⁵) logic makes the top digit, and the [Output stage](#output-stage) puts everything on the socket. [PRINT](#print) signals new data to the outside, [START DVM](#start-dvm) lets the outside start a measurement.
+
 ### Cable connector
 X3401 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (DA0, CLOCK, DLEN2, DLEN3), returns DA1, and passes STDO to the start optocoupler B1801. It also carries the outguard supply (+5VOG, GNDOG); the whole board runs on it.
 
 ![N34 Cable connector](assets/N34_Section_CableConnector.png "N34 Cable connector")
 
-### Low digits
-D3404 (SAA1060) takes the DLEN2 word. DUP (pin 7) is tied low, which selects latch A, and LOEX (pin 4) high, which gives static outputs. Q1-Q16 hold digits 10⁰ to 10³, in groups of four.
+### Serial to parallel
+Two SAA1060 converters, wired the same way: DUP (pin 7) is tied low, which selects latch A, and LOEX (pin 4) high, which gives static outputs.
+- D3404 takes the DLEN2 word. Q1-Q16 hold digits 10⁰ to 10³, in groups of four.
+- D3401 takes the DLEN3 word. Q1-Q4 are digit 10⁴, Q5-Q7 go to the 10⁵ logic, Q8 and Q9 are the polarity bits 2 and 4, Q10-Q12 the function code and Q13-Q16 the range code.
 
-![N34 Low digits](assets/N34_Section_LowDigits.png "N34 Low digits")
-
-### High digits and codes
-D3401 (SAA1060) takes the DLEN3 word, wired the same way. Q1-Q4 are digit 10⁴, Q5-Q7 go to the 10⁵ logic, Q8 and Q9 are the polarity bits 2 and 4, Q10-Q12 the function code and Q13-Q16 the range code.
-
-![N34 High digits and codes](assets/N34_Section_HighDigitsAndCodes.png "N34 High digits and codes")
+![N34 Serial to parallel](assets/N34_Section_SerialToParallel.png "N34 Serial to parallel")
 
 ### Digit 10⁵
 R3402-R3404 pull Q5-Q7 up for the CMOS gates. The NOR gates of D3402 (HEF4001B) combine D5 with the overload flag:
@@ -62,13 +61,6 @@ R3411, R3410 and R3407 feed the START DVM input to the base of V3401 (BC547B). A
 - through D3403B and R3408 it switches on V3402 (BC557B), which drives STDO into optocoupler B1801 on the motherboard.
 
 ![N34 START DVM](assets/N34_Section_StartDVM.png "N34 START DVM")
-
-The other half of D3405 (D3405A) isn't used.
-
-### Power
-C3401 (47 µF) and C3404-C3409 (22 nF) decouple the outguard +5 V at the ICs.
-
-![N34 Power](assets/N34_Section_Power.png "N34 Power")
 
 ---
 N34 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)

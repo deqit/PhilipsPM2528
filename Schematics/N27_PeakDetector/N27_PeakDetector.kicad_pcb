@@ -9,7 +9,7 @@
 	(paper "A5")
 	(title_block
 		(title "Philips PM2528 - N27 (Peak Detector)")
-		(date "2026-11-12")
+		(date "2026-12-01")
 		(rev "1.0")
 		(company "D. Kupers")
 	)
@@ -1122,7 +1122,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2701C-Y2)")
+			(net "/xLow")
 			(pintype "passive")
 			(uuid "5c609417-5e83-43e0-8c55-4bdf0ccccf80")
 		)
@@ -1591,17 +1591,6 @@
 			(layer "F.Fab")
 			(uuid "0750c000-4748-4ca3-a9a2-bbb3a37bc03b")
 		)
-		(fp_text user "K"
-			(at 0 -1.8 270)
-			(layer "F.SilkS")
-			(uuid "f57bfad7-6cee-4679-9bad-988e86349ef7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(fp_text user "${REFERENCE}"
 			(at 5.38 0 270)
 			(layer "F.Fab")
@@ -1667,7 +1656,7 @@
 		(descr "CP, Axial series, Axial, Horizontal, pin pitch=30mm, length*diameter=25*10mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 30mm  length 25mm diameter 10mm Electrolytic Capacitor")
 		(property "Reference" "C2712"
-			(at 15 -6.12 90)
+			(at 15.356 0.704 90)
 			(layer "F.SilkS")
 			(uuid "1dfc8328-3d7c-431c-9530-eb553f3f9545")
 			(effects
@@ -3488,7 +3477,7 @@
 				)
 			)
 		)
-		(path "/95a1e0cf-c441-4918-948e-acaca2423b51")
+		(path "/ea084ad0-4036-4d8c-86f8-00b41d8ae7a0")
 		(sheetname "/")
 		(sheetfile "N27_PeakDetector.kicad_sch")
 		(units
@@ -3650,7 +3639,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
-			(net "Net-(D2701A-Y0)")
+			(net "/xHigh")
 			(pinfunction "Y0_1")
 			(pintype "passive")
 			(uuid "1b98af4c-8edd-4f6b-a1f6-18abfb3ef254")
@@ -3661,7 +3650,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(A2703-+)")
+			(net "/xPeakIn")
 			(pinfunction "Z0_2")
 			(pintype "passive")
 			(uuid "6b046069-58e4-4217-b21f-bb08c3c9ad04")
@@ -3727,7 +3716,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2701C-Y2)")
+			(net "/xLow")
 			(pinfunction "Y2_8")
 			(pintype "passive")
 			(uuid "3372921b-2284-4328-b6e7-a23f91882b9e")
@@ -3738,7 +3727,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(A2703-+)")
+			(net "/xPeakIn")
 			(pinfunction "Z2_9")
 			(pintype "passive")
 			(uuid "c41cbb79-b9bd-4219-ae41-25ea328adfb8")
@@ -4445,7 +4434,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2701"
-			(at 0.104 -2.832 0)
+			(at 0.104 -2.862 0)
 			(layer "F.SilkS")
 			(uuid "f07f8f64-a872-4cd3-abae-aaf81bdf223f")
 			(effects
@@ -4455,7 +4444,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "PeakIn"
 			(at 0 -2.05 0)
 			(layer "F.Fab")
 			(uuid "a0882e59-a36f-42d3-a646-584afb703768")
@@ -4651,7 +4640,7 @@
 			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(A2703-+)")
+			(net "/xPeakIn")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "b4ade80c-6d70-4125-ae47-9ea31d7a5132")
@@ -5150,7 +5139,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
-			(net "Net-(V2706-K)")
+			(net "/xComp")
 			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "7f330713-821f-464c-8aa3-692d22f7ff76")
@@ -5186,7 +5175,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2702"
-			(at 0 -3 0)
+			(at 0 -3.03 0)
 			(layer "F.SilkS")
 			(uuid "d9f599fc-546b-4aa2-87c1-827267e3c680")
 			(effects
@@ -5196,7 +5185,7 @@
 				)
 			)
 		)
-		(property "Value" "Measuring zero"
+		(property "Value" "0Vmeas"
 			(at 0 -2.05 0)
 			(layer "F.Fab")
 			(uuid "5b2b1606-aa14-4f6c-a3da-3ba12b9f159e")
@@ -5660,7 +5649,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
-			(net "Net-(D2701A-Y0)")
+			(net "/xHigh")
 			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "84aecedc-83b6-4bf7-9c96-17968826eb03")
@@ -6148,7 +6137,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(A2703-+)")
+			(net "/xPeakIn")
 			(pinfunction "+_2")
 			(pintype "input")
 			(uuid "21b7ff2a-99e0-48a7-80e3-0ddcaa1d8b36")
@@ -6203,7 +6192,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2706-K)")
+			(net "/xComp")
 			(pintype "open_collector")
 			(uuid "8cf04362-12d2-466b-ba14-12515c8b5aa2")
 		)
@@ -7147,7 +7136,7 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "V2714"
-			(at 1.27 1.85 45)
+			(at 2.213316 -1.395829 45)
 			(layer "F.SilkS")
 			(uuid "0d7cce9b-6afa-4f01-bcc2-9c4c31eadf8a")
 			(effects
@@ -7220,6 +7209,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/eba21043-4b0d-441d-b257-e04f493c1380")
 		(sheetname "/")
 		(sheetfile "N27_PeakDetector.kicad_sch")
@@ -7580,7 +7570,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D2701A-Y0)")
+			(net "/xHigh")
 			(pintype "passive")
 			(uuid "4a98704f-af1e-4f31-80c0-e907556374a8")
 		)
@@ -7847,7 +7837,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
-			(net "Net-(D2701C-Y2)")
+			(net "/xLow")
 			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "6b92345a-d8c6-47db-9d44-b234aee1dab1")
@@ -7883,7 +7873,7 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "V2715"
-			(at 1.27 -3.560001 45)
+			(at 2.498987 -1.333603 45)
 			(layer "F.SilkS")
 			(uuid "eaf6e2ce-88b4-4179-a5bc-f1c715a405cc")
 			(effects
@@ -7956,6 +7946,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/0789d567-f860-47ef-a1f1-8d2753b7599e")
 		(sheetname "/")
 		(sheetfile "N27_PeakDetector.kicad_sch")
@@ -8414,7 +8405,7 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "V2709"
-			(at 1.27 -3.560001 45)
+			(at 1.386001 -1.60089 45)
 			(layer "F.SilkS")
 			(uuid "2b532bcd-615a-4574-9859-8bc73191d8ba")
 			(effects
@@ -8487,6 +8478,7 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?92*")
 		(path "/99800fdf-e3df-417b-9eaf-e1c4d3bfeb1b")
 		(sheetname "/")
 		(sheetfile "N27_PeakDetector.kicad_sch")
@@ -9064,7 +9056,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(V2706-K)")
+			(net "/xComp")
 			(pintype "passive")
 			(uuid "bf86d77d-f3cb-4e83-9722-cb8bb232c259")
 		)
@@ -9087,7 +9079,7 @@
 		(at 145.838 32.14 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2708"
-			(at -1.818 2.328 180)
+			(at -2.14 2.35 180)
 			(layer "F.SilkS")
 			(uuid "512d76c9-9ca2-480d-bed0-1994a734a5b5")
 			(effects
@@ -10057,10 +10049,10 @@
 	(footprint "PhilipsPM2528:Trimmer vertical"
 		(layer "F.Cu")
 		(uuid "bbd93e33-2226-499b-baff-2102647ce3d7")
-		(at 125.01 32.14 -90)
+		(at 125.206 32.14 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2712"
-			(at -1.778 2.286 180)
+			(at -2.14 2.308 180)
 			(layer "F.SilkS")
 			(uuid "6da49d4e-12fd-40d3-be99-cb858c45ca11")
 			(effects
@@ -10407,7 +10399,7 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "D2703"
-			(at 3.81 -2.33 90)
+			(at 3.775 9.1 180)
 			(layer "F.SilkS")
 			(uuid "44301b70-9ebf-43a6-a3d2-96f504e4275a")
 			(effects
@@ -11390,7 +11382,7 @@
 				)
 			)
 		)
-		(path "/591a249c-b327-4e09-8d96-8c9c121965a6")
+		(path "/5dc86031-591a-4e41-80fa-5c8a311a4bc8")
 		(sheetname "/")
 		(sheetfile "N27_PeakDetector.kicad_sch")
 		(units
@@ -11745,7 +11737,7 @@
 		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
 		(tags "solder Pin_ with flat fork")
 		(property "Reference" "TP2703"
-			(at 0 -2.032 0)
+			(at 0 2.55 0)
 			(layer "F.SilkS")
 			(uuid "8ed43cb1-fefd-4ef6-b66f-0be4606d4b21")
 			(effects
@@ -11755,7 +11747,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "OUT"
 			(at 0 -2.05 0)
 			(layer "F.Fab")
 			(uuid "3e1b6657-26e3-40ca-aaeb-d94455f94ce2")
@@ -12281,7 +12273,7 @@
 		(descr "TO-75-6")
 		(tags "TO-75-6")
 		(property "Reference" "V2716"
-			(at 2.54 -5.81 315)
+			(at 0.104796 -2.522957 0)
 			(layer "F.SilkS")
 			(uuid "9ba0e3e7-e354-4aa7-a15e-c70cf2ed9db6")
 			(effects
@@ -12767,10 +12759,10 @@
 	(footprint "PhilipsPM2528:Trimmer vertical"
 		(layer "F.Cu")
 		(uuid "cf4590d3-27a0-49e1-b9cf-3a2386ce6b16")
-		(at 135.21 32.1 -90)
+		(at 135.522 32.14 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2706"
-			(at -2.032 2.5 180)
+			(at -2.14 2.522 180)
 			(layer "F.SilkS")
 			(uuid "62553c62-e400-4649-b807-c02cd913a2fc")
 			(effects
@@ -13322,7 +13314,7 @@
 		(descr "Philips BAV45 picoampere diode, TO-18 2-lead metal can. Lead 1 = anode, lead 2 = cathode (datasheet); pad 1 = cathode, pad 2 = anode as in the KiCad diode symbols")
 		(tags "TO-18-2")
 		(property "Reference" "V2707"
-			(at 1.27 -4.01 270)
+			(at 1.27 -1.52 270)
 			(layer "F.SilkS")
 			(uuid "8a758a0a-ac0a-460e-b901-03b9d454fd89")
 			(effects
@@ -13616,7 +13608,7 @@
 		(descr "Philips BAV45 picoampere diode, TO-18 2-lead metal can. Lead 1 = anode, lead 2 = cathode (datasheet); pad 1 = cathode, pad 2 = anode as in the KiCad diode symbols")
 		(tags "TO-18-2")
 		(property "Reference" "V2713"
-			(at 1.27 -4.01 270)
+			(at -1.866 0.716 0)
 			(layer "F.SilkS")
 			(uuid "80829e18-d48c-41fb-82af-262ba1e154d2")
 			(effects
@@ -13856,17 +13848,6 @@
 			(fill no)
 			(layer "F.Fab")
 			(uuid "ab400587-702c-4bea-81bd-1c5f20203c0f")
-		)
-		(fp_text user "K"
-			(at 2.54 3.6 270)
-			(layer "F.SilkS")
-			(uuid "140dffee-5566-4f7d-8be7-8663e1d785bf")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
 		)
 		(fp_text user "${REFERENCE}"
 			(at 1.27 -4.01 270)
@@ -15108,7 +15089,7 @@
 		(uuid "f1818497-dd6f-44b9-b7d8-45cfacee2c71")
 		(at 59.176 82.646 90)
 		(property "Reference" "X2701"
-			(at -7 -4.5 90)
+			(at -4.854 -3.176 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "abc64d1c-cd3b-417d-b507-adc6c0af736f")
@@ -15627,10 +15608,10 @@
 	(footprint "PhilipsPM2528:Trimmer vertical"
 		(layer "F.Cu")
 		(uuid "f207b563-6af7-49e6-b71b-627ce7a15012")
-		(at 114.89 32.1 -90)
+		(at 114.89 32.14 -90)
 		(tags "Potentiometer, trimmer")
 		(property "Reference" "R2713"
-			(at -2.032 2.54 180)
+			(at -2.14 2.562 180)
 			(layer "F.SilkS")
 			(uuid "d074b577-17dd-474a-acb5-775dc36495ac")
 			(effects
@@ -16475,7 +16456,7 @@
 		(uuid "4e77e310-43a7-42f3-946e-64b3ce337515")
 	)
 	(gr_rect
-		(start 55.874 25.123)
+		(start 55 25.123)
 		(end 154.124 90.893)
 		(stroke
 			(width 0.05)
@@ -19846,8 +19827,44 @@
 		)
 		(uuid "cafac26f-cb34-4387-a98d-10ec96b0f4b5")
 	)
-	(gr_text "Offset L-Pk"
-		(at 112.77 29.052 0)
+	(gr_text "0Vmeas"
+		(at 61.302857 28.5 0)
+		(layer "F.SilkS")
+		(uuid "dda8080a-3643-43e7-a004-286cd77d244f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "PeakIn"
+		(at 68.18381 28.5 0)
+		(layer "F.SilkS")
+		(uuid "0f47f86c-8276-45f2-9653-ebd06ce90f42")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "OUT"
+		(at 107.66 37 0)
+		(layer "F.SilkS")
+		(uuid "18ee1f56-05dc-4a0c-a7c8-8240cd1d38b5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "OffsetLoPk"
+		(at 112.77 28.5 0)
 		(layer "F.SilkS")
 		(uuid "448cc693-9ad1-4653-8059-e78251ca183e")
 		(effects
@@ -19858,8 +19875,8 @@
 			(justify bottom)
 		)
 	)
-	(gr_text "Offset H-Pk"
-		(at 122.93 29.052 0)
+	(gr_text "OffsetHiPk"
+		(at 122.93 28.5 0)
 		(layer "F.SilkS")
 		(uuid "08840c6e-3916-4f02-ba94-7042b43ca336")
 		(effects
@@ -19870,8 +19887,8 @@
 			(justify bottom)
 		)
 	)
-	(gr_text "Gain H-Pk"
-		(at 133.344 29.052 0)
+	(gr_text "GainHiPk"
+		(at 133.344 28.5 0)
 		(layer "F.SilkS")
 		(uuid "c6127708-6e3b-4a3f-95de-3d63888624f5")
 		(effects
@@ -19882,8 +19899,8 @@
 			(justify bottom)
 		)
 	)
-	(gr_text "Gain L-Pk"
-		(at 143.504 29.052 0)
+	(gr_text "GainLoPk"
+		(at 143.504 28.5 0)
 		(layer "F.SilkS")
 		(uuid "940ed5d3-cb22-489f-853f-1c97a5b59f23")
 		(effects

@@ -9,7 +9,7 @@
 	(paper "A5")
 	(title_block
 		(title "Philips PM2528 - N30 (Galvanic Separation)")
-		(date "2026-11-05")
+		(date "2026-12-01")
 		(rev "1.0")
 		(company "D. Kupers")
 	)
@@ -678,7 +678,7 @@
 				)
 			)
 		)
-		(path "/9e7dc297-db91-46c8-a936-8d2b0f603bca")
+		(path "/df6ee824-74ca-4916-9207-317cccd9ef27")
 		(sheetname "/")
 		(sheetfile "N30_GalvanicSeparation.kicad_sch")
 		(units
@@ -2229,7 +2229,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "GND2")
+			(net "Net-(X3010-C)")
 			(pintype "passive")
 			(uuid "81d194d5-0ec8-43a3-adc3-472c382446f8")
 		)
@@ -2324,7 +2324,7 @@
 				)
 			)
 		)
-		(path "/1a1e0538-5474-4664-92ea-3483766d12d5")
+		(path "/1498e828-8d79-468f-898a-3d0c4672f8a1")
 		(sheetname "/")
 		(sheetfile "N30_GalvanicSeparation.kicad_sch")
 		(units
@@ -2573,7 +2573,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(D3007B-O3B-Pad9)")
 			(pinfunction "O3B_9")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "9d6ba388-76d0-4024-9396-f7ade5aecedc")
 		)
 		(pad "10" thru_hole circle
@@ -2584,7 +2584,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(D3007B-O2B-Pad10)")
 			(pinfunction "O2B_10")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "6d746dfa-0b90-4856-b386-b04589c85bb0")
 		)
 		(pad "11" thru_hole circle
@@ -2595,7 +2595,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(D3007B-O1B-Pad11)")
 			(pinfunction "O1B_11")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "128f7612-eba8-4f0c-ad4b-0bf934a7da55")
 		)
 		(pad "12" thru_hole circle
@@ -2606,7 +2606,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(D3007B-O0B-Pad12)")
 			(pinfunction "O0B_12")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "b04d8d6b-a16a-4981-96b7-ad016d69cc39")
 		)
 		(pad "13" thru_hole circle
@@ -2617,7 +2617,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(D3007B-A1B-Pad13)")
 			(pinfunction "A1B_13")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "e5b88fd7-eac8-4c0c-865c-d98a6601b0ce")
 		)
 		(pad "14" thru_hole circle
@@ -2628,7 +2628,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(D3007B-A0B-Pad14)")
 			(pinfunction "A0B_14")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "9b4dcc46-ff65-436b-bff1-77fff94111cd")
 		)
 		(pad "15" thru_hole circle
@@ -2639,7 +2639,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(D3007B-~{EB}-Pad15)")
 			(pinfunction "~{EB}_15")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "70b28d39-f237-4402-a003-3b188be1fafe")
 		)
 		(pad "16" thru_hole circle
@@ -2665,6 +2665,321 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "Jumper:SolderJumper-3_P1.3mm_Open_RoundedPad1.0x1.5mm"
+		(layer "F.Cu")
+		(uuid "322ce434-e6df-438a-b0e1-b47b4d68df57")
+		(at 87.7 74.5)
+		(descr "SMD Solder 3-pad Jumper, 1x1.5mm rounded Pads, 0.3mm gap, open")
+		(tags "solder jumper open")
+		(property "Reference" "X3010"
+			(at 0 -1.8 0)
+			(layer "F.SilkS")
+			(uuid "7dc83a95-42df-4df5-b96b-b2fbaa1156f6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Strap"
+			(at 0 1.9 0)
+			(layer "F.Fab")
+			(uuid "8689370a-6aa0-4a70-84d7-08ca498fb8c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d21fb16c-1bd2-4917-b847-a5c01e7e4a83")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Option strap: common X3010, X3011 (pin 1) = LGND2, X3012 (pin 3) = -5V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c265295-8f8f-4328-a423-2ca4ac621cda")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Jumper* TestPoint*3Pads* TestPoint*Bridge*")
+		(path "/60368803-8000-41c4-a72f-b8a08e35a223")
+		(sheetname "/")
+		(sheetfile "N30_GalvanicSeparation.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
+		(zone_connect 1)
+		(attr allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -0.75)
+			(end 0.75 0.75)
+			(stroke
+				(width 0)
+				(type default)
+			)
+			(fill yes)
+			(layer "F.Mask")
+			(uuid "978023cd-156d-498d-81aa-7c988033b7e5")
+		)
+		(fp_line
+			(start -2.05 0.3)
+			(end -2.05 -0.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0611b727-00ea-4732-99ac-9bcc96b10a0a")
+		)
+		(fp_line
+			(start -1.5 1.5)
+			(end -0.9 1.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e89a06d1-6faf-4006-b65f-72a611e93baf")
+		)
+		(fp_line
+			(start -1.4 -1)
+			(end 1.4 -1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8dcc6e39-2b3d-4f3a-ba65-3264ac39ee49")
+		)
+		(fp_line
+			(start -1.2 1.2)
+			(end -1.5 1.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "88f9baff-bd15-4231-8d7f-469c023edbad")
+		)
+		(fp_line
+			(start -1.2 1.2)
+			(end -0.9 1.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b7106bbc-6940-4622-a5f9-f1567911400b")
+		)
+		(fp_line
+			(start 1.4 1)
+			(end -1.4 1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c734b434-e933-4131-bea5-03085264165c")
+		)
+		(fp_line
+			(start 2.05 -0.3)
+			(end 2.05 0.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "24032541-0305-485d-9bf2-fdb128004bec")
+		)
+		(fp_arc
+			(start -2.05 -0.3)
+			(mid -1.844975 -0.794975)
+			(end -1.35 -1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "253eccd9-6fdd-4f3c-9a3b-f07ad801af75")
+		)
+		(fp_arc
+			(start -1.35 1)
+			(mid -1.844975 0.794975)
+			(end -2.05 0.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e90e788b-2a37-4fe1-a535-cd3fb388e0a0")
+		)
+		(fp_arc
+			(start 1.35 -1)
+			(mid 1.844975 -0.794975)
+			(end 2.05 -0.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3351a979-7001-4a7d-be32-2f64c17cd989")
+		)
+		(fp_arc
+			(start 2.05 0.3)
+			(mid 1.844975 0.794975)
+			(end 1.35 1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e3ef25f8-a7d8-4e6e-a808-2b00d608f17d")
+		)
+		(fp_line
+			(start -2.3 -1.25)
+			(end -2.3 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "1d4248f4-9621-4b34-8898-f6c8a945acdb")
+		)
+		(fp_line
+			(start -2.3 -1.25)
+			(end 2.3 -1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "06f37c67-b093-441d-9768-51ff1ce74200")
+		)
+		(fp_line
+			(start 2.3 1.25)
+			(end -2.3 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "275a3b60-d2f0-47b3-9402-0a10ab105641")
+		)
+		(fp_line
+			(start 2.3 1.25)
+			(end 2.3 -1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "2fe62624-8d15-46ae-a01a-9c41f7d4ad56")
+		)
+		(pad "1" smd custom
+			(at -1.3 0)
+			(size 1 0.5)
+			(layers "F.Cu" "F.Mask")
+			(net "GND2")
+			(pinfunction "A_1")
+			(pintype "passive")
+			(zone_connect 2)
+			(thermal_bridge_angle 45)
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_circle
+					(center 0 0.25)
+					(end 0.5 0.25)
+					(width 0)
+					(fill yes)
+				)
+				(gr_circle
+					(center 0 -0.25)
+					(end 0.5 -0.25)
+					(width 0)
+					(fill yes)
+				)
+				(gr_poly
+					(pts
+						(xy 0.55 0.75) (xy 0 0.75) (xy 0 -0.75) (xy 0.55 -0.75)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "641d9ca6-e4e4-45e9-bd6e-3e71acf805fc")
+		)
+		(pad "2" smd rect
+			(at 0 0)
+			(size 1 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "Net-(X3010-C)")
+			(pinfunction "C_2")
+			(pintype "passive")
+			(uuid "193236a2-f94e-42ae-8610-3bf98b39526c")
+		)
+		(pad "3" smd custom
+			(at 1.3 0)
+			(size 1 0.5)
+			(layers "F.Cu" "F.Mask")
+			(net "-5V")
+			(pinfunction "B_3")
+			(pintype "passive")
+			(zone_connect 2)
+			(thermal_bridge_angle 45)
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_circle
+					(center 0 0.25)
+					(end 0.5 0.25)
+					(width 0)
+					(fill yes)
+				)
+				(gr_circle
+					(center 0 -0.25)
+					(end 0.5 -0.25)
+					(width 0)
+					(fill yes)
+				)
+				(gr_poly
+					(pts
+						(xy 0 0.75) (xy -0.55 0.75) (xy -0.55 -0.75) (xy 0 -0.75)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "49cec4c0-8adf-4680-b3cf-c3961872983d")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Capacitor_THT:C_Axial_L5.1mm_D3.1mm_P10.00mm_Horizontal"
 		(layer "F.Cu")
@@ -5557,7 +5872,7 @@
 		(uuid "6f7705bd-b092-4419-8b2b-7b241661d316")
 		(at 59.31 81.38 90)
 		(property "Reference" "X3001"
-			(at -7 -4.5 90)
+			(at -5.12 -2.81 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "6505430b-209c-4189-9910-766193a4bbfe")
@@ -6358,7 +6673,7 @@
 				)
 			)
 		)
-		(path "/5e686cc0-3c8c-40b0-97bc-03128408fe21")
+		(path "/e7ba4ff0-1bc0-40ff-8efc-63b9662db8ba")
 		(sheetname "/")
 		(sheetfile "N30_GalvanicSeparation.kicad_sch")
 		(units
@@ -7001,7 +7316,7 @@
 				)
 			)
 		)
-		(path "/e0b2aa8a-b3e0-475f-ac24-2dc7be36e95a")
+		(path "/9beeade8-9ebf-4c9c-b463-89ca24aba72d")
 		(sheetname "/")
 		(sheetfile "N30_GalvanicSeparation.kicad_sch")
 		(units
@@ -8016,7 +8331,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(B3005-C)")
+			(net "/xDA1")
 			(pinfunction "C_5")
 			(pintype "passive")
 			(uuid "21672e6d-71fc-4dfa-a5af-22f9332cd679")
@@ -8742,7 +9057,7 @@
 				)
 			)
 		)
-		(path "/a2b56dd1-33e5-4103-b56c-bd95f65b6ad2")
+		(path "/1ded1613-c9bf-4ff6-9eaf-e9f977190ae8")
 		(sheetname "/")
 		(sheetfile "N30_GalvanicSeparation.kicad_sch")
 		(units
@@ -9560,7 +9875,7 @@
 				)
 			)
 		)
-		(path "/e7edd6da-a898-42c3-9c71-297bd6d08a38")
+		(path "/6e6a3143-8e4a-4053-bf73-00d97a75bee6")
 		(sheetname "/")
 		(sheetfile "N30_GalvanicSeparation.kicad_sch")
 		(units
@@ -10108,7 +10423,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(B3005-C)")
+			(net "/xDA1")
 			(pintype "passive")
 			(uuid "9febaa81-833a-4f71-9fce-736f0f434dba")
 		)
@@ -10483,7 +10798,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(B3005-C)")
+			(net "/xDA1")
 			(pinfunction "I6_12")
 			(pintype "input")
 			(uuid "3800120e-7e55-4867-b2d3-12f1f09f643d")
@@ -11479,8 +11794,8 @@
 		(uuid "37581ef0-1349-4920-8697-23afb77a3299")
 	)
 	(gr_rect
-		(start 57.12 26.63)
-		(end 152.87 89.38)
+		(start 55 26.63)
+		(end 154 89.38)
 		(stroke
 			(width 0.05)
 			(type default)

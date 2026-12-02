@@ -1,5 +1,5 @@
 # Motherboard (N1) · Main sheet
-N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md)
+N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
 > [!NOTE]
 > Unlike the expansion boards, I haven't drawn the N1 PCB. The schematics below are based on the Philips drawings (Fig 7.4-7.6, which are a bit hard to read), checked against the firmware, a few logic-analyser captures and beeping out the board.
@@ -130,4 +130,4 @@ X3199 (HI) and X3198 (LO) on the back panel carry the analog output of N31.
 ![N1 N31 output jacks](assets/N1_Section_N31Output.png "N1 N31 output jacks")
 
 ---
-N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md)
+N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

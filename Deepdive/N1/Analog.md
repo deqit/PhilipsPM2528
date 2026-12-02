@@ -1,5 +1,5 @@
 # Motherboard (N1) · Analog sheet
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · **Analog** · [Power](Power.md) · [Switching](Switching.md)
+N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · **Analog** · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
 ## Full schematic
 ![N1 Schematics Analog](assets/N1_Schematics_Analog.png "N1 Schematics - Analog")
@@ -73,4 +73,4 @@ D1101 (HEF4051) selects the signal that goes to the ADC (N21, `ADC_IN`). D1705 (
 > The DC current function (ADC) uses the filtered and unfiltered inputs the other way round from VDC. That might be deliberate or a firmware bug; I still need to check it on the instrument.
 
 ---
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · **Analog** · [Power](Power.md) · [Switching](Switching.md)
+N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · **Analog** · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

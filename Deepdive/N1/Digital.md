@@ -1,5 +1,5 @@
 # Motherboard (N1) · Digital sheet
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · **Digital** · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md)
+N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · **Digital** · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
 ## Full schematic
 ![N1 Schematics Digital](assets/N1_Schematics_Digital.png "N1 Schematics - Digital")
@@ -17,14 +17,14 @@ The signals to the other sheets are the hierarchical labels in the "Sheet interf
 | **CFI** | SCFI, ~CFI | Crest-factor overload from N24, latched; read by the CPU through D1703 | |
 
 ## Sections
-The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-latch-and-program-memory-2-x-2716). The [Peripheral select](#peripheral-select) picks the I/O expander, the [Counter](#counter) holds the ADC result and the [Memory read decoding](#memory-read-decoding) makes the read strobes. The [Interrupt controller](#interrupt-controller) combines the key, [External start](#external-start) and watchdog interrupts. [CP selection](#cp-selection) sets the ADC clock for 50 or 60 Hz, the [Mains sync and status port](#mains-sync-and-status-port) lets the CPU start each conversion in step with the mains, and the [CFI latch](#cfi-latch) remembers a crest-factor overload.
+The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-latch-and-program-memory-2-x-2716). The [Peripheral select](#peripheral-select) picks the I/O expander, the [Counter](#counter) holds the ADC result and the [Memory read decoding](#memory-read-decoding) makes the read strobes. The [Interrupt controller](#interrupt-controller) combines the key, [External start](#external-start) and watchdog interrupts. [CP selection](#cp-selection) sets the ADC clock for 50 or 60 Hz, the [Mains sync and status port](#mains-sync-and-status-port) lets the CPU start each conversion in step with the mains, and the [CFI latch](#cfi-latch) remembers a crest-factor overload. Two resistors give the data lines to N30 a defined level ([Pulldowns for N30](#pulldowns-for-n30)).
 
 ### CPU (P8035)
 - **D1809 (P8035):** an 8048 without on-chip ROM, running at 6 MHz (crystal B1802, 2.5 µs per instruction cycle). It has 64 bytes of internal RAM and no external RAM. C1805/V1803 make the power-on reset; the open jumper JP2 sits across C1805.
 - **Port 1** carries the ADC control lines (AZ, SAZ, SRUP, HSM, POL), the watchdog trigger (WDOG) and the interrupt lines (ENI, ~INT0).
 - **Port 2:** P20-P23 are the expander bus and the high address bits, P24-P27 the device select.
 - **T0** outputs the 2 MHz clock (6 MHz / 3) for the ADC, **T1** counts the overflow pulses (XC20) of the ADC counter.
-- D1808B inverts ALE for the address latch.
+- D1808B inverts ALE for the address latch. R1810 (12k1 to ▽2) pulls its LS-TTL output up to a proper CMOS high level, as R1811, R1812 and R1814 do on the other D1808 outputs. (R1810 is not on Fig 7.5; its place follows from the component layout and is still to be checked on the board.)
 
 ![N1 CPU](assets/N1_Section_CPU.png "N1 CPU (P8035)")
 
@@ -40,7 +40,7 @@ The upper four bits of port 2 select which I/O expander the CPU talks to. D1803A
 ![N1 Peripheral Select](assets/N1_Section_PeripheralSelect.png "N1 Peripheral select")
 
 ### Counter
-D1806 (HEF4737) is a 4½-decade counter. It counts the clock pulses (CPC) that N20 lets through during the ramp-down phase, so its contents are the result of a conversion. Its overflow (C20000) goes to N20, the overflow pulses (XC20) go to T1 of the CPU. The CPU reads the digits as external memory 0x00-0x04.
+D1806 (HEF4737) is a 4½-decade counter. It counts the clock pulses (CPC) that N20 lets through during the ramp-down phase, so its contents are the result of a conversion. Its overflow (C20000) goes to N20, the overflow pulses (XC20) go to T1 of the CPU. The CPU reads the digits as external memory 0x00-0x04. Its test input T (pin 9) is held low through R1827 (5k11) rather than directly; R1827 is not on Fig 7.5, its place follows from the component layout (still to be checked on the board).
 
 ![N1 Counter](assets/N1_Section_Counter.png "N1 ADC counter")
 
@@ -72,8 +72,9 @@ S1801A (50/60 Hz) selects the clock for the ADC (CP). At 50 Hz it's T0 (2 MHz); 
 ![N1 Memory Decoding](assets/N1_Section_MemoryDecoding.png "N1 Memory read decoding")
 
 ### Mains sync and status port
-- A1801 (LM311) compares two transformer windings (TR1.13/TR1.15) and makes a square wave at mains frequency.
-- D1807B (one-shot) and D1811B (flip-flop) make two phase signals, which D1817C/D turn into D7 and D6.
+- V1801/V1802 (cathodes on the winding TR1.13/TR1.15) give A1801's + input a negative full-wave voltage (filtered by R1803/C1801) that comes back to about 0 V at every zero crossing of the mains.
+- R1805 (51k1 to -5 V) and R1806 (511 to ▽2) hold the - input at about -50 mV. So A1801 (LM311) gives a short pulse at every zero crossing, twice per mains period. Fig 7.5 draws the - input straight to ▽2, which would leave R1805 without a purpose and the comparator without a threshold; R1806's place follows from the component layout (still to be checked on the board).
+- D1807B (one-shot) and D1811B (flip-flop, dividing by two) make two phase signals, which D1817C/D turn into D7 and D6.
 - The firmware waits for one of them before each conversion, so every conversion starts at the same point of the mains period. It alternates between the two phases on successive conversions.
 - **D1814A (HEF40098)** puts these on the data bus when the CPU reads address 0x20, together with `~WDTO` (D5) and the ADC TEST switch S1801B (D4).
 
@@ -84,5 +85,10 @@ D1801C/D (74LS02) form a set-reset flip-flop. `SCFI` (the crest-factor indicator
 
 ![N1 CFI latch](assets/N1_Section_CFILatch.png "N1 CFI latch")
 
+### Pulldowns for N30
+R1817 and R1818 (51k1) tie DB7 and DB6 to ▽2. These two data lines also go to the galvanic separation N30 (its read buffer), so they have a defined level when nothing drives them. ▽2 is the high rail of the -5 V logic, so in logic terms these resistors pull the lines to 1.
+
+![N1 Pulldowns for N30](assets/N1_Section_PulldownsN30.png "N1 Pulldowns for N30")
+
 ---
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · **Digital** · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md)
+N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · **Digital** · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

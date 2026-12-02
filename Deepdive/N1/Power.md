@@ -1,5 +1,5 @@
 # Motherboard (N1) · Power sheet
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · **Power** · [Switching](Switching.md)
+N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · **Power** · [Switching](Switching.md) · [PCB](PCB.md)
 
 ## Full schematic
 ![N1 Schematics Power](assets/N1_Schematics_Power.png "N1 Schematics - Power")
@@ -58,4 +58,4 @@ TR1D is a centre-tapped winding with two rectifier diodes, V1002 and V1003 (BYW2
 ![N1 Logic supply](assets/N1_Section_LogicSupply.png "N1 Logic supply (-5 V, -10 V coarse)")
 
 ---
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · **Power** · [Switching](Switching.md)
+N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · **Power** · [Switching](Switching.md) · [PCB](PCB.md)

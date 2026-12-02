@@ -1,5 +1,5 @@
 # Motherboard (N1)
-N1 › **Overview** · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md)
+N1 › **Overview** · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
 The motherboard holds everything that isn't on an expansion board or the display: the power supply, the CPU, the relays that route the input signals, and the sockets for all expansion boards.
 
@@ -38,6 +38,7 @@ The firmware side of all this (port bits, addresses, internal memory) is describ
 - [Analog](Analog.md): relay drivers and the ADC input multiplexer
 - [Power](Power.md): transformer, rectifiers and regulators
 - [Switching](Switching.md): which relay is on in which function and range, and the ADC multiplexer
+- [PCB](PCB.md): the board layout and 3D view
 
 ---
-N1 › **Overview** · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md)
+N1 › **Overview** · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

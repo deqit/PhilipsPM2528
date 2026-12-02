@@ -7586,6 +7586,16 @@
 		)
 		(uuid "16066b7d-11c3-426f-90d2-1602653c09da")
 	)
+	(text "Guard (frontpanel banana)"
+		(exclude_from_sim no)
+		(at 73.66 382.778 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "1af9ecf8-7c39-436f-af12-b367b034227f")
+	)
 	(text "External supply"
 		(exclude_from_sim no)
 		(at 124.46 107.696 0)
@@ -7607,6 +7617,16 @@
 			(justify left)
 		)
 		(uuid "1bc537bb-cdd3-4b7a-bff8-3b1755b957a8")
+	)
+	(text "V (frontpanel banana)"
+		(exclude_from_sim no)
+		(at 71.882 238.252 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "1bd3d920-a423-48ad-9e75-91780e9a710c")
 	)
 	(text "[N24 AC Amplifier]"
 		(exclude_from_sim no)
@@ -7717,6 +7737,16 @@
 		)
 		(uuid "6d6f16a0-b234-4beb-b75c-7b55e617544d")
 	)
+	(text "A (frontpanel banana)"
+		(exclude_from_sim no)
+		(at 71.882 328.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "7d4b8518-670d-4a0f-bb4f-d43ebb42bda1")
+	)
 	(text "A AC"
 		(exclude_from_sim no)
 		(at 467.106 340.868 0)
@@ -7726,6 +7756,16 @@
 			)
 		)
 		(uuid "80028498-c92e-4203-8da6-fa31b99597dc")
+	)
+	(text "0 (frontpanel banana)"
+		(exclude_from_sim no)
+		(at 71.8215 374.904 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "82f1b8a4-6855-49ff-970a-0f995ee91fb9")
 	)
 	(text "Probe socket (X2)"
 		(exclude_from_sim no)
@@ -17932,8 +17972,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0e0d16d0-a7a1-46db-8551-1efc33c9bf07")
-		(property "Reference" "Banana_0"
-			(at 65.786 372.11 90)
+		(property "Reference" "X0179"
+			(at 64.008 372.11 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17992,7 +18032,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "Banana_0")
+					(reference "X0179")
 					(unit 1)
 				)
 			)
@@ -20840,7 +20880,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d2d26f0-af71-49f1-b85e-6ef0f472598a")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR197"
 			(at 86.36 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -20900,7 +20940,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "#PWR097")
+					(reference "#PWR197")
 					(unit 1)
 				)
 			)
@@ -22121,7 +22161,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3c6160df-67b0-49c4-9b1d-e75f3393b64b")
-		(property "Reference" "TPG"
+		(property "Reference" "TPG1"
 			(at 166.37 363.982 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22180,7 +22220,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "TPG")
+					(reference "TPG1")
 					(unit 1)
 				)
 			)
@@ -23007,7 +23047,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "42747dfa-9a6b-4975-9fea-81a828e9836d")
-		(property "Reference" "X3199"
+		(property "Reference" "X0199"
 			(at 551.18 97.7899 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23068,7 +23108,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "X3199")
+					(reference "X0199")
 					(unit 1)
 				)
 			)
@@ -29611,7 +29651,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7cfc76c5-efa4-4370-b16d-a15077e09ea2")
-		(property "Reference" "X3198"
+		(property "Reference" "X0198"
 			(at 551.18 104.1399 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29672,7 +29712,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "X3198")
+					(reference "X0198")
 					(unit 1)
 				)
 			)
@@ -36680,8 +36720,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c221d136-7ed4-4d24-9568-4ba7cb873c1d")
-		(property "Reference" "Banana_V"
-			(at 65.786 234.95 90)
+		(property "Reference" "X0177"
+			(at 64.262 234.95 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36740,7 +36780,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "Banana_V")
+					(reference "X0177")
 					(unit 1)
 				)
 			)
@@ -36847,7 +36887,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2beccc9-39d5-41ca-87d7-30aeeab712ee")
-		(property "Reference" "TPA"
+		(property "Reference" "TPA1"
 			(at 113.03 316.992 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36906,7 +36946,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "TPA")
+					(reference "TPA1")
 					(unit 1)
 				)
 			)
@@ -39113,8 +39153,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e43ff9cb-9823-4ec8-a14e-f0b642b41d4c")
-		(property "Reference" "Banana_A"
-			(at 65.786 325.12 90)
+		(property "Reference" "X0178"
+			(at 64.008 325.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39173,7 +39213,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "Banana_A")
+					(reference "X0178")
 					(unit 1)
 				)
 			)
@@ -41469,8 +41509,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fb8631fc-839f-4e96-b297-e8c315509ce1")
-		(property "Reference" "Banana_Guard"
-			(at 63.754 379.73 90)
+		(property "Reference" "X0180"
+			(at 64.008 379.476 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -41529,7 +41569,7 @@
 		(instances
 			(project "N1_Motherboard"
 				(path "/291175c9-f17a-4526-ae6f-9d055732170b"
-					(reference "Banana_Guard")
+					(reference "X0180")
 					(unit 1)
 				)
 			)

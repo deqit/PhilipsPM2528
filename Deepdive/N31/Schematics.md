@@ -1,5 +1,5 @@
 # Analog Output (Expansionboard N31) · Schematics
-N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics**
+N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 I copied and redrew the schematics in KiCad, using the low‑res Philips docs as a reference. There might be a few small differences since I tweaked them to match my PM2528. You’ll find the KiCad files in other parts of this repo.
 
@@ -77,4 +77,4 @@ Two inverters of D3112 drive C3101/C3102 with the oscillator signal. The diodes 
 ![N31 Charge pump](assets/N31_Section_ChargePump.png "N31 Charge pump")
 
 ---
-N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics**
+N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)

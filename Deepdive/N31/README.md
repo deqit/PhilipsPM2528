@@ -1,5 +1,5 @@
 # Analog Output (Expansionboard N31)
-N31 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md)
+N31 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 This expansion board turns the displayed reading into a DC voltage, for example to drive a chart recorder.
 
@@ -59,8 +59,9 @@ flowchart LR
 ## More about this board
 - [Operation](Operation.md): a data transfer step by step, and the output scaling
 - [Schematics](Schematics.md): the full schematic, internal signals and the sections
+- [PCB](PCB.md): the board layout and 3D view
 
 _N31 has no relays. Its PWM switch is described on the Schematics page._
 
 ---
-N31 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md)
+N31 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

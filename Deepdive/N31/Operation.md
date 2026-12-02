@@ -1,5 +1,5 @@
 # Analog Output (Expansionboard N31) · Operation
-N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md)
+N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
 > I haven't made scope captures of this board yet, so the description below is based on the schematics and the firmware.
@@ -80,4 +80,4 @@ What the positions are for:
 - **C, E and G** move that wrap point to mid-scale. A reading that hovers around a round value (for example 1.00000 V in position D) then sits around 0.5 V on the recorder, instead of jumping between 0 V and 0.999 V.
 
 ---
-N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md)
+N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

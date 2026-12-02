@@ -17,7 +17,7 @@ The signals to the other sheets are the hierarchical labels in the "Sheet interf
 ## Sections
 The CPU drives the relays through three 8243 I/O expanders, each in its own box: [Relay drivers 1](#relay-drivers-1-d1701), [Relay drivers 2](#relay-drivers-2-d1702-d1704) and [Relay drivers 3](#relay-drivers-3-d1703). The [ADC input multiplexer](#adc-input-multiplexer) selects the signal for the ADC.
 
-All three expanders hang on the same bus (P20-P23 and EXP_PROG); the chip select picks one. Each expander has four 4-bit ports, P4-P7. The full list of which bit drives which relay is on the [Firmware](/Deepdive/Firmware/Ports.md#expander-ports-8243) page. Which relay is on in which function and range is on the [Switching](Switching.md) page.
+All three expanders hang on the same bus (P20-P23 and EXP_PROG); the chip select picks one. Each expander has four 4-bit ports, P4-P7. The full list of which bit drives which relay is on the [Firmware](../Firmware/Ports.md#expander-ports-8243) page. Which relay is on in which function and range is on the [Switching](Switching.md) page.
 
 ### Relay drivers 1 (D1701)
 D1701 drives its relays directly; a relay is on when its port bit is 0. Each coil has a BAX12A across it to catch the switch-off spike.

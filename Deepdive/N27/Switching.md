@@ -15,7 +15,7 @@ N27 has one relay, which sets the input scale, and an analog switch D2701 (HEF40
 | Vpeak high, low, ampl | 2000 mV – 200 V | ● | ×1 |
 | Vpeak high, low, ampl | 2000 V |  | ÷10 |
 
-Because the drive line is shared with K1303, K2701 also switches in other functions (VDC 200 mV – 2000 mV, Ω, ADC 20 mA – 2000 mA and °C). N27's output isn't used there, so that has no effect. The full list is on the [N1 Switching](/Deepdive/N1/Switching.md#routing) page.
+Because the drive line is shared with K1303, K2701 also switches in other functions (VDC 200 mV – 2000 mV, Ω, ADC 20 mA – 2000 mA and °C). N27's output isn't used there, so that has no effect. The full list is on the [N1 Switching](../N1/Switching.md#routing) page.
 
 ## Peak select D2701 (HEF4066)
 The level shifter D2703 (HEF4104) turns **SEL** into two complementary control signals. Only two of the four switches are used; the other two have their inputs and controls tied to -5 V.

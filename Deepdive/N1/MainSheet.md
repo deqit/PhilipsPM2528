@@ -35,7 +35,7 @@ The card sockets and the other sheets are connected through these nets.
 | | +Vprobe, -Vprobe | Supply for the probe | |
 
 ## Sections
-The [Plug-in cards](#plug-in-cards) and the [Outguard connector](#outguard-connector-x1901) connect the boards. The [input terminals](#input-terminals-and-a-input-protection) feed the [V/Ω input and divider](#vω-input-and-divider) and, through the [A input protection](#input-terminals-and-a-input-protection), the [Current shunts](#current-shunts). [Routing to N22](#routing-to-n22) and [I offset](#i-offset-) also end at the DC amplifier. The [AC amplifier input](#ac-amplifier-input) and [AC Gain](#ac-gain) are the networks around N24; [CFI input](#cfi-input) takes its crest-factor flag. The [Probe socket](#probe-socket-x2) with [External supply](#external-supply) and [Data hold](#data-hold) serves the probes, and the [N31 output jacks](#n31-output-jacks) sit on the back panel.
+The [Plug-in cards](#plug-in-cards) and the [Outguard connector](#outguard-connector-x1901) connect the boards. The [input terminals](#input-terminals-and-a-input-protection) feed the [V/Ω input and divider](#vω-input-and-divider) and, through the [A input protection](#input-terminals-and-a-input-protection), the [Current shunts](#current-shunts). [Routing to N22](#routing-to-n22) and [I offset](#i-offset) also end at the DC amplifier. The [AC amplifier input](#ac-amplifier-input) and [AC Gain](#ac-gain) are the networks around N24; [CFI input](#cfi-input) takes its crest-factor flag. The [Probe socket](#probe-socket-x2) with [External supply](#external-supply) and [Data hold](#data-hold) serves the probes, and the [N31 output jacks](#n31-output-jacks) sit on the back panel.
 
 ### Plug-in cards
 Each expansion board plugs into its own 19-pin socket (X20-X27, X30, X31). The pinout of each card is described on the card's own page. Analog cards get 0 V, -5 V, -15 V, +15 V and +5 V on pins 1-5. N31 is an outguard board and gets the isolated outguard supply instead.
@@ -66,8 +66,11 @@ K1601-K1603 select the taps of shunt R1604, so each mA range gives a usable volt
 
 ![N1 Current shunts](assets/N1_Section_CurrentShunts.png "N1 Current shunts")
 
-### I offset (?)
-The front-panel trimmer R1207 (between +15 V and -15 V) feeds a small current through R1208 (1M) and R1210 (10M) into N22 HI. I think it compensates an input offset current; that still needs checking.
+### I offset
+The front-panel trimmer R1207 (100k, between +15 V and -15 V) cancels the input offset current of the DC amplifier. R1208 (1M) and R1209 (51R1 to measuring zero) divide the wiper voltage by about 20 000, to at most ±0.77 mV. R1210 (10M) turns that into a current of up to about ±77 pA into N22 HI. The owner's manual (section 2.1.1) gives the offset current at the input as < 10 pA, which "can be set to zero on front panel".
+
+> [!NOTE]
+> R1210 also puts 10 MΩ between N22 HI and measuring zero, while the manual gives > 1 GΩ input impedance on the 200 mV and 2000 mV ranges. The drawing (Fig 7.4) and the parts list both give 10M, so this still needs a check on the instrument.
 
 ![N1 I offset](assets/N1_Section_IOffset.png "N1 I offset")
 

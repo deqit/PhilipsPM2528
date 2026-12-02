@@ -93,7 +93,7 @@ K1403-K1406 select the feedback networks of the AC amplifier; with K1403 off, it
 | P6 | HR LED (0 = on) | REMOTE LED (1 = on) | OFFSET LED (0 = on) | Key column P60 |
 | P7 | AUTO LED | MAN LED | EXT LED | INT LED (all 0 = on) |
 
-The key columns are driven with a walking 0; a pressed key reads 0 on its row. The key matrix is on the [N2](/Deepdive/N2/Operation.md#the-keyboard) page.
+The key columns are driven with a walking 0; a pressed key reads 0 on its row. The key matrix is on the [N2](../N2/Operation.md#the-keyboard) page.
 
 ### N2 D202: function, unit, sign and decimal point
 | Port | Contents |

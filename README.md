@@ -23,26 +23,26 @@ Everything you find here is work-in-progress. It might be incomplete, and some p
 
 # The components
 ### Overview
-- See [PM2528 Overview](/Deepdive/Overview/README.md "A very broad overview")
+- See [PM2528 Overview](Deepdive/Overview/README.md "A very broad overview")
 ### Motherboard, display and firmware
-- See [Motherboard (N1)](/Deepdive/N1/README.md "Motherboard (N1)")
-- See [Display Unit (N2)](/Deepdive/N2/README.md "Display Unit (N2)")
-- See [Firmware: memory, I/O and ports](/Deepdive/Firmware/README.md "Firmware: memory, I/O and ports")
+- See [Motherboard (N1)](Deepdive/N1/README.md "Motherboard (N1)")
+- See [Display Unit (N2)](Deepdive/N2/README.md "Display Unit (N2)")
+- See [Firmware: memory, I/O and ports](Deepdive/Firmware/README.md "Firmware: memory, I/O and ports")
 ### Risercard
-- See [PM2528 Risercard](/Deepdive/Risercard/README.md "A Risercard for testing the Expansionboards")
+- See [PM2528 Risercard](Deepdive/Risercard/README.md "A Risercard for testing the Expansionboards")
 ### ADC
-- See [ADC Overview](/Deepdive/ADC/README.md "The ADC in more detail")
-- See [ADC Control (Expansionboard N20)](/Deepdive/N20/README.md "ADC Control (Expansionboard N20)")
-- See [ADC Analog (Expansionboard N21)](/Deepdive/N21/README.md "ADC Analog (Expansionboard N21)")
+- See [ADC Overview](Deepdive/ADC/README.md "The ADC in more detail")
+- See [ADC Control (Expansionboard N20)](Deepdive/N20/README.md "ADC Control (Expansionboard N20)")
+- See [ADC Analog (Expansionboard N21)](Deepdive/N21/README.md "ADC Analog (Expansionboard N21)")
 ### DC and resistance
-- See [DC Amplifier (Expansionboard N22)](/Deepdive/N22/README.md "DC Amplifier (Expansionboard N22)")
-- See [Current Source (Expansionboard N23)](/Deepdive/N23/README.md "Current Source (Expansionboard N23)")
+- See [DC Amplifier (Expansionboard N22)](Deepdive/N22/README.md "DC Amplifier (Expansionboard N22)")
+- See [Current Source (Expansionboard N23)](Deepdive/N23/README.md "Current Source (Expansionboard N23)")
 ### AC
-- See [AC Amplifier (Expansionboard N24)](/Deepdive/N24/README.md "AC Amplifier (Expansionboard N24)")
-- See [RMS Converter (Expansionboard N25)](/Deepdive/N25/README.md "RMS Converter (Expansionboard N25)")
-- See [HF Unit (Expansionboard N26)](/Deepdive/N26/README.md "HF Unit (Expansionboard N26)")
-- See [Peak Detector (Expansionboard N27)](/Deepdive/N27/README.md "Peak Detector (Expansionboard N27)")
+- See [AC Amplifier (Expansionboard N24)](Deepdive/N24/README.md "AC Amplifier (Expansionboard N24)")
+- See [RMS Converter (Expansionboard N25)](Deepdive/N25/README.md "RMS Converter (Expansionboard N25)")
+- See [HF Unit (Expansionboard N26)](Deepdive/N26/README.md "HF Unit (Expansionboard N26)")
+- See [Peak Detector (Expansionboard N27)](Deepdive/N27/README.md "Peak Detector (Expansionboard N27)")
 ### Outguard
-- See [Galvanic Separation (Expansionboard N30)](/Deepdive/N30/README.md "Galvanic Separation (Expansionboard N30)")
-- See [Analog Output (Expansionboard N31)](/Deepdive/N31/README.md "Analog Output (Expansionboard N31)")
-- See [BCD Output (Expansionboard N34)](/Deepdive/N34/README.md "BCD Output (Expansionboard N34)")
+- See [Galvanic Separation (Expansionboard N30)](Deepdive/N30/README.md "Galvanic Separation (Expansionboard N30)")
+- See [Analog Output (Expansionboard N31)](Deepdive/N31/README.md "Analog Output (Expansionboard N31)")
+- See [BCD Output (Expansionboard N34)](Deepdive/N34/README.md "BCD Output (Expansionboard N34)")

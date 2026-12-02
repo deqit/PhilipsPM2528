@@ -3,7 +3,7 @@ Firmware › **Overview** · [Memory](Memory.md) · [Ports](Ports.md)
 
 This page describes how the firmware sees the hardware: which addresses and port bits it uses, and what it keeps in its internal memory. The information comes from the disassembled firmware (Ghidra project in `Data/Firmware/Ghidra`), checked against the schematics and a few logic-analyser captures.
 
-The hardware itself is described on the [Motherboard (N1)](/Deepdive/N1/README.md) and [Display Unit (N2)](/Deepdive/N2/README.md) pages.
+The hardware itself is described on the [Motherboard (N1)](../N1/README.md) and [Display Unit (N2)](../N2/README.md) pages.
 
 ## The CPU
 | Item | Value |

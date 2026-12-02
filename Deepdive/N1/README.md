@@ -30,7 +30,7 @@ flowchart LR
     CPU <--> N30(["Option bus<br/>N30"])
 ```
 
-The firmware side of all this (port bits, addresses, internal memory) is described on the [Firmware](/Deepdive/Firmware/README.md) page.
+The firmware side of all this (port bits, addresses, internal memory) is described on the [Firmware](../Firmware/README.md) page.
 
 ## More about this board
 - [Main sheet](MainSheet.md): card sockets, input terminals, AC amplifier networks, probe socket

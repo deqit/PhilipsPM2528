@@ -1,7 +1,7 @@
 # Analog Output (Expansionboard N31) · Schematics
 N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
-I copied and redrew the schematics in KiCad, using the low‑res Philips docs as a reference. There might be a few small differences since I tweaked them to match my PM2528. You’ll find the KiCad files in other parts of this repo.
+I copied and redrew the schematics in KiCad, using the low‑res Philips docs as a reference. I don't have the board, so it follows the drawing. You’ll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N31 Schematics](assets/N31_Schematics.png "N31 Schematics")
@@ -12,10 +12,11 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
 | **Osc** | xOSC | Oscillator, about 850 kHz. Clocks the PWM counters, the LOAD counter and the charge pump | TP3103
-| **LOAD** | LOAD | Short pulse at the start of every PWM period: loads the BCD counters and resets D3104 |
-| **TerminalCount** | – | Terminal count of the BCD counters: low while counting down, high when they reach 0 (= the PWM signal) | TP3105
-| **Vref** | – | 1.024 V reference, set with the **Cal** trimmer R3103 |
-| **Digit select** | xDIGITSELECT_A/C/D/F | Switch lines from S3101. Positions E and G drive two lines each through diodes (E = D + C, G = F + C) |
+| **LOAD** | xLOAD_CNT | Short pulse at the start of every PWM period: loads the BCD counters and resets D3104 |
+| **TC** | xTC | Terminal count of the BCD counters: low while counting down, high when they reach 0 (= the PWM signal) | TP3105
+| **Vref** | xVref | 1.024 V reference, set with the **Cal** trimmer R3103 |
+| **Vfilt** | xVfilt | Filtered PWM signal (R3109/C3107, R3110/C3108), input of the output buffer |
+| **Digit select** | xSEL_D5, xSEL_ADD500, xSEL_20CLK, xSEL_16CLK | Switch lines from S3101, named after their function: D5 bits and period 2560 (A), +5 on the top digit (C, E, G), clock gate after 20 (D, E) or 16 clocks (F, G) |
 | **Digits** | OP0-OP7, O0-O7 | Outputs of the shift registers D3101/D3102 (the selected digits) |
 | **OUT** | – | Output of the buffer A3101, before R3107 | TP3102
 | **-7V** | – | Negative supply for the output amplifier, made by the charge pump | TP3104
@@ -36,12 +37,12 @@ In position A, the AND gates D3114 pass bits 0 and 1 of D5 to the most significa
 ![N31 Receiver and digit adder](assets/N31_Section_Receiver.png "N31 Receiver and digit adder")
 
 ### BCD down counters
-D3106-D3109 (HEF4522) form a 4-decade down counter, clocked by **xOSC**. D3109 holds the lowest digit, D3106 the highest (only 0-3). After a **LOAD**, the counters count down from N to 0. At 0, **TerminalCount** (TP3105) goes high and stops the counters (CP1) until the next **LOAD**. So it is low for N clock pulses of every period.
+D3106-D3109 (HEF4522) form a 4-decade down counter, clocked by **xOSC**. D3109 holds the lowest digit, D3106 the highest (only 0-3). After a **LOAD**, the counters count down from N to 0. At 0, **TC** (TP3105) goes high and stops the counters (CP1) until the next **LOAD**. So it is low for N clock pulses of every period.
 
 ![N31 BCD down counters](assets/N31_Section_BCDCounters.png "N31 BCD down counters")
 
 ### PWM switch + filter
-The analog switches D3115 (HEF4066) connect the filter input to **Vref** while **TerminalCount** is low, and to 0 V while it is high. R3108 and switch D3115B invert it for the Vref switch. The two RC stages R3109/C3107 and R3110/C3108 (time constants of about 14 ms each) turn the PWM signal into its average: Vref × N / period. The ripple frequency is about 830 Hz (330 Hz in position A).
+The analog switches D3115 (HEF4066) connect the filter input to **Vref** while **TC** is low, and to 0 V while it is high. R3108 and switch D3115B invert it for the Vref switch. The two RC stages R3109/C3107 and R3110/C3108 (time constants of about 14 ms each) turn the PWM signal into its average: Vref × N / period. The ripple frequency is about 830 Hz (330 Hz in position A).
 
 ![N31 PWM switch and filter](assets/N31_Section_PWMFilter.png "N31 PWM switch and filter")
 
@@ -53,7 +54,7 @@ The reference comes from A3101 as well: its REF pin (about 1.23 V) feeds the div
 ![N31 Output buffer](assets/N31_Section_OutputBuffer.png "N31 Output buffer")
 
 ### Digit selector
-S3101 sets the selection lines A, C, D and F (each with a 46k4 pull-down). Positions E and G each set two lines through the diodes V3102-V3105. Position B sets none: 24 clocks, no adder, no D5.
+S3101 sets four selection lines, each with a 46k4 pull-down: **xSEL_D5** (position A), **xSEL_ADD500** (C, E, G), **xSEL_20CLK** (D, E) and **xSEL_16CLK** (F, G). Positions E and G each set two lines through the diodes V3102-V3105. Position B sets none: 24 clocks, no adder, no D5.
 
 ![N31 Digit selector](assets/N31_Section_DigitSelector.png "N31 Digit selector")
 

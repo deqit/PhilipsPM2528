@@ -97,7 +97,7 @@ The screencapture below shows a full ADC-cycle. The input voltage is about 1351m
 
 ### @170ms: Measurement ready
 - The ADC (**purple trace**) has crossed zero, meaning we're ready. The CPU knows this by looking at the AutoZero signal (**AZ**) every 15us. ADC Control controls the **AZ** signal. If there's no **AZ** within 326ms, the firmware concludes this as an overload.
-- The CPU asserts **SAZ** telling the ADC Control to auto-zero.
+- The ADC Control has already started the auto-zero itself when the comparator flipped. About 67 µs later the CPU pulses **SAZ**, which returns the ADC Control to idle and clears the CFI latch (D1801).
 - The input signal to the ADC (**yellow trace**) is switched to measuring zero (0 V).
 
 ### Displaying the measured value

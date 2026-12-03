@@ -10,14 +10,15 @@ The transformer has four windings:
 | Winding | Rectifier | Regulator | Rail | Use |
 | - | - | - | - | - |
 | TR1A | - | - | - | Primary; my unit is wired for 240 V |
-| TR1B | V1901 | A1901 7805 | +5VOG / GNDOG | Outguard supply, isolated from the rest (N30, N31, the IEC board N32 or the BCD board N34) |
+| TR1B | V1901 | A1901 7805 | +5VOG / GNDOG | Outguard supply, isolated from the rest (N30, N31, the IEC board N32 or the BCD board N34) (logic 0 = 0 V, logic 1 = +5 V) |
 | TR1C | V1001 | A1001 7815, A1002 7915 | +15 V, -15 V | Analog supply |
 | TR1C | V1001 | From +15 V via R1002 and zener V1004 | +5 V | Analog supply |
 | TR1D | V1002, V1003 | A1003 7905 | -5 V | Logic supply (logic 0 = -5 V, logic 1 = 0 V) |
 | TR1D | V1002, V1003 | - | -10 V coarse | Unregulated; N2 makes its own -5 V from it |
 
 > [!NOTE]
-> All logic runs between -5 V and 0 V. So on the scope, with the probe ground on 0 V, a logic "1" is 0 V and a logic "0" is -5 V.
+> All **inguard** logic runs between -5 V and 0 V. So on the scope, with the probe ground on 0 V, a logic "1" is 0 V and a logic "0" is -5 V.
+> The outguard boards (N30 behind its optocouplers, N31, N32 or N34) run between outguard zero and +5 V outguard instead: logic 0 = 0 V, logic 1 = +5 V. See [Outguard zero](../Overview/README.md#outguard-zero).
 
 ## Internal signals
 Every net of this sheet goes through the "Sheet interface" box. Besides the supply rails these are:

@@ -9,7 +9,7 @@ This expansion board turns the displayed reading into a DC voltage, for example 
 - Converting these digits into a voltage with a PWM DAC
 - Filtering and buffering the result to the HI/LO output
 
-The board sits on the outguard side: it gets its data, clock and supply through the galvanic separation (N30).
+The board sits on the outguard side: it gets its data, clock and supply through the galvanic separation (N30). Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../Overview/README.md#outguard-zero)).
 
 ## Signal flow
 N31 receives the reading from the CPU through the galvanic separation N30 and turns it into a voltage on the back panel.

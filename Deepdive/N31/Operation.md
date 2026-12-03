@@ -2,7 +2,7 @@
 N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I haven't made scope captures of this board yet, so the description below is based on the schematics and the firmware.
+> I don't have this board, so there are no scope captures. The description below is based on the schematics and the firmware.
 
 ## Block diagram
 ```mermaid
@@ -62,7 +62,7 @@ N is the number loaded into the counters, the period is set by the **LOAD** puls
 | F | D2 … D0 | D2 D1 D0 | 16 | 1024 | 1 mV/count | 0 … 0.999 V |
 | G | D2 … D0 +500 | D2 D1 D0, top digit +5 | 16 | 1024 | 1 mV/count | 0 … 0.999 V, centred |
 
-Example: the display reads **123456** (D5 … D0 = 1 2 3 4 5 6):
+Example: the display reads **123456** (D5 … D0 = 1 2 3 4 5 6). A reading of **-123456** gives the same output: the firmware sends only the digits, not the sign, and the output range is 0 … 1 V (owner's manual 3.6).
 
 | S3101 | N | Vout |
 | :-: | -: | -: |
@@ -74,10 +74,20 @@ Example: the display reads **123456** (D5 … D0 = 1 2 3 4 5 6):
 | F | 456 | 0.456 V |
 | G | 956 | 0.956 V |
 
+So a reading that passes through zero folds back: the output follows the magnitude, in a V shape. Example in positions D and E, with the display going from +000200 to -000200:
+
+| Display | D3 D2 D1 | Vout in D | Vout in E |
+| -: | :-: | -: | -: |
+| +000200 | 0 2 0 | 0.020 V | 0.520 V |
+| +000100 | 0 1 0 | 0.010 V | 0.510 V |
+| 000000 | 0 0 0 | 0.000 V | 0.500 V |
+| -000100 | 0 1 0 | 0.010 V | 0.510 V |
+| -000200 | 0 2 0 | 0.020 V | 0.520 V |
+
 What the positions are for:
 - **A** gives the whole reading, at a coarse resolution.
 - **B, D and F** zoom in on the lower digits. The output wraps around like a sawtooth whenever the selected digits roll over (999 → 000).
-- **C, E and G** move that wrap point to mid-scale. A reading that hovers around a round value (for example 1.00000 V in position D) then sits around 0.5 V on the recorder, instead of jumping between 0 V and 0.999 V.
+- **C, E and G** move that wrap point to mid-scale. A reading that hovers around a round value (for example 1.00000 V in position D) then sits around 0.5 V on the recorder, instead of jumping between 0 V and 0.999 V. This works around a round value of one sign only: around zero the output folds back, as in the table above.
 
 ---
 N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

@@ -49,5 +49,7 @@ Each card also has its own zero islands, numbered ▽3 and up. Each one leaves t
 ### Outguard zero
 The outguard side (N30 behind its optocouplers, N31, the IEC board N32 or the BCD board N34) has its own isolated supply, +5 V outguard with **outguard zero** (GNDOG). It doesn't connect to ▽1 or ▽2.
 
+The outguard logic runs between outguard zero and +5 V outguard: logic 0 = 0 V, logic 1 = +5 V, the usual sense. That's the opposite of the inguard logic, where 0 V is logic 1 (see [N1 › Power](../N1/Power.md)). For scope work, put the probe ground on GNDOG (TP3101 on N31), not on ▽2.
+
 > [!NOTE]
 > The KiCad schematics keep ▽1 (GND1) and ▽2 (GND2) as separate nets. The point where they meet on the motherboard isn't drawn yet.

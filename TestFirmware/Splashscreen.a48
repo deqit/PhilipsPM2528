@@ -1,0 +1,27 @@
+;****************************************************************************************
+; Splash screen: "TSTROM" for 1 s, once after reset. Not a test and not part of the state
+; machine: a subroutine, called from Boot. Pulses the watchdog every 10 ms while it waits.
+; Destroys: A, R1-R7
+;****************************************************************************************
+
+; 7-segment codes (bit 0 = segment a ... bit 6 = g, 0 = on)
+SEG_S           .EQ     %00010010       ; S (as 5)
+SEG_R           .EQ     %00101111       ; r: e, g
+SEG_O           .EQ     %01000000       ; O (as 0)
+SEG_M           .EQ     %01001000       ; M, as an upside-down U: a, b, c, e, f
+SPLASH_TICKS    .EQ     100             ; 100 x 10 ms = 1 s
+
+Splashscreen
+        MOV        R2,#SEG_T                                  ; H201 (left) ... H206 (right): "TSTROM"
+        MOV        R3,#SEG_S
+        MOV        R4,#SEG_T
+        MOV        R5,#SEG_R
+        MOV        R6,#SEG_O
+        MOV        R7,#SEG_M
+        CALL       Update7SegmentDisplay
+        MOV        R4,#SPLASH_TICKS
+.wait
+        CALL       PulseWatchdog
+        CALL       Delay10msecs                               ; destroys R2, R3
+        DJNZ       R4,.wait
+        RET

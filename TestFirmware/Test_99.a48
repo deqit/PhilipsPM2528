@@ -1,0 +1,53 @@
+;****************************************************************************************
+; Test 99: display test, as a task.
+; The digits count down 9 ... 0, all six digits the same, one step every 0.5 s
+; (T99_TICKS passes of the 10 ms main loop).
+;****************************************************************************************
+T99_TICKS       .EQ     50              ; main-loop passes per digit
+
+;**********************
+; Init: start with digit 9, shown at the first step.
+; Destroys: R0
+Test99Init
+        MOV        R0,#T_STEP
+        MOV        @R0,#9
+        MOV        R0,#T_TICKS
+        MOV        @R0,#0                                     ; first step at once
+        RET
+
+;**********************
+; Step: show digit T_STEP on all six digits, then count it down (0 -> 9).
+; Destroys: A, C, R0-R7
+Test99Step
+        MOV        A,#99
+        CALL       TestAnnounce                               ; C = 1: "t  99" still shown
+        JC         .exit
+        CALL       TestDue
+        JNC        .exit
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        CALL       Test99LoadDigits
+        CALL       Update7SegmentDisplay
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        JNZ        .down
+        MOV        A,#10                                      ; after 0: 9
+.down
+        DEC        A
+        MOV        @R0,A
+        MOV        R0,#T_TICKS
+        MOV        @R0,#T99_TICKS
+.exit
+        RET
+
+;**********************
+; Test99LoadDigits: R2-R7 = 7-segment code of digit A.
+Test99LoadDigits
+        CALL       Lookup7SegmentCodeForDigit                 ; input in A, result in A
+        MOV        R7,A
+        MOV        R6,A
+        MOV        R5,A
+        MOV        R4,A
+        MOV        R3,A
+        MOV        R2,A
+        RET

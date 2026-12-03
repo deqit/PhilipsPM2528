@@ -1,0 +1,56 @@
+; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
+        .cr 8048
+        .tf TestFirmware.bin BIN
+        .or $0000
+
+;**********************
+        .no $0000
+RESET   
+        JMP Boot
+
+;**********************
+        .no $0003
+EXTIRQ  
+        RETR
+        
+
+;**********************
+        .no $0007
+TIMIRQ  RETR
+
+
+;**********************
+; Fresh start, here we go!
+
+Boot
+        CALL       InitPorts                                  ; P1: SRUP, HSM, watchdog line low
+        CALL       InitRelays                                 ; Relays as for VDC, highest range
+        CALL       InitIndicators                             ; All indicator LEDs off
+        CALL       PulseWatchdog
+
+        CALL       Splashscreen                               ; "TSTROM" for 1 s
+
+        ; Select the test (default 99): the test number, then the test.
+        MOV        R7,#99                                     ; test number (default: 99, display test)
+        MOV        A,R7
+        CALL       TestStart
+
+MainLoop
+        CALL       PulseWatchdog
+        CALL       TestTask                                   ; logo, test number or one step of the test
+        CALL       Delay10msecs
+        JMP        MainLoop
+
+;****************************************************************************************
+; Include all helper-files
+        .in Splashscreen.a48
+        .in PM2528_TestHelpers.a48
+        .in Test_01.a48
+        .in Test_02.a48
+        .in Test_04.a48
+        .in Test_99.a48
+        .in PM2528_DisplayRoutines.a48
+        .in PM2528_HelperRoutines.a48
+        .in PM2528_InitRoutines.a48
+        .in PM2528_SAHelpers.a48
+        .in PM2528_SAData.a48                    ; SA data page ($0700, last page of the 2716): keep this include last

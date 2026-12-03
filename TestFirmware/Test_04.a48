@@ -1,0 +1,23 @@
+;****************************************************************************************
+; Test 04: motherboard expanders D1701-D1703, as Philips test 4 (analog control).
+; Signature analysis: Init and Step of the test task, with the routines of PM2528_SAHelpers.a48.
+; The table of the test (SaTest04) is in PM2528_SAData.a48.
+;****************************************************************************************
+
+;**********************
+; Init: start the test (step 0, first step at once).
+; Destroys: A, R0
+Test04Init
+        MOV        A,#SaTest04\256
+        JMP        SaInit                                     ; returns to our caller
+
+;**********************
+; Step: first the announcement (TestAnnounce), then one step if it is due.
+; Destroys: A, C, R0-R6
+Test04Step
+        MOV        A,#4
+        CALL       TestAnnounce                               ; C = 1: "t  4" still shown
+        JC         .exit
+        JMP        SaStep                                     ; returns to our caller
+.exit
+        RET

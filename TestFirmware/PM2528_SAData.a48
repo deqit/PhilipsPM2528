@@ -1,0 +1,98 @@
+;****************************************************************************************
+; Signature analysis (SA): the data page ($0700, the last page of the 2716). Include this file
+; last. Everything here is read with SaGetByte (MOVP reads the page it is in).
+;
+;
+; PATTERNS: SA_STEPS bytes, one per step. Each bit is one output line, and all 8 lines of a
+; pattern are different and balanced (8 x 1, 8 x 0 over the 16 steps). A 4-bit 8243 port uses
+; the low nibble, or the high nibble with SA_F_HIGH. So the two tables give 16 different lines,
+; which is exactly one 8243 (P4-P7); an 8-bit target (MOVX, P1) can use a whole byte.
+;   b0-b3 = bits of the step counter.
+;   SaPat01  low  nibble: b0, b1, b2, b3                    (P4: the plain counter)
+;            high nibble: b0^b1, b1^b2, b2^b3, b0^b3        (P5)
+;   SaPat23  low  nibble: b0^b2, b1^b3, b0^b1^b2, b1^b2^b3  (P6)
+;            high nibble: b0^b1^b3, b0^b2^b3, b0^b1^b2^b3, b3^(b0.b1)   (P7)
+; New patterns can be added freely; reveng/tools/sa_signatures.py must use the same tables.
+;
+; TESTS: a header and a list of targets, in write order.
+;   header:  .db <step delay in main-loop passes of 10 ms>, <number of targets>
+;   target:  .db <kind | flags>, <address>, <pattern>, <mask>, <fixed>
+;     kind | flags  SA_K_* | SA_F_*
+;     address       SA_K_8243: device select | port (e.g. SA_D1701|5)
+;     pattern       offset of the pattern table in this page
+;     mask          bits taken from the pattern; the other bits get "fixed". Use this to keep a
+;                   line still (an input, or a line that must not toggle).
+;     fixed         value of the bits outside the mask
+; Every target is written once per step. The signature of a line depends only on its pattern
+; and on the order of the targets that share its /CS; other devices don't count (QUAL).
+;
+; Each test has a table here (SaTest02, SaTest04, ...); its Init and Step are in its own file
+; (Test_02.a48, ...). The test numbers follow the Philips SA manual (test 2 = display/keyboard, test 4 = analog
+; control), so a test does the same job as the Philips test with that number. Our patterns and
+; signatures are our own.
+; ****************************************************************************************
+
+; ****************************************************************************************
+; *** Check if this block begins on a specific page, and no overruns from previous code
+        .DO *>$0700
+        .ER F,Code before the SA data page runs past $0700
+        .FI
+        .no $0700
+
+;**********************
+; Read a byte of the SA data page.
+; Input:  A = offset in this page
+; Output: A = the byte
+SaGetByte
+        MOVP       A,@A                                  ; reads the page this instruction is in
+        RET
+
+;**********************
+; Test 2: display unit N2 outputs (Philips test 2: display/keyboard LEDs).
+
+SaTest02
+        .db 5, 7                                         ; 5 passes (50 ms) per step, 7 targets
+        .db SA_K_8243, SA_D201|4, SaPat01\256, $0F, $00
+        ; D201 P5: input (keyboard rows), not written
+        .db SA_K_8243, SA_D201|6, SaPat23\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D201|7, SaPat23\256, $0F, $00
+        .db SA_K_8243, SA_D202|4, SaPat01\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D202|5, SaPat01\256, $0F, $00
+        .db SA_K_8243, SA_D202|6, SaPat23\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D202|7, SaPat23\256, $0F, $00
+
+;**********************
+; Test 4: motherboard expanders (Philips test 4: analog control). Slow to easy on the relays.
+; Candidates for a mask later: D1702 P60 (/ES, probe supply) and P70 (~DH_SAMPLE:)
+
+SaTest04
+        .db 2, 11                                        ; 2 passes (20 ms) per step, 11 targets
+        .db SA_K_8243, SA_D1701|4, SaPat01\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D1701|5, SaPat01\256, $0F, $00
+        .db SA_K_8243, SA_D1701|6, SaPat23\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D1701|7, SaPat23\256, $0F, $00
+        .db SA_K_8243, SA_D1702|4, SaPat01\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D1702|5, SaPat01\256, $0F, $00
+        .db SA_K_8243, SA_D1702|6, SaPat23\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D1702|7, SaPat23\256, $0F, $00
+        ; D1703 P4: input (status), not written
+        .db SA_K_8243|SA_F_HIGH, SA_D1703|5, SaPat01\256, $0F, $00
+        .db SA_K_8243, SA_D1703|6, SaPat23\256, $0F, $00
+        .db SA_K_8243|SA_F_HIGH, SA_D1703|7, SaPat23\256, $0F, $00
+
+
+;**************************************************************************************************************
+; Patterns (SA_STEPS bytes each). Calculated by AI to be unique.
+SaPat01                                                  ; high: P5 pattern, low: P4 pattern
+        .db $00,$91,$32,$A3,$64,$F5,$56,$C7
+        .db $C8,$59,$FA,$6B,$AC,$3D,$9E,$0F
+SaPat23                                                  ; high: P7 pattern, low: P6 pattern
+        .db $00,$75,$5E,$AB,$6D,$18,$33,$C6
+        .db $FA,$8F,$A4,$51,$97,$E2,$C9,$3C
+
+; ****************************************************************************************
+; *** Check if this block does not exceed the page-end
+SaPageEnd       .EQ     *-1/$100
+        .DO SaPageEnd!=7
+        .ER F,The SA data runs past the end of page 7 (the end of a 2716)
+        .FI

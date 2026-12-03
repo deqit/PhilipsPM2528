@@ -1,0 +1,265 @@
+;****************************************************************************************
+; Generic test routines: the test state in internal RAM, the state machine of the main loop
+; (TestStart, TestTask), the dispatch to the current test (TestInit, TestStep), the step timer
+; TestDue and the announcement TestAnnounce.
+; A test is a task: <test>Init sets its state, <test>Step does at most one step and returns.
+; <test>Step starts by calling TestAnnounce with its number: while that answers C = 1, the
+; test shows "t  n" and does nothing else. The helpers never call into a test for it.
+; New test: add it to TestInit, TestStep, TestValid and TestNextNumber.
+;
+; States (T_STATE):
+;   TS_INIT      TestStateInit: <test>Init, once, then TS_ANNOUNCE. Entered by TestEnterInit
+;                (relays and indicators back to the init state, the 5 s prepared).
+;   TS_ANNOUNCE  <test>Step every pass; its TestAnnounce shows "t  n" for 5 s, then TS_RUN.
+;   TS_RUN       <test>Step every pass; TestAnnounce answers C = 0 at once.
+; In TS_ANNOUNCE and TS_RUN the actuator selects the next test and enters TS_INIT.
+;****************************************************************************************
+
+;**********************
+; Test state, in internal RAM
+T_NUMBER        .EQ     $20             ; current test number
+T_STEP          .EQ     $21             ; step of the test (SA: 0..15; test 99: next digit)
+T_TICKS         .EQ     $22             ; main-loop passes (10 ms) until the next step
+T_DATA          .EQ     $23             ; SA: offset of the test header in the SA data page
+T_STATE         .EQ     $24             ; state of the main loop, TS_*
+T_ANN_TICKS     .EQ     $25             ; TestAnnounce: passes left in this second, 0 = not shown yet
+T_ANN_SECS      .EQ     $26             ; TestAnnounce: seconds left
+; Statemachine values
+TS_INIT         .EQ     0
+TS_ANNOUNCE     .EQ     1
+TS_RUN          .EQ     2
+
+TS_SECOND       .EQ     100             ; main-loop passes per second
+TS_ANNOUNCE_S   .EQ     5               ; seconds the test number is shown
+
+; 7-segment codes (bit 0 = segment a ... bit 6 = g, 0 = on)
+SEG_BLANK       .EQ     %01111111
+SEG_T           .EQ     %00000111       ; t: d, e, f, g
+; Digit registers of Update7SegmentDisplay, left to right: R2 = H201 ... R7 = H206.
+
+;**********************
+; Is the next step due? Counts T_TICKS down by one per call; due when it reaches 0 (or was 0).
+; A test that reloads T_TICKS with n after a step steps every n passes (n = 0: every pass).
+; Output: C = 1: do the step now
+; Destroys: A, R0
+TestDue
+        MOV        R0,#T_TICKS
+        MOV        A,@R0
+        JZ         .due
+        DEC        A
+        MOV        @R0,A
+        JZ         .due
+        CLR        C
+        RET
+.due
+        CLR        C
+        CPL        C
+        RET
+
+;**********************
+; Start test T_NUMBER: set its state. An unknown number becomes test 99.
+; Destroys: A, C, R0-R7 (whatever the test's Init uses)
+TestInit
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#1
+        JZ         .testInit01
+        XRL        A,#1!2                                     ; A = number XOR 2
+        JZ         .testInit02
+        XRL        A,#2!4                                     ; A = number XOR 4
+        JZ         .testInit04
+        MOV        @R0,#99                                    ; 99, or unknown: test 99
+        JMP        Test99Init                                 ; returns to our caller
+.testInit01
+        JMP        Test01Init
+.testInit02
+        JMP        Test02Init
+.testInit04
+        JMP        Test04Init
+
+;**********************
+; Run the current test once: one step if it is due, otherwise nothing.
+; T_NUMBER is always valid here (TestInit set it).
+; Destroys: A, C, R0-R7
+TestStep
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#1
+        JZ         .t01
+        XRL        A,#1!2
+        JZ         .t02
+        XRL        A,#2!4
+        JZ         .t04
+        JMP        Test99Step                                   ; fallback to test 99
+.t01
+        JMP        Test01Step
+.t02
+        JMP        Test02Step
+.t04
+        JMP        Test04Step
+
+;**********************
+; The state machine, called on every main-loop pass.
+; Destroys: A, C, R0-R7
+TestTask
+        MOV        R0,#T_STATE
+        MOV        A,@R0
+        JZ         TestStateInit                              ; TS_INIT
+        CALL       TestNextPressed                            ; TS_ANNOUNCE, TS_RUN
+        JC         TestSelectNext
+        JMP        TestStep                                   ; returns to our caller
+
+;**********************
+; TS_INIT: start the test (<test>Init), once, then TS_ANNOUNCE.
+; Destroys: A, C, R0-R7
+TestStateInit
+        CALL       TestInit
+        MOV        R0,#T_STATE
+        MOV        @R0,#TS_ANNOUNCE
+        RET
+
+;**********************
+; The actuator was pressed: select the next test and start it.
+; Destroys: A, C, R0-R7
+TestSelectNext
+        CALL       TestNextNumber
+        JMP        TestEnterInit                              ; returns to our caller
+
+;**********************
+; A = A if test A exists, otherwise 99.
+; Destroys: R1
+TestValid
+        MOV        R1,A
+        XRL        A,#1
+        JZ         .ok
+        XRL        A,#1!2
+        JZ         .ok
+        XRL        A,#2!4
+        JZ         .ok
+        MOV        A,#99
+        RET
+.ok
+        MOV        A,R1
+        RET
+
+;**********************
+; T_NUMBER = the next test: 1 -> 2 -> 4 -> 99 -> 1.
+; Destroys: A, R0
+TestNextNumber
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#1
+        JZ         .to2
+        XRL        A,#1!2
+        JZ         .to4
+        XRL        A,#2!4
+        JZ         .to99
+        MOV        @R0,#1                                     ; 99 (or anything else) -> 1
+        RET
+.to2
+        MOV        @R0,#2
+        RET
+.to4
+        MOV        @R0,#4
+        RET
+.to99
+        MOV        @R0,#99
+        RET
+
+;**********************
+; Has the actuator been pressed (select the next test)?
+; Placeholder: the actuator isn't implemented yet (planned: pulses on XC20, counted on T1).
+; Output: C = 1: pressed
+TestNextPressed
+        CLR        C
+        RET
+
+;**********************
+; Enter TS_INIT: relays and indicators back to the init state (every test starts from the
+; same state) and prepare the announcement (5 s, shown at the first TestAnnounce).
+; Destroys: A, C, R0-R7
+TestEnterInit
+        CALL       InitRelays
+        CALL       InitIndicators
+        MOV        R0,#T_STATE
+        MOV        @R0,#TS_INIT
+        MOV        R0,#T_ANN_SECS
+        MOV        @R0,#TS_ANNOUNCE_S
+        MOV        R0,#T_ANN_TICKS
+        MOV        @R0,#0                                     ; not shown yet
+        RET
+
+;**********************
+; Announcement, called by <test>Step with A = its number, before anything else.
+; TS_ANNOUNCE: the first call shows "t" and the number; C = 1 for 5 s, then TS_RUN and C = 0.
+; TS_RUN: C = 0 at once.
+; Output: C = 1: announcing, the test does nothing else this pass
+; Destroys: A, C, R0-R7
+TestAnnounce
+        MOV        R1,A                                       ; R1 = number
+        MOV        R0,#T_STATE
+        MOV        A,@R0
+        XRL        A,#TS_RUN
+        JZ         .done
+        MOV        R0,#T_ANN_TICKS
+        MOV        A,@R0
+        JNZ        .count
+        MOV        @R0,#TS_SECOND                             ; first call: show the number
+        MOV        A,R1
+        CALL       TestShowNumber
+        JMP        .busy
+.count
+        DEC        A
+        MOV        @R0,A
+        JNZ        .busy
+        MOV        @R0,#TS_SECOND                             ; one second over
+        MOV        R0,#T_ANN_SECS
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        JNZ        .busy
+        MOV        R0,#T_STATE                                ; 5 s over
+        MOV        @R0,#TS_RUN
+.done
+        CLR        C
+        RET
+.busy
+        CLR        C
+        CPL        C
+        RET
+
+;**********************
+; Show "t" and test number A (right-aligned), for TestAnnounce.
+; Destroys: A, R1-R7
+TestShowNumber
+        MOV        R1,#0                                      ; R1 = tens
+.tens
+        ADD        A,#$100-10                                 ; C = 1 when A >= 10
+        JNC        .ones
+        INC        R1
+        JMP        .tens
+.ones
+        ADD        A,#10                                      ; undo the last subtraction: A = ones
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A                                       ; H206: ones
+        MOV        A,R1
+        JNZ        .digit
+        DEC        A                                          ; no tens: $FF = blank
+.digit
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A                                       ; H205: tens
+        MOV        R2,#SEG_T                                  ; H201: t
+        MOV        R3,#SEG_BLANK
+        MOV        R4,#SEG_BLANK
+        MOV        R5,#SEG_BLANK
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+
+;**********************
+; Start the state machine with test A: enter TS_INIT. Called once, from Boot,
+; after the splash screen. An unknown number becomes test 99.
+; Destroys: A, C, R0-R7
+TestStart
+        CALL       TestValid
+        MOV        R0,#T_NUMBER
+        MOV        @R0,A
+        JMP        TestEnterInit                              ; returns to our caller

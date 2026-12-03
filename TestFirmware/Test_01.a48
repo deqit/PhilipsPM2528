@@ -1,0 +1,162 @@
+;****************************************************************************************
+; Test 01: visual display/keyboard test, as Philips test 1 (no signature analysis).
+; Lights the N2 display parts one at a time, in the order of the Philips SA manual (11.4,
+; PM2528_SignatureAnalysis.pdf p13), one step every 0.5 s, and starts again:
+;   digits 0 ... 9, the four decimal points, +, -, the Vpeak marks v and ^,
+;   units V, mV, mA, uA, degC, MOhm, kOhm, Ohm, REMOTE (unit degC isn't in the Philips list;
+;   added so that H212 and D211 output 3 are tested too),
+;   INT, EXT, MAN, AUTO, OFFSET, HIGH RES., functions V PEAK ... V DC.
+; Each step is one table entry: the complete state of N2, so every step switches the previous
+; lamp off. Polarities: see InitIndicators.
+;****************************************************************************************
+
+T01_TICKS       .EQ     50              ; main-loop passes per step (0.5 s)
+T01_STEPS       .EQ     43              ; entries in Test01Table
+T01_ENTRY       .EQ     4               ; bytes per entry
+
+;**********************
+; Init: start with the first entry, shown at once.
+; Destroys: R0
+Test01Init
+        MOV        R0,#T_STEP
+        MOV        @R0,#0
+        MOV        R0,#T_TICKS
+        MOV        @R0,#0
+        RET
+
+;**********************
+; Step: show entry T_STEP, then go to the next one (after the last: the first).
+; Destroys: A, C, R0-R7
+Test01Step
+        MOV        A,#1
+        CALL       TestAnnounce                               ; C = 1: "t  1" still shown
+        JC         .exit
+        CALL       TestDue
+        JNC        .exit
+        CALL       Test01Offset                               ; A = entry offset
+        CALL       Test01GetByte                              ; digit 0-9, $FF = blank
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A
+        MOV        R6,A
+        MOV        R5,A
+        MOV        R4,A
+        MOV        R3,A
+        MOV        R2,A
+        CALL       Update7SegmentDisplay                      ; destroys R1
+        CALL       Test01Offset
+        MOV        R1,A                                       ; R1 = entry offset
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        INC        R1
+        MOV        A,R1
+        CALL       Test01GetByte                              ; low: D201 P6, high: D201 P7
+        MOVD       P6,A
+        SWAP       A
+        MOVD       P7,A
+        ORL        P2,#%00010000                              ; D201 -> D202
+        INC        R1
+        MOV        A,R1
+        CALL       Test01GetByte                              ; low: D202 P4, high: D202 P5
+        MOVD       P4,A
+        SWAP       A
+        MOVD       P5,A
+        INC        R1
+        MOV        A,R1
+        CALL       Test01GetByte                              ; low: D202 P6, high: D202 P7
+        MOVD       P6,A
+        SWAP       A
+        MOVD       P7,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        MOV        R0,#T_STEP                                 ; next entry
+        MOV        A,@R0
+        INC        A
+        MOV        @R0,A
+        XRL        A,#T01_STEPS
+        JNZ        .ticks
+        MOV        @R0,A                                      ; after the last entry: 0
+.ticks
+        MOV        R0,#T_TICKS
+        MOV        @R0,#T01_TICKS
+.exit
+        RET
+
+;**********************
+; A = offset of entry T_STEP in this page (Test01Table + 4 x T_STEP).
+; Destroys: R0
+Test01Offset
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        RL         A
+        RL         A
+        ADD        A,#Test01Table\256
+        RET
+
+;**********************
+; The table, read with MOVP: Test01GetByte and the table must be in the same page.
+T01_SIZE        .EQ     T01_STEPS*T01_ENTRY+2       ; Test01GetByte + table (sbasm evaluates left to right)
+        .DO *\256+T01_SIZE>256
+        .no *+256/256*256                           ; next page
+        .FI
+
+; Input: A = offset in this page. Output: A = the byte.
+Test01GetByte
+        MOVP       A,@A
+        RET
+
+; Entry: digit (0-9 on all six digits, $FF = blank), D201 P7:P6, D202 P5:P4, D202 P7:P6.
+; All off: D201 P6 = 1011, P7 = 1111; D202 P4 = P5 = 1111 (no code), P6 = 0000, P7 = 1111.
+Test01Table
+        .db $00,$FB,$FF,$F0                        ; digits 0
+        .db $01,$FB,$FF,$F0                        ; digits 1
+        .db $02,$FB,$FF,$F0                        ; digits 2
+        .db $03,$FB,$FF,$F0                        ; digits 3
+        .db $04,$FB,$FF,$F0                        ; digits 4
+        .db $05,$FB,$FF,$F0                        ; digits 5
+        .db $06,$FB,$FF,$F0                        ; digits 6
+        .db $07,$FB,$FF,$F0                        ; digits 7
+        .db $08,$FB,$FF,$F0                        ; digits 8
+        .db $09,$FB,$FF,$F0                        ; digits 9
+        .db $FF,$FB,$FF,$E0                        ; decimal point 1 (D202 P70)
+        .db $FF,$FB,$FF,$D0                        ; decimal point 2 (D202 P71)
+        .db $FF,$FB,$FF,$B0                        ; decimal point 3 (D202 P72)
+        .db $FF,$FB,$FF,$70                        ; decimal point 4 (D202 P73)
+        .db $FF,$FB,$FF,$F1                        ; + (D202 P60)
+        .db $FF,$FB,$FF,$F2                        ; - (D202 P61)
+        .db $FF,$FB,$FF,$F4                        ; v, Vpeak low mark (D202 P62)
+        .db $FF,$FB,$FF,$F8                        ; ^, Vpeak high mark (D202 P63)
+        .db $FF,$FB,$F9,$F0                        ; unit V (D202 P4 = 9)
+        .db $FF,$FB,$F8,$F0                        ; unit mV (D202 P4 = 8)
+        .db $FF,$FB,$F6,$F0                        ; unit mA (D202 P4 = 6)
+        .db $FF,$FB,$F4,$F0                        ; unit uA (D202 P4 = 4)
+        .db $FF,$FB,$F3,$F0                        ; unit degC (D202 P4 = 3), not in the Philips list: added to test H212
+        .db $FF,$FB,$F2,$F0                        ; unit MOhm (D202 P4 = 2)
+        .db $FF,$FB,$F1,$F0                        ; unit kOhm (D202 P4 = 1)
+        .db $FF,$FB,$F0,$F0                        ; unit Ohm (D202 P4 = 0)
+        .db $FF,$FF,$FF,$F0                        ; REMOTE (D201 P62 = 1)
+        .db $FF,$EB,$FF,$F0                        ; INT (D201 P70 = 0)
+        .db $FF,$DB,$FF,$F0                        ; EXT (D201 P71 = 0)
+        .db $FF,$BB,$FF,$F0                        ; MAN (D201 P72 = 0)
+        .db $FF,$7B,$FF,$F0                        ; AUTO (D201 P73 = 0)
+        .db $FF,$F9,$FF,$F0                        ; OFFSET (D201 P61 = 0)
+        .db $FF,$F3,$FF,$F0                        ; HIGH RES. (D201 P63 = 0)
+        .db $FF,$FB,$9F,$F0                        ; function V PEAK (D202 P5 = 9)
+        .db $FF,$FB,$8F,$F0                        ; function Vhf (D202 P5 = 8)
+        .db $FF,$FB,$7F,$F0                        ; function degC (D202 P5 = 7)
+        .db $FF,$FB,$6F,$F0                        ; function A AC+DC (D202 P5 = 6)
+        .db $FF,$FB,$5F,$F0                        ; function A DC (D202 P5 = 5)
+        .db $FF,$FB,$4F,$F0                        ; function Ohm 4W (D202 P5 = 4)
+        .db $FF,$FB,$3F,$F0                        ; function Ohm 2W (D202 P5 = 3)
+        .db $FF,$FB,$2F,$F0                        ; function V AC+DC (D202 P5 = 2)
+        .db $FF,$FB,$1F,$F0                        ; function V AC (D202 P5 = 1)
+        .db $FF,$FB,$0F,$F0                        ; function V DC (D202 P5 = 0)
+T01_END         .EQ     *
+T01_LEN         .EQ     T01_END-Test01Table
+T01_TBL         .EQ     T01_STEPS*T01_ENTRY
+T01_PG1         .EQ     Test01GetByte/256
+T01_PG2         .EQ     T01_END-1/256
+        .DO T01_LEN!=T01_TBL
+        .ER F,Test01Table doesn't have T01_STEPS entries
+        .FI
+        .DO T01_PG2!=T01_PG1
+        .ER F,Test01Table crosses a page boundary
+        .FI

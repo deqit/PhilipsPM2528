@@ -1,0 +1,200 @@
+; ****************************************************************************************
+; Signature analysis (SA): the test engine.
+;
+; Our own SA scheme (design: reveng/SA_TESTROM.md, signatures: reveng/tools/sa_signatures.py):
+; - A test writes a fixed sequence of values (a pattern) to one or more outputs ("targets"), SA_STEPS steps per round, and repeats the round endlessly.
+; - The analyser counts writes, not CPU cycles: for an 8243 port CLOCK = PROG (falling edge), QUAL = /CS of the device.
+;   The signatures then depend only on the patterns, not on the code timing, so code changes never change a signature.
+; - Each round starts with a pulse on the marker line SA_MARK (START and STOP on its rising edge), so one window = one round.
+;
+; The generic SA routines. Each SA test has its own file (Test_02.a48, Test_04.a48, ...) with its Init and Step; its table is in PM2528_SAData.a48.
+; A test's Init passes its table to SaInit, its Step calls SaStep: a task of the main loop, every SaStep call does at most one step and returns. The time
+; between steps never changes a signature.
+; The patterns and test tables are read with MOVP (SaGetByte), so they are in the SA data page at $0700 (the last page of a 2716)
+;
+; State between calls (internal RAM, see PM2528_TestHelpers.a48): T_STEP = step, T_TICKS = passes until the next step, T_DATA = offset of the test header.
+;
+; Register use within a step:
+;   R6 = step 0..SA_STEPS-1
+;   R5 = offset in the SA data page: the test header, then the current target
+;   R4 = target counter
+;   R0-R3 = scratch (SaWriteTarget)
+; ****************************************************************************************
+
+SA_STEPS        .EQ     16              ; steps per round (pattern tables are 16 bytes)
+SA_MARK_ON      .EQ     %00000100       ; P1.2 SRUP: round marker (START/STOP of the window)
+SA_MARK_OFF     .EQ     $FF-SA_MARK_ON  ; mask to clear the marker
+
+; Target kinds (high nibble of the first byte of a target entry).
+SA_K_8243       .EQ     $00             ; 8243 port: address = device select (P2 high nibble) | port 4..7
+SA_K_MOVX       .EQ     $10             ; external memory write (MOVX @R0,A): address = MOVX address (future)
+SA_K_P1         .EQ     $20             ; CPU port P1: address unused, mask selects the bits (future)
+SA_K_DIGIT      .EQ     $30             ; N2 7-segment digit shift register (future)
+SA_F_HIGH       .EQ     $01             ; flag: take the high nibble of the pattern byte
+
+; Test header (offsets from the start of a test in the SA data page).
+SA_H_DELAY      .EQ     0               ; step delay in main-loop passes (10 ms)
+SA_H_COUNT      .EQ     1               ; number of targets
+SA_H_SIZE       .EQ     2               ; the first target follows the header
+SA_T_SIZE       .EQ     5               ; bytes per target entry
+
+; 8243 devices: the P2 high nibble that selects them (see Deepdive/Firmware/Ports.md).
+SA_D201         .EQ     $40             ; N2 D201: keyboard, mode LEDs (P5 is an input)
+SA_D202         .EQ     $50             ; N2 D202: unit, function, sign, decimal point
+SA_D1701        .EQ     $C0             ; motherboard relays, active low
+SA_D1702        .EQ     $D0             ; motherboard relays via ULN2003, ADC multiplexer
+SA_D1703        .EQ     $E0             ; motherboard relays (P4 is an input)
+
+;**********************
+; Start a signature-analysis test (called by the test's Init).
+;
+; Input:  A = offset of the test table in the SA data page (e.g. #SaTest02\256)
+; Output: T_DATA = the table, T_STEP = 0, first step at the next SaStep
+; Destroys: R0
+SaInit
+        MOV        R0,#T_DATA
+        MOV        @R0,A
+        MOV        R0,#T_STEP
+        MOV        @R0,#0
+        MOV        R0,#T_TICKS
+        MOV        @R0,#0                                ; first step at once
+        RET
+
+;**********************
+; One step of the running SA test, if it is due (every SA_H_DELAY passes of the 10 ms main
+; loop; the relays need this time to follow). Step 0 starts with the round marker. A step writes
+; every target of the test once, in table order.
+;
+; Input:  T_DATA, T_STEP, T_TICKS (from SaInit or the previous step)
+; Destroys: A, C, R0-R6
+SaStep
+        CALL       TestDue
+        JNC        .exit
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        MOV        R6,A                                  ; R6 = step
+        JNZ        .header
+        CALL       SaPulseMark                           ; step 0: START/STOP of the window
+.header
+        MOV        R0,#T_DATA
+        MOV        A,@R0
+        MOV        R5,A                                  ; R5 = test header
+        ADD        A,#SA_H_DELAY
+        CALL       SaGetByte
+        MOV        R0,#T_TICKS
+        MOV        @R0,A                                 ; passes until the next step
+        MOV        A,R5
+        ADD        A,#SA_H_COUNT
+        CALL       SaGetByte
+        MOV        R4,A                                  ; R4 = number of targets
+        MOV        A,R5
+        ADD        A,#SA_H_SIZE
+        MOV        R5,A                                  ; R5 = first target
+        MOV        A,R4
+        JZ         .next                                 ; a test without targets only waits
+.target
+        CALL       SaWriteTarget                         ; R5 -> next target
+        DJNZ       R4,.target
+.next
+        MOV        A,R6
+        INC        A
+        ANL        A,#SA_STEPS-1                         ; next step, 15 -> 0 (SA_STEPS = 16)
+        MOV        R0,#T_STEP
+        MOV        @R0,A
+.exit
+        RET
+
+;**********************
+; Pulse the round marker SA_MARK (P1.2, SRUP) high and low again. The rising edge is the START
+; and STOP of the analyser window, so one window covers exactly one round. The pulse lasts
+; 2 cycles (5 us); the line is low otherwise (Boot clears it).
+; Note: SRUP also starts a conversion on N20 (ADC control); without the ADC clock or with N20
+; removed this does nothing.
+;
+; Input:  none
+; Output: none
+; Destroys: none
+SaPulseMark
+        ORL        P1,#SA_MARK_ON                        ; rising edge: START/STOP
+        ANL        P1,#SA_MARK_OFF
+        RET
+
+;**********************
+; Write step R6 of one target.
+;
+; Input:  R5 = offset of the target entry in the SA data page, R6 = step
+; Output: R5 = offset of the next entry
+; Must keep: R4, R6 (loop registers of SaStep)
+; Destroys: A, R0-R3, P2 high nibble (all expanders deselected at the end)
+;
+; Value written = (pattern[R6] AND mask) OR (fixed AND NOT mask); with SA_F_HIGH the high nibble
+; of the pattern byte. Kinds other than SA_K_8243 aren't implemented yet: they are read and
+; skipped, so a table may already contain them.
+;
+; 8243 target: address = device select (high nibble, as on P2) | port (low 2 bits: 00 = P4,
+; 01 = P5, 10 = P6, 11 = P7). One MOVD = one PROG pulse = one analyser clock.
+SaWriteTarget
+        MOV        A,R5
+        CALL       SaGetByte
+        MOV        R3,A                                  ; R3 = kind | flags
+        INC        R5
+        MOV        A,R5
+        CALL       SaGetByte
+        MOV        R2,A                                  ; R2 = address
+        INC        R5
+        MOV        A,R5
+        CALL       SaGetByte                             ; A = offset of the pattern table
+        ADD        A,R6
+        CALL       SaGetByte
+        MOV        R1,A                                  ; R1 = pattern byte of this step
+        INC        R5
+        MOV        A,R3
+        JB0        .high                                 ; SA_F_HIGH: use the high nibble
+        JMP        .mask
+.high
+        MOV        A,R1
+        SWAP       A
+        MOV        R1,A
+.mask
+        MOV        A,R5
+        CALL       SaGetByte
+        CPL        A
+        MOV        R0,A                                  ; R0 = NOT mask
+        INC        R5
+        MOV        A,R5
+        CALL       SaGetByte                             ; A = fixed
+        INC        R5                                    ; R5 = next entry
+        XRL        A,R1
+        ANL        A,R0
+        XRL        A,R1                                  ; A = ((fixed XOR pat) AND NOT mask) XOR pat
+        MOV        R1,A                                  ; R1 = value to write
+        MOV        A,R3
+        ANL        A,#$F0
+        JZ         .k8243
+        RET                                              ; not SA_K_8243: not implemented yet
+.k8243
+        MOV        A,R2
+        ORL        A,#$0F
+        OUTL       P2,A                                  ; select the device
+        MOV        A,R2
+        JB1        .p67
+        JB0        .p5
+        MOV        A,R1
+        MOVD       P4,A
+        JMP        .done
+.p5
+        MOV        A,R1
+        MOVD       P5,A
+        JMP        .done
+.p67
+        JB0        .p7
+        MOV        A,R1
+        MOVD       P6,A
+        JMP        .done
+.p7
+        MOV        A,R1
+        MOVD       P7,A
+.done
+        ANL        P2,#%00001111                         ; deselect all expanders
+.exit
+        RET

@@ -1,4 +1,6 @@
 ;**********************
+; Wait 10 ms: 10 x (2 + 198 x 2 + 2) cycles = 4000 cycles of 2.5 us.
+; Destroys: R2, R3
 Delay10msecs
         MOV R3,#$0A
 .delay_outer

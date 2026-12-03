@@ -1,0 +1,66 @@
+;**********************
+; CPU port P1: Init as the firmware does, for a safe start of the device.
+
+InitPorts
+        ANL        P1,#%11010011                                  ; SRUP, HSM, WDOG low
+        RET
+
+
+;****************************************************************************************
+; Initialisation of all relays, just as the firmware does (taskReconfigure)
+;   D1701: R2 = $FF (P4 low, P5 high nibble), R3 = $BF (P6 low, P7 high nibble)
+;   D1702: R4 = $80 (P4, P5), R5 = $F2 (P6, P7)
+;   D1703: R6 = $FE (P5, P6), R7 = $0E (P7 low nibble)
+
+InitRelays
+        ANL        P2,#%00001111                                  ; Deselect all IO-expanders (D170x, N2)
+        ORL        P2,#%11000000                                  ; Select D1701
+        MOV        A,#$0F
+        MOVD       P4,A                                           ; R2 low nibble
+        MOVD       P5,A                                           ; R2 high nibble
+        MOVD       P6,A                                           ; R3 low nibble
+        MOV        A,#$0B
+        MOVD       P7,A                                           ; R3 high nibble
+        MOV        A,#%11011111
+        OUTL       P2,A                                           ; Select D1702
+        MOV        A,#$00
+        MOVD       P4,A                                           ; R4 low nibble
+        MOV        A,#$08
+        MOVD       P5,A                                           ; R4 high nibble
+        MOV        A,#$02
+        MOVD       P6,A                                           ; R5 low nibble: ADC mux Y4 NORM (VDC), /ES low (probe supply on, as in VDC)
+        MOV        A,#$0F
+        MOVD       P7,A                                           ; R5 high nibble: ~DH_SAMPLE high (no data-hold sampling, MOVX reads go to I/O)
+        MOV        A,#%11101111
+        OUTL       P2,A                                           ; Select D1703
+        MOV        A,#$0E
+        MOVD       P5,A                                           ; R6 low nibble (N27 /RESET high, SEL low)
+        MOV        A,#$0F
+        MOVD       P6,A                                           ; R6 high nibble
+        MOV        A,#$0E
+        MOVD       P7,A                                           ; R7 low nibble
+        ANL        P2,#%00001111                                  ; Deselect all IO-expanders (D170x, N2)
+        RET
+
+;**********************
+; All indicator LEDs on N2 off
+; All keyboard columns low.
+
+InitIndicators
+        MOV        A,#%01001111
+        OUTL       P2,A                                           ; Select N2 / D201
+        MOV        A,#$00
+        MOVD       P4,A                                           ; Keyboard columns 0000
+        MOV        A,#%00001011
+        MOVD       P6,A                                           ; HR, OFFSET off (1), REMOTE off (0); no keyboard row selected
+        MOV        A,#$0F
+        MOVD       P7,A                                           ; AUTO, MAN, EXT, INT off
+        ORL        P2,#%00010000                                  ; D201 -> D202
+        MOVD       P4,A                                           ; Unit code 1111: no unit lamp (74LS145, codes 10-15 off)
+        MOVD       P5,A                                           ; Function code 1111: no function LED
+        CLR        A
+        MOVD       P6,A                                           ; No Vpeak marks, no sign
+        MOV        A,#$0F
+        MOVD       P7,A                                           ; No decimal point
+        ANL        P2,#%00001111                                  ; Deselect all IO-expanders (D170x, N2)
+        RET

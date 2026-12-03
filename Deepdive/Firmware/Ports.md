@@ -1,37 +1,34 @@
-# Firmware: memory, I/O and ports · Ports
-Firmware › [Overview](README.md) · [Memory](Memory.md) · **Ports**
+# Firmware · Ports
+Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**
 
 ## CPU ports
 ### Port 1: ADC control
-| Bit | Name | Dir | Meaning |
+| Mask | Name | Dir | Meaning |
 | - | - | :-: | - |
-| 7 | /INT0 | I | 0 = interrupt from the external start, the IEC bus or BCD START DVM (1 = keys or watchdog) |
-| 6 | ENI | O | Pulsed to clear the external interrupt latch |
-| 5 | WDOG | O | Watchdog trigger, pulsed every 10 ms |
-| 4 | POL | I | Polarity of the conversion |
-| 3 | HSM | O | High-speed mode on N20 (5 × faster conversion) |
-| 2 | SRUP | O | Start of the conversion (pulse) |
-| 1 | SAZ | O | Start autozero (pulse); also clears the CFI latch |
-| 0 | AZ | I | Autozero reached = conversion finished |
+| `1...:....` | /INT0 | I | 0 = interrupt from the external start, the IEC bus or BCD START DVM (1 = keys or watchdog) |
+| `.1..:....` | ENI | O | Pulsed to clear the external interrupt latch |
+| `..1.:....` | WDOG | O | Watchdog trigger, pulsed in the main loop |
+| `...1:....` | POL | I | Polarity of the conversion |
+| `....:1...` | HSM | O | High-speed mode on N20 (5 × faster conversion) |
+| `....:.1..` | SRUP | O | Start of the conversion (pulse) |
+| `....:..1.` | SAZ | O | Start autozero (pulse); also clears the CFI latch |
+| `....:...1` | AZ | I | Autozero reached = conversion finished |
 
 ### Port 2: expander bus and device select
-| Bits | Meaning |
+| Mask | Meaning |
 | - | - |
-| 7-4 | Device select (see below) |
-| 3-0 | 8243 data/command (P20-P23). During an instruction fetch also A8-A11; P23 = A11 selects the EPROM |
-
-| P27-P24 | Device |
-| - | - |
-| 0000 | None |
-| 0100 | N2 D201 (keyboard, trigger LEDs) |
-| 0101 | N2 D202 (function, unit, sign, decimal point) |
-| 1000 | N2 digits H201+H202 |
-| 1001 | N2 digits H203+H204 |
-| 1010 | N2 digit H205 |
-| 1011 | N2 digit H206 |
-| 1100 | D1701 (motherboard relays) |
-| 1101 | D1702 (motherboard relays, ADC multiplexer) |
-| 1110 | D1703 (motherboard relays, status inputs) |
+| `1111:....` | Device select for the 8243 expanders: |
+| `0000:....` | &emsp;None |
+| `0100:....` | &emsp;N2 D201 (keyboard, trigger LEDs) |
+| `0101:....` | &emsp;N2 D202 (function, unit, sign, decimal point) |
+| `1000:....` | &emsp;N2 digits H201+H202 |
+| `1001:....` | &emsp;N2 digits H203+H204 |
+| `1010:....` | &emsp;N2 digit H205 |
+| `1011:....` | &emsp;N2 digit H206 |
+| `1100:....` | &emsp;D1701 (motherboard relays) |
+| `1101:....` | &emsp;D1702 (motherboard relays, ADC multiplexer) |
+| `1110:....` | &emsp;D1703 (motherboard relays, status inputs) |
+| `....:1111` | 8243 data/command (P20-P23). During an instruction fetch also A8-A11; P23 = A11 selects the EPROM |
 
 ### T0 and T1
 | Pin | Use |
@@ -40,82 +37,137 @@ Firmware › [Overview](README.md) · [Memory](Memory.md) · **Ports**
 | T1 | Counter input: counts the ADC counter overflows (XC20, steps of 20000) |
 
 ## Expander ports (8243)
-Each 8243 has four 4-bit ports, P4-P7. Bit 3 is the leftmost bit of the nibble.
+Each 8243 has four 4-bit ports, P4-P7. The masks are 4 bits, MSB (bit 3) first, without a separator.
 
 ### D1701: relays (active low: 0 = on)
-| Port | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
-| - | - | - | - | - |
-| P4 | K2303 | K2304 | K2305 | K2306 |
-| P5 | K1307 | K2301 | K2302 | K2307 |
-| P6 | K1608 | K1606 | K1607 | K1610 |
-| P7 | K1301+K1306 | K2201+K2202 | K1605 | K1304+K1305 |
+| Port | Mask | Meaning |
+| - | - | - |
+| P4 | `1...` | K2303 |
+|  | `.1..` | K2304 |
+|  | `..1.` | K2305 |
+|  | `...1` | K2306 |
+| P5 | `1...` | K1307 |
+|  | `.1..` | K2301 |
+|  | `..1.` | K2302 |
+|  | `...1` | K2307 |
+| P6 | `1...` | K1608 |
+|  | `.1..` | K1606 |
+|  | `..1.` | K1607 |
+|  | `...1` | K1610 |
+| P7 | `1...` | K1301+K1306 |
+|  | `.1..` | K2201+K2202 |
+|  | `..1.` | K1605 |
+|  | `...1` | K1304+K1305 |
 
 K23xx are on the current source N23, K22xx on the DC amplifier N22.
 
 ### D1702: relays via ULN2003 (active high: 1 = on), ADC multiplexer
-| Port | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
-| - | - | - | - | - |
-| P4 | K1603 | K1302 | K1602 | K1401 (AC input) |
-| P5 | K1604 (active low) | K1402 (DC coupling AC amp) | K1201 | K1601 |
-| P6 | Mux A1 | Mux A0 | Mux A2 | /ES (external supply) |
-| P7 | K2601 | K2602+K2603 | K2604+K2605 | ~DH_SAMPLE |
+| Port | Mask | Meaning |
+| - | - | - |
+| P4 | `1...` | K1603 |
+|  | `.1..` | K1302 |
+|  | `..1.` | K1602 |
+|  | `...1` | K1401 (AC input) |
+| P5 | `1...` | K1604 (active low) |
+|  | `.1..` | K1402 (DC coupling AC amp) |
+|  | `..1.` | K1201 |
+|  | `...1` | K1601 |
+| P6 | `111.` | ADC multiplexer D1101 (bit 3 = A1, bit 2 = A0, bit 1 = A2): |
+|  | `000.` | &emsp;Y0 ADC TEST: test loop only |
+|  | `001.` | &emsp;Y4 NORM: N22 output, filtered; VDC, ADC in fast mode |
+|  | `010.` | &emsp;Y1 Ω 2-wire |
+|  | `011.` | &emsp;Y5 +2 V reference: not used |
+|  | `100.` | &emsp;Y2 N27 output: Vpeak |
+|  | `101.` | &emsp;Y6 FAST: N22 output, unfiltered; VDC in fast mode, ADC |
+|  | `110.` | &emsp;Y3 N25 output (RMS): VAC, VDC+AC, ADC+AC, Vhf |
+|  | `111.` | &emsp;Y7 4-wire sense: Ω 4W, °C |
+|  | `...1` | /ES (external supply) |
+| P7 | `1...` | K2601 (read back: N26 fitted) |
+|  | `.1..` | K2602+K2603 |
+|  | `..1.` | K2604+K2605 |
+|  | `...1` | ~DH_SAMPLE |
 
 K26xx are on the HF unit N26. `~DH_SAMPLE` low samples the data-hold line of the probe.
 
-ADC multiplexer D1101 (P6 bits 3-1):
-
-| P6 bits 3-1 | Input | Signal | Functions |
-| - | - | - | - |
-| 000 | Y0 | ADC TEST | Test loop only |
-| 001 | Y4 | NORM: N22 output, filtered | VDC; ADC in fast mode |
-| 010 | Y1 | Ω 2-wire | Ω 2W |
-| 011 | Y5 | +2 V reference | Not used |
-| 100 | Y2 | N27 output | Vpeak |
-| 101 | Y6 | FAST: N22 output, unfiltered | VDC in fast mode; ADC |
-| 110 | Y3 | N25 output (RMS) | VAC, VDC+AC, ADC+AC, Vhf |
-| 111 | Y7 | 4-wire sense | Ω 4W, °C |
-
 ### D1703: relays (active low) and status inputs
-| Port | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
-| - | - | - | - | - |
-| P4 (input) | /CFI (crest factor exceeded) | N27 /STADC (peak stable) | N27 /BSY (peak changing) | /DH (data hold) |
-| P5 | N27 /RESET | K2501 | K1609 | N27 SEL (0 = high peak, 1 = low peak) |
-| P6 | K1406 (×0.01) | K1405 (×0.1) | K1404 (×1) | K1403 |
-| P7 | K1303+K2701 | K1202 | K1203 | K1204 |
+| Port | Mask | Meaning |
+| - | - | - |
+| P4 (input) | `1...` | /CFI (crest factor exceeded) |
+|  | `.1..` | N27 /STADC (peak stable) |
+|  | `..1.` | N27 /BSY (peak changing) |
+|  | `...1` | /DH (data hold) |
+| P5 | `1...` | N27 /RESET (read back: N27 fitted) |
+|  | `.1..` | K2501 |
+|  | `..1.` | K1609 |
+|  | `...1` | N27 SEL (0 = high peak, 1 = low peak) |
+| P6 | `1...` | K1406 (×0.01) |
+|  | `.1..` | K1405 (×0.1) |
+|  | `..1.` | K1404 (×1) |
+|  | `...1` | K1403 |
+| P7 | `1...` | K1303+K2701 |
+|  | `.1..` | K1202 |
+|  | `..1.` | K1203 |
+|  | `...1` | K1204 |
 
 K1403-K1406 select the feedback networks of the AC amplifier; with K1403 off, it's the 200 mV range (×10).
 
 ### N2 D201: keyboard and mode LEDs
-| Port | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
-| - | - | - | - | - |
-| P4 (out) | Key column P43 | Key column P42 | Key column P41 | Key column P40 |
-| P5 (in) | Key row P53 | Key row P52 | Key row P51 | Key row P50 |
-| P6 | HR LED (0 = on) | REMOTE LED (1 = on) | OFFSET LED (0 = on) | Key column P60 |
-| P7 | AUTO LED | MAN LED | EXT LED | INT LED (all 0 = on) |
+| Port | Mask | Meaning |
+| - | - | - |
+| P4 (out) | `1111` | Key columns, a walking 0: |
+|  | `0111` | &emsp;HR, INT, EXT, MAN |
+|  | `1011` | &emsp;Vpeak, Vhf |
+|  | `1101` | &emsp;°C, ADC+AC, ADC, Ω 4W |
+|  | `1110` | &emsp;Ω 2W, VDC+AC, VAC, VDC |
+|  | `1111` | &emsp;None (or the P6 column) |
+| P5 (in) | `1111` | Key rows: 0 = key pressed |
+| P6 | `1...` | HR LED (0 = on) |
+|  | `.1..` | REMOTE LED (1 = on) |
+|  | `..1.` | OFFSET LED (0 = on) |
+|  | `...1` | Key column AUTO, DOWN, UP, OFFSET (0 = selected) |
+| P7 | `1...` | AUTO LED |
+|  | `.1..` | MAN LED |
+|  | `..1.` | EXT LED |
+|  | `...1` | INT LED (all written inverted: 0 = on) |
 
-The key columns are driven with a walking 0; a pressed key reads 0 on its row. The key matrix is on the [N2](../N2/Operation.md#the-keyboard) page.
+A pressed key reads 0 on its row. The key matrix is on the [N2](../N2/Operation.md#the-keyboard) page.
 
 ### N2 D202: function, unit, sign and decimal point
-| Port | Contents |
-| - | - |
-| P4 | Unit code: 0 = Ω, 1 = kΩ, 2 = MΩ, 3 = °C, 4/5 = µA, 6 = mA, 8 = mV, 9 = V |
-| P5 | Function LED code: 0 = V DC ... 8 = Vhf, 9 = Vpeak (the same numbers as FuncRange; Vpeak 10/11 are shown as 9) |
-| P6 | Bit 3 = Vpeak high mark, bit 2 = Vpeak low mark, bits 1-0 = sign: 01 = +, 10 = - |
-| P7 | Decimal-point position |
+| Port | Mask | Meaning |
+| - | - | - |
+| P4 | `1111` | Unit: |
+|  | `0000` | &emsp;Ω |
+|  | `0001` | &emsp;kΩ |
+|  | `0010` | &emsp;MΩ |
+|  | `0011` | &emsp;°C |
+|  | `0100` | &emsp;µA (same lamp as 0101) |
+|  | `0101` | &emsp;µA |
+|  | `0110` | &emsp;mA |
+|  | `1000` | &emsp;mV |
+|  | `1001` | &emsp;V |
+| P5 | `1111` | Function LED code, the same numbers as FuncRange: |
+|  | `0000` | &emsp;VDC |
+|  | `0001` | &emsp;VAC |
+|  | `0010` | &emsp;VDC+AC |
+|  | `0011` | &emsp;Ω 2W |
+|  | `0100` | &emsp;Ω 4W |
+|  | `0101` | &emsp;ADC |
+|  | `0110` | &emsp;ADC+AC |
+|  | `0111` | &emsp;°C |
+|  | `1000` | &emsp;Vhf |
+|  | `1001` | &emsp;Vpeak (IDs 9, 10 and 11) |
+| P6 | `1...` | Vpeak high mark |
+|  | `.1..` | Vpeak low mark |
+|  | `..11` | Sign: |
+|  | `..01` | &emsp;+ |
+|  | `..10` | &emsp;- |
+| P7 | `1111` | Decimal-point position |
 
 ### N2 digits
-When a digit group is selected (P2 = 10xx), each 8243 write clocks the digit's shift register, which takes bit 0 (P20) as the next segment bit. 1 = segment off.
+When a digit group is selected (P2 = `10..:....`), each 8243 write clocks the digit's shift register, which takes bit 0 (P20) as the next segment bit. 1 = segment off.
 
 ## Interrupts
-All interrupts arrive on the single external interrupt input. The handler (0x003) tells them apart:
-
-| Source | How the handler recognises it |
-| - | - |
-| External start (rear BNC), IEC bus or BCD START DVM | P1.7 (/INT0) low. It then pulses DLEN2 and reads 10 bits of DA1 to find out which: all 0 = start (T1/T2), all 1 = start in T2 only (BNC), mixed = IEC board event |
-| Key press | P1.7 high; the keyboard is scanned |
-| Watchdog | Status port 0x20 bit 5 low; the firmware restarts the main loop (0x084) |
-
-Interrupts are switched off around time-critical code, like the data-hold sample and the IEC handshakes.
+All interrupts arrive on the single external interrupt input. How the handler tells the sources apart is described on the [Interrupts](Interrupts.md#recognising-the-source) page.
 
 ---
-Firmware › [Overview](README.md) · [Memory](Memory.md) · **Ports**
+Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**

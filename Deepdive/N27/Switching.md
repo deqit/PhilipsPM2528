@@ -1,7 +1,7 @@
 # Peak Detector (Expansionboard N27) · Switching
 N27 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 
-N27 has one relay, which sets the input scale, and an analog switch D2701 (HEF4066), which selects the high or the low peak.
+N27 has one relay, which sets the input scale, and an analog switch D2701 (HEF4066), which selects the high or the low peak. Both are driven from D1703 on the mainboard; the port map is on [Firmware › Ports](../Firmware/Ports.md#expander-ports-8243).
 
 ● = energised / closed · blank = released / open
 

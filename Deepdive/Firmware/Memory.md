@@ -1,5 +1,5 @@
-# Firmware: memory, I/O and ports · Memory
-Firmware › [Overview](README.md) · **Memory** · [Ports](Ports.md)
+# Firmware · Memory
+Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · **Memory** · [Ports](Ports.md)
 
 ## Internal memory (RAM)
 The 8035 has 64 bytes. The firmware uses both register banks: the interrupt handler (and the IEC task) switch to bank 1.
@@ -34,67 +34,150 @@ The 8035 has 64 bytes. The firmware uses both register banks: the interrupt hand
 | 0x3E | TalkFuncRange | IEC talker: function and range of the reading being sent |
 
 ### 0x20 FuncRange
-| Bits | Meaning |
+| Mask | Meaning |
 | - | - |
-| 7-4 | Function (the same numbers as IEC command F00-F11) |
-| 3 | Autoranging |
-| 2-0 | Range r0-r7 |
+| `1111:....` | Function ID (the same numbers as IEC command F00-F11): |
+| `0000:....` | &emsp;VDC |
+| `0001:....` | &emsp;VAC |
+| `0010:....` | &emsp;VDC+AC |
+| `0011:....` | &emsp;Ω 2-wire |
+| `0100:....` | &emsp;Ω 4-wire |
+| `0101:....` | &emsp;ADC |
+| `0110:....` | &emsp;ADC+AC |
+| `0111:....` | &emsp;°C |
+| `1000:....` | &emsp;Vhf |
+| `1001:....` | &emsp;Vpeak high |
+| `1010:....` | &emsp;Vpeak low |
+| `1011:....` | &emsp;Vpeak amplitude |
+| `....:1...` | Autoranging |
+| `....:.111` | Range r0-r7 |
 
-| Function | Code | Function | Code |
-| - | - | - | - |
-| VDC | 0 | ADC | 5 |
-| VAC | 1 | ADC+AC | 6 |
-| VDC+AC | 2 | °C | 7 |
-| Ω 2-wire | 3 | Vhf | 8 |
-| Ω 4-wire | 4 | Vpeak high / low / amplitude | 9 / 10 / 11 |
-
-At power-on the firmware starts in VDC, autoranging, range 5.
+Example: `0000:1011` = VDC, autoranging, range 3. At power-on Boot writes `0000:1101`: VDC, autoranging, range 5.
 
 ### 0x21 Mode
-| Bit | Meaning |
+| Mask | Meaning |
 | - | - |
-| 7 | Start a measurement (trigger pending) |
-| 6-5 | Trigger: 00 = INT, 01 = MAN, 10/11 = EXT |
-| 4 | Relative reference (OFFSET) |
-| 3 | HR (high resolution) |
-| 2 | Fast conversion (20 ms instead of 100 ms) |
-| 0 | Two-sample flag, set with HR in VDC, Ω and ADC |
+| `1...:....` | Start a measurement (trigger pending) |
+| `.11.:....` | Trigger: |
+| `.00.:....` | &emsp;INT |
+| `.01.:....` | &emsp;MAN |
+| `.10.:....` | &emsp;EXT (IEC `T1`: IEC bus only) |
+| `.11.:....` | &emsp;EXT (EXT key, IEC `T2`: IEC bus or rear BNC) |
+| `...1:....` | Relative reference (OFFSET) |
+| `....:1...` | HR (high resolution) |
+| `....:.1..` | Fast conversion (20 ms instead of 100 ms) |
+| `....:...1` | Two-sample flag, set with HR in VDC, Ω and ADC |
+
+At power-on Boot writes `1000:0000`: start a measurement, internal trigger, no OFFSET, HR or fast conversion.
 
 ### 0x23 TaskFlags and 0x24 MeasurementSequencer
-The main loop is a simple scheduler. Each bit of TaskFlags is a task; the lowest set bit runs first.
+The main loop is a simple scheduler. Each bit of TaskFlags is a task; the lowest set bit of 0-4 runs first.
 
-| Bit | Task |
+| Mask | Meaning |
 | - | - |
-| 0 | IEC bus |
-| 1 | Reconfigure (set relays after a key press or command) |
-| 2 | Measure |
-| 3 | Compute |
-| 4 | Display |
-| 7 | Settle check: after an autorange step, fast conversions run until two readings agree |
+| `1...:....` | Settle check: after an autorange step, fast conversions run until two readings agree |
+| `...1:....` | Run the display task |
+| `....:1...` | Run the compute task |
+| `....:.1..` | Run the measure task |
+| `....:..1.` | Run the reconfigure task (set relays after a key press or command) |
+| `....:...1` | Run the IEC task |
 
-The measurement itself steps through MeasurementSequencer, one bit at a time: init → settle → mains sync → convert → range check → compute.
+At power-on Boot writes `0000:0010`: reconfigure first.
+
+The measurement itself steps through MeasurementSequencer, one bit set at a time:
+
+| Mask | Step |
+| - | - |
+| `..1.:....` | Evaluate, then compute |
+| `...1:....` | Range check |
+| `....:1...` | Convert |
+| `....:.1..` | Mains sync |
+| `....:..1.` | Settle |
+| `....:...1` | Init |
+
+### 0x25 RangeFlags
+| Mask | Meaning |
+| - | - |
+| `1...:....` | At the highest range of the function: blocks UP |
+| `.1..:....` | At the lowest range of the function: blocks DOWN |
+| `...1:....` | Meaning unknown; cleared when the function changes |
+| `....:1...` | Input offset compensation: first `O1` of `O1O1` (or OFFSET press) seen |
+| `....:.1..` | Mains-sync phase for the next conversion: 0 = D7, 1 = D6; toggles after every sync |
+| `....:..1.` | Wait the settling time (0x22) before the next conversion (to be checked) |
+| `....:...1` | Vpeak high/low waits for a trigger in MAN/EXT (see [Reconfigure](Reconfigure.md#vpeak-with-man-or-ext)) |
+
+Boot clears it.
 
 ### 0x2E-0x2F during the display task
 By the time the display task runs (0x0f71), the conversion result has moved to Result (0x35-0x37), so the display task reuses two Reading bytes for a snapshot of the settings that belong to this reading:
 
-| Address | Contents | Used for |
-| - | - | - |
-| 0x2E | FuncRange with the autorange bit cleared | Decimal point and sign on the display, function and range code of the BCD output (N34) |
-| 0x2F | Mode | Bit 4 (OFFSET): with a relative reading, every function shows a sign, also on the BCD output |
+| Address | Mask | Contents | Used for |
+| - | - | - | - |
+| 0x2E | `1111:....` | Function ID (as in FuncRange) | Decimal point and sign on the display, function code of the BCD output (N34) |
+|  | `....:0...` | Autoranging, always cleared here | |
+|  | `....:.111` | Range r0-r7 | Range code of the BCD output (9 - range) |
+| 0x2F | `...1:....` | Relative reference (OFFSET); the only bit read from this copy of Mode | With a relative reading every function shows a sign, also on the BCD output |
 
 The same code also writes TalkFuncRange (0x3E) for the IEC talker.
 
+### 0x3A-0x3D IEC interface
+These four bytes are only used with the IEC board N32; see the [IEC](IEC.md) page.
+
+**0x3A InterfaceStatus**: the board status, read via DLEN2.
+
+| Mask | Meaning |
+| - | - |
+| `1...:....` | HS: byte taken from the board |
+| `.1..:....` | ENDR: EOI received (not used) |
+| `..1.:....` | TACS: talker active |
+| `...1:....` | SP: serial poll active |
+| `....:1...` | ATNR: ATN received (not used) |
+| `....:.1..` | LOC: 1 = local, 0 = remote |
+| `....:..1.` | TRG: GET received (latched) |
+| `....:...1` | dvd: received byte waiting |
+
+**0x3B InterfaceCtrl**: the low nibble goes to the board (byte 2 of the DLEN3 word).
+
+| Mask | Meaning |
+| - | - |
+| `1...:....` | IEC event for the IEC task: GET or local/remote change |
+| `..1.:....` | Received byte to handle |
+| `...1:....` | IEC board fitted. Boot writes `0001:0010` with a board, `0000:0000` without |
+| `....:1...` | ENDS: send the next byte with EOI |
+| `....:.1..` | /rdy: ready for data (listener handshake) |
+| `....:..1.` | /nba: new byte available (talker handshake) |
+| `....:...1` | rsv: request service |
+
+**0x3C InterfaceFlags**
+
+| Mask | Meaning |
+| - | - |
+| `1...:....` | Output mode: 0 = `D0` automatic output, 1 = `D1` SRQ at the end of a measurement |
+| `..1.:....` | SRQ request at the end of a measurement (`D1`) |
+| `...1:....` | GET received: the IEC task starts a measurement |
+| `....:1...` | Received byte waiting |
+| `....:.1..` | Talker addressed: send a reading (to be checked) |
+| `....:...1` | 1 = local, 0 = remote (0 lights the REMOTE LED) |
+
+Boot writes `0000:0001`, also after a watchdog restart.
+
+**0x3D IecStatus**: the serial-poll status byte.
+
+| Mask | Meaning |
+| - | - |
+| `.1..:....` | RQS: request service |
+| `..1.:....` | AL: the low nibble holds an error code |
+| `...1:....` | BSY: measurement busy |
+| `....:1111` | Error code when AL = 1: |
+| `....:0001` | &emsp;Overload |
+| `....:0010` | &emsp;Crest factor exceeded |
+| `....:0011` | &emsp;Overload and crest factor exceeded |
+| `....:0100` | &emsp;Illegal digit |
+
+After a serial poll only BSY is kept. Bit 7 of the byte sent (EX, relative reference) comes from Mode, not from this byte.
+
 ### Reading output to the option boards
-After each reading, the display task sends Result to the outguard option boards through N30:
-
-| Option | Select | What is sent |
-| - | - | - |
-| Analog output N31 | DLEN1 | 0x37, 0x36, 0x35, LSB first (24 bits); blank digits cleared to 0 |
-| BCD output N34 (only without an IEC board) | DLEN2 | One SAA1060 word: 0x37, 0x36 (digits D0-D3) |
-|  | DLEN3 | One SAA1060 word: D4, D5 bits 0-1, overload, polarity, function code (table at 0x0729) and range code (9 - range); blank digits stay 1111 |
-| IEC interface N32 (when fitted) | DLEN2/DLEN3 | The reading as text, over the IEC bus handshake |
-
-The codes are described on the [N34 Operation page](../N34/Operation.md#the-codes).
+What the display task sends to N31, N34 and the IEC board is described on the [Display](Display.md#reading-output-to-the-option-boards) page.
 
 ## I/O addresses (MOVX)
 There's no external RAM; the external memory space only holds I/O devices. The decoding is partial, so the map repeats every 0x40.
@@ -102,14 +185,66 @@ There's no external RAM; the external memory space only holds I/O devices. The d
 | Address | Read | Write |
 | - | - | - |
 | 0x00-0x04 | ADC counter D1806, digits 1-5 (D0-D3; digit 5 only 2 bits) | - |
-| 0x08 | N30: D7 = serial data in (DA1), D6 = option strap | N30: D7 = serial data out (DA0) |
-| 0x10 | - | N30: D7, D6 = device select (DLEN1-3) |
-| 0x20 | Status port D1814: D7, D6 = mains-sync phases, D5 = watchdog (0 = fired), D4 = ADC TEST switch (0 = test loop) | - |
+| 0x08 | N30 serial port (see below) | N30 serial port (see below) |
+| 0x10 | - | N30 device select (see below) |
+| 0x20 | Status port D1814 (see below) | - |
 
-- Every access to 0x08, read or write, also makes a clock pulse on the option bus.
-- Device select at 0x10: `0x00` = DLEN1 (N31 analog output), `0x80` = DLEN2 (IEC board N32: to the CPU; BCD board N34: low digits), `0x40` = DLEN3 (IEC board: from the CPU; BCD board: high digits and codes), `0xC0` = none.
-- DA1 carries the IEC board status, or on the BCD board the START DVM latch.
-- The counter reads are masked with 0x0F, because D4-D7 aren't driven by the counter.
+**0x00-0x04 ADC counter.** Only `....:1111` is a counter digit: the firmware masks the reads, because D4-D7 aren't driven by the counter.
+
+**0x08 N30 serial port.** Every access, read or write, also makes a clock pulse on the option bus.
+
+| Mask | Read | Write |
+| - | - | - |
+| `1...:....` | DA1: serial data in (IEC board status, or the START DVM latch of the BCD board) | DA0: serial data out |
+| `.1..:....` | Option strap: 0 forces fast conversion | - |
+
+**0x10 N30 device select** (write only):
+
+| Mask | Meaning |
+| - | - |
+| `11..:....` | Device select (D7 → A0, D6 → A1): |
+| `00..:....` | &emsp;DLEN1: analog output N31 |
+| `01..:....` | &emsp;DLEN3: IEC board N32 from the CPU; BCD board N34 high digits and codes |
+| `10..:....` | &emsp;DLEN2: IEC board N32 to the CPU; BCD board N34 low digits |
+| `11..:....` | &emsp;None |
+
+**0x20 status port D1814** (read only):
+
+| Mask | Meaning |
+| - | - |
+| `11..:....` | Mains-sync phases |
+| `..1.:....` | Watchdog: 0 = fired |
+| `...1:....` | S1801B TEST ADC: 0 = test loop |
+
+### Address decoding
+Each device looks at only a few address lines; A6 and A7 aren't used at all. IORD is the I/O read strobe: ~RD low and ~DH_SAMPLE high (D1815D, D1808A).
+
+| Device | Selected by |
+| - | - |
+| D1806 output enable | IORD, any address |
+| D1806 digit select | A0, A1, A2 (A2 = 1 always selects digit 5) |
+| D1814 status port | IORD and A5 |
+| N30 read, plus CLOCK | IORD and A3 |
+| N30 0x08 write, plus CLOCK | WR and A3 |
+| N30 0x10 write | WR and A4 |
+
+So:
+- the map repeats every 0x40;
+- 0x08-0x0F all reach the N30 serial port, and 0x05-0x07 read the same as 0x04;
+- a write to 0x18 would hit both N30 registers, and a read of 0x28 would make D1814 and N30 both drive D6 and D7. The firmware does neither;
+- writes to 0x00-0x07 and 0x20 do nothing.
+
+### Bus sharing
+| Data lines | Driven during a read by |
+| - | - |
+| D0-D3 | D1806, on every read |
+| D4-D5 | D1814 when A5 = 1, otherwise nothing |
+| D6-D7 | D1814 when A5 = 1, N30 when A3 = 1, otherwise only the pull-ups R1817/R1818 |
+
+A read at 0x08 or 0x20 therefore also has counter digit 1 on D0-D3. The firmware only tests the upper bits there, so this is harmless.
+
+### ROM overlay
+With `~DH_SAMPLE` (D1702 P70) low, a `MOVX` read goes to the program ROM instead of the I/O devices, one 256-byte page at a time (page from P2.0-P2.3). The Philips name CHSUM suggests a ROM checksum, but the firmware never uses it: it drives the line low only for the data-hold sample in [Reconfigure](Reconfigure.md#data-hold), with the interrupt off and no `MOVX` in that window. There is no checksum routine. Writes aren't affected.
 
 ---
-Firmware › [Overview](README.md) · **Memory** · [Ports](Ports.md)
+Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · **Memory** · [Ports](Ports.md)

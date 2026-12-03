@@ -43,19 +43,19 @@ The firmware then sends the same reading over DLEN1 to the analog output N31, if
 ## Bit map
 Each SAA1060 output follows its data bit: a 1 turns the open-collector transistor off, and the 8k2 pull-up makes the pin high. So the socket uses positive logic.
 
-| Word | Bits | SAA1060 output | Signal | Socket pins |
+| Word | Mask | SAA1060 output | Signal | Socket pins |
 | - | - | - | - | - |
-| DLEN2, byte 1 (`m37`) | 0-3 | D3404 Q1-Q4 | 10⁰ (D0) | 1, 2, 26, 27 |
-|  | 4-7 | D3404 Q5-Q8 | 10¹ (D1) | 3, 4, 28, 29 |
-| DLEN2, byte 2 (`m36`) | 0-3 | D3404 Q9-Q12 | 10² (D2) | 5, 6, 30, 31 |
-|  | 4-7 | D3404 Q13-Q16 | 10³ (D3) | 7, 8, 32, 33 |
-| DLEN3, byte 1 | 0-3 | D3401 Q1-Q4 | 10⁴ (D4) | 9, 10, 34, 35 |
-|  | 4, 5 | D3401 Q5, Q6 | D5 bits 0 and 1 | through the 10⁵ logic |
-|  | 6 | D3401 Q7 | Overload | through the 10⁵ logic |
-|  | 7 | D3401 Q8 | Polarity bit 2 | 16 |
-| DLEN3, byte 2 | 0 | D3401 Q9 | Polarity bit 4 | 40 |
-|  | 1-3 | D3401 Q10-Q12 | Function code bits 1, 2, 4 | 17, 18, 42 |
-|  | 4-7 | D3401 Q13-Q16 | Range code bits 1, 2, 4, 8 | 13, 14, 38, 39 |
+| DLEN2, byte 1 (`m37`) | `....:1111` | D3404 Q1-Q4 | 10⁰ (D0) | 1, 2, 26, 27 |
+|  | `1111:....` | D3404 Q5-Q8 | 10¹ (D1) | 3, 4, 28, 29 |
+| DLEN2, byte 2 (`m36`) | `....:1111` | D3404 Q9-Q12 | 10² (D2) | 5, 6, 30, 31 |
+|  | `1111:....` | D3404 Q13-Q16 | 10³ (D3) | 7, 8, 32, 33 |
+| DLEN3, byte 1 | `....:1111` | D3401 Q1-Q4 | 10⁴ (D4) | 9, 10, 34, 35 |
+|  | `..11:....` | D3401 Q5, Q6 | D5 bits 0 and 1 | through the 10⁵ logic |
+|  | `.1..:....` | D3401 Q7 | Overload | through the 10⁵ logic |
+|  | `1...:....` | D3401 Q8 | Polarity bit 2 | 16 |
+| DLEN3, byte 2 | `....:...1` | D3401 Q9 | Polarity bit 4 | 40 |
+|  | `....:111.` | D3401 Q10-Q12 | Function code bits 1, 2, 4 | 17, 18, 42 |
+|  | `1111:....` | D3401 Q13-Q16 | Range code bits 1, 2, 4, 8 | 13, 14, 38, 39 |
 
 The fixed bits are wired on the board: polarity bits 1 and 8 (pins 15, 41) to +5 V, function bit 8 (pin 43) and 10⁵ bit 4 (pin 36) to zero.
 
@@ -77,7 +77,7 @@ So the top digit reads 0, 1 or 2, and **1010** (10) on overload.
 ### Polarity
 The firmware sets one of two bits:
 
-| Polarity | Code | Byte 1 bit 7 | Byte 2 bit 0 | When |
+| Polarity | Code | Byte 1 `1...:....` | Byte 2 `....:...1` | When |
 | - | - | :-: | :-: | - |
 | + | 1011 | 1 | 0 | Signed function or OFFSET on, result positive |
 | − | 1101 | 0 | 1 | Signed function or OFFSET on, result negative |
@@ -99,7 +99,13 @@ The signed functions are the ones with bit 7 set in the table: V DC, A DC, °C a
 | Vpeak high / low (9, 10) | 0x8E | 7 | Vpeak |
 | Vpeak amplitude (11) | 0x0E | 7 | Vpeak |
 
-Bits 1-3 of the table byte are the code (bit 0 is the polarity bit, bit 7 the "signed" flag).
+The table byte:
+
+| Mask | Meaning |
+| - | - |
+| `1...:....` | Signed function: gets a polarity |
+| `....:111.` | Function code |
+| `....:...1` | Polarity bit (0 in the table) |
 
 ### Range code
 The range code is **9 − r**, with r the range number (0-7) from FuncRange. Ω 200 Ω (r0) gives 9, the 2 V range (r4) gives 5, the 2000 V range (r7) gives 2. These are exactly the codes in the owner's manual.

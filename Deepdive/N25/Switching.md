@@ -1,7 +1,7 @@
 # RMS Converter (Expansionboard N25) · Switching
 N25 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 
-N25 has one relay. It divides the output by 10 in the highest voltage range, on top of the ×0.01 of the AC amplifier.
+N25 has one relay. It divides the output by 10 in the highest voltage range, on top of the ×0.01 of the AC amplifier. The CPU drives it from D1703 P52; the port map is on [Firmware › Ports](../Firmware/Ports.md#expander-ports-8243).
 
 ## Relay
 | Relay | Driven by | Switches |

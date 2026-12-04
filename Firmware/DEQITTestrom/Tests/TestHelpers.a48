@@ -5,7 +5,7 @@
 ; A test is a task: <test>Init sets its state, <test>Step does at most one step and returns.
 ; <test>Step starts by calling TestAnnounce with its number: while that answers C = 1, the
 ; test shows "t n" (or "tnn") and does nothing else. The helpers never call into a test for it.
-; New test: add it to TestInit, TestStep, TestValid and TestNextNumber.
+; New test: add it to TestInit, TestStep, IsTestnumberValid and TestNextNumber.
 ;
 ; States (T_STATE):
 ;   T_TestState_INIT      TestStateInit: <test>Init, once, then T_TestState_ANNOUNCE. Entered by TestEnterInit
@@ -16,7 +16,7 @@
 ;****************************************************************************************
 
 ;**********************
-; Test state in internal RAM (T_*): see PM2528_Memory.a48
+; Test state in internal RAM (T_*): see Constants.a48
 ; Statemachine values
 T_TestState_INIT         .EQ     0
 T_TestState_ANNOUNCE     .EQ     1

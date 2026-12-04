@@ -1,4 +1,4 @@
-# Test Firmware · Signature analysis
+# DEQIT Testrom · Signature analysis
 DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · **Signature analysis**
 
 Signature analysis (SA) checks digital circuits with a known bit stream: the firmware writes fixed patterns to the outputs, and a signature analyser compresses what it sees on a line into four characters. When the signature at a test point matches the table on the test's page, the line works; when it doesn't, the fault lies between the CPU and that point.
@@ -16,8 +16,8 @@ Philips had a test ROM for this, but it can't be found, and its signatures can't
 
 ```mermaid
 flowchart TD
-    INIT(["Test02Init / Test04Init"]) --> SI["SaInit, A = the test's table<br/>T_STEP = 0, first step at once"]
-    CALL(["Test02Step / Test04Step<br/>every main-loop pass"]) --> SS["SaStep"]
+    INIT(["TST_Test02Init / TST_Test04Init"]) --> SI["SaInit, A = the test's table<br/>T_STEP = 0, first step at once"]
+    CALL(["TST_Test02Step / TST_Test04Step<br/>every main-loop pass"]) --> SS["SaStep"]
     SS --> DUE{"TestDue:<br/>step due?"}
     DUE -- "no" --> RET(["Return"])
     DUE -- "yes" --> M{"Step 0?"}
@@ -65,7 +65,7 @@ Tests and patterns are pure data in `SignatureAnalysis/SAData.a48`, the SA data 
 | Pattern | 16 bytes, one per step; 8 lines per byte. A 4-bit port takes the low nibble, or the high nibble with flag `SA_F_HIGH` |
 | Test | Header: step delay (main-loop passes of 10 ms), number of targets; then the targets in write order |
 | Target | 5 bytes: kind \| flags, address, pattern, mask, fixed. For an 8243: address = device select \| port. Lines outside the mask get the fixed value instead of the pattern |
-| Test entry | `Test02Init` (in `Tests/Test_02.a48`) passes `SaTest02` to `SaInit`; `Test02Step` calls `SaStep` |
+| Test entry | `TST_Test02Init` (in `Tests/Test_02.a48`) passes `SaTest02` to `SaInit`; `TST_Test02Step` calls `SaStep` |
 
 Target kinds for MOVX writes (option bus), P1 bits and the display digits are reserved; the engine skips them until they are implemented.
 

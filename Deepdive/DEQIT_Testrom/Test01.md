@@ -1,4 +1,4 @@
-# Test Firmware · Test 1
+# DEQIT Testrom · Test 1
 DEQIT Testrom › [Overview](README.md) · **Test 1** · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 Test 1 is the visual display test, as the Philips test 1 ("Visual display/keyboard, no S.A."): every lamp, digit and decimal point on N2 lights in turn, one step every 0.5 s, and then the sequence starts again. You check by eye that each part lights, and only that part.
@@ -25,12 +25,12 @@ The order is the one in the Philips SA manual (11.4, `PM2528_SignatureAnalysis.p
 
 ## How it works
 - `Test01Table` holds one entry of 4 bytes per step: the digit (0-9, or blank), D201 P7:P6, D202 P5:P4 and D202 P7:P6. Each entry is the complete state of N2, so every step also switches off the lamp of the step before.
-- `Test01Init` starts at entry 0; `Test01Step` shows the next entry every 50 passes of the main loop (0.5 s) and wraps after the last.
+- `TST_Test01Init` starts at entry 0; `TST_Test01Step` shows the next entry every 50 passes of the main loop (0.5 s) and wraps after the last.
 - The table is read with MOVP, which reads the page it is in. So the reader `Test01GetByte` sits right in front of the table, and the assembler moves both to the next page if they wouldn't fit. Two checks stop the build if the table has the wrong length or crosses a page.
 
 | File | Contents |
 | - | - |
-| `Tests/Test_01.a48` | `Test01Init`, `Test01Step`, `Test01Offset`, `Test01GetByte`, `Test01Table` |
+| `Tests/Test_01.a48` | `TST_Test01Init`, `TST_Test01Step`, `Test01Offset`, `Test01GetByte`, `Test01Table` |
 
 ---
 DEQIT Testrom › [Overview](README.md) · **Test 1** · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)

@@ -1,7 +1,7 @@
-# Test Firmware
+# DEQIT Testrom
 DEQIT Testrom › **Overview** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
-The test firmware is our own program for the PM2528 CPU, in the folder `Firmware/DEQITTestrom` of this repository. It replaces the original EPROMs with one 2716 in the D1810 socket and is used to test the hardware: the display and indicators, the relays, and a signature-analysis (SA) test of every expander output. It builds on what we learned from the original firmware (see [Firmware](../Firmware/README.md)), but it is a new program, not a modified copy.
+The DEQIT Testrom is our own test firmware for the PM2528 CPU, in the folder `Firmware/DEQITTestrom` of this repository. It replaces the original EPROMs with one 2716 in the D1810 socket and is used to test the hardware: the display and indicators, the relays, and a signature-analysis (SA) test of every expander output. It builds on what we learned from the original firmware (see [Firmware](../Firmware/README.md)), but it is a new program, not a modified copy.
 
 > [!WARNING]
 > Work in progress. This firmware is a thought process under development: nothing on these pages has been tested on the instrument yet. Code, tables and signatures may still change.
@@ -27,11 +27,12 @@ flowchart TD
     PORTS --> REL["InitRelays<br/>VDC, highest range"]
     REL --> IND["InitIndicators<br/>all LEDs off, keyboard columns low"]
     IND --> SPL["Splashscreen<br/>-tESt- for 1.5 s"]
-    SPL --> SEL["R7 = test number, default 99<br/>TestStart: announce the test"]
+    SPL --> SEL["R7 = first test, 99<br/>TestStart: IsTestnumberValid, TestEnterInit"]
     SEL --> LOOP["Main loop, every 10 ms"]
     LOOP --> WD["PulseWatchdog"]
     WD --> TASK["TestTask<br/>test number or one step of the test"]
-    TASK --> LOOP
+    TASK --> DLY["Delay10msecs"]
+    DLY --> LOOP
 ```
 
 `TestTask` is a state machine:
@@ -47,15 +48,15 @@ stateDiagram-v2
 
 | State | Display | What happens |
 | - | - | - |
-| `TS_INIT` (0) | Unchanged | Entered through `TestEnterInit`: relays and indicators back to the init state (every test starts from the same state), the announcement prepared. `TestStateInit` calls the test's Init (through `TestInit`), one pass, then `TS_ANNOUNCE` |
-| `TS_ANNOUNCE` (1) | `t` and the test number, for example `t    4` | The test's Step runs on every pass, and calls `TestAnnounce` first: that shows the number at the first call and answers C = 1 (do nothing else) for 5 s, then switches to `TS_RUN` |
-| `TS_RUN` (2) | The test's own | The test's Step; `TestAnnounce` answers C = 0 at once |
+| `T_TestState_INIT` (0) | Unchanged | Entered through `TestEnterInit`: relays and indicators back to the init state (every test starts from the same state), the announcement prepared. `TestStateInit` calls the test's Init (through `TestInit`), one pass, then `T_TestState_ANNOUNCE` |
+| `T_TestState_ANNOUNCE` (1) | `t` and the test number, left-aligned: `t 4` (blank tens), `t99` | The test's Step runs on every pass, and calls `TestAnnounce` first: that shows the number at the first call and answers C = 1 (do nothing else) for 5 s, then switches to `T_TestState_RUN` |
+| `T_TestState_RUN` (2) | The test's own | The test's Step; `TestAnnounce` answers C = 0 at once |
 
-In `TS_ANNOUNCE` and `TS_RUN` the actuator selects the next test (1 → 2 → 4 → 99 → 1) and enters `TS_INIT` again (`TestSelectNext`), which restarts the 5 s.
+In `T_TestState_ANNOUNCE` and `T_TestState_RUN` the actuator selects the next test (1 → 2 → 4 → 99 → 1) and enters `T_TestState_INIT` again (`TestSelectNext`), which restarts the 5 s.
 
 The test announces itself: the helpers only call into a test through Init and Step, and the test calls the helper `TestAnnounce` with its own number. So a test decides what it shows and when.
 
-Tests 2 and 4 don't touch the digits, so `t    2` / `t    4` stays on the display while they run. The actuator isn't built yet: `TestNextPressed` always answers "not pressed" (planned: pulses on XC20, counted on T1, as Philips). Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `-tESt-` for 1.5 s, pulsing the watchdog. It's not a test and not a state.
+Tests 2 and 4 don't touch the digits, so `t 2` / `t 4` stays on the display while they run. The actuator isn't built yet: `TestNextPressed` always answers "not pressed" (planned: pulses on XC20, counted on T1, as Philips). Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `-tESt-` for 1.5 s, pulsing the watchdog. It's not a test and not a state.
 
 > [!NOTE]
 > `MOV R7,#99` in Boot selects the first test: 99 = display test (the default), 1 = visual display test, 2 and 4 = signature analysis. An unknown number runs test 99.
@@ -80,20 +81,20 @@ So the main loop keeps control: it pulses the watchdog on every pass, and `TestT
 
 Each test page describes its Init and Step.
 
-`TestInit` and `TestStep` in `Tests/TestHelpers.a48` pick the routines by test number. A new test also goes into `TestValid` and `TestNextNumber`.
+`TestInit` and `TestStep` in `Tests/TestHelpers.a48` pick the routines by test number. A new test also goes into `IsTestnumberValid` and `TestNextNumber`.
 
 ## Files
 | File | Contents |
 | - | - |
 | `Main.a48` | Vectors, Boot, main loop; includes the other files |
 | `Splashscreen.a48` | `Splashscreen`: "-tESt-" for 1.5 s after reset |
-| `Tests/TestHelpers.a48` | Test state in RAM (`T_NUMBER` …), the state machine (`TestStart`, `TestTask`, `TestStateInit`, `TestEnterInit`, `TestSelectNext`), `TestAnnounce`, `TestShowNumber`, `TestInit`, `TestStep`, `TestDue`, `TestValid`, `TestNextNumber`, `TestNextPressed` |
-| `Tests/Test_01.a48` | Test 1, the visual display test: `Test01Init`, `Test01Step` and its table `Test01Table` (with its own MOVP reader, in one page) |
+| `Tests/TestHelpers.a48` | Test state in RAM (`T_NUMBER` …), the state machine (`TestStart`, `TestTask`, `TestStateInit`, `TestEnterInit`, `TestSelectNext`), `TestAnnounce`, `TestShowNumber`, `TestInit`, `TestStep`, `TestDue`, `IsTestnumberValid`, `TestNextNumber`, `TestNextPressed` |
+| `Tests/Test_01.a48` | Test 1, the visual display test: `TST_Test01Init`, `TST_Test01Step` and its table `Test01Table` (with its own MOVP reader, in one page) |
 | `Tests/Test_99.a48` | Test 99, the display test |
 | `InitRoutines.a48` | `InitPorts`, `InitRelays`, `InitIndicators` |
 | `DisplayRoutines.a48` | 7-segment table (page 3), `Lookup7SegmentCodeForDigit`, `Update7SegmentDisplay`, `Update7SegmentDigit` |
 | `HelperRoutines.a48` | `Delay10msecs`, `PulseWatchdog` |
-| `Tests/Test_02.a48`, `Tests/Test_04.a48` | SA tests 2 and 4: `Test02Init`/`Test02Step`, `Test04Init`/`Test04Step` |
+| `Tests/Test_02.a48`, `Tests/Test_04.a48` | SA tests 2 and 4: `TST_Test02Init`/`TST_Test02Step`, `TST_Test04Init`/`TST_Test04Step` |
 | `SignatureAnalysis/SAHelpers.a48` | The generic SA routines: `SaInit`, `SaStep`, `SaWriteTarget`, `SaPulseMark` |
 | `SignatureAnalysis/SAData.a48` | The SA data page (0x700-0x7FF): `SaGetByte`, the test tables (`SaTest02`, `SaTest04`) and the patterns; included last, and it checks that the page doesn't overflow |
 

@@ -1,4 +1,4 @@
-# Test Firmware · Test 2
+# DEQIT Testrom · Test 2
 DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · **Test 2** · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 Test 2 checks the outputs of the N2 expanders by signature analysis, like the Philips test 2 (display/keyboard LEDs). Every output line of D201 and D202 gets its own pattern; an analyser on a pin shows the signature below when the line works. The general description and the analyser settings are on the [Signature analysis](SignatureAnalysis.md) page.
@@ -12,12 +12,12 @@ Test 2 checks the outputs of the N2 expanders by signature analysis, like the Ph
 | D201 | P4, P6, P7 | P4: counter, P6/P7: the P6/P7 patterns |
 | D202 | P4-P7 | The four patterns |
 
-D201 P5 (keyboard rows) is an input and isn't written. A step every 5 passes of the main loop (about 50 ms), so one round of 16 steps takes 0.84 s and the LEDs visibly count. The display shows `t    2` while the test runs.
+D201 P5 (keyboard rows) is an input and isn't written. A step every 5 passes of the main loop (about 50 ms), so one round of 16 steps takes 0.84 s and the LEDs visibly count. The display shows `t 2` while the test runs.
 
 | | |
 | - | - |
 | Table | `SaTest02` in `SignatureAnalysis/SAData.a48`: 7 targets |
-| Code | `Test02Init`, `Test02Step` in `Tests/Test_02.a48` |
+| Code | `TST_Test02Init`, `TST_Test02Step` in `Tests/Test_02.a48` |
 
 ## Expected signatures
 Measured at the 8243 pins. Behind an inverting stage (the ULN2003s D1704 and D203) use the **Inverted** column: the pin value XOR logic 1. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.

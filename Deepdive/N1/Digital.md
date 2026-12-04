@@ -17,7 +17,7 @@ The signals to the other sheets are the hierarchical labels in the "Sheet interf
 | **CFI** | SCFI, ~CFI | Crest-factor overload from N24, latched; read by the CPU through D1703 | |
 
 ## Sections
-The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-latch-and-program-memory-2-x-2716). The [Peripheral select](#peripheral-select) picks the I/O expander, the [Counter](#counter) holds the ADC result and the [Memory read decoding](#memory-read-decoding) makes the read strobes. The [Interrupt controller](#interrupt-controller) combines the key, [External start](#external-start) and watchdog interrupts. [CP selection](#cp-selection) sets the ADC clock for 50 or 60 Hz, the [Mains sync and status port](#mains-sync-and-status-port) lets the CPU start each conversion in step with the mains, and the [CFI latch](#cfi-latch) remembers a crest-factor overload. Two resistors give the data lines to N30 a defined level ([Pulldowns for N30](#pulldowns-for-n30)).
+The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-latch-and-program-memory-2-x-2716). The [Peripheral select](#peripheral-select) picks the I/O expander, the [Counter](#counter) holds the ADC result and the [Memory read decoding](#memory-read-decoding) makes the read strobes. The [Interrupt controller](#interrupt-controller) combines the key, [External start](#external-start) and watchdog interrupts. [CP selection](#cp-selection) sets the ADC clock for 50 or 60 Hz, the [Mains sync and status port](#mains-sync-and-status-port) lets the CPU start each conversion in step with the mains, and the [CFI latch](#cfi-latch) remembers a crest-factor overload. Two resistors give the data lines to N30 a defined level ([PullUps for N30](#pullups-for-n30)).
 
 ### CPU (P8035)
 - **D1809 (P8035):** an 8048 without on-chip ROM, running at 6 MHz (crystal B1802, 2.5 µs per instruction cycle). It has 64 bytes of internal RAM and no external RAM. C1805/V1803 make the power-on reset; the open jumper JP2 sits across C1805.
@@ -55,7 +55,7 @@ D1817A (AND) combines the sources into `INT` for the CPU, through R1813.
 ![N1 Interrupt](assets/N1_Section_Interrupt.png "N1 Interrupt controller")
 
 ### External start
-The rear EXT START BNC (through R1901, C1903 and V1903, on the outguard supply +5VOG) and the `STDO` line of the IEC board N32 or the BCD board N34 (from X1901, straight to the LED) share optocoupler B1801, so they're isolated from the measuring circuit. Its output goes to the [Interrupt controller](#interrupt-controller).
+The rear EXT START BNC (X6 on the [main sheet](MainSheet.md#output-jacks), here the sheet input `EXT_Start`; through R1901, C1903 and V1903, on the outguard supply +5VOG) and the `STDO` line of the IEC board N32 or the BCD board N34 (from X1901, straight to the LED) share optocoupler B1801, so they're isolated from the measuring circuit. Its output goes to the [Interrupt controller](#interrupt-controller).
 
 ![N1 External start](assets/N1_Section_ExternalStart.png "N1 External start")
 
@@ -85,10 +85,10 @@ D1801C/D (74LS02) form a set-reset flip-flop. `SCFI` (the crest-factor indicator
 
 ![N1 CFI latch](assets/N1_Section_CFILatch.png "N1 CFI latch")
 
-### Pulldowns for N30
+### PullUps for N30
 R1817 and R1818 (51k1) tie DB7 and DB6 to ▽2. These two data lines also go to the galvanic separation N30 (its read buffer), so they have a defined level when nothing drives them. ▽2 is the high rail of the -5 V logic, so in logic terms these resistors pull the lines to 1.
 
-![N1 Pulldowns for N30](assets/N1_Section_PulldownsN30.png "N1 Pulldowns for N30")
+![N1 PullUps for N30](assets/N1_Section_PullupsN30.png "N1 PullUps for N30")
 
 ---
 N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · **Digital** · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

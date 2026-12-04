@@ -1,5 +1,5 @@
 # Test Firmware · Test 4
-TestFirmware › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · **Test 4** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · **Test 4** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 Test 4 checks the motherboard expanders D1701-D1703 and the lines to the relays and the option cards by signature analysis, like the Philips test 4 (analog control). The general description and the analyser settings are on the [Signature analysis](SignatureAnalysis.md) page.
 
@@ -17,8 +17,8 @@ D1703 P4 (status inputs) isn't written. A step every 2 passes of the main loop (
 
 | | |
 | - | - |
-| Table | `SaTest04` in `PM2528_SAData.a48`: 11 targets |
-| Code | `Test04Init`, `Test04Step` in `Test_04.a48` |
+| Table | `SaTest04` in `SignatureAnalysis/SAData.a48`: 11 targets |
+| Code | `Test04Init`, `Test04Step` in `Tests/Test_04.a48` |
 
 ## Expected signatures
 Measured at the 8243 pins. Behind an inverting stage (the ULN2003s D1704 and D203) use the **Inverted** column: the pin value XOR logic 1. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
@@ -89,4 +89,4 @@ Test 4 · 48 clocks per round · logic 1 = **59A4**
 | P73 | 16 | K1303+K2701 | `9A95` | `F331` |
 
 ---
-TestFirmware › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · **Test 4** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · **Test 4** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)

@@ -8,9 +8,6 @@ InitPorts
 
 ;****************************************************************************************
 ; Initialisation of all relays, just as the firmware does (taskReconfigure)
-;   D1701: R2 = $FF (P4 low, P5 high nibble), R3 = $BF (P6 low, P7 high nibble)
-;   D1702: R4 = $80 (P4, P5), R5 = $F2 (P6, P7)
-;   D1703: R6 = $FE (P5, P6), R7 = $0E (P7 low nibble)
 
 InitRelays
         ANL        P2,#%00001111                                  ; Deselect all IO-expanders (D170x, N2)

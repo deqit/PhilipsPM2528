@@ -12,7 +12,7 @@
 ; between steps never changes a signature.
 ; The patterns and test tables are read with MOVP (SaGetByte), so they are in the SA data page at $0700 (the last page of a 2716)
 ;
-; State between calls (internal RAM, see PM2528_TestHelpers.a48): T_STEP = step, T_TICKS = passes until the next step, T_DATA = offset of the test header.
+; State between calls (internal RAM, see PM2528_Memory.a48): T_STEP = step, T_TICKS = passes until the next step, T_DATA = offset of the test header.
 ;
 ; Register use within a step:
 ;   R6 = step 0..SA_STEPS-1

@@ -1,0 +1,20 @@
+;****************************************************************************************
+; Splash screen: "-TEST-" for 1.5 s
+; Pulses the watchdog every 10 ms while it waits.
+; Destroys: A, R1-R7
+;****************************************************************************************
+
+Splashscreen
+        MOV        R2,#SEG_DASH
+        MOV        R3,#SEG_T
+        MOV        R4,#SEG_E
+        MOV        R5,#SEG_S
+        MOV        R6,#SEG_T
+        MOV        R7,#SEG_DASH
+        CALL       Update7SegmentDisplay
+        MOV        R4,#SPLASH_TICKS
+.wait
+        CALL       PulseWatchdog
+        CALL       Delay10msecs                               ; destroys R2, R3
+        DJNZ       R4,.wait
+        RET

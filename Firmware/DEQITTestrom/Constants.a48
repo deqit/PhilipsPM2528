@@ -1,0 +1,30 @@
+;****************************************************************************************
+; Internal RAM map (8035: 64 bytes, $00-$3F)
+;   $00-$07  register bank 0, R0-R7 (R2-R7 also the digit registers of Update7SegmentDisplay)
+;   $08-$17  stack (8 levels)
+;   $18-$1F  register bank 1, unused
+;   $20-$26  data for tests
+;   $27-$3F  free
+;****************************************************************************************
+
+;**********************
+; Memory-locations
+T_NUMBER        .EQ     $20             ; current test number
+T_STEP          .EQ     $21             ; step of the test (SA: 0..15; test 99: next digit)
+T_TICKS         .EQ     $22             ; main-loop passes (10 ms) until the next step
+T_DATA          .EQ     $23             ; SA: offset of the test header in the SA data page
+T_STATE         .EQ     $24             ; state of the main loop, TS_*
+T_ANN_TICKS     .EQ     $25             ; TestAnnounce: passes left in this second, 0 = not shown yet
+T_ANN_SECS      .EQ     $26             ; TestAnnounce: seconds left
+
+
+; 7-segment codes (bit 0 = segment a ... bit 6 = g, 0 = on)
+SEG_BLANK       .EQ     %01111111
+SEG_T           .EQ     %00000111       ; t: d, e, f, g
+SEG_E           .EQ     %00000110       ; E: a, d, e, f, g
+SEG_S           .EQ     %00010010       ; S (as 5): a, c, d, f, g
+SEG_DASH        .EQ     %00111111       ; -: g
+SPLASH_TICKS    .EQ     150             ; 150 x 10 ms = 1.5 s
+
+; Global Settings
+TS_AnnounceSeconds   .EQ     5               ; seconds the test number is shown before a test starts

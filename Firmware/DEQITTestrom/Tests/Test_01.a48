@@ -17,7 +17,7 @@ T01_ENTRY       .EQ     4               ; bytes per entry
 ;**********************
 ; Init: start with the first entry, shown at once.
 ; Destroys: R0
-Test01Init
+TST_Test01Init
         MOV        R0,#T_STEP
         MOV        @R0,#0
         MOV        R0,#T_TICKS
@@ -27,9 +27,9 @@ Test01Init
 ;**********************
 ; Step: show entry T_STEP, then go to the next one (after the last: the first).
 ; Destroys: A, C, R0-R7
-Test01Step
+TST_Test01Step
         MOV        A,#1
-        CALL       TestAnnounce                               ; C = 1: "t  1" still shown
+        CALL       TestAnnounce                               ; C = 1: "t 1" still shown
         JC         .exit
         CALL       TestDue
         JNC        .exit

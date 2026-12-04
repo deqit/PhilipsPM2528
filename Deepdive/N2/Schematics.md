@@ -18,10 +18,10 @@ The signals on the connector are listed on the [overview page](README.md#edge-co
 | **-5Vdisp** | -5Vdisp | Display supply from A201 | |
 
 ## Sections
-X201 is the [connector](#connector) to the motherboard. The [I/O expanders](#io-expanders) drive the indicators and scan the keys; the [Digit clock select](#digit-clock-select) steers PROG to the shift registers of the [7-segment displays](#7-segment-displays). The [Indicators](#indicators) and the [Switch matrix](#switch-matrix) hang on the expander ports. [Power](#power) makes the display supply.
+X1 is the [connector](#connector) to the motherboard (X201 there). The [I/O expanders](#io-expanders) drive the indicators and scan the keys; the [Digit clock select](#digit-clock-select) steers PROG to the shift registers of the [7-segment displays](#7-segment-displays). The [Indicators](#indicators) and the [Switch matrix](#switch-matrix) hang on the expander ports. [Power](#power) makes the display supply.
 
 ### Connector
-X201 brings the expander bus P20-P23 with its strobe PROG, the device-select bits P24/P25 and the two peripheral selects ~PS1/~PS2 from the motherboard. ~INTX goes back to the interrupt controller. The board runs on the unregulated -10 V (pin 8) against supply zero ▽2 (pin 9).
+X1 brings the expander bus P20-P23 with its strobe PROG, the device-select bits P24/P25 and the two peripheral selects ~PS1/~PS2 from the motherboard. ~INTX goes back to the interrupt controller. The board runs on the unregulated -10 V (pin 8) against supply zero ▽2 (pin 9).
 
 ![N2 Connector](assets/N2_Section_Connector.png "N2 Connector")
 

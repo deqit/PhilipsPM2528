@@ -31,21 +31,31 @@ The card sockets and the other sheets are connected through these nets.
 | | N22_HIOUT1 | N22 output, back to the current shunts and the probe | |
 | **Current source** | N23_Iout | Output of the current source N23 | TP1302 (N23_Iout) |
 | **AC amplifier** | N24_IN, N24_OUT, N24_CFI | Input, output and crest-factor flag of N24 | |
-| **HF unit / probe** | N26_HFA, N26_HFB, N26_0Vprobe, N26_DataHold | Probe lines between X2, N26 and the motherboard | |
+| **HF unit / probe** | N26_HFA, N26_HFB, N26_0Vprobe, N26_DataHold | Probe lines between X1, N26 and the motherboard | |
 | | +Vprobe, -Vprobe | Supply for the probe | |
 
 ## Sections
-The [Plug-in cards](#plug-in-cards) and the [Outguard connector](#outguard-connector-x1901) connect the boards. The [input terminals](#input-terminals-and-a-input-protection) feed the [V/Ω input and divider](#vω-input-and-divider) and, through the [A input protection](#input-terminals-and-a-input-protection), the [Current shunts](#current-shunts). [Routing to N22](#routing-to-n22) and [I offset](#i-offset) also end at the DC amplifier. The [AC amplifier input](#ac-amplifier-input) and [AC Gain](#ac-gain) are the networks around N24; [CFI input](#cfi-input) takes its crest-factor flag. The [Probe socket](#probe-socket-x2) with [External supply](#external-supply) and [Data hold](#data-hold) serves the probes, and the [N31 output jacks](#n31-output-jacks) sit on the back panel.
+The [Plug-in cards](#plug-in-cards), the [Outguard connector](#outguard-connector) and the [Display connector](#display-connector) connect the boards; the [Power connector](#power-connector) brings in the logic winding of the transformer. The [input terminals](#input-terminals-and-a-input-protection) feed the [V/Ω input and divider](#vω-input-and-divider) and, through the [A input protection](#input-terminals-and-a-input-protection), the [Current shunts](#current-shunts). [Routing to N22](#routing-to-n22) and [I offset](#i-offset) also end at the DC amplifier. The [AC amplifier input](#ac-amplifier-input) and [AC Gain](#ac-gain) are the networks around N24; [CFI input](#cfi-input) takes its crest-factor flag. The [Probe socket](#probe-socket) with [External supply](#external-supply) and [Data hold](#data-hold) serves the probes, and the [Output jacks](#output-jacks) sit on the back panel.
 
 ### Plug-in cards
 Each expansion board plugs into its own 19-pin socket (X20-X27, X30, X31). The pinout of each card is described on the card's own page. Analog cards get 0 V, -5 V, -15 V, +15 V and +5 V on pins 1-5. N31 is an outguard board and gets the isolated outguard supply instead.
 
 ![N1 Plug-in cards](assets/N1_Section_PlugInCards.png "N1 Plug-in cards")
 
-### Outguard connector (X1901)
+### Outguard connector
 The IEC interface (N32) or the BCD output (N34) isn't a plug-in card: it connects with a 10-way flat cable to X1901. On the motherboard, X1901 is wired to the option bus of the N30 socket (DA0, DA1, CLOCK, DLEN2, DLEN3) and to the outguard supply; its pin 8 (STDO) goes to the start optocoupler B1801.
 
-![N1 Outguard connector](assets/N1_Section_OutguardConnector.png "N1 Outguard connector (X1901)")
+![N1 Outguard connector](assets/N1_Section_OutguardConnector.png "N1 Outguard connector")
+
+### Display connector
+X201 is the 14-way connector to the display unit N2 (X1 there). It carries the expander bus P20-P23 with its strobe PROG, the device-select bits P24/P25 and the peripheral selects ~PS1/~PS2 to N2; N2_~INTX (pin 6), the key interrupt, comes back to the interrupt controller. Pin 8 gives N2 the unregulated -10 V coarse and pin 9 supply zero ▽2. Pins 7 and 10 are not used.
+
+![N1 Display connector](assets/N1_Section_DisplayConnector.png "N1 Display connector")
+
+### Power connector
+X1004 takes the logic winding TR1D: its ends TR1.13 (pin 4) and TR1.15 (pin 5) go to the rectifiers of the [logic supply](Power.md#logic-supply--5-v--10-v-coarse) and to the [mains sync](Digital.md#mains-sync-and-status-port); the centre tap TR1.14 (pin 1) and pin 3 are on ▽2. Pin 2 is not used.
+
+![N1 Power connector](assets/N1_Section_PowerConnector.png "N1 Power connector")
 
 ### Input terminals and A input protection
 - **A input:** fused by F1601 (2.5 A); TPA sits right behind the fuse.
@@ -75,7 +85,7 @@ The front-panel trimmer R1207 (100k, between +15 V and -15 V) cancels the input 
 ![N1 I offset](assets/N1_Section_IOffset.png "N1 I offset")
 
 ### Routing to N22
-- **K1301** connects the current source output (N23_Iout) to the probe line N26_HFB (X2 pin 2).
+- **K1301** connects the current source output (N23_Iout) to the probe line N26_HFB (X1 pin 2).
 - **K1306** connects N22's output (N22_HIOUT1) to the probe's 0 V line (N26_0Vprobe).
 - **K1307** connects +Vprobe, the 4-wire sense line, through R1301 to N22 HI.
 
@@ -109,10 +119,10 @@ V1808 (BC557B) turns the crest-factor flag of N24 (N24_CFI) into a logic signal 
 
 ![N1 CFI input](assets/N1_Section_CFIInput.png "N1 CFI input")
 
-### Probe socket (X2)
-X2 (DIN) is the socket for the probes: the HF probe (N26), the PT100 probe and the probe with a data-hold button.
+### Probe socket
+X1 (DIN) is the socket for the probes: the HF probe (N26), the PT100 probe and the probe with a data-hold button.
 
-![N1 Probe socket](assets/N1_Section_ProbeSocket.png "N1 Probe socket (X2)")
+![N1 Probe socket](assets/N1_Section_ProbeSocket.png "N1 Probe socket")
 
 ### External supply
 V1007 supplies +Vprobe to the probe, switched by `/ES` from expander D1702.
@@ -124,10 +134,10 @@ The probe pulls line J (`N26_DataHold`). When the CPU drives `~DH_SAMPLE` low, V
 
 ![N1 Data hold](assets/N1_Section_DataHold.png "N1 Data hold")
 
-### N31 output jacks
-X3199 (HI) and X3198 (LO) on the back panel carry the analog output of N31.
+### Output jacks
+X1003 connects the back-panel jacks, all on the outguard side: X8 (HI, pin 3) and X7 (LO, pin 1) carry the analog output of N31, and the EXT START BNC X6 (pin 5, `EXT_Start`) goes to the [external start](Digital.md#external-start) circuit. Pin 4 is GNDOG, the shell of the BNC; pin 2 is not used.
 
-![N1 N31 output jacks](assets/N1_Section_N31Output.png "N1 N31 output jacks")
+![N1 Output jacks](assets/N1_Section_OutputJacks.png "N1 Output jacks")
 
 ---
 N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

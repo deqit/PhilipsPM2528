@@ -1,7 +1,7 @@
 # Firmware
 Firmware › **Overview** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 
-These pages describe the firmware of the PM2528: the overall program flow on this page, one page per task, and how the firmware sees the hardware (addresses, port bits and internal memory). The information comes from the disassembled firmware (Ghidra project in `Data/Firmware/Ghidra`), checked against the schematics and a few logic-analyser captures.
+These pages describe the firmware of the PM2528: the overall program flow on this page, one page per task, and how the firmware sees the hardware (addresses, port bits and internal memory). The information comes from the disassembled firmware (Ghidra project in `Firmware/Philips/Ghidra`), checked against the schematics and a few logic-analyser captures.
 
 The hardware itself is described on the [Motherboard (N1)](../N1/README.md) and [Display Unit (N2)](../N2/README.md) pages.
 
@@ -139,7 +139,7 @@ When a key or IEC command arrives in that window, Reconfigure selects D1701 with
 - **No hidden features:** no text, credits or hidden key combinations. The only hidden mode is the [TEST ADC loop](Boot.md#adc-test-loop). There is no ROM checksum or self-test.
 
 ## More details
-The plate comments in the Ghidra project (`Data/Firmware/Ghidra`) describe every memory location and port bit, in bitwise notation.
+The plate comments in the Ghidra project (`Firmware/Philips/Ghidra`) describe every memory location and port bit, in bitwise notation.
 
 ---
 Firmware › **Overview** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)

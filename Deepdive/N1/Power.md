@@ -33,7 +33,7 @@ Every net of this sheet goes through the "Sheet interface" box. Besides the supp
 The [Mains input](#mains-input) feeds the primary TR1A. Each secondary has its own box: the [Outguard supply](#outguard-supply-5vog) on TR1B, the [Analog supply](#analog-supply-15-v-5-v) on TR1C and the [Logic supply](#logic-supply--5-v--10-v-coarse) on TR1D.
 
 ### Mains input
-X1 is the mains inlet with the fuse F1 (125 mAT). The line filter C1 (2 × 2n5 with a common-mode choke) and the double-pole mains switch S1A follow. The thermal fuse F9 sits in series with the primary. TR1A has two 110 V windings with 10 V taps; my unit has them in series for 240 V. PE goes to the housing (Earth).
+X9 is the mains inlet with the fuse F1 (125 mAT). The line filter C1 (2 × 2n5 with a common-mode choke) and the double-pole mains switch S1A follow. The thermal fuse F9 sits in series with the primary. TR1A has two 110 V windings with 10 V taps; my unit has them in series for 240 V. PE goes to the housing (Earth).
 
 ![N1 Mains input](assets/N1_Section_MainsInput.png "N1 Mains input")
 

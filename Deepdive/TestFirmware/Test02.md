@@ -1,5 +1,5 @@
 # Test Firmware · Test 2
-TestFirmware › [Overview](README.md) · [Test 1](Test01.md) · **Test 2** · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · **Test 2** · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 Test 2 checks the outputs of the N2 expanders by signature analysis, like the Philips test 2 (display/keyboard LEDs). Every output line of D201 and D202 gets its own pattern; an analyser on a pin shows the signature below when the line works. The general description and the analyser settings are on the [Signature analysis](SignatureAnalysis.md) page.
 
@@ -16,8 +16,8 @@ D201 P5 (keyboard rows) is an input and isn't written. A step every 5 passes of 
 
 | | |
 | - | - |
-| Table | `SaTest02` in `PM2528_SAData.a48`: 7 targets |
-| Code | `Test02Init`, `Test02Step` in `Test_02.a48` |
+| Table | `SaTest02` in `SignatureAnalysis/SAData.a48`: 7 targets |
+| Code | `Test02Init`, `Test02Step` in `Tests/Test_02.a48` |
 
 ## Expected signatures
 Measured at the 8243 pins. Behind an inverting stage (the ULN2003s D1704 and D203) use the **Inverted** column: the pin value XOR logic 1. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
@@ -66,4 +66,4 @@ Test 2 · 64 clocks per round · logic 1 = **A70F**
 | P73 | 16 | Decimal point line 3 | `84UC` | `23U7` |
 
 ---
-TestFirmware › [Overview](README.md) · [Test 1](Test01.md) · **Test 2** · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · **Test 2** · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)

@@ -1,7 +1,11 @@
 ; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
+        .li OFF                             ; no listing when compiling
         .cr 8048
-        .tf TestFirmware.bin BIN
+        .tf DEQIT_Testrom.bin BIN
+
         .or $0000
+
+        .in Constants.a48                   ; internal RAM map (no code)
 
 ;**********************
         .no $0000
@@ -26,15 +30,14 @@ Boot
         CALL       InitPorts                                  ; P1: SRUP, HSM, watchdog line low
         CALL       InitRelays                                 ; Relays as for VDC, highest range
         CALL       InitIndicators                             ; All indicator LEDs off
-        CALL       PulseWatchdog
 
-        CALL       Splashscreen                               ; "TSTROM" for 1 s
+        CALL       Splashscreen                               ; "-tESt-" for 1.5 s
 
-        ; Select the test (default 99): the test number, then the test.
-        MOV        R7,#99                                     ; test number (default: 99, display test)
+        ; First test is Test99
+        MOV        R7,#99
         MOV        A,R7
-        CALL       TestStart
 
+        CALL       TestStart
 MainLoop
         CALL       PulseWatchdog
         CALL       TestTask                                   ; logo, test number or one step of the test
@@ -42,15 +45,14 @@ MainLoop
         JMP        MainLoop
 
 ;****************************************************************************************
-; Include all helper-files
         .in Splashscreen.a48
-        .in PM2528_TestHelpers.a48
-        .in Test_01.a48
-        .in Test_02.a48
-        .in Test_04.a48
-        .in Test_99.a48
-        .in PM2528_DisplayRoutines.a48
-        .in PM2528_HelperRoutines.a48
-        .in PM2528_InitRoutines.a48
-        .in PM2528_SAHelpers.a48
-        .in PM2528_SAData.a48                    ; SA data page ($0700, last page of the 2716): keep this include last
+        .in Tests/TestHelpers.a48
+        .in Tests/Test_01.a48
+        .in Tests/Test_02.a48
+        .in Tests/Test_04.a48
+        .in Tests/Test_99.a48
+        .in DisplayRoutines.a48
+        .in HelperRoutines.a48
+        .in InitRoutines.a48
+        .in SignatureAnalysis/SAHelpers.a48
+        .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716): keep this include last

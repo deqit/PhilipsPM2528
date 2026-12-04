@@ -31,8 +31,8 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 ## Routing
 | Relay | Driven by | Switches |
 | - | - | - |
-| **K1301** | D1701 P73, with K1306 | N23 current output (N23_Iout) to N26 pin 13, the probe line (socket X2 pin 2) |
-| **K1306** | D1701 P73, with K1301 | N22 output (HIOUT1) to the probe's 0VB line (X2 pin 4, N26 pin 17) |
+| **K1301** | D1701 P73, with K1306 | N23 current output (N23_Iout) to N26 pin 13, the probe line (socket X1 pin 2) |
+| **K1306** | D1701 P73, with K1301 | N22 output (HIOUT1) to the probe's 0VB line (X1 pin 4, N26 pin 17) |
 | **K1302** | D1702 P42 | N23 current output to the V/Ω input |
 | **K1303** | D1703 P73, with K2701 on N27 (line N27_X10) | Ties the foot of the divider R1201 (pin 13, R1204) to measuring zero |
 | **K1304** | D1701 P70, with K1305 | Ties the shunt network at R1605 to measuring zero |

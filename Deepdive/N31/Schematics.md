@@ -1,7 +1,8 @@
 # Analog Output (Expansionboard N31) · Schematics
 N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
-I copied and redrew the schematics in KiCad, using the low‑res Philips docs as a reference. I don't have the board, so it follows the drawing. You’ll find the KiCad files in other parts of this repo.
+> [!NOTE]
+> I copied and redrew the schematics and PCB in KiCad, using the Philips docs as a reference. I don't have the board, so it follows the drawing. You’ll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N31 Schematics](assets/N31_Schematics.png "N31 Schematics")

@@ -1,7 +1,6 @@
 ; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
-        .li OFF                             ; no listing when compiling
         .cr 8048
-        .tf DEQIT_Testrom.bin BIN
+        .TF TestRom.bin BIN
 
         .or $0000
 
@@ -33,8 +32,8 @@ Boot
 
         CALL       Splashscreen                               ; "-tESt-" for 1.5 s
 
-        ; First test is Test99
-        MOV        R7,#99
+        
+        MOV        R7,#99                                      ; Number of first test
         MOV        A,R7
 
         CALL       TestStart

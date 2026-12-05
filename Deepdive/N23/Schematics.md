@@ -1,7 +1,8 @@
 # Current Source (Expansionboard N23) · Schematics
 N23 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
-I copied and redrew the schematics and PCB in KiCad, using the low‑res Philips docs as a reference. There might be a few small differences since I tweaked them to match my PM2528. You’ll find the KiCad files in other parts of this repo.
+> [!NOTE]
+> I copied and redrew the schematics and PCB in KiCad, using the Philips docs as a reference. There might be a few small differences since I tweaked them to match my PM2528. You’ll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N23 Schematics](assets/N23_Schematics.png "N23 Schematics")

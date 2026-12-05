@@ -166,7 +166,7 @@ TestEnterInit
 ; Output: C = 1: announcing, the test does nothing else this pass
 ; Destroys: A, C, R0-R7
 TestAnnounce
-        MOV        R1,A                                       ; R1 = number
+        MOV        R1,A
         MOV        R0,#T_STATE
         MOV        A,@R0
         XRL        A,#T_TestState_RUN

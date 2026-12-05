@@ -1,7 +1,8 @@
 # BCD Output (Expansionboard N34) · Schematics
 N34 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
-I drew this schematic in KiCad from the low‑res Philips docs (Fig. 7.46, with the parts list 6.2.5). I don't have the board, so it follows the drawing; the few places where I had to guess are noted below. You’ll find the KiCad files in other parts of this repo.
+> [!NOTE]
+> I copied and redrew the schematics and PCB in KiCad, using the Philips docs as a reference. I don't have the board, so it follows the drawing. You’ll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N34 Schematics](assets/N34_Schematics.png "N34 Schematics")

@@ -4,6 +4,54 @@
         .ER F,Code before SevenSegmentDisplayBitPatterns runs past $0300
         .FI
         .no $0300
+
+;**********************
+Lookup7SegmentCodeForDigit
+        ANL        A,#%00001111                            ; for now only the first few characters
+        INC        A                                       ; skip the blank
+        ADD        A,#SevenSegmentDisplayBitPatterns\256   ; offset within page 3
+        MOVP3      A,@A                                    ; always reads page 3, from any page
+        RET
+
+;**********************
+Update7SegmentDisplay
+        MOV        A,#%10111111                                  ; Digit 0
+        OUTL       P2,A
+        MOV        A,R7
+        CALL Update7SegmentDigit
+        MOV        A,#%10101111                                  ; Digit 1
+        OUTL       P2,A
+        MOV        A,R6
+        CALL Update7SegmentDigit
+        MOV        A,#%10011111
+        OUTL       P2,A                                          ; Digit 2,3
+        MOV        A,R5
+        CALL Update7SegmentDigit
+        MOV        A,R4
+        CALL Update7SegmentDigit
+        MOV        A,#%10001111
+        OUTL       P2,A                                          ; Digit 4,5
+        MOV        A,R3
+        CALL Update7SegmentDigit
+        MOV        A,R2
+        CALL Update7SegmentDigit
+        ANL        P2,#%00001111                                 ; Deselect all IO-expanders
+        RET
+
+
+;**********************
+; Shift one digit pattern into its shift register on N2, bit 0 (segment a) first, via P20.
+; Pattern: bit 0-6 = segments a-g, 0 = segment on. Bit 7 is 0 in all patterns of the original firmware
+; Input: A = pattern. Destroys: A, R1. Prereq: P2 selects the digit (or digit pair).
+Update7SegmentDigit
+        MOV R1,#$08
+.loopDigit
+        MOVD P4,A
+        RR   A
+        DJNZ R1,.loopDigit
+        RET
+
+
 SevenSegmentDisplayBitPatterns
         .db %01111111   ; (blank)
         .db %01000000   ; '0'
@@ -31,52 +79,4 @@ PgEnd   .EQ *-1/$100
         .DO PgEnd!=3
         .ER F,SevenSegmentDisplayBitPatterns runs past the end of page 3
         .FI
-
-;**********************
-Lookup7SegmentCodeForDigit
-        INC        A
-        ANL        A,#%00001111 ; for now only the first few characters
-        ADD        A,#SevenSegmentDisplayBitPatterns\256 ; offset within page 3
-        MOVP3      A,@A                                  ; always reads page 3, from any page
-        RET
-
-;**********************
-Update7SegmentDisplay
-        MOV        A,#%10111111                                   ; Select N2, /PS2, Digit 0
-        OUTL       P2,A
-        MOV        A,R7
-        CALL Update7SegmentDigit
-        MOV        A,#%10101111                                  ; Select N2, /PS2, Digit 1
-        OUTL       P2,A
-        MOV        A,R6
-        CALL Update7SegmentDigit
-        MOV        A,#%10011111
-        OUTL       P2,A                                           ; Select N2, /PS2, Digit 2,3
-        MOV        A,R5
-        CALL Update7SegmentDigit
-        MOV        A,R4
-        CALL Update7SegmentDigit
-        MOV        A,#%10001111
-        OUTL       P2,A                                           ; Select N2, /PS2, Digit 4,5
-        MOV        A,R3
-        CALL Update7SegmentDigit
-        MOV        A,R2
-        CALL Update7SegmentDigit
-        ANL        P2,#%00001111                                  ; Deselect all IO-expanders (D170x, N2)
-        RET
-
-
-;**********************
-; Shift one digit pattern into its shift register on N2, bit 0 (segment a) first, via P20.
-; Pattern: bit 0-6 = segments a-g, 0 = segment on. Bit 7 is 0 in all patterns of the original
-; firmware (also in its CFI mark %00011110 on digit 0).
-; Input: A = pattern. Destroys: A, R1. Prereq: P2 selects the digit (or digit pair).
-Update7SegmentDigit
-        MOV R1,#$08
-.loopDigit
-        MOVD P4,A
-        RR   A
-        DJNZ R1,.loopDigit
-        RET
-
 

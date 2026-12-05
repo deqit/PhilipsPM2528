@@ -1,6 +1,9 @@
 # Motherboard (N1) · Digital sheet
 N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · **Digital** · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
+> [!NOTE]
+> The schematics below are based on the Philips drawings (Fig 7.4-7.6, which are a bit hard to read), checked against the firmware, a few logic-analyser captures and beeping out the board. You’ll find the KiCad files in other parts of this repo.
+
 ## Full schematic
 ![N1 Schematics Digital](assets/N1_Schematics_Digital.png "N1 Schematics - Digital")
 

@@ -46,6 +46,12 @@ SA_D1702        .EQ     $D0             ; motherboard relays via ULN2003, ADC mu
 SA_D1703        .EQ     $E0             ; motherboard relays (P4 is an input)
 
 ;**********************
+; All SA routines stay in one page: their conditional jumps (JZ, JB0, DJNZ ...) only reach
+; targets in their own page. Start on the next page boundary (nothing if already on one).
+        .no *+255/256*256
+SaPgFirst
+
+;**********************
 ; Start a signature-analysis test (called by the test's Init).
 ;
 ; Input:  A = offset of the test table in the SA data page (e.g. #SaTest02\256)
@@ -198,3 +204,9 @@ SaWriteTarget
         ANL        P2,#%00001111                         ; deselect all expanders
 .exit
         RET
+
+SaPgStart       .EQ     SaPgFirst/256
+SaPgLast        .EQ     *-1/256
+        .DO SaPgLast!=SaPgStart
+        .ER F,The SA routines cross a page boundary
+        .FI

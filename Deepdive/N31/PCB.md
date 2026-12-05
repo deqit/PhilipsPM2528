@@ -1,7 +1,8 @@
 # Analog Output (Expansionboard N31) · PCB
 N31 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · **PCB**
 
-The board as I redrew it in KiCad, using the component layout in the Philips documentation (Fig. 7.38) as a reference. The parts are placed as on that drawing; the tracks aren't drawn.
+> [!NOTE]
+> I redrew the PCB in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. The tracks aren't drawn. You’ll find the KiCad files in other parts of this repo.
 
 ## Layout
 ![N31 PCB](assets/N31_PCB.png "N31 PCB")

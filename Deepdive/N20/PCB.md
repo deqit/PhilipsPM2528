@@ -1,7 +1,8 @@
 # ADC Control (Expansionboard N20) · PCB
 N20 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · **PCB**
 
-The board as I redrew it in KiCad, using the Philips documentation as a reference.
+> [!NOTE]
+> I redrew the PCB in KiCad, using the Philips documentation and the real card as a reference. The tracks aren't drawn. You’ll find the KiCad files in other parts of this repo.
 
 ## Layout
 ![N20 PCB](assets/N20_PCB.png "N20 PCB")

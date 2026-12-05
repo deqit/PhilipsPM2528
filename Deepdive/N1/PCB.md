@@ -1,7 +1,8 @@
 # Motherboard (N1) · PCB
 N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · **PCB**
 
-The board as I redrew it in KiCad, using the component layout in the Philips documentation (Fig. 7.2) as a reference. That drawing is to scale, so the parts sit where they are on the real board. The tracks aren't drawn.
+> [!NOTE]
+> I redrew the PCB in KiCad, using the Philips documentation and the real card as a reference. The tracks aren't drawn. You’ll find the KiCad files in other parts of this repo.
 
 The parts that are mounted in the chassis rather than on the board are placed beside it in KiCad and left out of these pictures: the front-panel terminals, the EXT START BNC, the probe socket, the mains inlet with its filter, and the fuse holder of the A input.
 

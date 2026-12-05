@@ -2,7 +2,7 @@
 N22 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs as a reference. There might be a few small differences since I tweaked them to match my PM2528. You’ll find the KiCad files in other parts of this repo.
+> I copied and redrew the schematics and PCB in KiCad, using the Philips docs and the real card as a reference. There might be a few small differences since I tweaked them to match my PM2528. You’ll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N22 Schematics](assets/N22_Schematics.png "N22 Schematics")

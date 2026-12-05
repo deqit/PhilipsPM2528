@@ -12,21 +12,27 @@ This expansion board turns the displayed reading into a DC voltage, for example 
 The board sits on the outguard side: it gets its data, clock and supply through the galvanic separation (N30). Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../Overview/README.md#outguard-zero)).
 
 ## Signal flow
-N31 receives the reading from the CPU through the galvanic separation N30 and turns it into a voltage on the back panel.
+N31 receives the reading from the CPU through the galvanic separation N30 and turns it into a voltage on the back panel. N30 and N31 each sit in their own socket on the motherboard, which carries the signals between them and the output to the back-panel connector.
 
 ```mermaid
 flowchart LR
     subgraph N1["Motherboard"]
         CPU["CPU (8035)"]
+        X30["Socket X30"]
+        X31["Socket X31"]
+        X1003["Connector X1003"]
     end
     N30["N30<br/>Galvanic Separation"]
     subgraph N31["Expansionboard N31"]
         AO["Analog Output"]
     end
     OUT(["Back panel<br/>HI, LO"])
-    CPU -. "bus" .-> N30
-    N30 -. "DA0, CLOCK, DLEN1" .-> AO
-    AO -. "HI, LO" .-> OUT
+    CPU -. "bus" .-> X30
+    X30 <-. "to N30: bus<br/>from N30: DA0, CLOCK, DLEN1" .-> N30
+    X30 -. "DA0, CLOCK, DLEN1" .-> X31
+    X31 <-. "to N31: DA0, CLOCK, DLEN1<br/>from N31: HI, LO" .-> AO
+    X31 -. "HI, LO" .-> X1003
+    X1003 -. "HI, LO" .-> OUT
     style N31 fill:#fff3a0,color:#000
 ```
 

@@ -10,11 +10,10 @@ This expansion board is the digital control of the dual-slope ADC. It sits betwe
 - Reporting the polarity, the overflows and the end of the conversion to the CPU
 
 ## Signal flow
-N20 is the conductor of the ADC: it steers the ADC Analog (N21) and the counter, and reports to the CPU.
+N20 is the conductor of the ADC: it steers the ADC Analog (N21) and the counter, and reports to the CPU. All its signals go through its socket X20 on the motherboard; the ones for N21 continue through socket X21.
 
 ```mermaid
 flowchart LR
-    IN(["Input<br/>(conditioned, inverted)"])
     subgraph N21["Expansionboard N21"]
         ANA["ADC Analog"]
     end
@@ -24,14 +23,16 @@ flowchart LR
     subgraph N1["Motherboard"]
         CPU["CPU (8035)"]
         CNT["Counter"]
+        MUX["ADC input mux<br/>D1101"]
+        X20["Socket X20"]
+        X21["Socket X21"]
     end
-    IN -.-> ANA
-    CTL -. "UP, DN+, DN-, AZ" .-> ANA
-    ANA -. "COMP" .-> CTL
-    CTL -. "AZ, XC20, POL" .-> CPU
-    CPU -. "SAZ, SRUP, CP, HSM" .-> CTL
-    CTL -. "CPC, RC" .-> CNT
-    CNT -. "C20000" .-> CTL
+    MUX -. "Input" .-> X21
+    X21 <-. "to N21: Input, UP, DN+, DN-, AZ<br/>from N21: COMP" .-> ANA
+    X20 <-. "to N21: UP, DN+, DN-, AZ<br/>from N21: COMP" .-> X21
+    CTL <-. "from N20: UP, DN+, DN-, AZ, XC20, POL, CPC, RC<br/>to N20: COMP, SAZ, SRUP, CP, HSM, C20000" .-> X20
+    X20 <-. "to CPU: AZ, XC20, POL<br/>from CPU: SAZ, SRUP, CP, HSM" .-> CPU
+    X20 <-. "to counter: CPC, RC<br/>from counter: C20000" .-> CNT
     CNT -. "Count" .-> CPU
     style N20 fill:#fff3a0,color:#000
 ```

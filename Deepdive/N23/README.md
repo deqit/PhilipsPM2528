@@ -10,7 +10,7 @@ This expansion board delivers the measuring current for the resistance and tempe
 - Protecting itself against voltage on the Ω input
 
 ## Signal flow
-N23 takes its reference from N21 and feeds the measuring current to the input relays. The CPU selects the range with seven relay lines.
+N23 takes its reference from N21 and feeds the measuring current to the input relays. The CPU selects the range with seven relay lines. All its signals go through its socket X23 on the motherboard.
 
 ```mermaid
 flowchart LR
@@ -19,14 +19,20 @@ flowchart LR
     subgraph N1["Motherboard"]
         EXP["Port expander<br/>D1701"]
         REL["Input relays<br/>K1301, K1302"]
+        X21["Socket X21"]
+        X22["Socket X22"]
+        X23["Socket X23"]
     end
     subgraph N23["Expansionboard N23"]
         CS["Current Source"]
     end
-    N21 -. "+2VRef" .-> CS
-    EXP -. "REL2301-REL2307" .-> CS
-    N22 -. "HIOUT2 (filter)" .-> CS
-    CS -. "Iout" .-> REL
+    N21 -. "+2VRef" .-> X21
+    X21 -. "+2VRef" .-> X23
+    N22 -. "HIOUT2" .-> X22
+    X22 -. "HIOUT2 (filter)" .-> X23
+    EXP -. "REL2301-REL2307" .-> X23
+    X23 -. "Iout" .-> REL
+    X23 <-. "to N23: +2VRef, REL2301-REL2307, HIOUT2 (filter)<br/>from N23: Iout" .-> CS
     style N23 fill:#fff3a0,color:#000
 ```
 

@@ -10,7 +10,7 @@ This expansion board captures the highest or lowest value of the AC signal (func
 - Telling the CPU when a peak is captured and stable (/BSY, /STADC)
 
 ## Signal flow
-N27 takes the output of the AC amplifier and hands the held peak to the ADC. The CPU controls it and waits for its status lines.
+N27 takes the output of the AC amplifier and hands the held peak to the ADC. The CPU controls it and waits for its status lines. All its signals go through its socket X27 on the motherboard.
 
 ```mermaid
 flowchart LR
@@ -21,11 +21,14 @@ flowchart LR
     subgraph N1["Motherboard"]
         EXP["Port expander<br/>D1703"]
         MUX["ADC input mux<br/>D1101"]
+        X24["Socket X24"]
+        X27["Socket X27"]
     end
-    N24 -. "OUT" .-> PK
-    EXP -. "X10, SEL, /RESET" .-> PK
-    PK -. "/BSY, /STADC" .-> EXP
-    PK -. "OUT" .-> MUX
+    N24 -. "OUT" .-> X24
+    X24 -. "OUT" .-> X27
+    EXP <-. "to N27: X10, SEL, /RESET<br/>from N27: /BSY, /STADC" .-> X27
+    X27 -. "OUT" .-> MUX
+    X27 <-. "to N27: OUT (N24), X10, SEL, /RESET<br/>from N27: /BSY, /STADC, OUT" .-> PK
     style N27 fill:#fff3a0,color:#000
 ```
 

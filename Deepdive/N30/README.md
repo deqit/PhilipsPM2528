@@ -11,12 +11,15 @@ This expansion board connects the CPU to the option boards on the "outguard" sid
 - Reading an option strap
 
 ## Signal flow
-N30 sits on the CPU bus on one side and drives the isolated option boards on the other.
+N30 sits on the CPU bus on one side and drives the isolated option boards on the other. All its signals go through its socket X30 on the motherboard: N31 has its own socket X31, N32 or N34 is connected by a flat cable to header X1901.
 
 ```mermaid
 flowchart LR
     subgraph N1["Motherboard"]
         CPU["CPU (8035)"]
+        X30["Socket X30"]
+        X31["Socket X31"]
+        X1901["Header X1901"]
     end
     subgraph N30["Expansionboard N30"]
         GS["Galvanic Separation"]
@@ -26,13 +29,13 @@ flowchart LR
         N32["N32<br/>IEC Interface"]
         N34["N34<br/>BCD Output"]
     end
-    CPU -. "D6, D7, A3, A4, /WR, READ" .-> GS
-    GS -. "D6, D7" .-> CPU
-    GS -. "DA0, CLOCK, DLEN1" .-> N31
-    GS -. "DA0, CLOCK, DLEN2, DLEN3" .-> N32
-    N32 -. "DA1" .-> GS
-    GS -. "DA0, CLOCK, DLEN2, DLEN3" .-> N34
-    N34 -. "DA1" .-> GS
+    CPU <-. "both ways: D6, D7<br/>to N30: A3, A4, /WR, READ" .-> X30
+    X30 <-. "both ways: D6, D7<br/>to N30: A3, A4, /WR, READ, DA1<br/>from N30: DA0, CLOCK, DLEN1, DLEN2, DLEN3" .-> GS
+    X30 -. "DA0, CLOCK, DLEN1" .-> X31
+    X31 -. "DA0, CLOCK, DLEN1" .-> N31
+    X30 <-. "to N32/N34: DA0, CLOCK, DLEN2, DLEN3<br/>from N32/N34: DA1" .-> X1901
+    X1901 <-. "flat cable<br/>to N32: DA0, CLOCK, DLEN2, DLEN3<br/>from N32: DA1" .-> N32
+    X1901 <-. "flat cable<br/>to N34: DA0, CLOCK, DLEN2, DLEN3<br/>from N34: DA1" .-> N34
     style N30 fill:#fff3a0,color:#000
 ```
 

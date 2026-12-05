@@ -14,26 +14,28 @@ This expansion board puts the complete reading on a 50-pin socket at the back of
 The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the BCD output floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../Overview/README.md#outguard-zero)).
 
 ## Signal flow
-N34 receives the reading from the CPU through N30 and puts it on the back panel. The start command takes its own route back to the CPU.
+N34 receives the reading from the CPU through N30 and puts it on the back panel. The start command takes its own route back to the CPU. Its flat cable goes to header X1901 on the motherboard, which is wired to the N30 socket X30 and to the optocoupler B1801.
 
 ```mermaid
 flowchart LR
     subgraph N1["Motherboard"]
         CPU["CPU (8035)"]
         B1801["Optocoupler B1801<br/>(shared with EXT START)"]
+        X30["Socket X30"]
+        X1901["Header X1901"]
     end
     N30["N30<br/>Galvanic Separation"]
     subgraph N34["Expansionboard N34"]
         BCD["BCD Output"]
     end
     EXT(["Back panel<br/>50-pin BCD socket"])
-    CPU -. "bus" .-> N30
-    N30 -. "DA0, CLOCK, DLEN2, DLEN3" .-> BCD
-    BCD -. "DA1" .-> N30
-    BCD -. "STDO" .-> B1801
+    CPU -. "bus" .-> X30
+    X30 <-. "to N30: bus, DA1<br/>from N30: DA0, CLOCK, DLEN2, DLEN3" .-> N30
+    X30 <-. "to N34: DA0, CLOCK, DLEN2, DLEN3<br/>from N34: DA1" .-> X1901
+    X1901 <-. "flat cable<br/>to N34: DA0, CLOCK, DLEN2, DLEN3<br/>from N34: DA1, STDO" .-> BCD
+    X1901 -. "STDO" .-> B1801
     B1801 -. "/INT0" .-> CPU
-    BCD -. "result, codes, PRINT" .-> EXT
-    EXT -. "START DVM" .-> BCD
+    BCD <-. "to back panel: result, codes, PRINT<br/>from back panel: START DVM" .-> EXT
     style N34 fill:#fff3a0,color:#000
 ```
 

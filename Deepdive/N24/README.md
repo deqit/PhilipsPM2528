@@ -11,13 +11,17 @@ This expansion board is the wideband amplifier for the AC functions. Its output 
 N24 has no relays: the gain is set by the input network on the mainboard, and the firmware doesn't touch this board.
 
 ## Signal flow
-N24 gets its input and feedback networks from the mainboard and feeds the RMS converter and the peak detector.
+N24 gets its input and feedback networks from the mainboard and feeds the RMS converter and the peak detector. All its signals go through its socket X24 on the motherboard.
 
 ```mermaid
 flowchart LR
     subgraph N1["Motherboard"]
         NET["Input and feedback networks<br/>K1401-K1406"]
         CFL["CFI latch<br/>D1801"]
+        X24["Socket X24"]
+        X25["Socket X25"]
+        X26["Socket X26"]
+        X27["Socket X27"]
     end
     subgraph N24["Expansionboard N24"]
         AC["AC Amplifier"]
@@ -25,12 +29,15 @@ flowchart LR
     N25["N25<br/>RMS Converter"]
     N27["N27<br/>Peak Detector"]
     N26["N26<br/>HF Unit"]
-    NET -. "IN" .-> AC
-    AC -. "OUT (feedback, K1403)" .-> NET
-    AC -. "OUT" .-> N25
-    AC -. "OUT" .-> N27
-    AC -. "CFI" .-> CFL
-    N26 -. "HF A (Vhf, via V1401)" .-> NET
+    NET <-. "to N24: IN<br/>from N24: OUT (feedback, K1403)" .-> X24
+    X24 <-. "to N24: IN<br/>from N24: OUT, CFI" .-> AC
+    X24 -. "CFI" .-> CFL
+    X24 -. "OUT" .-> X25
+    X25 -. "OUT" .-> N25
+    X24 -. "OUT" .-> X27
+    X27 -. "OUT" .-> N27
+    N26 -. "HF A" .-> X26
+    X26 -. "HF A (Vhf, via V1401)" .-> NET
     style N24 fill:#fff3a0,color:#000
 ```
 

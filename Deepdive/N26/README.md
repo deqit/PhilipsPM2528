@@ -10,11 +10,11 @@ This expansion board, together with the HF probe PM9211, measures high-frequency
 - Switching the probe lines with relays
 
 ## Signal flow
-N26 runs a control loop through the HF probe, with N22 as integrator. Its 100 kHz carrier goes to the AC amplifier N24 and on to the RMS converter.
+N26 runs a control loop through the HF probe, with N22 as integrator. Its 100 kHz carrier goes to the AC amplifier N24 and on to the RMS converter. All its signals go through its socket X26 on the motherboard; the probe plugs into socket X1.
 
 ```mermaid
 flowchart LR
-    PROBE(["HF probe<br/>(socket X2)"])
+    PROBE(["HF probe"])
     subgraph N26["Expansionboard N26"]
         HF["HF Unit"]
     end
@@ -23,14 +23,18 @@ flowchart LR
         EXP["Port expander<br/>D1702"]
         NET["N24 input network<br/>(via V1401)"]
         DH["Data hold<br/>V1805"]
+        X1["Probe socket X1"]
+        X22["Socket X22"]
+        X26["Socket X26"]
     end
-    PROBE -. "+VDC, -VDC" .-> HF
-    HF -. "HF B (100 kHz)" .-> PROBE
-    HF -. "DC AMPL INPUT" .-> N22
-    N22 -. "DC AMPL OUTPUT" .-> HF
-    HF -. "HF A" .-> NET
-    EXP -. "REL2600A-C" .-> HF
-    HF -. "Data hold (J)" .- DH
+    PROBE <-. "from probe: +VDC, -VDC<br/>to probe: HF B (100 kHz)" .-> X1
+    X1 <-. "to N26: +VDC, -VDC<br/>from N26: HF B (100 kHz)" .-> X26
+    X26 <-. "to N26: +VDC, -VDC, DC AMPL OUTPUT, REL2600A-C<br/>from N26: HF B, DC AMPL INPUT, HF A<br/>Data hold (J)" .-> HF
+    X26 <-. "to N22: DC AMPL INPUT<br/>from N22: DC AMPL OUTPUT" .-> X22
+    X22 <-. "to N22: DC AMPL INPUT<br/>from N22: DC AMPL OUTPUT" .-> N22
+    X26 -. "HF A" .-> NET
+    EXP -. "REL2600A-C" .-> X26
+    X26 -. "Data hold (J)" .- DH
     style N26 fill:#fff3a0,color:#000
 ```
 

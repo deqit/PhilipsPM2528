@@ -10,7 +10,7 @@ The display unit is the front panel: six 7-segment digits, the indicator lamps a
 - Making its own -5 V supply
 
 ## Signal flow
-The display unit hangs on the CPU's expander bus. The peripheral select on the mainboard tells it whether the CPU talks to its I/O expanders or to the digit shift registers.
+The display unit hangs on the CPU's expander bus. The peripheral select on the mainboard tells it whether the CPU talks to its I/O expanders or to the digit shift registers. It connects to the motherboard through connector X201.
 
 ```mermaid
 flowchart LR
@@ -18,15 +18,16 @@ flowchart LR
         CPU["CPU (8035)"]
         PS["Peripheral select<br/>D1803A"]
         INT["Interrupt controller"]
+        X201["Connector X201"]
     end
     subgraph N2["Display Unit N2"]
         DU["Expanders, displays,<br/>indicators, keys"]
     end
-    CPU -. "P20-P23, PROG" .-> DU
-    CPU -. "P24, P25" .-> DU
+    CPU <-. "both ways: P20-P23<br/>to N2: PROG, P24, P25" .-> X201
     CPU -. "P26, P27" .-> PS
-    PS -. "/PS1, /PS2" .-> DU
-    DU -. "INTX" .-> INT
+    PS -. "/PS1, /PS2" .-> X201
+    X201 -. "INTX" .-> INT
+    X201 <-. "both ways: P20-P23<br/>to N2: PROG, P24, P25, /PS1, /PS2<br/>from N2: INTX" .-> DU
     style N2 fill:#fff3a0,color:#000
 ```
 

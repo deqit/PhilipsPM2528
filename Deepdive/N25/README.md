@@ -10,7 +10,7 @@ This expansion board turns the amplified AC signal from N24 into a DC voltage eq
 - Dividing the output by 10 in the 2000 V range (K2501)
 
 ## Signal flow
-N25 converts the output of the AC amplifier into a DC voltage for the ADC.
+N25 converts the output of the AC amplifier into a DC voltage for the ADC. All its signals go through its socket X25 on the motherboard.
 
 ```mermaid
 flowchart LR
@@ -18,13 +18,17 @@ flowchart LR
     subgraph N1["Motherboard"]
         EXP["Port expander<br/>D1703"]
         MUX["ADC input mux<br/>D1101"]
+        X24["Socket X24"]
+        X25["Socket X25"]
     end
     subgraph N25["Expansionboard N25"]
         RMS["RMS Converter"]
     end
-    N24 -. "OUT" .-> RMS
-    EXP -. "REL2501" .-> RMS
-    RMS -. "OUT (RMS_OUT)" .-> MUX
+    N24 -. "OUT" .-> X24
+    X24 -. "OUT" .-> X25
+    EXP -. "REL2501" .-> X25
+    X25 -. "OUT (RMS_OUT)" .-> MUX
+    X25 <-. "to N25: OUT (N24), REL2501<br/>from N25: OUT (RMS_OUT)" .-> RMS
     style N25 fill:#fff3a0,color:#000
 ```
 

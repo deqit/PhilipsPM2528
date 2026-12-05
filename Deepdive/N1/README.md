@@ -15,19 +15,48 @@ The motherboard holds everything that isn't on an expansion board or the display
 - Sockets X20-X31 for the expansion boards, and X1901 for the flat cable of the IEC or BCD option
 
 ## Signal flow
+The cards and the display unit plug into sockets and connectors on the motherboard, and all traffic between them runs over the motherboard.
+
 ```mermaid
 flowchart LR
-    IN(["Input terminals<br/>V/Ω, A, 0, probe"]) --> REL["Input relays<br/>divider, shunts"]
-    REL --> CARDS["Signal cards<br/>N22-N27"]
-    CARDS --> MUX["ADC input mux<br/>D1101"]
-    MUX --> ADC["ADC<br/>N20, N21"]
-    ADC --> CNT["Counter<br/>D1806"]
-    CNT --> CPU["CPU P8035<br/>EPROM D1810/D1813"]
-    CPU --> EXP["Expanders<br/>D1701-D1703"]
+    IN(["Input terminals<br/>V/Ω, A, 0, probe"])
+    subgraph N1["Motherboard N1"]
+        REL["Input relays<br/>divider, shunts"]
+        MUX["ADC input mux<br/>D1101"]
+        CNT["Counter<br/>D1806"]
+        CPU["CPU P8035<br/>EPROM D1810/D1813"]
+        EXP["Expanders<br/>D1701-D1703"]
+        XS["Sockets<br/>X22-X27"]
+        XA["Sockets<br/>X20, X21"]
+        X201["Connector<br/>X201"]
+        X30["Socket<br/>X30"]
+        XO["Socket X31<br/>header X1901"]
+    end
+    CARDS["Signal cards<br/>N22-N27"]
+    ADC["ADC<br/>N20, N21"]
+    N2(["Display / keys<br/>N2"])
+    N30["Galvanic separation<br/>N30"]
+    OPT(["Options<br/>N31, N32 or N34"])
+    IN --> REL
+    REL <--> XS
+    XS <--> CARDS
+    XS --> MUX
+    EXP --> XS
+    MUX --> XA
+    XA <--> ADC
+    XA <--> CNT
+    XA <--> CPU
+    CNT --> CPU
+    CPU --> EXP
     EXP --> REL
     EXP --> MUX
-    CPU <--> N2(["Display / keys<br/>N2"])
-    CPU <--> N30(["Option bus<br/>N30"])
+    CPU <--> X201
+    X201 <--> N2
+    CPU <--> X30
+    X30 <--> N30
+    X30 <--> XO
+    XO <--> OPT
+    style N1 fill:#fff3a0,color:#000
 ```
 
 The firmware side of all this (port bits, addresses, internal memory) is described on the [Firmware](../Firmware/README.md) page.

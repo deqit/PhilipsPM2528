@@ -10,7 +10,7 @@ This expansion board is the high-impedance input amplifier for DC voltage, resis
 - Protecting itself against overvoltage with clamp diodes
 
 ## Signal flow
-N22 sits between the input relays and the ADC. The CPU sets its gain; in Vhf, N26 borrows it as an integrator.
+N22 sits between the input relays and the ADC. The CPU sets its gain; in Vhf, N26 borrows it as an integrator. All its signals go through its socket X22 on the motherboard.
 
 ```mermaid
 flowchart LR
@@ -20,20 +20,25 @@ flowchart LR
         MUX["ADC input mux<br/>D1101"]
         EXP["Port expander<br/>D1701"]
         ZERO(["Input socket '0'"])
+        X22["Socket X22"]
+        X23["Socket X23"]
+        X26["Socket X26"]
     end
     subgraph N22["Expansionboard N22"]
         DCA["DC Amplifier"]
     end
     N23["N23<br/>Current Source"]
     N26["N26<br/>HF Unit"]
-    RIN -. "HI" .-> DCA
-    EXP -. "RELHI" .-> DCA
-    DCA -. "HIOUT1" .-> ROUT
-    DCA -. "HIOUT2 (DC_OUT)" .-> MUX
-    DCA -. "LO" .-> ZERO
-    DCA -. "HIOUT2 (filter)" .-> N23
-    N26 -. "DC AMPL INPUT (HI)" .-> DCA
-    DCA -. "HIOUT1" .-> N26
+    RIN -. "HI" .-> X22
+    EXP -. "RELHI" .-> X22
+    X22 -. "HIOUT1" .-> ROUT
+    X22 -. "HIOUT2 (DC_OUT)" .-> MUX
+    X22 -. "LO" .-> ZERO
+    X22 <-. "to N22: HI, RELHI<br/>from N22: HIOUT1, HIOUT2, LO" .-> DCA
+    X22 -. "HIOUT2 (filter)" .-> X23
+    X23 -. "HIOUT2 (filter)" .-> N23
+    X26 <-. "to N22: DC AMPL INPUT (HI)<br/>from N22: HIOUT1" .-> X22
+    N26 <-. "from N26: DC AMPL INPUT (HI)<br/>to N26: HIOUT1" .-> X26
     style N22 fill:#fff3a0,color:#000
 ```
 

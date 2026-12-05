@@ -4716,7 +4716,7 @@
 		(descr "PM2528 plug-in card socket (N1 X20-X31), 19 contacts at 5.08 mm. Outline from Fig 7.2/7.3 (about 105 x 12.4 mm), heights from photos; pin row under the slot assumed, see mk_n1_parts.py")
 		(tags "PM2528 card edge socket")
 		(property "Reference" "X31"
-			(at 0 -7.7 90)
+			(at -3.446429 -7.7 90)
 			(layer "F.SilkS")
 			(uuid "2e76653b-7948-4c96-8e6f-6d8a8e796941")
 			(effects
@@ -8053,7 +8053,7 @@
 		(descr "PM2528 plug-in card socket (N1 X20-X31), 19 contacts at 5.08 mm. Outline from Fig 7.2/7.3 (about 105 x 12.4 mm), heights from photos; pin row under the slot assumed, see mk_n1_parts.py")
 		(tags "PM2528 card edge socket")
 		(property "Reference" "X30"
-			(at 0 -7.7 0)
+			(at -2.64 -7.7 0)
 			(layer "F.SilkS")
 			(uuid "c03905ed-5d79-4bc1-b9a6-690c619e9ee9")
 			(effects
@@ -51035,7 +51035,7 @@
 		(descr "Through hole straight pin header, 1x05, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x05 2.54mm single row")
 		(property "Reference" "X1004"
-			(at -2.5 6.16 180)
+			(at -2.5 5.08 180)
 			(layer "F.SilkS")
 			(uuid "aafc6cf9-ed63-4100-8752-701f44376bf7")
 			(effects
@@ -61274,7 +61274,7 @@
 		(descr "Through hole straight pin header, 1x05, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x05 2.54mm single row")
 		(property "Reference" "X1003"
-			(at -2.295 6.205 180)
+			(at -2.295 5.08 180)
 			(layer "F.SilkS")
 			(uuid "940c88e2-0b45-4efc-ae58-6d5ba9f8bf5d")
 			(effects
@@ -109225,6 +109225,42 @@
 		)
 		(uuid "ca11163e-8ece-4740-a578-3ad68e6e8e14")
 	)
+	(gr_text "I/O backpanel"
+		(at 167.917619 86.5 0)
+		(layer "F.SilkS")
+		(uuid "0e1a14c5-63b8-46a0-89cd-f245be2f8a94")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "N30-Galvanic Separation"
+		(at 181.446429 101.5 0)
+		(layer "F.SilkS")
+		(uuid "d01774d1-2977-4823-ab17-0eff0b271648")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "Power"
+		(at 242.155714 112 0)
+		(layer "F.SilkS")
+		(uuid "77ba80f5-3b2a-4fd3-ab84-28d0fd3c53e6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
 	(gr_text "ADC\ntest"
 		(at 324 261.5 0)
 		(layer "F.SilkS")
@@ -109427,6 +109463,30 @@
 				(thickness 0.1)
 			)
 			(justify right bottom)
+		)
+	)
+	(gr_text "Outguard"
+		(at 206.5 128.510953 90)
+		(layer "F.SilkS")
+		(uuid "8cb549cc-7af1-4c24-8e1c-cc84343e4012")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "N31-Analog Output"
+		(at 223 222 90)
+		(layer "F.SilkS")
+		(uuid "5b58c68e-ef3b-4d4d-862d-5c47a3515ada")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
 		)
 	)
 	(gr_text "N20-ADC Control"

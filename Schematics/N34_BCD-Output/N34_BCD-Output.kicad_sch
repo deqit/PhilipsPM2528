@@ -3341,576 +3341,56 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PM2528:4308R-101-822"
-			(pin_names
-				(offset 0)
-				(hide yes)
+		(symbol "PM2528:R_Network07_Bussed"
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R" (at 10.16 1.27 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
+			(property "Value" "7xR" (at 10.16 -1.27 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
+			(property "Footprint" "Resistor_THT:R_Array_SIP8" (at 10.16 -3.81 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+			(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Description" "Resistor network, bussed (star), 7 resistors, SIP-8; the value is in the Value field (e.g. 7x8k2, 7x10k). Pin 1 common, resistors to pins 2..8. E.g. Bourns 4308R-101-xxx (xxx = value code, 822 = 8k2, 103 = 10k). PM2528: R3414-R3418 on N34 (7x8k2, marked B4308R-101-822), R3212-R3215 on N32 (7x10k)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_keywords" "R network star-topology bussed SIP pull-up array" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "R?Array?SIP*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(symbol "R_Network07_Bussed_0_1"
+				(rectangle (start -8.89 3.81) (end 8.89 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
+				(polyline (pts (xy 0 3.81) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy -7.62 2.54) (xy 7.62 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy -7.62 2.54) (xy -7.62 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+				(rectangle (start -8.128 1.905) (end -7.112 -1.905) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy -7.62 -1.905) (xy -7.62 -3.81)) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy -5.08 2.54) (xy -5.08 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+				(rectangle (start -5.588 1.905) (end -4.572 -1.905) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy -5.08 -1.905) (xy -5.08 -3.81)) (stroke (width 0) (type default)) (fill (type none)))
+				(circle (center -5.08 2.54) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline)))
+				(polyline (pts (xy -2.54 2.54) (xy -2.54 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+				(rectangle (start -3.048 1.905) (end -2.032 -1.905) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy -2.54 -1.905) (xy -2.54 -3.81)) (stroke (width 0) (type default)) (fill (type none)))
+				(circle (center -2.54 2.54) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline)))
+				(polyline (pts (xy 0 2.54) (xy 0 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+				(rectangle (start -0.508 1.905) (end 0.508 -1.905) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy 0 -1.905) (xy 0 -3.81)) (stroke (width 0) (type default)) (fill (type none)))
+				(circle (center 0 2.54) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline)))
+				(polyline (pts (xy 2.54 2.54) (xy 2.54 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+				(rectangle (start 2.032 1.905) (end 3.048 -1.905) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy 2.54 -1.905) (xy 2.54 -3.81)) (stroke (width 0) (type default)) (fill (type none)))
+				(circle (center 2.54 2.54) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline)))
+				(polyline (pts (xy 5.08 2.54) (xy 5.08 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+				(rectangle (start 4.572 1.905) (end 5.588 -1.905) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy 5.08 -1.905) (xy 5.08 -3.81)) (stroke (width 0) (type default)) (fill (type none)))
+				(circle (center 5.08 2.54) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline)))
+				(polyline (pts (xy 7.62 2.54) (xy 7.62 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+				(rectangle (start 7.112 1.905) (end 8.128 -1.905) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline (pts (xy 7.62 -1.905) (xy 7.62 -3.81)) (stroke (width 0) (type default)) (fill (type none)))
 			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 10.16 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "7x8k2"
-				(at 10.16 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Resistor_THT:R_Array_SIP8"
-				(at 10.16 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resistor network, bussed (star), 7 x 8k2, SIP-8 (Bourns 4308R-101-822, marked B4308R-101-822). Pin 1 common, resistors to pins 2..8. Service manual 9.2.1: R3414-R3418, the 8k2 pull-ups to Vc on N34 (BCD output)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "R network star-topology bussed SIP pull-up 8k2"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R?Array?SIP*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "4308R-101-822_0_1"
-				(rectangle
-					(start -8.89 3.81)
-					(end 8.89 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -8.128 1.905)
-					(end -7.112 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -7.62 2.54) (xy -7.62 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -7.62 2.54) (xy 7.62 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -7.62 -1.905) (xy -7.62 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -5.588 1.905)
-					(end -4.572 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -5.08 2.54)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 2.54) (xy -5.08 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 -1.905) (xy -5.08 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -3.048 1.905)
-					(end -2.032 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -2.54 2.54)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 2.54) (xy -2.54 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -1.905) (xy -2.54 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.508 1.905)
-					(end 0.508 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 3.81) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 2.54)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.905) (xy 0 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 2.032 1.905)
-					(end 3.048 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 2.54) (xy 2.54 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 2.54)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -1.905) (xy 2.54 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 4.572 1.905)
-					(end 5.588 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 2.54) (xy 5.08 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 5.08 2.54)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 -1.905) (xy 5.08 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 7.112 1.905)
-					(end 8.128 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 7.62 2.54) (xy 7.62 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 7.62 -1.905) (xy 7.62 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "4308R-101-822_1_1"
-				(pin passive line
-					(at 0 6.35 270)
-					(length 2.54)
-					(name "COM"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 -6.35 90)
-					(length 2.54)
-					(name "R1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -6.35 90)
-					(length 2.54)
-					(name "R2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -2.54 -6.35 90)
-					(length 2.54)
-					(name "R3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -6.35 90)
-					(length 2.54)
-					(name "R4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -6.35 90)
-					(length 2.54)
-					(name "R5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -6.35 90)
-					(length 2.54)
-					(name "R6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -6.35 90)
-					(length 2.54)
-					(name "R7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+			(symbol "R_Network07_Bussed_1_1"
+				(pin passive line (at 0 6.35 270) (length 2.54) (name "COM" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -7.62 -6.35 90) (length 2.54) (name "R1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -5.08 -6.35 90) (length 2.54) (name "R2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -2.54 -6.35 90) (length 2.54) (name "R3" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at 0 -6.35 90) (length 2.54) (name "R4" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at 2.54 -6.35 90) (length 2.54) (name "R5" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at 5.08 -6.35 90) (length 2.54) (name "R6" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at 7.62 -6.35 90) (length 2.54) (name "R7" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
 			)
 			(embedded_fonts no)
 		)
@@ -4055,7 +3535,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4099,6 +3579,7 @@
 					)
 				)
 			)
+			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(symbol "HEF4001B_1_0"
 				(pin input line
 					(at -7.62 2.54 0)
@@ -4156,6 +3637,15 @@
 				)
 			)
 			(symbol "HEF4001B_1_1"
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -4167,35 +3657,8 @@
 						(type background)
 					)
 				)
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 			)
 			(symbol "HEF4001B_2_0"
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -4232,8 +3695,35 @@
 						)
 					)
 				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
 			(symbol "HEF4001B_2_1"
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -4243,15 +3733,6 @@
 					)
 					(fill
 						(type background)
-					)
-				)
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
 					)
 				)
 			)
@@ -4312,6 +3793,15 @@
 				)
 			)
 			(symbol "HEF4001B_3_1"
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -4323,35 +3813,8 @@
 						(type background)
 					)
 				)
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 			)
 			(symbol "HEF4001B_4_0"
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -4388,8 +3851,35 @@
 						)
 					)
 				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
 			(symbol "HEF4001B_4_1"
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -4399,15 +3889,6 @@
 					)
 					(fill
 						(type background)
-					)
-				)
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
 					)
 				)
 			)
@@ -4493,7 +3974,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4537,18 +4018,19 @@
 					)
 				)
 			)
+			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(symbol "HEF4013B_1_0"
-				(pin output line
-					(at 10.16 2.54 180)
+				(pin input line
+					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "1Q"
+					(name "1SD"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "1"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4556,17 +4038,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 -2.54 180)
+				(pin input line
+					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "~{1Q}"
+					(name "1D"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "2"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4610,17 +4092,17 @@
 						)
 					)
 				)
-				(pin input line
-					(at -10.16 2.54 0)
+				(pin output line
+					(at 10.16 2.54 180)
 					(length 2.54)
-					(name "1D"
+					(name "1Q"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "5"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4628,17 +4110,17 @@
 						)
 					)
 				)
-				(pin input line
-					(at -10.16 5.08 0)
+				(pin output line
+					(at 10.16 -2.54 180)
 					(length 2.54)
-					(name "1SD"
+					(name "~{1Q}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "6"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4697,24 +4179,6 @@
 						)
 					)
 				)
-				(pin input line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "2CD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin input clock
 					(at -10.16 -2.54 0)
 					(length 2.54)
@@ -4733,17 +4197,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 -2.54 180)
+				(pin input line
+					(at -10.16 -5.08 0)
 					(length 2.54)
-					(name "~{2Q}"
+					(name "2CD"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "12"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4762,6 +4226,24 @@
 						)
 					)
 					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "~{2Q}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4865,7 +4347,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_DIP:DIP-16_W7.62mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4909,25 +4391,8 @@
 					)
 				)
 			)
+			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(symbol "HEF4528B_1_0"
-				(pin passive line
-					(at -10.16 5.08 0)
-					(length 2.54)
-					(name "C_{TCA}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin passive line
 					(at -10.16 7.62 0)
 					(length 2.54)
@@ -4946,17 +4411,35 @@
 						)
 					)
 				)
-				(pin input line
-					(at -10.16 -7.62 0)
+				(pin passive line
+					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "~{CDA}"
+					(name "C_{TCA}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "3"
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input edge_clock_high
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "~{I0A}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4982,17 +4465,17 @@
 						)
 					)
 				)
-				(pin input edge_clock_high
-					(at -10.16 0 0)
+				(pin input line
+					(at -10.16 -7.62 0)
 					(length 2.54)
-					(name "~{I0A}"
+					(name "~{CDA}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "5"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5038,17 +4521,6 @@
 				)
 			)
 			(symbol "HEF4528B_1_1"
-				(rectangle
-					(start -7.62 10.16)
-					(end 7.62 -10.16)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
 				(polyline
 					(pts
 						(xy 1.524 7.112) (xy 2.413 7.112) (xy 2.413 8.636) (xy 3.683 8.636) (xy 3.683 7.112) (xy 4.572 7.112)
@@ -5061,19 +4533,30 @@
 						(type none)
 					)
 				)
+				(rectangle
+					(start -7.62 10.16)
+					(end 7.62 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
 			)
 			(symbol "HEF4528B_2_0"
-				(pin output line
-					(at 10.16 0 180)
+				(pin passive line
+					(at -10.16 7.62 0)
 					(length 2.54)
-					(name "~{OB}"
+					(name "RC_{TCB}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "9"
+					(number "14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5081,17 +4564,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 5.08 180)
+				(pin passive line
+					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "OB"
+					(name "C_{TCB}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "10"
+					(number "15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5153,17 +4636,17 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -10.16 7.62 0)
+				(pin output line
+					(at 10.16 5.08 180)
 					(length 2.54)
-					(name "RC_{TCB}"
+					(name "OB"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "14"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5171,17 +4654,17 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -10.16 5.08 0)
+				(pin output line
+					(at 10.16 0 180)
 					(length 2.54)
-					(name "C_{TCB}"
+					(name "~{OB}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "15"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5191,17 +4674,6 @@
 				)
 			)
 			(symbol "HEF4528B_2_1"
-				(rectangle
-					(start -7.62 10.16)
-					(end 7.62 -10.16)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
 				(polyline
 					(pts
 						(xy 1.524 7.112) (xy 2.413 7.112) (xy 2.413 8.636) (xy 3.683 8.636) (xy 3.683 7.112) (xy 4.572 7.112)
@@ -5212,6 +4684,17 @@
 					)
 					(fill
 						(type none)
+					)
+				)
+				(rectangle
+					(start -7.62 10.16)
+					(end 7.62 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
 					)
 				)
 			)
@@ -14448,7 +13931,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PM2528:4308R-101-822")
+		(lib_id "PM2528:R_Network07_Bussed")
 		(at 314.96 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -14503,7 +13986,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor network, bussed (star), 7 x 8k2, SIP-8 (Bourns 4308R-101-822, marked B4308R-101-822). Pin 1 common, resistors to pins 2..8. Service manual 9.2.1: R3414-R3418, the 8k2 pull-ups to Vc on N34 (BCD output)"
+		(property "Description" "Resistor network, bussed (star), 7 resistors, SIP-8; the value is in the Value field (e.g. 7x8k2, 7x10k). Pin 1 common, resistors to pins 2..8. E.g. Bourns 4308R-101-xxx (xxx = value code, 822 = 8k2, 103 = 10k). PM2528: R3414-R3418 on N34 (7x8k2, marked B4308R-101-822), R3212-R3215 on N32 (7x10k)"
 			(at 314.96 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -17923,7 +17406,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PM2528:4308R-101-822")
+		(lib_id "PM2528:R_Network07_Bussed")
 		(at 372.11 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -17978,7 +17461,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor network, bussed (star), 7 x 8k2, SIP-8 (Bourns 4308R-101-822, marked B4308R-101-822). Pin 1 common, resistors to pins 2..8. Service manual 9.2.1: R3414-R3418, the 8k2 pull-ups to Vc on N34 (BCD output)"
+		(property "Description" "Resistor network, bussed (star), 7 resistors, SIP-8; the value is in the Value field (e.g. 7x8k2, 7x10k). Pin 1 common, resistors to pins 2..8. E.g. Bourns 4308R-101-xxx (xxx = value code, 822 = 8k2, 103 = 10k). PM2528: R3414-R3418 on N34 (7x8k2, marked B4308R-101-822), R3212-R3215 on N32 (7x10k)"
 			(at 372.11 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -19067,7 +18550,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PM2528:4308R-101-822")
+		(lib_id "PM2528:R_Network07_Bussed")
 		(at 280.67 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -19122,7 +18605,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor network, bussed (star), 7 x 8k2, SIP-8 (Bourns 4308R-101-822, marked B4308R-101-822). Pin 1 common, resistors to pins 2..8. Service manual 9.2.1: R3414-R3418, the 8k2 pull-ups to Vc on N34 (BCD output)"
+		(property "Description" "Resistor network, bussed (star), 7 resistors, SIP-8; the value is in the Value field (e.g. 7x8k2, 7x10k). Pin 1 common, resistors to pins 2..8. E.g. Bourns 4308R-101-xxx (xxx = value code, 822 = 8k2, 103 = 10k). PM2528: R3414-R3418 on N34 (7x8k2, marked B4308R-101-822), R3212-R3215 on N32 (7x10k)"
 			(at 280.67 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -19445,7 +18928,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PM2528:4308R-101-822")
+		(lib_id "PM2528:R_Network07_Bussed")
 		(at 353.06 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -19500,7 +18983,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor network, bussed (star), 7 x 8k2, SIP-8 (Bourns 4308R-101-822, marked B4308R-101-822). Pin 1 common, resistors to pins 2..8. Service manual 9.2.1: R3414-R3418, the 8k2 pull-ups to Vc on N34 (BCD output)"
+		(property "Description" "Resistor network, bussed (star), 7 resistors, SIP-8; the value is in the Value field (e.g. 7x8k2, 7x10k). Pin 1 common, resistors to pins 2..8. E.g. Bourns 4308R-101-xxx (xxx = value code, 822 = 8k2, 103 = 10k). PM2528: R3414-R3418 on N34 (7x8k2, marked B4308R-101-822), R3212-R3215 on N32 (7x10k)"
 			(at 353.06 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -20266,7 +19749,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PM2528:4308R-101-822")
+		(lib_id "PM2528:R_Network07_Bussed")
 		(at 261.62 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -20321,7 +19804,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor network, bussed (star), 7 x 8k2, SIP-8 (Bourns 4308R-101-822, marked B4308R-101-822). Pin 1 common, resistors to pins 2..8. Service manual 9.2.1: R3414-R3418, the 8k2 pull-ups to Vc on N34 (BCD output)"
+		(property "Description" "Resistor network, bussed (star), 7 resistors, SIP-8; the value is in the Value field (e.g. 7x8k2, 7x10k). Pin 1 common, resistors to pins 2..8. E.g. Bourns 4308R-101-xxx (xxx = value code, 822 = 8k2, 103 = 10k). PM2528: R3414-R3418 on N34 (7x8k2, marked B4308R-101-822), R3212-R3215 on N32 (7x10k)"
 			(at 261.62 49.53 0)
 			(hide yes)
 			(show_name no)

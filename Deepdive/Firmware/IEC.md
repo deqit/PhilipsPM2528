@@ -1,7 +1,7 @@
 # Firmware · Task: IEC
 Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · **IEC** · [Memory](Memory.md) · [Ports](Ports.md)
 
-`TaskIec` (0x05c9, TaskFlags bit 0) serves the IEC-bus interface PM9291 (N32). It has the highest priority of the tasks: the main loop runs it before anything else. The task runs with the interrupt off and in register bank 1, like the interrupt handler.
+`TaskIec` (0x05c9, TaskFlags bit 0) serves the IEC-bus interface PM9291 ([N32](../N32/README.md)). It has the highest priority of the tasks: the main loop runs it before anything else. The task runs with the interrupt off and in register bank 1, like the interrupt handler.
 
 The firmware never sees the bus lines themselves. The HEF4738 on the board does addressing, ATN, the three-wire handshake and device trigger; the CPU exchanges 16-bit serial words with the board through N30 (DLEN3 to the board, DLEN2 from the board). The words are described under [Board interface](#board-interface) below.
 

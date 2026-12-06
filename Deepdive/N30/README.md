@@ -1,7 +1,7 @@
 # Galvanic Separation (Expansionboard N30)
 N30 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
 
-This expansion board connects the CPU to the option boards on the "outguard" side: the IEC (GPIB) interface N32 or the BCD output N34, and the analog output N31. The measuring circuit floats with the input terminals, so these connections have to be isolated. N30 does that with optocouplers.
+This expansion board connects the CPU to the option boards on the "outguard" side: the IEC (GPIB) interface [N32](../N32/README.md) or the BCD output [N34](../N34/README.md), and the analog output [N31](../N31/README.md). The measuring circuit floats with the input terminals, so these connections have to be isolated. N30 does that with optocouplers.
 
 ## Functions
 - Turning CPU bus writes and reads into a serial interface (DA0, CLOCK)

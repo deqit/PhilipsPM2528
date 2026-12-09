@@ -17,7 +17,7 @@ flowchart LR
     PR["Polarity / RampDown"]
     GO["Gated counter-overflow"]
     EU["End of RampUp"]
-    IS["Internal signals"]
+    IS["Local signals"]
     CPU -- "CP" --> INV
     INV -- "x/CP" --> CC
     INV -- "x/CP" --> UA

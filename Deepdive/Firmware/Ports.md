@@ -5,14 +5,14 @@ Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts
 ### Port 1: ADC control
 | Mask | Name | Dir | Meaning |
 | - | - | :-: | - |
-| `1...:....` | /INT0 | I | 0 = interrupt from the external start, the IEC bus or BCD START DVM (1 = keys or watchdog) |
-| `.1..:....` | ENI | O | Pulsed to clear the external interrupt latch |
-| `..1.:....` | WDOG | O | Watchdog trigger, pulsed in the main loop |
-| `...1:....` | POL | I | Polarity of the conversion |
-| `....:1...` | HSM | O | High-speed mode on N20 (5 × faster conversion) |
-| `....:.1..` | SRUP | O | Start of the conversion (pulse) |
-| `....:..1.` | SAZ | O | Start autozero (pulse); also clears the CFI latch |
-| `....:...1` | AZ | I | Autozero reached = conversion finished |
+| `1...:....` | **/INT0** | I | 0 = interrupt from the external start, the IEC bus or BCD START DVM (1 = keys or watchdog) |
+| `.1..:....` | **ENI** | O | Pulsed to clear the external interrupt latch |
+| `..1.:....` | **WDOG** | O | Watchdog trigger, pulsed in the main loop |
+| `...1:....` | **POL** | I | Polarity of the conversion |
+| `....:1...` | **HSM** | O | High-speed mode on N20 (5 × faster conversion) |
+| `....:.1..` | **SRUP** | O | Start of the conversion (pulse) |
+| `....:..1.` | **SAZ** | O | Start autozero (pulse); also clears the CFI latch |
+| `....:...1` | **AZ** | I | Autozero reached = conversion finished |
 
 ### Port 2: expander bus and device select
 | Mask | Meaning |
@@ -34,7 +34,7 @@ Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts
 | Pin | Use |
 | - | - |
 | T0 | Clock output (6 MHz / 3 = 2 MHz), the ADC clock CP in 50 Hz mode |
-| T1 | Counter input: counts the ADC counter overflows (XC20, steps of 20000) |
+| T1 | Counter input: counts the ADC counter overflows (**XC20**, steps of 20000) |
 
 ## Expander ports (8243)
 Each 8243 has four 4-bit ports, P4-P7. The masks are 4 bits, MSB (bit 3) first, without a separator.
@@ -81,22 +81,22 @@ K23xx are on the current source N23, K22xx on the DC amplifier N22.
 |  | `101.` | &emsp;Y6 FAST: N22 output, unfiltered; VDC in fast mode, ADC |
 |  | `110.` | &emsp;Y3 N25 output (RMS): VAC, VDC+AC, ADC+AC, Vhf |
 |  | `111.` | &emsp;Y7 4-wire sense: Ω 4W, °C |
-|  | `...1` | /ES (external supply) |
+|  | `...1` | **/ES_Enable** (external supply) |
 | P7 | `1...` | K2601 (read back: N26 fitted) |
 |  | `.1..` | K2602+K2603 |
 |  | `..1.` | K2604+K2605 |
-|  | `...1` | ~DH_SAMPLE |
+|  | `...1` | **/DH_SAMPLE** |
 
-K26xx are on the HF unit N26. `~DH_SAMPLE` low samples the data-hold line of the probe.
+K26xx are on the HF unit N26. **/DH_SAMPLE** low samples the data-hold line of the probe.
 
 ### D1703: relays (active low) and status inputs
 | Port | Mask | Meaning |
 | - | - | - |
-| P4 (input) | `1...` | /CFI (crest factor exceeded) |
-|  | `.1..` | N27 /STADC (peak stable) |
-|  | `..1.` | N27 /BSY (peak changing) |
+| P4 (input) | `1...` | **/CFI** (crest factor exceeded) |
+|  | `.1..` | N27 **/STADC** (peak stable) |
+|  | `..1.` | N27 **/BSY** (peak changing) |
 |  | `...1` | /DH (data hold) |
-| P5 | `1...` | N27 /RESET (read back: N27 fitted) |
+| P5 | `1...` | N27 **/RESET** (read back: N27 fitted) |
 |  | `.1..` | K2501 |
 |  | `..1.` | K1609 |
 |  | `...1` | N27 SEL (0 = high peak, 1 = low peak) |

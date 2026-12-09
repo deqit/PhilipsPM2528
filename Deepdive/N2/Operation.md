@@ -7,17 +7,17 @@ N2 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · 
 ## Block diagram
 ```mermaid
 flowchart LR
-    CPU(["CPU (N1)<br/>P20-P25, PROG, PS1, PS2"]) --> SEL["Select<br/>D212 (HEF4556)"]
-    SEL -- "PS1" --> EXP["I/O expanders<br/>D201, D202 (8243)"]
-    SEL -- "PS2" --> SR["Shift registers<br/>D204-D209 (74LS164)"]
+    CPU(["CPU (N1)<br/>P20-P25, PROG, /PS1, /PS2"]) --> SEL["Select<br/>D212 (HEF4556)"]
+    SEL -- "/PS1" --> EXP["I/O expanders<br/>D201, D202 (8243)"]
+    SEL -- "/PS2" --> SR["Shift registers<br/>D204-D209 (74LS164)"]
     SR --> DIG["6 digits<br/>H201-H206"]
     EXP --> IND["Indicators<br/>D210, D211, D203"]
     EXP <--> KEY["Keyboard<br/>S201-S218"]
-    KEY -- "INTX" --> CPU
+    KEY -- "/INTX" --> CPU
 ```
 
 ## How it works
-The CPU uses the same 8243 expander protocol for everything on this board: it puts a command and port number on P20-P23, pulses PROG, then puts the 4-bit data on P20-P23 and pulses PROG again. Port 2 bits P24-P27 select the device:
+The CPU uses the same 8243 expander protocol for everything on this board: it puts a command and port number on P20-P23, pulses **PROG**, then puts the 4-bit data on P20-P23 and pulses **PROG** again. Port 2 bits P24-P27 select the device:
 
 | P27-P24 | Selects |
 | - | - |
@@ -28,12 +28,12 @@ The CPU uses the same 8243 expander protocol for everything on this board: it pu
 | 1010 | Digit H205 |
 | 1011 | Digit H206 |
 
-P26/P27 are decoded on the motherboard into `/PS1` and `/PS2`; D212 decodes P24/P25.
+P26/P27 are decoded on the motherboard into **/PS1** and **/PS2**; D212 decodes P24/P25.
 
 ### The digits
 The digits don't have an expander. Instead, each one has a 74LS164 shift register:
-- With `/PS2` active, D212B and D213 (OR gates) pass PROG to the clock of the selected shift register.
-- At each PROG pulse, the shift register takes the bit on P20. So the CPU shifts a digit in bit by bit (1 = segment off).
+- With **/PS2** active, D212B and D213 (OR gates) pass **PROG** to the clock of the selected shift register.
+- At each **PROG** pulse, the shift register takes the bit on P20. So the CPU shifts a digit in bit by bit (1 = segment off).
 - D204/D205 and D206/D207 are chained in pairs, so H201+H202 and H203+H204 are each loaded with 16 pulses.
 - The digits are common-anode HP5082-7750 displays; R214-R255 (300 Ω) limit the segment current.
 
@@ -56,7 +56,7 @@ The decoders light one lamp per 4-bit code. Code 4 and 5 both light µA, because
 The 18 keys form a matrix of five columns and four rows:
 - **Columns:** D201 P40-P43 and P60, each through a diode (V201-V205).
 - **Rows:** D201 P50-P53, pulled up by R202-R205.
-- A key press connects its row to its column and also to `INTX`. That pulls `INTX` low and interrupts the CPU.
+- A key press connects its row to its column and also to **/INTX**. That pulls **/INTX** low and interrupts the CPU.
 - About 10 ms later (debounce), the CPU walks a 0 across the columns and reads the rows, to find out which key it was.
 
 | Column | Row P50 | Row P51 | Row P52 | Row P53 |

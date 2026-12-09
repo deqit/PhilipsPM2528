@@ -7,8 +7,8 @@ N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N31 Schematics](assets/N31_Schematics.png "N31 Schematics")
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -21,9 +21,6 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Digits** | OP0-OP7, O0-O7 | Outputs of the shift registers D3101/D3102 (the selected digits) |
 | **OUT** | – | Output of the buffer A3101, before R3107 | TP3102
 | **-7V** | – | Negative supply for the output amplifier, made by the charge pump | TP3104
-| **0Voutguard** | GNDOG | Outguard zero | TP3101
-
-Net names starting with **x** are internal signals of the card.
 
 ## Sections
 The serial data goes into the [Receiver and digit adder](#receiver-and-digit-adder) and on to the [BCD down counters](#bcd-down-counters), which turn the selected digits into a pulse width. The [PWM switch + filter](#pwm-switch--filter) makes a DC voltage of it, and the [Output buffer](#output-buffer) drives the HI/LO jacks. The [Digit selector](#digit-selector), the [Oscillator](#oscillator), the [LOAD pulse](#load-pulse) and the [Charge pump](#charge-pump) support this.

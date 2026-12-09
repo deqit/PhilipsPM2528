@@ -23,7 +23,7 @@ D201 P5 (keyboard rows) is an input and isn't written. A step every 5 passes of 
 Measured at the 8243 pins. Behind an inverting stage (the ULN2003s D1704 and D203) use the **Inverted** column: the pin value XOR logic 1. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
 
 > [!NOTE]
-> These values are computed, and checked by running the firmware in an emulator; they haven't been measured on the instrument yet. They assume a port keeps its old value until PROG of its own write rises. If a first measurement shows otherwise, every stream shifts by one clock and the table is recomputed.
+> These values are computed, and checked by running the firmware in an emulator; they haven't been measured on the instrument yet. They assume a port keeps its old value until **PROG** of its own write rises. If a first measurement shows otherwise, every stream shifts by one clock and the table is recomputed.
 
 ### N2 D201
 Test 2 · 48 clocks per round · logic 1 = **59A4**

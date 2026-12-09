@@ -30,7 +30,7 @@ As long as OFFSET is off (Mode bit 4 = 0), the task copies every reading into 0x
 - **AC functions** can't be negative: a negative reading, a little noise around zero, is shown as 0.
 - **Resolution:** the ADC always delivers six digits. VDC, Ω2W, Ω4W, ADC and ADC+AC show 5½ digits with HR and blank the last digit without HR. The other functions, and Ω2W ranges 6 and 7, show one digit less: one blank digit with HR, two without.
 - **Overload** (F0 from [Measure](Measure.md#range-check)): the display shows `0L` and the IEC status gets the overload code.
-- **CFI:** in the AC functions a crest-factor overload (F1, the `/CFI` latch D1801) lights a mark on digit 0.
+- **CFI:** in the AC functions a crest-factor overload (F1, the **/CFI** latch D1801) lights a mark on digit 0.
 
 Then `FinishReadingOutput` sets the decimal point, unit and sign through D202 (`ShowDecimalPointAndSign`, from the snapshot in 0x2E). With OFFSET on, every function shows a sign.
 
@@ -39,16 +39,16 @@ After each reading, the display task sends Result to the outguard option boards 
 
 | Option | Select | What is sent |
 | - | - | - |
-| Analog output N31 | DLEN1 | 0x37, 0x36, 0x35, LSB first (24 bits); blank digits cleared to 0 |
-| BCD output N34 (only without an IEC board) | DLEN2 | One SAA1060 word: 0x37, 0x36 (digits D0-D3) |
-|  | DLEN3 | One SAA1060 word: D4, D5 bits 0-1, overload, polarity, function code (table at 0x0729) and range code (9 - range); blank digits stay 1111 |
-| IEC interface N32 (when fitted) | DLEN2/DLEN3 | The reading as text, over the IEC bus handshake |
+| Analog output N31 | **DLEN1** | 0x37, 0x36, 0x35, LSB first (24 bits); blank digits cleared to 0 |
+| BCD output N34 (only without an IEC board) | **DLEN2** | One SAA1060 word: 0x37, 0x36 (digits D0-D3) |
+|  | **DLEN3** | One SAA1060 word: D4, D5 bits 0-1, overload, polarity, function code (table at 0x0729) and range code (9 - range); blank digits stay 1111 |
+| IEC interface N32 (when fitted) | **DLEN2**/**DLEN3** | The reading as text, over the IEC bus handshake |
 
 The codes are described on the [N34 Operation page](../N34/Operation.md#the-codes), the analog output on the [N31 Operation page](../N31/Operation.md).
 
 With an IEC board, the reading goes out right away in mode `D0` when the meter is addressed as talker (`IecTalkReading`, 12 characters). In mode `D1` the task raises a service request instead, and the reading goes out when the controller asks for it. See [IEC](IEC.md#talking).
 
-The analog output gets the reading in every case, with or without an IEC board. Without the card nobody listens, and the DLEN1 pulse does nothing.
+The analog output gets the reading in every case, with or without an IEC board. Without the card nobody listens, and the **DLEN1** pulse does nothing.
 
 ## Next measurement
 At the end `FinishReadingOutput` clears the start request and TaskFlags bit 4. Then:

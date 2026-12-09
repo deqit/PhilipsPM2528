@@ -4,12 +4,12 @@ N34 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md)
 This expansion board puts the complete reading on a 50-pin socket at the back of the PM2528, in parallel BCD: six digits, the range, the function and the polarity. After every reading it sends a PRINT pulse, so a printer or a data logger knows when to take the data. In return, that device can start a measurement with START DVM. Philips sold it as option PM9292, together with the galvanic separation N30.
 
 ## Functions
-- Receiving the reading from the CPU over the serial bus (DA0, CLOCK, DLEN2 and DLEN3), in two 16-bit words
+- Receiving the reading from the CPU over the serial bus (**DA0**, **CLOCK**, **DLEN2** and **DLEN3**), in two 16-bit words
 - Holding the digits and codes in two SAA1060 latches
 - Building digit 10⁵, with overload coded as 1010
 - Driving all outputs as open collector with 8k2 pull-ups to +5 V or an external +12…+15 V
 - A PRINT pulse of about 900 µs after every reading
-- START DVM: an external start command, passed to the CPU as an interrupt (STDO)
+- START DVM: an external start command, passed to the CPU as an interrupt (**STDO**)
 
 The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the BCD output floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../Overview/README.md#outguard-zero)).
 
@@ -82,12 +82,12 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 
 > [!NOTE]
 > The owner's manual shows pin 49 as the only supply input; pin 23 is not connected.
-> One Philips page shows STDO on X1901 pin 7 instead of 8; the N34 drawing and my motherboard sheet use pin 8. I still have to beep it.
+> One Philips page shows **STDO** on X1901 pin 7 instead of 8; the N34 drawing and my motherboard sheet use pin 8. I still have to beep it.
 > The Philips parts list calls the BCD socket X3401. On the component layout and on my schematic it's X3402, and X3401 is the flat cable connector.
 
 ## More about this board
 - [Operation](Operation.md): a reading transfer step by step, all codes, PRINT and START DVM
-- [Schematics](Schematics.md): the full schematic, internal signals and the sections
+- [Schematics](Schematics.md): the full schematic, local signals and the sections
 - [PCB](PCB.md): the board layout and 3D view
 
 _N34 has no relays or analog switches._

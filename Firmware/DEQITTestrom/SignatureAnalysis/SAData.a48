@@ -12,7 +12,7 @@
 ;            high nibble: b0^b1, b1^b2, b2^b3, b0^b3        (P5)
 ;   SaPat23  low  nibble: b0^b2, b1^b3, b0^b1^b2, b1^b2^b3  (P6)
 ;            high nibble: b0^b1^b3, b0^b2^b3, b0^b1^b2^b3, b3^(b0.b1)   (P7)
-; New patterns can be added freely; reveng/tools/sa_signatures.py must use the same tables.
+; New patterns can be added freely; the signature calculation must use the same tables.
 ;
 ; TESTS: a header and a list of targets, in write order.
 ;   header:  .db <step delay in main-loop passes of 10 ms>, <number of targets>

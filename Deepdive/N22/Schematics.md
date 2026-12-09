@@ -7,18 +7,14 @@ N22 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N22 Schematics](assets/N22_Schematics.png "N22 Schematics")
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
 | **/Chopper** | x/Chopper | Chopper clock to V2205 (D2201 /Q), about 325 Hz, 0/-5 V | TP2201
 | **Demod** | – | Output of the synchronous demodulator V2212 | TP2202
 | **Chopper Amp** | – | Output of the chopper amplifier A2202 | TP2203
-| **HIOUT1** | HIOUT1 | Amplifier output (edge connector) | TP2204
-| **0Vmeas** | GND1 | Measuring zero (▽1 via ▽4, pin 7) | TP2205
-
-Net names starting with **x** are internal signals of the card. A **/** stands for the overbar on the schematic (inverted signal).
 
 ## Sections
 ### Input protection

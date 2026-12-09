@@ -38,22 +38,22 @@ After each reading the firmware updates the display and then sends the reading t
 - D3403C inverts it into **PRINT**, a negative-going pulse on pin 48. By then both latches hold the new reading, so the printer always reads a complete and consistent set of data.
 
 ### Step 4: the analog output
-The firmware then sends the same reading over DLEN1 to the analog output N31, if fitted. N34 doesn't react to that.
+The firmware then sends the same reading over **DLEN1** to the analog output N31, if fitted. N34 doesn't react to that.
 
 ## Bit map
 Each SAA1060 output follows its data bit: a 1 turns the open-collector transistor off, and the 8k2 pull-up makes the pin high. So the socket uses positive logic.
 
 | Word | Mask | SAA1060 output | Signal | Socket pins |
 | - | - | - | - | - |
-| DLEN2, byte 1 (`m37`) | `....:1111` | D3404 Q1-Q4 | 10⁰ (D0) | 1, 2, 26, 27 |
+| **DLEN2**, byte 1 (`m37`) | `....:1111` | D3404 Q1-Q4 | 10⁰ (D0) | 1, 2, 26, 27 |
 |  | `1111:....` | D3404 Q5-Q8 | 10¹ (D1) | 3, 4, 28, 29 |
-| DLEN2, byte 2 (`m36`) | `....:1111` | D3404 Q9-Q12 | 10² (D2) | 5, 6, 30, 31 |
+| **DLEN2**, byte 2 (`m36`) | `....:1111` | D3404 Q9-Q12 | 10² (D2) | 5, 6, 30, 31 |
 |  | `1111:....` | D3404 Q13-Q16 | 10³ (D3) | 7, 8, 32, 33 |
-| DLEN3, byte 1 | `....:1111` | D3401 Q1-Q4 | 10⁴ (D4) | 9, 10, 34, 35 |
+| **DLEN3**, byte 1 | `....:1111` | D3401 Q1-Q4 | 10⁴ (D4) | 9, 10, 34, 35 |
 |  | `..11:....` | D3401 Q5, Q6 | D5 bits 0 and 1 | through the 10⁵ logic |
 |  | `.1..:....` | D3401 Q7 | Overload | through the 10⁵ logic |
 |  | `1...:....` | D3401 Q8 | Polarity bit 2 | 16 |
-| DLEN3, byte 2 | `....:...1` | D3401 Q9 | Polarity bit 4 | 40 |
+| **DLEN3**, byte 2 | `....:...1` | D3401 Q9 | Polarity bit 4 | 40 |
 |  | `....:111.` | D3401 Q10-Q12 | Function code bits 1, 2, 4 | 17, 18, 42 |
 |  | `1111:....` | D3401 Q13-Q16 | Range code bits 1, 2, 4, 8 | 13, 14, 38, 39 |
 
@@ -125,17 +125,17 @@ A device on the socket can start a measurement with a low pulse on pin 46 (15 µ
 R3411 pulls the input up, R3410 and R3407 divide it into the base of V3401. While the input is high, V3401 conducts and its collector is low. A low pulse switches V3401 off, and R3406 pulls the collector high.
 
 ### Two actions
-- **STDO:** the collector, inverted by D3403B, switches the PNP V3402 on. V3402 drives current into STDO, which runs through X1901 pin 8 straight to the LED of optocoupler B1801 (pin 1) on the motherboard. That's the optocoupler of the rear EXT START BNC as well, which feeds the same LED through V1903 and R1904; it pulls `/INT0` low and interrupts the CPU.
-- **DA1:** the rising collector also clocks the flip-flop D3405B (D = 1), so its ~Q output pulls **DA1** low. **DLEN2** high clears it again.
+- **STDO:** the collector, inverted by D3403B, switches the PNP V3402 on. V3402 drives current into **STDO**, which runs through X1901 pin 8 straight to the LED of optocoupler B1801 (pin 1) on the motherboard. That's the optocoupler of the rear EXT START BNC as well, which feeds the same LED through V1903 and R1904; it pulls **/INT0** low and interrupts the CPU.
+- **DA1:** the rising collector also clocks the flip-flop D3405B (D = 1), so its /Q output pulls **DA1** low. **DLEN2** high clears it again.
 
 ### What the firmware does with it
-The interrupt handler (0x0003) sees `/INT0` low, pulses DLEN2 (`N30PrepareSerialRead`, 0x0245) and reads 10 bits from DA1:
+The interrupt handler (0x0003) sees **/INT0** low, pulses **DLEN2** (`N30PrepareSerialRead`, 0x0245) and reads 10 bits from **DA1**:
 - **all 0:** start in trigger mode T1 or T2,
 - **all 1:** start only in T2 (the BNC case),
 - **mixed:** an IEC board event.
 
 > [!NOTE]
-> On N34 the DLEN2 pulse is also the clear of D3405. If the clear arrives before the bits are read, the firmware sees all ones and starts only in T2; if not, all zeros and it starts in T1 and T2. The DLEN2 pulse is very short and passes through the optocouplers of N30, so this depends on timing. Needs a measurement.
+> On N34 the **DLEN2** pulse is also the clear of D3405. If the clear arrives before the bits are read, the firmware sees all ones and starts only in T2; if not, all zeros and it starts in T1 and T2. The **DLEN2** pulse is very short and passes through the optocouplers of N30, so this depends on timing. Needs a measurement.
 
 ---
 N34 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

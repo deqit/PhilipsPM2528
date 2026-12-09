@@ -67,7 +67,7 @@ flowchart LR
 
 ## More about this board
 - [Operation](Operation.md): a measurement cycle, step by step
-- [Schematics](Schematics.md): the full schematic, internal signals and the sections
+- [Schematics](Schematics.md): the full schematic, local signals and the sections
 - [PCB](PCB.md): the board layout and 3D view
 - [Switching](Switching.md): the analog switches per ADC phase
 

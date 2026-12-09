@@ -867,19 +867,29 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "HEF4013B_1_0"
-				(pin input line
-					(at -10.16 5.08 0)
+				(pin output line
+					(at 10.16 2.54 180)
 					(length 2.54)
-					(name "1SD"
+					(name "1Q"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "6"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -887,17 +897,17 @@
 						)
 					)
 				)
-				(pin input line
-					(at -10.16 2.54 0)
+				(pin output line
+					(at 10.16 -2.54 180)
 					(length 2.54)
-					(name "1D"
+					(name "~{1Q}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "5"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -941,17 +951,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 2.54 180)
+				(pin input line
+					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "1Q"
+					(name "1D"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "1"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -959,17 +969,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 -2.54 180)
+				(pin input line
+					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "~{1Q}"
+					(name "1SD"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "2"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1028,24 +1038,6 @@
 						)
 					)
 				)
-				(pin input clock
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "2CP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin input line
 					(at -10.16 -5.08 0)
 					(length 2.54)
@@ -1064,17 +1056,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 2.54 180)
+				(pin input clock
+					(at -10.16 -2.54 0)
 					(length 2.54)
-					(name "2Q"
+					(name "2CP"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "13"
+					(number "11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1093,6 +1085,24 @@
 						)
 					)
 					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "2Q"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1240,7 +1250,17 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "HEF4027B_1_0"
 				(pin input line
 					(at -10.16 5.08 0)
@@ -1271,24 +1291,6 @@
 						)
 					)
 					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input clock
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "CP1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1332,17 +1334,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 2.54 180)
+				(pin input clock
+					(at -10.16 0 0)
 					(length 2.54)
-					(name "O1"
+					(name "CP1"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "15"
+					(number "13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1368,6 +1370,24 @@
 						)
 					)
 				)
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "O1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
 			(symbol "HEF4027B_1_1"
 				(rectangle
@@ -1383,96 +1403,6 @@
 				)
 			)
 			(symbol "HEF4027B_2_0"
-				(pin input line
-					(at -10.16 5.08 0)
-					(length 2.54)
-					(name "SD2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "J2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input clock
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "CP2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "K2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "CD2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin output line
 					(at 10.16 2.54 180)
 					(length 2.54)
@@ -1502,6 +1432,96 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input clock
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "CP2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "CD2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "K2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "J2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "SD2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1646,7 +1666,17 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "HEF4070B_1_0"
 				(pin input line
 					(at -7.62 2.54 0)
@@ -1704,15 +1734,6 @@
 				)
 			)
 			(symbol "HEF4070B_1_1"
-				(text "=1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -1724,8 +1745,35 @@
 						(type background)
 					)
 				)
+				(text "=1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 			)
 			(symbol "HEF4070B_2_0"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -1762,35 +1810,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(symbol "HEF4070B_2_1"
-				(text "=1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -1800,6 +1821,15 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(text "=1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
 					)
 				)
 			)
@@ -1860,15 +1890,6 @@
 				)
 			)
 			(symbol "HEF4070B_3_1"
-				(text "=1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -1880,8 +1901,35 @@
 						(type background)
 					)
 				)
+				(text "=1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 			)
 			(symbol "HEF4070B_4_0"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -1918,35 +1966,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(symbol "HEF4070B_4_1"
-				(text "=1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -1956,6 +1977,15 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(text "=1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
 					)
 				)
 			)
@@ -2082,7 +2112,17 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "HEF4071B_1_0"
 				(pin input line
 					(at -7.62 2.54 0)
@@ -2140,15 +2180,6 @@
 				)
 			)
 			(symbol "HEF4071B_1_1"
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2160,8 +2191,35 @@
 						(type background)
 					)
 				)
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 			)
 			(symbol "HEF4071B_2_0"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -2198,35 +2256,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(symbol "HEF4071B_2_1"
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2236,6 +2267,15 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
 					)
 				)
 			)
@@ -2296,15 +2336,6 @@
 				)
 			)
 			(symbol "HEF4071B_3_1"
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2316,8 +2347,35 @@
 						(type background)
 					)
 				)
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 			)
 			(symbol "HEF4071B_4_0"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -2354,35 +2412,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(symbol "HEF4071B_4_1"
-				(text "≥1"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2392,6 +2423,15 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(text "≥1"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
 					)
 				)
 			)
@@ -2518,7 +2558,17 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "HEF4081B_1_0"
 				(pin input line
 					(at -7.62 2.54 0)
@@ -2576,15 +2626,6 @@
 				)
 			)
 			(symbol "HEF4081B_1_1"
-				(text "&"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2596,8 +2637,35 @@
 						(type background)
 					)
 				)
+				(text "&"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 			)
 			(symbol "HEF4081B_2_0"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -2634,35 +2702,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(symbol "HEF4081B_2_1"
-				(text "&"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2672,6 +2713,15 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(text "&"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
 					)
 				)
 			)
@@ -2732,15 +2782,6 @@
 				)
 			)
 			(symbol "HEF4081B_3_1"
-				(text "&"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2752,8 +2793,35 @@
 						(type background)
 					)
 				)
+				(text "&"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
+					)
+				)
 			)
 			(symbol "HEF4081B_4_0"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "O4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -7.62 2.54 0)
 					(length 2.54)
@@ -2790,35 +2858,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "O4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(symbol "HEF4081B_4_1"
-				(text "&"
-					(at 0 2.54 0)
-					(effects
-						(font
-							(size 1.524 1.524)
-							(bold yes)
-						)
-					)
-				)
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -2828,6 +2869,15 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(text "&"
+					(at 0 2.54 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+							(bold yes)
+						)
 					)
 				)
 			)
@@ -2954,7 +3004,17 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "HEF4518B_1_0"
 				(pin input line
 					(at -10.16 5.08 0)
@@ -2985,24 +3045,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "MRA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3047,7 +3089,7 @@
 					)
 				)
 				(pin output line
-					(at 10.16 0.0 180)
+					(at 10.16 0 180)
 					(length 2.54)
 					(name "O2A"
 						(effects
@@ -3075,6 +3117,24 @@
 						)
 					)
 					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "MRA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3133,24 +3193,6 @@
 						)
 					)
 				)
-				(pin input line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "MRB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin output line
 					(at 10.16 5.08 180)
 					(length 2.54)
@@ -3188,7 +3230,7 @@
 					)
 				)
 				(pin output line
-					(at 10.16 0.0 180)
+					(at 10.16 0 180)
 					(length 2.54)
 					(name "O2B"
 						(effects
@@ -3216,6 +3258,24 @@
 						)
 					)
 					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "MRB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4338,7 +4398,7 @@
 		)
 		(uuid "8709bcb0-ab0b-4e5f-b2c0-fcb064294023")
 	)
-	(text "Generate internal signals"
+	(text "Generate local signals"
 		(exclude_from_sim no)
 		(at 255.27 89.916 0)
 		(effects
@@ -5308,6 +5368,16 @@
 	)
 	(wire
 		(pts
+			(xy 290.83 107.95) (xy 293.37 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33092e69-f2fe-4f58-b829-71f6dee3f963")
+	)
+	(wire
+		(pts
 			(xy 95.25 113.03) (xy 99.06 113.03)
 		)
 		(stroke
@@ -5348,7 +5418,7 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 107.95) (xy 293.37 107.95)
+			(xy 284.48 106.68) (xy 290.83 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5678,7 +5748,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 110.49) (xy 269.24 110.49)
+			(xy 261.62 109.22) (xy 269.24 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5758,7 +5828,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 105.41) (xy 269.24 105.41)
+			(xy 261.62 104.14) (xy 269.24 104.14)
 		)
 		(stroke
 			(width 0)
@@ -7288,6 +7358,16 @@
 	)
 	(wire
 		(pts
+			(xy 290.83 106.68) (xy 290.83 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4c3aab7-de7d-4eef-b91d-079ee9d0b628")
+	)
+	(wire
+		(pts
 			(xy 163.83 40.64) (xy 170.18 40.64)
 		)
 		(stroke
@@ -7787,7 +7867,7 @@
 		(uuid "ae3caaea-93c7-4d80-bed7-3518946970e0")
 	)
 	(label "xENC20"
-		(at 261.62 110.49 0)
+		(at 261.62 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7907,7 +7987,7 @@
 		(uuid "f8d401ad-43e7-416e-b0c5-7ceeae0fac53")
 	)
 	(label "x~{UP}"
-		(at 261.62 105.41 0)
+		(at 261.62 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12125,7 +12205,7 @@
 	)
 	(symbol
 		(lib_id "PM2528:HEF4081B")
-		(at 276.86 107.95 0)
+		(at 276.86 106.68 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12135,7 +12215,7 @@
 		(dnp no)
 		(uuid "74a8d7ff-00f1-4b1e-b142-90d22d2824da")
 		(property "Reference" "D2008"
-			(at 276.86 100.965 0)
+			(at 276.86 99.695 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12145,7 +12225,7 @@
 			)
 		)
 		(property "Value" "HEF4081B"
-			(at 276.86 114.935 0)
+			(at 276.86 113.665 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12155,7 +12235,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 276.86 107.95 0)
+			(at 276.86 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12166,7 +12246,7 @@
 			)
 		)
 		(property "Datasheet" "Data/Documentation/Components/HEF4081B.PDF"
-			(at 276.86 107.95 0)
+			(at 276.86 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12177,7 +12257,7 @@
 			)
 		)
 		(property "Description" "Quadruple 2-input AND gate, buffered outputs: O = I1.I2"
-			(at 276.86 107.95 0)
+			(at 276.86 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12188,7 +12268,7 @@
 			)
 		)
 		(property "Philips_PN" "5322 209 14054"
-			(at 276.86 107.95 0)
+			(at 276.86 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12199,7 +12279,7 @@
 			)
 		)
 		(property "Philips_Value" "HEF4081BP"
-			(at 276.86 107.95 0)
+			(at 276.86 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

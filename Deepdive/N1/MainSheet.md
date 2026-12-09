@@ -17,7 +17,7 @@ The motherboard is drawn on four sheets:
 ## Full schematic
 ![N1 Schematics](assets/N1_Schematics.png "N1 Schematics - main sheet")
 
-## Internal signals
+## Local signals
 The card sockets and the other sheets are connected through these nets.
 
 | Function | Netname | Description | Testpoint |
@@ -27,7 +27,7 @@ The card sockets and the other sheets are connected through these nets.
 | | – | 0 input (N22 LO side) | TPG (0Vinput) |
 | **DC amplifier** | N22_HI, N22_LO | Input of the DC amplifier N22 | |
 | | N22_HIOUT1 | N22 output, back to the current shunts and the probe | |
-| **Current source** | N23_Iout | Output of the current source N23 | TP1302 (N23_Iout) |
+| **Current source** | N23_Iout | Output of the current source N23 | TP1302 (**N23_Iout**) |
 | **AC amplifier** | N24_IN, N24_OUT, N24_CFI | Input, output and crest-factor flag of N24 | |
 | **HF unit / probe** | N26_HFA, N26_HFB, N26_0Vprobe, N26_DataHold | Probe lines between X1, N26 and the motherboard | |
 | | +Vprobe, -Vprobe | Supply for the probe | |
@@ -41,12 +41,12 @@ Each expansion board plugs into its own 19-pin socket (X20-X27, X30, X31). The p
 ![N1 Plug-in cards](assets/N1_Section_PlugInCards.png "N1 Plug-in cards")
 
 ### Outguard connector
-The IEC interface (N32) or the BCD output (N34) isn't a plug-in card: it connects with a 10-way flat cable to X1901. On the motherboard, X1901 is wired to the option bus of the N30 socket (DA0, DA1, CLOCK, DLEN2, DLEN3) and to the outguard supply; its pin 8 (STDO) goes to the start optocoupler B1801.
+The IEC interface (N32) or the BCD output (N34) isn't a plug-in card: it connects with a 10-way flat cable to X1901. On the motherboard, X1901 is wired to the option bus of the N30 socket (**DA0**, **DA1**, **CLOCK**, **DLEN2**, **DLEN3**) and to the outguard supply; its pin 8 (**STDO**) goes to the start optocoupler B1801.
 
 ![N1 Outguard connector](assets/N1_Section_OutguardConnector.png "N1 Outguard connector")
 
 ### Display connector
-X201 is the 14-way connector to the display unit N2 (X1 there). It carries the expander bus P20-P23 with its strobe PROG, the device-select bits P24/P25 and the peripheral selects ~PS1/~PS2 to N2; N2_~INTX (pin 6), the key interrupt, comes back to the interrupt controller. Pin 8 gives N2 the unregulated -10 V coarse and pin 9 supply zero ▽2. Pins 7 and 10 are not used.
+X201 is the 14-way connector to the display unit N2 (X1 there). It carries the expander bus P20-P23 with its strobe **PROG**, the device-select bits P24/P25 and the peripheral selects **/PS1**, **/PS2** to N2; **N2_/INTX** (pin 6), the key interrupt, comes back to the interrupt controller. Pin 8 gives N2 the unregulated -10 V coarse and pin 9 supply zero ▽2. Pins 7 and 10 are not used.
 
 ![N1 Display connector](assets/N1_Section_DisplayConnector.png "N1 Display connector")
 
@@ -70,7 +70,7 @@ X1004 takes the logic winding TR1D: its ends TR1.13 (pin 4) and TR1.15 (pin 5) g
 ![N1 V/Ω input and divider](assets/N1_Section_InputDivider.png "N1 V/Ω input and divider")
 
 ### Current shunts
-K1601-K1603 select the taps of shunt R1604, so each mA range gives a usable voltage; K1604 passes it (through R1605) to N22 HI. For the µA ranges, K1606-K1608 and K1610 connect N22's output (N22_HIOUT1) to R1608-R1614, and K1605 passes the voltage at R1615 to N22 HI. K1304/K1305 tie the shunt networks to measuring zero, K1609 ties N22 LO (the 0 socket) to it. Both paths reach N22 HI through R1607 (20k5).
+K1601-K1603 select the taps of shunt R1604, so each mA range gives a usable voltage; K1604 passes it (through R1605) to N22 HI. For the µA ranges, K1606-K1608 and K1610 connect N22's output (**N22_HIOUT1**) to R1608-R1614, and K1605 passes the voltage at R1615 to N22 HI. K1304/K1305 tie the shunt networks to measuring zero, K1609 ties N22 LO (the 0 socket) to it. Both paths reach N22 HI through R1607 (20k5).
 
 ![N1 Current shunts](assets/N1_Section_CurrentShunts.png "N1 Current shunts")
 
@@ -83,8 +83,8 @@ The front-panel trimmer R1207 (100k, between +15 V and -15 V) cancels the input 
 ![N1 I offset](assets/N1_Section_IOffset.png "N1 I offset")
 
 ### Routing to N22
-- **K1301** connects the current source output (N23_Iout) to the probe line N26_HFB (X1 pin 2).
-- **K1306** connects N22's output (N22_HIOUT1) to the probe's 0 V line (N26_0Vprobe).
+- **K1301** connects the current source output (**N23_Iout**) to the probe line **N26_HFB** (X1 pin 2).
+- **K1306** connects N22's output (**N22_HIOUT1**) to the probe's 0 V line (**N26_0Vprobe**).
 - **K1307** connects +Vprobe, the 4-wire sense line, through R1301 to N22 HI.
 
 ![N1 Routing to N22](assets/N1_Section_RoutingN22.png "N1 Routing to N22")
@@ -92,7 +92,7 @@ The front-panel trimmer R1207 (100k, between +15 V and -15 V) cancels the input 
 ### AC amplifier input
 The AC amplifier itself sits on N24, but its input resistor and its feedback networks are on the motherboard. N24 is an inverting amplifier with an input resistance of R1404 + R1405 = 1.112 MΩ.
 - K1402 bridges the input capacitor C1401 (with R1402) for the VDC+AC and Vpeak high/low functions; the others are AC coupled.
-- V1401 (BSV79) connects the HF unit N26 to the amplifier input in the Vhf function. It conducts only when K1401 is off (its gate is on K1401_DRV).
+- V1401 (BSV79) connects the HF unit N26 to the amplifier input in the Vhf function. It conducts only when K1401 is off (its gate is on **K1401_DRV**).
 - R1421-R1423 with trimmer R1422 ("A AC") and C1430-C1432 form the network below V1401.
 
 ![N1 AC amplifier input](assets/N1_Section_ACInput.png "N1 AC amplifier input")
@@ -113,7 +113,7 @@ The small trimmer capacitors flatten the frequency response. On my board, a few 
 ![N1 AC Gain](assets/N1_Section_ACGain.png "N1 AC Gain")
 
 ### CFI input
-V1808 (BC557B) turns the crest-factor flag of N24 (N24_CFI) into a logic signal (SCFI) for the [CFI latch](Digital.md#cfi-latch) on the digital sheet.
+V1808 (BC557B) turns the crest-factor flag of N24 (**N24_CFI**) into a logic signal (**SCFI**) for the [CFI latch](Digital.md#cfi-latch) on the digital sheet.
 
 ![N1 CFI input](assets/N1_Section_CFIInput.png "N1 CFI input")
 
@@ -123,17 +123,17 @@ X1 (DIN) is the socket for the probes: the HF probe (N26), the PT100 probe and t
 ![N1 Probe socket](assets/N1_Section_ProbeSocket.png "N1 Probe socket")
 
 ### External supply
-V1007 supplies +Vprobe to the probe, switched by `/ES` from expander D1702.
+V1007 supplies +Vprobe to the probe, switched by **/ES_Enable** from expander D1702.
 
 ![N1 External supply](assets/N1_Section_ExternalSupply.png "N1 External supply")
 
 ### Data hold
-The probe pulls line J (`N26_DataHold`). When the CPU drives `~DH_SAMPLE` low, V1806/V1805 switch on and V1804 puts the data-hold state on `~DATAHOLD`, which the CPU reads through expander D1703.
+The probe pulls line J (**N26_DataHold**). When the CPU drives **/DH_SAMPLE** low, V1806/V1805 switch on and V1804 puts the data-hold state on **/DATAHOLD**, which the CPU reads through expander D1703.
 
 ![N1 Data hold](assets/N1_Section_DataHold.png "N1 Data hold")
 
 ### Output jacks
-X1003 connects the back-panel jacks, all on the outguard side: X8 (HI, pin 3) and X7 (LO, pin 1) carry the analog output of N31, and the EXT START BNC X6 (pin 5, `EXT_Start`) goes to the [external start](Digital.md#external-start) circuit. Pin 4 is GNDOG, the shell of the BNC; pin 2 is not used.
+X1003 connects the back-panel jacks, all on the outguard side: X8 (HI, pin 3) and X7 (LO, pin 1) carry the analog output of N31, and the EXT START BNC X6 (pin 5, **EXT_Start**) goes to the [external start](Digital.md#external-start) circuit. Pin 4 is GNDOG, the shell of the BNC; pin 2 is not used.
 
 ![N1 Output jacks](assets/N1_Section_OutputJacks.png "N1 Output jacks")
 

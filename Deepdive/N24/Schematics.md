@@ -7,8 +7,8 @@ N24 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N24 Schematics](assets/N24_Schematics.png "N24 Schematics")
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -18,10 +18,6 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **OffsetCorr** | – | Offset correction (C2407), through R2424 to gate 2 of V2404 | TP2403
 | **DriverBias** | – | Gate of V2410: the output of the input amplifier | TP2404
 | **Chopper Amp** | – | Output of the chopper amplifier A2401 | TP2406
-| **AC OUT** | OUT | Amplifier output (edge connector) | TP2407
-| **0Vsupply** | GND2 | Supply zero (▽2 via ▽6, pins 1/19) | TP2405
-
-Net names starting with **x** are internal signals of the card. A **/** stands for the overbar on the schematic (inverted signal).
 
 ## Sections
 The wideband amplifier runs from IN to OUT through the [Input amplifier](#input-amplifier), the [Driver](#driver) and the [Output stage](#output-stage). The offset servo ([Chopper](#chopper) to [Demodulator](#demodulator)) is drawn the same way as on [N22](../N22/Schematics.md#chopper).

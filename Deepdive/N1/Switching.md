@@ -31,10 +31,10 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 ## Routing
 | Relay | Driven by | Switches |
 | - | - | - |
-| **K1301** | D1701 P73, with K1306 | N23 current output (N23_Iout) to N26 pin 13, the probe line (socket X1 pin 2) |
-| **K1306** | D1701 P73, with K1301 | N22 output (HIOUT1) to the probe's 0VB line (X1 pin 4, N26 pin 17) |
+| **K1301** | D1701 P73, with K1306 | N23 current output (**N23_Iout**) to N26 pin 13, the probe line (socket X1 pin 2) |
+| **K1306** | D1701 P73, with K1301 | N22 output (**HIOUT1**) to the probe's 0VB line (X1 pin 4, N26 pin 17) |
 | **K1302** | D1702 P42 | N23 current output to the V/Ω input |
-| **K1303** | D1703 P73, with K2701 on N27 (line N27_X10) | Ties the foot of the divider R1201 (pin 13, R1204) to measuring zero |
+| **K1303** | D1703 P73, with K2701 on N27 (line **N27_X10**) | Ties the foot of the divider R1201 (pin 13, R1204) to measuring zero |
 | **K1304** | D1701 P70, with K1305 | Ties the shunt network at R1605 to measuring zero |
 | **K1305** | D1701 P70, with K1304 | Ties the shunt network at R1615 to measuring zero |
 | **K1307** | D1701 P53 | 4-wire sense line (through R1301) to N22 HI |
@@ -58,7 +58,7 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 ## AC amplifier
 | Relay | Driven by | Switches |
 | - | - | - |
-| **K1401** | D1702 P40 (line K1401_DRV, also the gate of V1401) | V/Ω input to the input network of the AC amplifier (R1401) |
+| **K1401** | D1702 P40 (line **K1401_DRV**, also the gate of V1401) | V/Ω input to the input network of the AC amplifier (R1401) |
 | **K1402** | D1702 P52 | R1402 across the input capacitor C1401: DC coupling |
 | **K1403** | D1703 P60 | Common end of the feedback networks to N24 OUT. Off = no feedback network, gain ×10 (200 mV) |
 | **K1404** | D1703 P61 | 2 V feedback network to N24 IN (×1) |
@@ -100,7 +100,7 @@ In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) conn
 | **K1603** | D1702 P43 | A input to shunt R1604, tap 1 (20 mA) |
 | **K1604** | D1702 P53 (low = on) | mA shunt voltage (R1605) to N22 HI through R1607 |
 | **K1605** | D1701 P71 | µA shunt network (R1615) to N22 HI through R1607 |
-| **K1606** | D1701 P62 | N22 output (HIOUT1) to R1608/R1609 (2000 µA) |
+| **K1606** | D1701 P62 | N22 output (**HIOUT1**) to R1608/R1609 (2000 µA) |
 | **K1607** | D1701 P61 | N22 output to R1610/R1611 (200 µA) |
 | **K1608** | D1701 P63 | N22 output to R1612/R1613 (20 µA) |
 | **K1609** | D1703 P51 | Ties N22 LO (the 0 socket) to measuring zero |
@@ -143,8 +143,8 @@ The multiplexer input doesn't depend on the range, only on the function and on f
 | Vpeak high, low, ampl | Y2 N27 (peak) | same |
 
 ## Other expander lines
-- **`/ES`** (D1702 P60, external supply for the probe): driven low only in VDC.
-- **`~DH_SAMPLE`** (D1702 P70): high in every function; the firmware pulses it low only while it reads the data-hold line.
+- **/ES_Enable** (D1702 P60, external supply for the probe): driven low only in VDC.
+- **/DH_SAMPLE** (D1702 P70): high in every function; the firmware pulses it low only while it reads the data-hold line.
 
 ---
 N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · **Switching** · [PCB](PCB.md)

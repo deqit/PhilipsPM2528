@@ -10,8 +10,8 @@ N20 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Logic levels
 N20 runs between **-5V** and supply zero (▽2): -5 V is logic 0, 0 V is logic 1. So on the schematic a pin tied to **-5V** is tied low, and an XOR gate with one input on supply zero (LGND2) works as an inverter. The edge connector signals use the same levels; N21 shifts them up for its analog switches.
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -28,17 +28,6 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **EC20** | xEC20 | **xXC20** and **xENC20**: the overflow pulse that ends RampUp | |
 | **ERD** | xERD | Enable RampDown overflow: **x/UP** and **xECP**, delayed about 70 µs. Opens the **XC20** gate and freezes D2002B | |
 | **RDY** | xRDY | Ready: set when **COMP** flips during RampDown, cleared by the CPU's **SAZ** pulse. The ~60 µs width is set by the firmware | TP2002
-| **CP** | CP | Clock pulses from the CPU (edge connector) | TP2001
-| **COMP** | COMP | Comparator output from N21 (edge connector) | TP2006
-| **RC** | RC | Reset Counter (edge connector) | TP2003
-| **UP** | UP | RampUp to N21 (edge connector) | TP2007
-| **DN+** | DN+ | RampDown, positive input (edge connector) | TP2008
-| **DN-** | DN- | RampDown, negative input (edge connector) | TP2010
-| **CPC** | CPC | Clock pulses for the counter (edge connector) | TP2011
-| **-5V** | -5V | Supply, logic 0 | TP2012
-| **0Vsupply** | GND2 | Supply zero, logic 1 | TP2013
-
-Net names starting with **x** are internal signals of the card. A **/** stands for the overbar on the schematic (inverted signal).
 
 ## Sections
 ### Invert counterpulses
@@ -85,13 +74,13 @@ Makes **xENC20**.
 
 ![N20 End of RampUp](assets/N20_Section_EndOfRampUp.png "N20 End of RampUp")
 
-### Generate internal signals
+### Generate local signals
 Makes **xRD**, **xSTD** and **xRDY**.
 - D2003A makes **xRD** (RampDown). Its J input is **x/UP** and **xENC20** (D2008D), so it is set on the first falling edge of **CP** after RampUp ends. It is cleared on the falling edge after **xRDY**, or by **xAZ**.
 - D2002A counts falling edges of **CP** while **xRD** is high and the counter gate is shut. At 8 it gives **xSTD**, which makes the **RC** pulse that restarts the counter for RampDown. **x/RD** keeps it reset outside RampDown.
 - D2003B makes **xRDY** (TP2002). D2006B compares **COMP** with **POL**: when the integrator crosses zero, **COMP** flips and the XOR output rises, which sets **xRDY** while **xRD** is high. The CPU's **SAZ** clears it again, about 60 µs later.
 
-![N20 Generate internal signals](assets/N20_Section_InternalSignals.png "N20 Generate internal signals")
+![N20 Generate local signals](assets/N20_Section_LocalSignals.png "N20 Generate local signals")
 
 ## Timing table
 | **CP** edge | What happens | Components |

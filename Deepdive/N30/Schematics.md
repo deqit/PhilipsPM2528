@@ -10,14 +10,12 @@ N30 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Logic levels
 N30 is the only card with both logic conventions. The CPU side runs between **-5V** and supply zero (▽2): -5 V is logic 0, 0 V is logic 1, as on [N20](../N20/Schematics.md#logic-levels). The outguard side runs between outguard zero and +5 V outguard: 0 V is logic 0, +5 V is logic 1 (see [Outguard zero](../Overview/README.md#outguard-zero)). The optocouplers B3001-B3005 cross the isolation barrier and change the logic levels at the same time, so no separate level shifter is needed.
 
-## Internal signals
+## Local signals
 The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones. N30 has no test points.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
 | **DA1 return** | xDA1 | DA1 from the outguard side after optocoupler B3005, on the CPU side; read as D7 at 0x08 | |
-
-Net names starting with **x** are internal signals of the card.
 
 ## Sections
 The CPU writes to the [Address decoding and latches](#address-decoding-and-latches); the [Opto driver](#opto-driver) passes the latched bits to the [Isolation](#isolation) block, which carries them to the outguard side and brings DA1 back. The [Read buffer and strap](#read-buffer-and-strap) puts DA1 and the option strap on the data bus.

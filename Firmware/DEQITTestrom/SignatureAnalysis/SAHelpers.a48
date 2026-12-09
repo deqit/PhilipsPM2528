@@ -1,7 +1,7 @@
 ; ****************************************************************************************
 ; Signature analysis (SA): the test engine.
 ;
-; Our own SA scheme (design: reveng/SA_TESTROM.md, signatures: reveng/tools/sa_signatures.py):
+; Our own SA scheme:
 ; - A test writes a fixed sequence of values (a pattern) to one or more outputs ("targets"), SA_STEPS steps per round, and repeats the round endlessly.
 ; - The analyser counts writes, not CPU cycles: for an 8243 port CLOCK = PROG (falling edge), QUAL = /CS of the device.
 ;   The signatures then depend only on the patterns, not on the code timing, so code changes never change a signature.

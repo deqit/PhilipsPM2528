@@ -33,7 +33,7 @@ Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on
 | R2 | D1701 P4, P5 | N23 current source, K1307 |
 | R3 | D1701 P6, P7 | Current shunt relays K1606-K1610 |
 | R4, R5 | D1702 P4-P7 | Relays via the ULN2003, ADC multiplexer D1101, N26 relays |
-| R6, R7 | D1703 P5-P7 | N27, N25 and K1609; the high nibble of R7 holds the conversion flags (HSM) |
+| R6, R7 | D1703 P5-P7 | N27, N25 and K1609; the high nibble of R7 holds the conversion flags (**HSM**) |
 
 | Function | Case | Notes |
 | - | - | - |
@@ -59,7 +59,7 @@ The port bits are listed on the [Ports](Ports.md#expander-ports-8243) page, and 
 | Ω2W, Ω4W from range 6, with MAN or EXT | 1.28 s |
 
 ## Data hold
-With the internal trigger, and in every function except Vhf, Reconfigure samples the data-hold line from the probe socket: it pulls `~DH_SAMPLE` (D1702 P70) low for 20 µs and reads `/DH` on D1703 P4 bit 0. When the hold button of the probe is pressed, no measurement starts: Reconfigure requests itself again and returns, so the display keeps the last reading until the button is released. Vhf skips the check: the HF probe uses the same socket line, and according to the owner's manual it forces data hold in the other functions (with INT start), not in its own.
+With the internal trigger, and in every function except Vhf, Reconfigure samples the data-hold line from the probe socket: it pulls **/DH_SAMPLE** (D1702 P70) low for 20 µs and reads **/DATAHOLD** on D1703 P4 bit 0. When the hold button of the probe is pressed, no measurement starts: Reconfigure requests itself again and returns, so the display keeps the last reading until the button is released. Vhf skips the check: the HF probe uses the same socket line, and according to the owner's manual it forces data hold in the other functions (with INT start), not in its own.
 
 ## Starting the measurement
 For all functions except Vpeak high and low with MAN/EXT, the start is simple: when the start request (Mode bit 7) is set, `startMeasurement` (0x0a84) sets the sequencer to init, sets TaskFlags bit 2, clears the conversion counter and sets BSY for the IEC bus. Without a start request the task ends, and the main loop idles until a start arrives.
@@ -67,16 +67,16 @@ For all functions except Vpeak high and low with MAN/EXT, the start is simple: w
 The start request is set by the display task after every reading (internal trigger), by the INT and MAN keys, by an external start, by the IEC bus and by the watchdog recovery.
 
 > [!NOTE]
-> During a settle check with MAN or EXT, Reconfigure sets R7 = 4: the next conversion runs with HSM and without mains sync. See [Measure](Measure.md#settle-check).
+> During a settle check with MAN or EXT, Reconfigure sets R7 = 4: the next conversion runs with **HSM** and without mains sync. See [Measure](Measure.md#settle-check).
 
 ## Vpeak with MAN or EXT
 With a manual or external trigger, Vpeak high and low measure a single event. The trigger doesn't start a conversion, it arms the peak detector:
 1. The first pass after the trigger sets RangeFlags (0x25) bit 0 (waiting), clears the start request, presets the result to 45000 (negative for Vpeak high), releases the reset of N27 and shows dashes.
-2. Every following pass skips the relays and reads `/STADC` (D1703 P4 bit 2). N27 pulls it low once it has captured a stable peak.
+2. Every following pass skips the relays and reads **/STADC** (D1703 P4 bit 2). N27 pulls it low once it has captured a stable peak.
 3. Until then the EXT or MAN LED blinks (on and off every 25 × 10 ms), and Reconfigure requests itself again after each 10 ms tick.
-4. When `/STADC` goes low, or a new start arrives, the measurement starts.
+4. When **/STADC** goes low, or a new start arrives, the measurement starts.
 
-During the conversion, [Measure](Measure.md#convert) checks N27's `/BUSY`: when the peak changed while converting, the reading is discarded and Reconfigure waits for the next `/STADC`.
+During the conversion, [Measure](Measure.md#convert) checks N27's **/BSY**: when the peak changed while converting, the reading is discarded and Reconfigure waits for the next **/STADC**.
 
 ---
 Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)

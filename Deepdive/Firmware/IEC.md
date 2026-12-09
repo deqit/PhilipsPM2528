@@ -3,7 +3,7 @@ Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts
 
 `TaskIec` (0x05c9, TaskFlags bit 0) serves the IEC-bus interface PM9291 ([N32](../N32/README.md)). It has the highest priority of the tasks: the main loop runs it before anything else. The task runs with the interrupt off and in register bank 1, like the interrupt handler.
 
-The firmware never sees the bus lines themselves. The HEF4738 on the board does addressing, ATN, the three-wire handshake and device trigger; the CPU exchanges 16-bit serial words with the board through N30 (DLEN3 to the board, DLEN2 from the board). The words are described under [Board interface](#board-interface) below.
+The firmware never sees the bus lines themselves. The HEF4738 on the board does addressing, ATN, the three-wire handshake and device trigger; the CPU exchanges 16-bit serial words with the board through N30 (**DLEN3** to the board, **DLEN2** from the board). The words are described under [Board interface](#board-interface) below.
 
 ## Flow
 ```mermaid
@@ -27,7 +27,7 @@ flowchart TD
 Boot asks the board for its status once (`ReadInterfaceStatus`). When it answers with anything other than 0x00 or 0xFF, InterfaceCtrl (0x3B) bit 4 marks the board as present. Without it the IEC code never runs, and the readings go to the BCD output instead. See [Boot](Boot.md#iec-board-detection).
 
 ## Events
-The board raises the interrupt (STDO → /INT0) when its state changes: a character arrived, the meter was addressed, a device trigger, a serial poll. The interrupt handler reads the board status into InterfaceStatus (0x3A) and requests the IEC task. A serial poll is answered in the handler itself, see [Interrupts](Interrupts.md#iec-board-events).
+The board raises the interrupt (**STDO** → **/INT0**) when its state changes: a character arrived, the meter was addressed, a device trigger, a serial poll. The interrupt handler reads the board status into InterfaceStatus (0x3A) and requests the IEC task. A serial poll is answered in the handler itself, see [Interrupts](Interrupts.md#iec-board-events).
 
 ## Listening
 The IEC task reads the character from the board, masks it to 7 bits and passes it to the parser (`IecParseCommand`, 0x0530). Then it completes the acceptor handshake. The commands are short text codes:
@@ -74,7 +74,7 @@ Character 1 is a space for functions without a sign, such as Ω.
 
 ## Board interface
 ### CPU to board (DLEN3)
-The CPU sends an 18-bit word to the SAA1060 D3208 (`0x0365`): a leading 0, byte 1 and byte 2 (each LSB first), and a 1 that selects latch A. A last clock with DLEN3 low loads the word. The chip checks the leading zero and the word length and ignores a word that fails. Its outputs stay static until the next word.
+The CPU sends an 18-bit word to the SAA1060 D3208 (`0x0365`): a leading 0, byte 1 and byte 2 (each LSB first), and a 1 that selects latch A. A last clock with **DLEN3** low loads the word. The chip checks the leading zero and the word length and ignores a word that fails. Its outputs stay static until the next word.
 
 Byte 1 is the data on DIO1-8. Byte 2 holds the control lines of the HEF4738:
 
@@ -92,7 +92,7 @@ Byte 1 is the data on DIO1-8. Byte 2 holds the control lines of the HEF4738:
 Bits 0-3 are kept in [InterfaceCtrl](Memory.md#0x3a-0x3d-iec-interface) (0x3B), together with bit 4 = board present. Bits 4 and 6 are only pulsed.
 
 ### Board to CPU (DLEN2)
-A DLEN2 pulse loads two HEF4021 shift registers; the bits come out on DA1, MSB first. 8 bits give the status, 16 bits status and data. The status goes to InterfaceStatus (0x3A); its bits are listed on the [Memory](Memory.md#0x3a-0x3d-iec-interface) page.
+A **DLEN2** pulse loads two HEF4021 shift registers; the bits come out on **DA1**, MSB first. 8 bits give the status, 16 bits status and data. The status goes to InterfaceStatus (0x3A); its bits are listed on the [Memory](Memory.md#0x3a-0x3d-iec-interface) page.
 
 TACS without SP means: talker addressed, send a reading. TACS with SP: send the serial-poll byte. The data register's top input is tied to +5 V, which is why the firmware masks a received character to 7 bits.
 

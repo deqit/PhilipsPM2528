@@ -47,7 +47,7 @@ flowchart LR
 | 5 | 🟧 **+5V** |  | Supply (output clamp) | Mainboard |  |
 | 6 | ⬛ - |  | Not connected |  |  |
 | 7 | 🟦 **IN** | I | AC signal | N24 (OUT) | TP2505 |
-| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
+| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard | TP2506 |
 | 9 | ⬛ - |  | Not connected |  |  |
 | 10 | ⬛ - |  | Not connected |  |  |
 | 11 | 🟧 **Measuring zero** |  | ▽1 via ▽5 | Mainboard |  |
@@ -62,7 +62,7 @@ flowchart LR
 
 ## More about this board
 - [Operation](Operation.md): rectifier, square and divide, averaging and output
-- [Schematics](Schematics.md): the full schematic, internal signals and the sections
+- [Schematics](Schematics.md): the full schematic, local signals and the sections
 - [PCB](PCB.md): the board layout and 3D view
 - [Switching](Switching.md): the relay per function and range
 

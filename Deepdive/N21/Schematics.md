@@ -7,8 +7,8 @@ N21 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N21 Schematics](assets/N21_Schematics.png "N21 Schematics")
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -18,12 +18,6 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Slope Amp** | – | Integrator voltage × -20.5, saturates at about ±13 V | TP2107
 | **-2VRef** | x-2VRef | Negative reference | TP2102
 | **UP, DN+, DN-, AZ** | xUP, xDN+, xDN-, xAZ | The phase signals of N20, shifted to +5/-5 V for the switches | |
-| **Input** | INPUT | Conditioned input signal, inverted (edge connector) | TP2108
-| **+2VRef** | +2VRef | Positive reference (edge connector) | TP2101
-| **Comp** | COMP | Comparator output (edge connector) | TP2109
-| **0Vmeas** | GND1 | Measuring zero (▽1 via ▽3) | TP2103
-
-Net names starting with **x** are internal signals of the card.
 
 ## Sections
 ### Input selector

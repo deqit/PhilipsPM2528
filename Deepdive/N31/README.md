@@ -64,7 +64,7 @@ flowchart LR
 
 ## More about this board
 - [Operation](Operation.md): a data transfer step by step, and the output scaling
-- [Schematics](Schematics.md): the full schematic, internal signals and the sections
+- [Schematics](Schematics.md): the full schematic, local signals and the sections
 - [PCB](PCB.md): the board layout and 3D view
 
 _N31 has no relays. Its PWM switch is described on the Schematics page._

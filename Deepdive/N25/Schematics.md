@@ -9,18 +9,15 @@ N25 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 
 The values in the small boxes on the schematic are the DC levels with about 1 V RMS at the input, copied from the Philips drawing.
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
-| **IN** | IN | AC input from N24 (edge connector) | TP2505
 | **VirtGnd** | – | Virtual ground of the rectifier: inverting input of A2501 | TP2501
 | **HalfWave** | – | Half-wave rectified signal: V2508 cathode, OM529 pin 14 | TP2504
 | **-2Vbe** | – | Emitters of V2505, about -1.2 V | TP2507
 | **Average** | – | Output of the averaging amplifier A2503 (OM529 pin 12): the RMS value before the output divider | TP2502
-| **OUT** | OUT | RMS output to the ADC (edge connector) | TP2503
-| **0Vmeas** | GND1 | Measuring zero (▽1) | TP2506
 
 ## Sections
 The signal runs from IN through the [Rectifier](#rectifier), the [Squarer/divider](#squarerdivider) and the [Averaging](#averaging) amplifier to the [Output](#output). The [Feedback](#feedback) amplifier turns the averaged output into the "divide by output" input of the squarer/divider, through the [Scale](#scale) chain.

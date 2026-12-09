@@ -23,7 +23,7 @@ The transformer has four windings:
 > All **inguard** logic runs between -5 V and 0 V. So on the scope, with the probe ground on 0 V, a logic "1" is 0 V and a logic "0" is -5 V.
 > The outguard boards (N30 behind its optocouplers, N31, N32 or N34) run between outguard zero and +5 V outguard instead: logic 0 = 0 V, logic 1 = +5 V. See [Outguard zero](../Overview/README.md#outguard-zero).
 
-## Internal signals
+## Local signals
 Every net of this sheet goes through the "Sheet interface" box. Besides the supply rails these are:
 
 | Function | Netname | Description | Testpoint |

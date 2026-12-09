@@ -7,20 +7,14 @@ N26 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N26 Schematics](assets/N26_Schematics.png "N26 Schematics")
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
 | **Osc** | – | Oscillator output through R2613/R2614 and C2610, about 100 kHz / 15 mV (Philips drawing) | TP2601
 | **Control** | xControl | Control voltage from the integrator (N22 through K2605 and R2630). About 0 V: carrier off; about -0.3 V and lower: maximum | TP2602
 | **Carrier** | – | 100 kHz carrier from the output stage, before C2617 | TP2603
-| **0Vmeas** | GND1 | Measuring zero (▽1 via ▽3, pin 18) | TP2604
-| **REL2600A** | REL2600A | Drive of relay K2601 (edge connector) | TP2605
-| **REL2600B** | REL2600B | Drive of relays K2602 + K2603 (edge connector) | TP2606
-| **REL2600C** | REL2600C | Drive of relays K2604 + K2605 (edge connector) | TP2607
-
-Net names starting with **x** are internal signals of the card.
 
 ## Sections
 The control loop runs from the probe through the [Probe input](#probe-input) and the [Integrator](#integrator) (with N22) to the control node. The carrier runs from the [Oscillator](#oscillator) through [Amplifier 1](#amplifier-1) and [Amplifier 2](#amplifier-2), which the control voltage steers, to the [Output stage](#output-stage) and the probe.

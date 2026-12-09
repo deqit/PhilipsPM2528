@@ -123,7 +123,7 @@ The same code also writes TalkFuncRange (0x3E) for the IEC talker.
 ### 0x3A-0x3D IEC interface
 These four bytes are only used with the IEC board N32; see the [IEC](IEC.md) page.
 
-**0x3A InterfaceStatus**: the board status, read via DLEN2.
+**0x3A InterfaceStatus**: the board status, read via **DLEN2**.
 
 | Mask | Meaning |
 | - | - |
@@ -136,7 +136,7 @@ These four bytes are only used with the IEC board N32; see the [IEC](IEC.md) pag
 | `....:..1.` | TRG: GET received (latched) |
 | `....:...1` | dvd: received byte waiting |
 
-**0x3B InterfaceCtrl**: the low nibble goes to the board (byte 2 of the DLEN3 word).
+**0x3B InterfaceCtrl**: the low nibble goes to the board (byte 2 of the **DLEN3** word).
 
 | Mask | Meaning |
 | - | - |
@@ -195,7 +195,7 @@ There's no external RAM; the external memory space only holds I/O devices. The d
 
 | Mask | Read | Write |
 | - | - | - |
-| `1...:....` | DA1: serial data in (IEC board status, or the START DVM latch of the BCD board) | DA0: serial data out |
+| `1...:....` | **DA1**: serial data in (IEC board status, or the START DVM latch of the BCD board) | **DA0**: serial data out |
 | `.1..:....` | Option strap: 0 forces fast conversion | - |
 
 **0x10 N30 device select** (write only):
@@ -203,9 +203,9 @@ There's no external RAM; the external memory space only holds I/O devices. The d
 | Mask | Meaning |
 | - | - |
 | `11..:....` | Device select (D7 → A0, D6 → A1): |
-| `00..:....` | &emsp;DLEN1: analog output N31 |
-| `01..:....` | &emsp;DLEN3: IEC board N32 from the CPU; BCD board N34 high digits and codes |
-| `10..:....` | &emsp;DLEN2: IEC board N32 to the CPU; BCD board N34 low digits |
+| `00..:....` | &emsp;**DLEN1**: analog output N31 |
+| `01..:....` | &emsp;**DLEN3**: IEC board N32 from the CPU; BCD board N34 high digits and codes |
+| `10..:....` | &emsp;**DLEN2**: IEC board N32 to the CPU; BCD board N34 low digits |
 | `11..:....` | &emsp;None |
 
 **0x20 status port D1814** (read only):
@@ -217,15 +217,15 @@ There's no external RAM; the external memory space only holds I/O devices. The d
 | `...1:....` | S1801B TEST ADC: 0 = test loop |
 
 ### Address decoding
-Each device looks at only a few address lines; A6 and A7 aren't used at all. IORD is the I/O read strobe: ~RD low and ~DH_SAMPLE high (D1815D, D1808A).
+Each device looks at only a few address lines; A6 and A7 aren't used at all. **IORD** is the I/O read strobe: **/RD** low and **/DH_SAMPLE** high (D1815D, D1808A).
 
 | Device | Selected by |
 | - | - |
-| D1806 output enable | IORD, any address |
+| D1806 output enable | **IORD**, any address |
 | D1806 digit select | A0, A1, A2 (A2 = 1 always selects digit 5) |
-| D1814 status port | IORD and A5 |
-| N30 read, plus CLOCK | IORD and A3 |
-| N30 0x08 write, plus CLOCK | WR and A3 |
+| D1814 status port | **IORD** and A5 |
+| N30 read, plus **CLOCK** | **IORD** and A3 |
+| N30 0x08 write, plus **CLOCK** | **/WR** and A3 |
 | N30 0x10 write | WR and A4 |
 
 So:
@@ -244,7 +244,7 @@ So:
 A read at 0x08 or 0x20 therefore also has counter digit 1 on D0-D3. The firmware only tests the upper bits there, so this is harmless.
 
 ### ROM overlay
-With `~DH_SAMPLE` (D1702 P70) low, a `MOVX` read goes to the program ROM instead of the I/O devices, one 256-byte page at a time (page from P2.0-P2.3). The Philips name CHSUM suggests a ROM checksum, but the firmware never uses it: it drives the line low only for the data-hold sample in [Reconfigure](Reconfigure.md#data-hold), with the interrupt off and no `MOVX` in that window. There is no checksum routine. Writes aren't affected.
+With **/DH_SAMPLE** (D1702 P70) low, a `MOVX` read goes to the program ROM instead of the I/O devices, one 256-byte page at a time (page from P2.0-P2.3). The Philips name CHSUM suggests a ROM checksum, but the firmware never uses it: it drives the line low only for the data-hold sample in [Reconfigure](Reconfigure.md#data-hold), with the interrupt off and no `MOVX` in that window. There is no checksum routine. Writes aren't affected.
 
 ---
 Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · **Memory** · [Ports](Ports.md)

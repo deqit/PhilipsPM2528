@@ -7,32 +7,32 @@ N2 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [
 ## Full schematic
 ![N2 Schematics](assets/N2_Schematics.png "N2 Schematics")
 
-## Internal signals
+## Local signals
 The signals on the connector are listed on the [overview page](README.md#edge-connector). These are the local ones. N2 has no test points.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
 | **Expander ports** | D201.P40 … D201.P73 | D201 ports 4-7: keyboard columns and rows, trigger and mode LEDs | |
 | **Expander ports** | D202.P40 … D202.P73 | D202 ports 4-7: unit and function decoders, sign lamps, decimal points | |
-| **Expander select** | – | D212A outputs 0A and 1A, into ~CS of D201 and D202 | |
+| **Expander select** | – | D212A outputs 0A and 1A, into /CS of D201 and D202 | |
 | **Digit clocks** | – | D213 outputs, into CP of D204/D205, D206/D207, D208 and D209 | |
 | **-5Vdisp** | -5Vdisp | Display supply from A201 | |
 
 ## Sections
-X1 is the [connector](#connector) to the motherboard (X201 there). The [I/O expanders](#io-expanders) drive the indicators and scan the keys; the [Digit clock select](#digit-clock-select) steers PROG to the shift registers of the [7-segment displays](#7-segment-displays). The [Indicators](#indicators) and the [Switch matrix](#switch-matrix) hang on the expander ports. [Power](#power) makes the display supply.
+X1 is the [connector](#connector) to the motherboard (X201 there). The [I/O expanders](#io-expanders) drive the indicators and scan the keys; the [Digit clock select](#digit-clock-select) steers **PROG** to the shift registers of the [7-segment displays](#7-segment-displays). The [Indicators](#indicators) and the [Switch matrix](#switch-matrix) hang on the expander ports. [Power](#power) makes the display supply.
 
 ### Connector
-X1 brings the expander bus P20-P23 with its strobe PROG, the device-select bits P24/P25 and the two peripheral selects ~PS1/~PS2 from the motherboard. ~INTX goes back to the interrupt controller. The board runs on the unregulated -10 V (pin 8) against supply zero ▽2 (pin 9).
+X1 brings the expander bus P20-P23 with its strobe **PROG**, the device-select bits P24/P25 and the two peripheral selects **/PS1**, **/PS2** from the motherboard. **/INTX** goes back to the interrupt controller. The board runs on the unregulated -10 V (pin 8) against supply zero ▽2 (pin 9).
 
 ![N2 Connector](assets/N2_Section_Connector.png "N2 Connector")
 
 ### I/O expanders
-D201 and D202 (8243) share P20-P23 and PROG. D212A (HEF4556B, 1-of-4 decoder) decodes P24/P25 into their chip selects while ~PS1 is low: code 00 selects D201, code 01 selects D202. Outputs 2A and 3A are unused. R201 pulls ~INTX up; a pressed key pulls it low. All 32 port lines go over the bus to the displays, indicators and keys.
+D201 and D202 (8243) share P20-P23 and **PROG**. D212A (HEF4556B, 1-of-4 decoder) decodes P24/P25 into their chip selects while **/PS1** is low: code 00 selects D201, code 01 selects D202. Outputs 2A and 3A are unused. R201 pulls **/INTX** up; a pressed key pulls it low. All 32 port lines go over the bus to the displays, indicators and keys.
 
 ![N2 I/O expanders](assets/N2_Section_IOExpanders.png "N2 I/O expanders")
 
 ### Digit clock select
-D212B decodes P24/P25 while ~PS2 is low. Its outputs are active low, so the OR gate of the selected group (D213) passes PROG; the other three stay high.
+D212B decodes P24/P25 while **/PS2** is low. Its outputs are active low, so the OR gate of the selected group (D213) passes **PROG**; the other three stay high.
 
 | P25 P24 | D212B | Gate | Clocks | Digits |
 | - | - | - | - | - |

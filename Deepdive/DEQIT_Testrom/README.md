@@ -56,7 +56,7 @@ In `T_TestState_ANNOUNCE` and `T_TestState_RUN` the actuator selects the next te
 
 The test announces itself: the helpers only call into a test through Init and Step, and the test calls the helper `TestAnnounce` with its own number. So a test decides what it shows and when.
 
-Tests 2 and 4 don't touch the digits, so `t 2` / `t 4` stays on the display while they run. The actuator isn't built yet: `TestNextPressed` always answers "not pressed" (planned: pulses on XC20, counted on T1, as Philips). Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `-tESt-` for 1.5 s, pulsing the watchdog. It's not a test and not a state.
+Tests 2 and 4 don't touch the digits, so `t 2` / `t 4` stays on the display while they run. The actuator isn't built yet: `TestNextPressed` always answers "not pressed" (planned: pulses on **XC20**, counted on T1, as Philips). Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `-tESt-` for 1.5 s, pulsing the watchdog. It's not a test and not a state.
 
 > [!NOTE]
 > `MOV R7,#99` in Boot selects the first test: 99 = display test (the default), 1 = visual display test, 2 and 4 = signature analysis. An unknown number runs test 99.
@@ -114,10 +114,10 @@ The assembler stops with an error if code runs into page 3 or into the SA data p
 Boot calls three routines, in this order.
 
 ### CPU port P1
-After a reset all P1 lines are high. `InitPorts` clears SRUP (P1.2), HSM (P1.3) and the watchdog line (P1.5), as the original firmware does at boot. SRUP must be low: high, it starts a conversion on N20, and it is also the SA round marker.
+After a reset all P1 lines are high. `InitPorts` clears **SRUP** (P1.2), **HSM** (P1.3) and the watchdog line (P1.5), as the original firmware does at boot. **SRUP** must be low: high, it starts a conversion on N20, and it is also the SA round marker.
 
 ### Relays
-`InitRelays` writes the relay bytes the original firmware uses for VDC on the highest range, in the same order as the original TaskReconfigure. The input is then on the 1000 V divider, the current source and the shunts are off, the ADC multiplexer selects NORM and `~DH_SAMPLE` is high.
+`InitRelays` writes the relay bytes the original firmware uses for VDC on the highest range, in the same order as the original TaskReconfigure. The input is then on the 1000 V divider, the current source and the shunts are off, the ADC multiplexer selects NORM and **/DH_SAMPLE** is high.
 
 ### Indicators
 `InitIndicators` switches every lamp on N2 off and sets the keyboard columns low. The polarities differ per line, all confirmed by the original firmware:

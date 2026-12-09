@@ -7,8 +7,8 @@ N23 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N23 Schematics](assets/N23_Schematics.png "N23 Schematics")
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -16,10 +16,6 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Ladder** | – | Common node of the ladder taps, at the relay contacts | TP2303
 | **200Ω** | – | Ladder tap for the 200 Ω range (K2301) | TP2301
 | **Shunt** | – | Top of the MΩ shunt R2326 + R2327 (K2306) | TP2304
-| **+2VRef** | +2VRef | 2 V reference (edge connector) | TP2307
-| **Iout** | Iout | Output current (edge connector) | TP2308
-| **0Vref** | GND1 | Zero of the 2 V reference, ▽1 (pin 8), cold end of **Rout** | TP2306
-| **0Vmeas** | GND1 | Measuring zero, ▽1 (pin 18) | TP2302
 
 ## Sections
 ### Current source

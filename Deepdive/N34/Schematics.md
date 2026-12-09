@@ -7,7 +7,7 @@ N34 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N34 Schematics](assets/N34_Schematics.png "N34 Schematics")
 
-## Internal signals
+## Local signals
 The signals on the connectors are listed on the [overview page](README.md#connectors). These are the local ones. N34 has no test points.
 
 | Function | Netname | Description | Testpoint |
@@ -22,14 +22,14 @@ The signals on the connectors are listed on the [overview page](README.md#connec
 The [Cable connector](#cable-connector) brings the serial bus from N30. The [Serial to parallel](#serial-to-parallel) converters latch the two words; the [Digit 10⁵](#digit-10⁵) logic makes the top digit, and the [Output stage](#output-stage) puts everything on the socket. [PRINT](#print) signals new data to the outside, [START DVM](#start-dvm) lets the outside start a measurement.
 
 ### Cable connector
-X3401 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (DA0, CLOCK, DLEN2, DLEN3), returns DA1, and passes STDO to the start optocoupler B1801. It also carries the outguard supply (+5VOG, GNDOG); the whole board runs on it.
+X3401 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (**DA0**, **CLOCK**, **DLEN2**, **DLEN3**), returns **DA1**, and passes **STDO** to the start optocoupler B1801. It also carries the outguard supply (+5VOG, GNDOG); the whole board runs on it.
 
 ![N34 Cable connector](assets/N34_Section_CableConnector.png "N34 Cable connector")
 
 ### Serial to parallel
 Two SAA1060 converters, wired the same way: DUP (pin 7) is tied low, which selects latch A, and LOEX (pin 4) high, which gives static outputs.
-- D3404 takes the DLEN2 word. Q1-Q16 hold digits 10⁰ to 10³, in groups of four.
-- D3401 takes the DLEN3 word. Q1-Q4 are digit 10⁴, Q5-Q7 go to the 10⁵ logic, Q8 and Q9 are the polarity bits 2 and 4, Q10-Q12 the function code and Q13-Q16 the range code.
+- D3404 takes the **DLEN2** word. Q1-Q16 hold digits 10⁰ to 10³, in groups of four.
+- D3401 takes the **DLEN3** word. Q1-Q4 are digit 10⁴, Q5-Q7 go to the 10⁵ logic, Q8 and Q9 are the polarity bits 2 and 4, Q10-Q12 the function code and Q13-Q16 the range code.
 
 ![N34 Serial to parallel](assets/N34_Section_SerialToParallel.png "N34 Serial to parallel")
 
@@ -52,14 +52,14 @@ The five resistor networks R3414-R3418 (7 × 8k2, common pin to Vc) pull up the 
 > Fig. 7.46 draws one "8k2 to Vc" per group and doesn't say which network pin goes to which output, so the network pins on my schematic are a guess. Also, the drawing shows no pull-up on 10⁵ bits 2 and 8 (pins 12 and 37), although they are open-collector outputs. These will be checked on a real board.
 
 ### PRINT
-D3406 (HEF4528B) holds two monostables. The falling edge of DLEN3 at the end of the transfer triggers D3406A (R3401 19k6, C3402 4n7: about 40 µs). Its falling output triggers D3406B (R3413 100k, C3403 22n: about 900 µs). D3403C inverts that into the negative PRINT pulse on pin 48.
+D3406 (HEF4528B) holds two monostables. The falling edge of **DLEN3** at the end of the transfer triggers D3406A (R3401 19k6, C3402 4n7: about 40 µs). Its falling output triggers D3406B (R3413 100k, C3403 22n: about 900 µs). D3403C inverts that into the negative PRINT pulse on pin 48.
 
 ![N34 PRINT](assets/N34_Section_Print.png "N34 PRINT")
 
 ### START DVM
 R3411, R3410 and R3407 feed the START DVM input to the base of V3401 (BC547B). A low input switches V3401 off; its collector (pulled up by R3406) then rises:
-- it clocks D3405B (HEF4013B, D = 1), whose ~Q pulls DA1 low until DLEN2 clears it;
-- through D3403B and R3408 it switches on V3402 (BC557B), which drives STDO into optocoupler B1801 on the motherboard.
+- it clocks D3405B (HEF4013B, D = 1), whose /Q pulls **DA1** low until **DLEN2** clears it;
+- through D3403B and R3408 it switches on V3402 (BC557B), which drives **STDO** into optocoupler B1801 on the motherboard.
 
 ![N34 START DVM](assets/N34_Section_StartDVM.png "N34 START DVM")
 

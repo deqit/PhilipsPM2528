@@ -3,7 +3,7 @@ DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test0
 
 Signature analysis (SA) checks digital circuits with a known bit stream: the firmware writes fixed patterns to the outputs, and a signature analyser compresses what it sees on a line into four characters. When the signature at a test point matches the table on the test's page, the line works; when it doesn't, the fault lies between the CPU and that point.
 
-Philips had a test ROM for this, but it can't be found, and its signatures can't be reproduced. The test firmware therefore uses its own scheme, designed so the signatures follow from the patterns alone. The design and the reasoning are in `reveng/SA_TESTROM.md`; `reveng/tools/sa_signatures.py` computes every signature.
+Philips had a test ROM for this, but it can't be found, and its signatures can't be reproduced. The test firmware therefore uses its own scheme, designed so the signatures follow from the patterns alone and can all be computed in advance.
 
 > [!WARNING]
 > Work in progress. This firmware is a thought process under development: nothing on these pages has been tested on the instrument yet. Code, tables and signatures may still change.
@@ -11,7 +11,7 @@ Philips had a test ROM for this, but it can't be found, and its signatures can't
 ## How it works
 - A **test** writes a **pattern** to a list of output ports (targets): 16 steps per round, every target once per step, in a fixed order. The rounds repeat endlessly.
 - Each round starts with a short pulse on **SRUP** (P1.2), the round marker.
-- The analyser counts **writes, not CPU cycles**: it clocks on PROG and only counts accesses to the device under test. Delays, code changes or other devices never change a signature.
+- The analyser counts **writes, not CPU cycles**: it clocks on **PROG** and only counts accesses to the device under test. Delays, code changes or other devices never change a signature.
 - Every output line of a device gets its own balanced pattern (8 × 1, 8 × 0 per round), so a stuck line, an open line and a short between any two pins of the chip all show a wrong signature.
 
 ```mermaid
@@ -39,9 +39,9 @@ The test numbers follow the Philips SA manual, so a test checks the same part of
 ## Analyser settings
 | Setting | Edge | Signal |
 | - | - | - |
-| START | Rising | SRUP (P1.2, test pin RUP) |
-| STOP | Rising | SRUP |
-| CLOCK | Falling | PROG (CPU pin 25) |
+| START | Rising | **SRUP** (P1.2, test pin RUP) |
+| STOP | Rising | **SRUP** |
+| CLOCK | Falling | **PROG** (CPU pin 25) |
 | QUAL | Low | /CS of the device under test (N2: from D212; motherboard: the D170x select) |
 | GROUND | | -5 V (logic 0) |
 
@@ -73,7 +73,7 @@ Target kinds for MOVX writes (option bus), P1 bits and the display digits are re
 Signatures are given at the 8243 pins. Behind an inverting stage (the ULN2003s D1704 and D203) the signature is the pin value XOR the logic-1 value: the test pages give it in the **Inverted** column. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
 
 > [!NOTE]
-> The values are computed, and checked by running the firmware in an emulator; they haven't been measured on the instrument yet. They assume a port keeps its old value until PROG of its own write rises. If a first measurement shows otherwise, every stream shifts by one clock and the tables are recomputed.
+> The values are computed, and checked by running the firmware in an emulator; they haven't been measured on the instrument yet. They assume a port keeps its old value until **PROG** of its own write rises. If a first measurement shows otherwise, every stream shifts by one clock and the tables are recomputed.
 
 ## Files
 | File | Contents |

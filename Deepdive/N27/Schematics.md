@@ -7,8 +7,8 @@ N27 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · 
 ## Full schematic
 ![N27 Schematics](assets/N27_Schematics.png "N27 Schematics")
 
-## Internal signals
-The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones, plus the test points on edge connector signals.
+## Local signals
+The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -16,10 +16,6 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **High peak** | xHigh | Output of A2702, the high peak (Û) path | |
 | **PeakIn** | xPeakIn | The selected amplifier output, input of the comparator A2703 | TP2701
 | **Comp** | xComp | Output of the comparator A2703; its pulses trigger the busy timer | |
-| **OUT** | OUT | The held peak value (edge connector) | TP2703
-| **0Vmeas** | GND1 | Measuring zero (▽1 via ▽5, pin 19) | TP2702
-
-Net names starting with **x** are internal signals of the card.
 
 ## Sections
 The signal runs from IN through the [Input amplifiers](#input-amplifiers) and the [Peak select](#peak-select) switch to the [Peak detector](#peak-detector), which charges the hold capacitor C2712. The [Buffer](#buffer) puts the held value on OUT and feeds it back to the comparator. The [Reset](#reset) circuit empties C2712 before a reading, and [Busy / Start ADC](#busy--start-adc) tells the CPU when the peak is stable.

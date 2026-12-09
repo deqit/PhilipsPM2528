@@ -26,8 +26,8 @@ flowchart LR
     CPU <-. "both ways: P20-P23<br/>to N2: PROG, P24, P25" .-> X201
     CPU -. "P26, P27" .-> PS
     PS -. "/PS1, /PS2" .-> X201
-    X201 -. "INTX" .-> INT
-    X201 <-. "both ways: P20-P23<br/>to N2: PROG, P24, P25, /PS1, /PS2<br/>from N2: INTX" .-> DU
+    X201 -. "/INTX" .-> INT
+    X201 <-. "both ways: P20-P23<br/>to N2: PROG, P24, P25, /PS1, /PS2<br/>from N2: /INTX" .-> DU
     style N2 fill:#fff3a0,color:#000
 ```
 
@@ -44,7 +44,7 @@ flowchart LR
 | 3 | 🟦 **PROG** | I | Expander strobe, also the shift clock | CPU |
 | 4 | 🟦 **P22** | I/O | Expander bus bit 2 | CPU |
 | 5 | 🟦 **P20** | I/O | Expander bus bit 0, also the serial segment data | CPU |
-| 6 | 🟦 **INTX** | O | Key pressed (interrupt) | Mainboard (interrupt controller) |
+| 6 | 🟦 **/INTX** | O | Key pressed (interrupt) | Mainboard (interrupt controller) |
 | 7 | ⬛ - |  | Not connected |  |
 | 8 | 🟧 **-10V coarse** |  | Unregulated supply | Mainboard |
 | 9 | 🟧 **Supply zero** |  | ▽2 | Mainboard |
@@ -56,7 +56,7 @@ flowchart LR
 
 ## More about this board
 - [Operation](Operation.md): how the digits, indicators and keyboard work
-- [Schematics](Schematics.md): the full schematic, internal signals and the sections
+- [Schematics](Schematics.md): the full schematic, local signals and the sections
 - [PCB](PCB.md): the board layout and 3D view
 
 _N2 has no relays or analog switches._

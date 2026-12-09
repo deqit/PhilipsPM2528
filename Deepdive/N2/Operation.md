@@ -2,7 +2,7 @@
 N2 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I haven't made scope captures of this board. The description below is based on the schematics, the Philips documentation, the firmware and one logic-analyser capture of a key press.
+> The description below is based on the schematics, the Philips documentation, the firmware and one logic-analyser capture of a key press.
 
 ## Block diagram
 ```mermaid
@@ -35,7 +35,58 @@ The digits don't have an expander. Instead, each one has a 74LS164 shift registe
 - With **/PS2** active, D212B and D213 (OR gates) pass **PROG** to the clock of the selected shift register.
 - At each **PROG** pulse, the shift register takes the bit on P20. So the CPU shifts a digit in bit by bit (1 = segment off).
 - D204/D205 and D206/D207 are chained in pairs, so H201+H202 and H203+H204 are each loaded with 16 pulses.
-- The digits are common-anode HP5082-7750 displays; R214-R255 (300 Ω) limit the segment current.
+- The digits are common-anode HP5082-7750 displays with a left-hand decimal point; R214-R255 (300 Ω) limit the segment current.
+
+#### Segments
+Each digit has seven segments, named a to g, and a decimal point (DP). The firmware keeps one byte per digit for the segments, bit 0 = segment a, and a 0 lights the segment.
+
+![N2 7-segment digit](assets/N2_SevenSegment.svg "N2 7-segment digit: segments, shift-register outputs and code bits")
+
+| Bit in the code | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Segment | – | g | f | e | d | c | b | a |
+| 74LS164 output | Q0 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 |
+
+`Update7SegmentDigit` (0x0383) writes the byte eight times to the selected digit (MOVD P4,A) and rotates it right after each write. Each write puts bit 0 on **P20** and gives one **PROG** pulse, so bit 0 goes in first. After eight pulses it has moved through to Q7, segment a, and bit 7 ends on the unused Q0. The shift register sinks the segment current, so a 0 lights the segment.
+
+#### Decimal point
+The HP5082-7750 has a left-hand decimal point (DP): it sits at the bottom left of the digit, so it lights between that digit and the one to its left. It isn't on the shift register. D202 P7 drives the points of H202-H205 directly through R210-R213, and a 0 lights the point. The points of H201 and H206 aren't connected.
+
+| D202 bit | P73 | P72 | P71 | P70 |
+| - | :-: | :-: | :-: | :-: |
+| Decimal point of | H205 | H204 | H203 | H202 |
+| Resistor | R213 | R212 | R211 | R210 |
+
+`ShowDecimalPointAndSign` (0x032c) writes one pattern per range to P7, from the table `DecimalpointBitPattern` (0x0300). Only one bit is 0 at a time:
+
+| P7 | Point lit | Display |
+| :-: | - | - |
+| `1110` | H202 | 0.00000 |
+| `1101` | H203 | 00.0000 |
+| `1011` | H204 | 000.000 |
+| `0111` | H205 | 0000.00 |
+
+#### Codes
+The digits 0-9 come from the table `SevenSegmentPatterns` (0x0800); the other codes are written directly by the firmware.
+
+| Shows | Code | Bits | Segments on | Used by |
+| :-: | :-: | :-: | - | - |
+| 0 | 0x40 | `0100:0000` | a b c d e f | Reading |
+| 1 | 0x79 | `0111:1001` | b c | Reading |
+| 2 | 0x24 | `0010:0100` | a b d e g | Reading |
+| 3 | 0x30 | `0011:0000` | a b c d g | Reading |
+| 4 | 0x19 | `0001:1001` | b c f g | Reading |
+| 5 | 0x12 | `0001:0010` | a c d f g | Reading |
+| 6 | 0x02 | `0000:0010` | a c d e f g | Reading |
+| 7 | 0x78 | `0111:1000` | a b c | Reading |
+| 8 | 0x00 | `0000:0000` | all | Reading |
+| 9 | 0x10 | `0001:0000` | a b c d f g | Reading |
+| (blank) | 0x7F | `0111:1111` | none | Blank digits (table entry for 0xF) |
+| - | 0x3F | `0011:1111` | g | All dashes, e.g. while N27 waits for a peak (`ShowAllDashes`, 0x03a0) |
+| L | 0x47 | `0100:0111` | d e f | Overload: `0L` on digits 3 and 2 (0x0fdc) |
+| upper c | 0x1E | `0001:1110` | a f g | Crest-factor mark on digit 0 (0x0ffa) |
+
+The [Firmware: Display](../Firmware/Display.md#digits) page describes when each one is shown.
 
 ### The indicators
 | Driven by | Through | Shows |
@@ -48,9 +99,6 @@ The digits don't have an expander. Instead, each one has a 74LS164 shift registe
 | D201 P7 | directly | INT, EXT, MAN, AUTO |
 
 The decoders light one lamp per 4-bit code. Code 4 and 5 both light µA, because outputs Q4 and Q5 of D211 are joined.
-
-> [!NOTE]
-> The parts list says H207/H208 (sign) are LEDs, but on my board they are small lamps.
 
 ### The keyboard
 The 18 keys form a matrix of five columns and four rows:

@@ -2,7 +2,7 @@
 N24 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I haven't made scope captures of this board yet, so the description below is based on the schematics, the Philips documentation and the firmware.
+> The description below is based on the schematics, the Philips documentation and the firmware.
 
 ## Block diagram
 ```mermaid

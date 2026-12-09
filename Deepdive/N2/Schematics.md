@@ -8,7 +8,7 @@ N2 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [
 ![N2 Schematics](assets/N2_Schematics.png "N2 Schematics")
 
 ## Local signals
-The signals on the connector are listed on the [overview page](README.md#edge-connector). These are the local ones. N2 has no test points.
+The signals on the connector are listed on the [overview page](README.md#connector). These are the local ones. N2 has no test points.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |

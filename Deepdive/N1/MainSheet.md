@@ -33,7 +33,7 @@ The card sockets and the other sheets are connected through these nets.
 | | +Vprobe, -Vprobe | Supply for the probe | |
 
 ## Sections
-The [Plug-in cards](#plug-in-cards), the [Outguard connector](#outguard-connector) and the [Display connector](#display-connector) connect the boards; the [Power connector](#power-connector) brings in the logic winding of the transformer. The [input terminals](#input-terminals-and-a-input-protection) feed the [V/Ω input and divider](#vω-input-and-divider) and, through the [A input protection](#input-terminals-and-a-input-protection), the [Current shunts](#current-shunts). [Routing to N22](#routing-to-n22) and [I offset](#i-offset) also end at the DC amplifier. The [AC amplifier input](#ac-amplifier-input) and [AC Gain](#ac-gain) are the networks around N24; [CFI input](#cfi-input) takes its crest-factor flag. The [Probe socket](#probe-socket) with [External supply](#external-supply) and [Data hold](#data-hold) serves the probes, and the [Output jacks](#output-jacks) sit on the back panel.
+The [Plug-in cards](#plug-in-cards), the [Outguard connector](#outguard-connector) and the [Display connector](#display-connector) connect the boards; the [Power connector](#power-connector) brings in the logic winding of the transformer. The [input terminals](#input-terminals-and-a-input-protection) feed the [V/Ω input and divider](#vω-input-and-divider) and, through the [A input protection](#input-terminals-and-a-input-protection), the [Current shunts](#current-shunts). [Routing to N22](#routing-to-n22) and [I offset](#i-offset) also end at the DC amplifier. The [AC amplifier input](#ac-amplifier-input) and [AC Gain](#ac-gain) are the networks around N24; [CFI input](#cfi-input) takes its crest-factor flag. The [Probe socket](#probe-socket) with [External supply](#external-supply) and [Data hold](#data-hold) serves the probes, and the [I/O backpanel](#io-backpanel) connects the jacks on the back panel.
 
 ### Plug-in cards
 Each expansion board plugs into its own 19-pin socket (X20-X27, X30, X31). The pinout of each card is described on the card's own page. Analog cards get 0 V, -5 V, -15 V, +15 V and +5 V on pins 1-5. N31 is an outguard board and gets the isolated outguard supply instead.
@@ -132,10 +132,10 @@ The probe pulls line J (**N26_DataHold**). When the CPU drives **/DH_SAMPLE** lo
 
 ![N1 Data hold](assets/N1_Section_DataHold.png "N1 Data hold")
 
-### Output jacks
+### I/O backpanel
 X1003 connects the back-panel jacks, all on the outguard side: X8 (HI, pin 3) and X7 (LO, pin 1) carry the analog output of N31, and the EXT START BNC X6 (pin 5, **EXT_Start**) goes to the [external start](Digital.md#external-start) circuit. Pin 4 is GNDOG, the shell of the BNC; pin 2 is not used.
 
-![N1 Output jacks](assets/N1_Section_OutputJacks.png "N1 Output jacks")
+![N1 I/O backpanel](assets/N1_Section_IOBackpanel.png "N1 I/O backpanel")
 
 ---
 N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

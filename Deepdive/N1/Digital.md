@@ -58,7 +58,7 @@ D1817A (AND) combines the sources into **/INT** for the CPU, through R1813.
 ![N1 Interrupt](assets/N1_Section_Interrupt.png "N1 Interrupt controller")
 
 ### External start
-The rear EXT START BNC (X6 on the [main sheet](MainSheet.md#output-jacks), here the sheet input **EXT_Start**; through R1901, C1903 and V1903, on the outguard supply +5VOG) and the **STDO** line of the IEC board N32 or the BCD board N34 (from X1901, straight to the LED) share optocoupler B1801, so they're isolated from the measuring circuit. Its output goes to the [Interrupt controller](#interrupt-controller).
+The rear EXT START BNC (X6 on the [main sheet](MainSheet.md#io-backpanel), here the sheet input **EXT_Start**; through R1901, C1903 and V1903, on the outguard supply +5VOG) and the **STDO** line of the IEC board N32 or the BCD board N34 (from X1901, straight to the LED) share optocoupler B1801, so they're isolated from the measuring circuit. Its output goes to the [Interrupt controller](#interrupt-controller).
 
 ![N1 External start](assets/N1_Section_ExternalStart.png "N1 External start")
 

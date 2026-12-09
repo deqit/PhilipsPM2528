@@ -2,7 +2,7 @@
 N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I don't have this board, so there are no scope captures. The description below is based on the schematics and the firmware.
+> I don't have this board. The description below is based on the schematics and the firmware.
 
 ## Block diagram
 ```mermaid

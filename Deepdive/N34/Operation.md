@@ -2,7 +2,7 @@
 N34 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I don't have this board, so there are no scope captures. The description below is based on the schematics, the firmware and the owner's manual (3.5, BCD parallel output PM9292). Firmware and manual agree on every code.
+> I don't have this board. The description below is based on the schematics, the firmware and the owner's manual (3.5, BCD parallel output PM9292). Firmware and manual agree on every code.
 
 ## Block diagram
 ```mermaid

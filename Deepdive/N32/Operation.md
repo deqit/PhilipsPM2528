@@ -2,7 +2,7 @@
 N32 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I don't have this board, so there are no scope captures. The description below is based on the Philips drawing, the data sheets, the firmware and the programming manual. The firmware side is on the [Firmware: IEC](../Firmware/IEC.md) page.
+> I don't have this board. The description below is based on the Philips drawing, the data sheets, the firmware and the programming manual. The firmware side is on the [Firmware: IEC](../Firmware/IEC.md) page.
 
 ## Block diagram
 ```mermaid

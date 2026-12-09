@@ -31,7 +31,7 @@ flowchart LR
     style N2 fill:#fff3a0,color:#000
 ```
 
-## Edge connector
+## Connector
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 

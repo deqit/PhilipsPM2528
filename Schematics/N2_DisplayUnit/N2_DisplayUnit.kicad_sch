@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "Philips PM2528 - N2 (Display Unit)")
-		(date "2026-12-04")
+		(date "2026-12-09")
 		(rev "1.0")
 		(company "D. Kupers")
 	)
@@ -3728,8 +3728,36 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "HEF4556B_1_0"
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "~{EA}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -10.16 5.08 0)
 					(length 2.54)
@@ -3759,24 +3787,6 @@
 						)
 					)
 					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "~{EA}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3821,7 +3831,7 @@
 					)
 				)
 				(pin output line
-					(at 10.16 0.0 180)
+					(at 10.16 0 180)
 					(length 2.54)
 					(name "~{O2A}"
 						(effects
@@ -3880,53 +3890,17 @@
 				)
 			)
 			(symbol "HEF4556B_2_0"
-				(pin input line
-					(at -10.16 5.08 0)
+				(pin output line
+					(at 10.16 -2.54 180)
 					(length 2.54)
-					(name "A0B"
+					(name "~{O3B}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "A1B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "~{EB}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3935,16 +3909,16 @@
 					)
 				)
 				(pin output line
-					(at 10.16 5.08 180)
+					(at 10.16 0 180)
 					(length 2.54)
-					(name "~{O0B}"
+					(name "~{O2B}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "12"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3971,16 +3945,16 @@
 					)
 				)
 				(pin output line
-					(at 10.16 0.0 180)
+					(at 10.16 5.08 180)
 					(length 2.54)
-					(name "~{O2B}"
+					(name "~{O0B}"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "10"
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3988,17 +3962,53 @@
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 -2.54 180)
+				(pin input line
+					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "~{O3B}"
+					(name "A1B"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "9"
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "A0B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "~{EB}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6127,36 +6137,6 @@
 		)
 		(uuid "e7d4316e-82d5-4f9a-9630-e0069b67f898")
 	)
-	(text "Vhf"
-		(exclude_from_sim no)
-		(at 330.708 306.07 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "05f755b5-99fe-47ec-8227-abe7edb8e8ff")
-	)
-	(text "UP"
-		(exclude_from_sim no)
-		(at 343.662 371.094 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "353ce3ba-fd87-498f-bce1-061d319443b5")
-	)
-	(text "AUTO"
-		(exclude_from_sim no)
-		(at 369.062 370.586 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "3e0159e8-9be4-43f8-96a3-5355c4352c1b")
-	)
 	(text "Power"
 		(exclude_from_sim no)
 		(at 427.99 318.516 0)
@@ -6167,16 +6147,6 @@
 			(justify left)
 		)
 		(uuid "4d6c2594-1a30-4b85-9871-b7ab68e85f1a")
-	)
-	(text "OFFSET"
-		(exclude_from_sim no)
-		(at 330.708 371.094 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "52d56c4c-bef4-405f-a1b1-e2a738d4a597")
 	)
 	(text "I/O expanders"
 		(exclude_from_sim no)
@@ -6189,36 +6159,6 @@
 		)
 		(uuid "6ba98d77-8d22-420e-92d1-84cf9ffeb58d")
 	)
-	(text "MAN"
-		(exclude_from_sim no)
-		(at 330.962 336.804 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "6fe662b6-e224-468b-8ad9-4653e4e69f41")
-	)
-	(text "DOWN"
-		(exclude_from_sim no)
-		(at 356.362 371.094 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "7c37ea92-246b-4cb0-8a11-90840d922784")
-	)
-	(text "V AC"
-		(exclude_from_sim no)
-		(at 343.408 236.474 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "82950502-8d4b-43ee-82db-e571c55c87c7")
-	)
 	(text "Indicators"
 		(exclude_from_sim no)
 		(at 314.96 27.686 0)
@@ -6229,16 +6169,6 @@
 			(justify left)
 		)
 		(uuid "9572d7d6-6958-41fb-81d4-07c68665a7ff")
-	)
-	(text "V DC"
-		(exclude_from_sim no)
-		(at 330.708 236.22 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "9c3bfb22-dba6-4bec-99d5-2e21f31d38f2")
 	)
 	(text "Switch matrix"
 		(exclude_from_sim no)
@@ -6251,56 +6181,6 @@
 		)
 		(uuid "a2931105-0dab-4ad1-bb12-c2fe305324e4")
 	)
-	(text "A DC"
-		(exclude_from_sim no)
-		(at 343.662 270.764 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "a48077d9-63d2-4bc3-acaf-640a16be99e5")
-	)
-	(text "V DC/AC"
-		(exclude_from_sim no)
-		(at 356.108 236.728 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "a656d3f6-8078-4bfa-8788-3a82d26daee9")
-	)
-	(text "°C"
-		(exclude_from_sim no)
-		(at 369.062 270.256 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "a93f81b5-5507-4661-b30f-1c3916a8a239")
-	)
-	(text "Vpeak"
-		(exclude_from_sim no)
-		(at 343.408 306.324 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "b6208f9b-9e9a-4518-a6f2-abd27a125599")
-	)
-	(text "EXT"
-		(exclude_from_sim no)
-		(at 343.662 336.804 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "b6d5c71e-ff51-431d-88df-f3a7b0b6780e")
-	)
 	(text "7-segment displays"
 		(exclude_from_sim no)
 		(at 196.85 27.686 0)
@@ -6312,26 +6192,6 @@
 		)
 		(uuid "bb9c940c-7344-445b-a474-52487c8387e7")
 	)
-	(text "Ω4W"
-		(exclude_from_sim no)
-		(at 330.708 270.51 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "c4d8633d-ca5d-477e-9fba-3c3e4455e3cb")
-	)
-	(text "HR"
-		(exclude_from_sim no)
-		(at 369.062 336.804 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "c88e5766-f465-45f2-95bc-4779d131a8da")
-	)
 	(text "Digit clock select"
 		(exclude_from_sim no)
 		(at 129.54 48.006 0)
@@ -6342,36 +6202,6 @@
 			(justify left)
 		)
 		(uuid "cf1ae566-69a1-4fa5-9788-c11d826a9634")
-	)
-	(text "Ω2W"
-		(exclude_from_sim no)
-		(at 368.808 236.22 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d6510210-5798-45c5-9da0-a147befa394b")
-	)
-	(text "A DC/AC"
-		(exclude_from_sim no)
-		(at 356.362 270.764 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d89969b7-4bcf-4a65-b0d9-5ada168e8734")
-	)
-	(text "INT"
-		(exclude_from_sim no)
-		(at 356.362 336.804 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "e1a45061-881a-4424-aa93-3aa4ed9ffed3")
 	)
 	(junction
 		(at 346.71 363.22)
@@ -7070,7 +6900,7 @@
 		(uuid "de9ca293-9884-49b0-ab60-93abfc1204cc")
 	)
 	(junction
-		(at 383.54 138.43)
+		(at 383.54 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e0a7b0eb-880c-45d7-9c52-653dc42aee4d")
@@ -7594,7 +7424,7 @@
 		(uuid "6e30489f-911c-42e3-a094-30b1f9d76cba")
 	)
 	(bus_entry
-		(at 298.45 140.97)
+		(at 298.45 139.7)
 		(size 2.54 -2.54)
 		(stroke
 			(width 0)
@@ -9355,7 +9185,7 @@
 	)
 	(bus
 		(pts
-			(xy 298.45 135.89) (xy 298.45 140.97)
+			(xy 298.45 135.89) (xy 298.45 139.7)
 		)
 		(stroke
 			(width 0)
@@ -10005,7 +9835,7 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 138.43) (xy 374.65 138.43)
+			(xy 363.22 137.16) (xy 374.65 137.16)
 		)
 		(stroke
 			(width 0)
@@ -12335,7 +12165,7 @@
 	)
 	(wire
 		(pts
-			(xy 300.99 138.43) (xy 355.6 138.43)
+			(xy 300.99 137.16) (xy 355.6 137.16)
 		)
 		(stroke
 			(width 0)
@@ -13285,7 +13115,7 @@
 	)
 	(bus
 		(pts
-			(xy 298.45 140.97) (xy 298.45 161.29)
+			(xy 298.45 139.7) (xy 298.45 161.29)
 		)
 		(stroke
 			(width 0)
@@ -13685,7 +13515,7 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 138.43) (xy 383.54 138.43)
+			(xy 382.27 137.16) (xy 383.54 137.16)
 		)
 		(stroke
 			(width 0)
@@ -14934,7 +14764,7 @@
 		(uuid "3786511b-a8c5-4da1-b4bc-7c9b87fb128c")
 	)
 	(label "D201.P73"
-		(at 300.99 138.43 0)
+		(at 300.99 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16027,6 +15857,16 @@
 				)
 			)
 		)
+		(property "Function" "AUTO"
+			(at 369.062 370.586 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
 			(at 374.65 370.84 0)
 			(hide yes)
@@ -16327,7 +16167,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 359.41 138.43 0)
+		(at 359.41 137.16 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -16338,7 +16178,7 @@
 		(dnp no)
 		(uuid "08006ea6-7346-474d-9566-9b644cb07f05")
 		(property "Reference" "H395"
-			(at 363.728 136.906 0)
+			(at 363.728 135.636 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16347,8 +16187,9 @@
 				)
 			)
 		)
-		(property "Value" "AUTO"
-			(at 351.79 137.16 0)
+		(property "Value" "LED red"
+			(at 351.79 135.89 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16358,7 +16199,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 359.41 138.43 0)
+			(at 359.41 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16369,7 +16210,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 359.41 138.43 0)
+			(at 359.41 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16380,7 +16221,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 359.41 138.43 0)
+			(at 359.41 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16390,8 +16231,18 @@
 				)
 			)
 		)
+		(property "Function" "AUTO"
+			(at 351.79 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 359.41 138.43 0)
+			(at 359.41 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16636,6 +16487,16 @@
 		(property "Value" "SW_DPST"
 			(at 330.2 370.84 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "OFFSET"
+			(at 330.708 371.094 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16938,8 +16799,9 @@
 				)
 			)
 		)
-		(property "Value" "mV"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.838 63.5 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16973,6 +16835,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 64.77 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "mV"
+			(at 354.838 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17057,8 +16929,9 @@
 				)
 			)
 		)
-		(property "Value" "(up)"
+		(property "Value" "Lamp 5V 21mA"
 			(at 353.568 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17092,6 +16965,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 104.14 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "(up)"
+			(at 353.568 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18427,8 +18310,9 @@
 				)
 			)
 		)
-		(property "Value" "A DC/AC"
+		(property "Value" "LED red"
 			(at 353.822 170.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18469,6 +18353,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "A DC/AC"
+			(at 353.822 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -19722,8 +19617,9 @@
 				)
 			)
 		)
-		(property "Value" "V AC"
+		(property "Value" "LED red"
 			(at 353.822 157.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19764,6 +19660,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "V AC"
+			(at 353.822 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -20204,8 +20111,9 @@
 				)
 			)
 		)
-		(property "Value" "+"
+		(property "Value" "Lamp 5V 21mA"
 			(at 353.568 95.25 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20239,6 +20147,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 96.52 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "+"
+			(at 353.568 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20602,6 +20520,16 @@
 		(property "Value" "SW_DPST"
 			(at 342.9 336.55 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "EXT"
+			(at 343.662 336.804 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21014,8 +20942,9 @@
 				)
 			)
 		)
-		(property "Value" "A DC"
+		(property "Value" "LED red"
 			(at 353.822 167.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21056,6 +20985,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "A DC"
+			(at 353.822 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -21468,8 +21408,9 @@
 				)
 			)
 		)
-		(property "Value" "MAN"
+		(property "Value" "LED red"
 			(at 352.044 132.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21503,6 +21444,16 @@
 		(property "Description" "Light emitting diode"
 			(at 359.41 133.35 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "MAN"
+			(at 352.044 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21567,6 +21518,16 @@
 		(property "Value" "SW_DPST"
 			(at 368.3 270.51 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "°C"
+			(at 369.062 270.256 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21827,8 +21788,9 @@
 				)
 			)
 		)
-		(property "Value" "OFFSET"
+		(property "Value" "LED red"
 			(at 350.266 116.84 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21862,6 +21824,16 @@
 		(property "Description" "Light emitting diode"
 			(at 359.41 118.11 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "OFFSET"
+			(at 350.266 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22116,8 +22088,9 @@
 				)
 			)
 		)
-		(property "Value" "Ω4W"
+		(property "Value" "LED red"
 			(at 353.822 165.1 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22158,6 +22131,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "Ω4W"
+			(at 353.822 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -23685,6 +23669,16 @@
 				)
 			)
 		)
+		(property "Function" "Vpeak"
+			(at 343.408 306.324 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
 			(at 349.25 306.07 0)
 			(hide yes)
@@ -24439,8 +24433,9 @@
 				)
 			)
 		)
-		(property "Value" "°C"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.33 50.546 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24474,6 +24469,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 52.07 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "°C"
+			(at 354.33 50.546 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24665,8 +24670,9 @@
 				)
 			)
 		)
-		(property "Value" "REM"
+		(property "Value" "Lamp 5V 21mA"
 			(at 353.568 97.79 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24700,6 +24706,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 99.06 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "REM"
+			(at 353.568 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25005,6 +25021,16 @@
 		(property "Value" "SW_DPST"
 			(at 368.3 336.55 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "HR"
+			(at 369.062 336.804 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25371,8 +25397,9 @@
 				)
 			)
 		)
-		(property "Value" "MΩ"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.33 48.006 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25406,6 +25433,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 49.53 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "MΩ"
+			(at 354.33 48.006 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26021,8 +26058,9 @@
 				)
 			)
 		)
-		(property "Value" "Ω"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.33 42.926 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26056,6 +26094,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 44.45 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Ω"
+			(at 354.33 42.926 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26140,8 +26188,9 @@
 				)
 			)
 		)
-		(property "Value" "°C"
+		(property "Value" "LED red"
 			(at 353.822 172.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26182,6 +26231,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "°C"
+			(at 353.822 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -26238,8 +26298,9 @@
 				)
 			)
 		)
-		(property "Value" "mA"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.584 58.166 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26273,6 +26334,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 59.69 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "mA"
+			(at 354.584 58.166 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26359,6 +26430,16 @@
 		(property "Value" "SW_DPST"
 			(at 355.6 236.22 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "V DC/AC"
+			(at 356.108 236.728 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26663,8 +26744,9 @@
 				)
 			)
 		)
-		(property "Value" "EXT"
+		(property "Value" "LED red"
 			(at 352.298 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26698,6 +26780,16 @@
 		(property "Description" "Light emitting diode"
 			(at 359.41 129.54 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "EXT"
+			(at 352.298 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27079,8 +27171,9 @@
 				)
 			)
 		)
-		(property "Value" "kΩ"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.33 45.466 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27114,6 +27207,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 46.99 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "kΩ"
+			(at 354.33 45.466 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27414,8 +27517,9 @@
 				)
 			)
 		)
-		(property "Value" "INT"
+		(property "Value" "LED red"
 			(at 352.298 124.46 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27449,6 +27553,16 @@
 		(property "Description" "Light emitting diode"
 			(at 359.41 125.73 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "INT"
+			(at 352.298 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27513,6 +27627,16 @@
 		(property "Value" "SW_DPST"
 			(at 330.2 236.22 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "V DC"
+			(at 330.708 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27627,6 +27751,16 @@
 		(property "Value" "SW_DPST"
 			(at 330.2 336.55 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "MAN"
+			(at 330.962 336.804 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28014,8 +28148,9 @@
 				)
 			)
 		)
-		(property "Value" "uA"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.584 55.626 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28049,6 +28184,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 57.15 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "µA"
+			(at 354.584 55.626 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28135,6 +28280,16 @@
 		(property "Value" "SW_DPST"
 			(at 342.9 370.84 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "UP"
+			(at 343.662 371.094 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28624,6 +28779,16 @@
 				)
 			)
 		)
+		(property "Function" "V AC"
+			(at 343.408 236.474 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
 			(at 349.25 236.22 0)
 			(hide yes)
@@ -28730,6 +28895,16 @@
 		(property "Value" "SW_DPST"
 			(at 330.2 306.07 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Vhf"
+			(at 330.708 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30470,6 +30645,16 @@
 				)
 			)
 		)
+		(property "Function" "Ω2W"
+			(at 368.808 236.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
 			(at 374.65 236.22 0)
 			(hide yes)
@@ -30691,6 +30876,16 @@
 				)
 			)
 		)
+		(property "Function" "A DC"
+			(at 343.662 270.764 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
 			(at 349.25 270.51 0)
 			(hide yes)
@@ -30795,8 +30990,9 @@
 				)
 			)
 		)
-		(property "Value" "V DC"
+		(property "Value" "LED red"
 			(at 353.822 154.94 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30837,6 +31033,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "V DC"
+			(at 353.822 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -31085,8 +31292,9 @@
 				)
 			)
 		)
-		(property "Value" "Vhf"
+		(property "Value" "LED red"
 			(at 353.822 175.26 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31127,6 +31335,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "Vhf"
+			(at 353.822 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -31185,6 +31404,16 @@
 		(property "Value" "SW_DPST"
 			(at 330.2 270.51 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Ω4W"
+			(at 330.708 270.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31297,8 +31526,9 @@
 				)
 			)
 		)
-		(property "Value" "-"
+		(property "Value" "Lamp 5V 21mA"
 			(at 353.568 92.71 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31332,6 +31562,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 93.98 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "-"
+			(at 353.568 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31418,6 +31658,16 @@
 		(property "Value" "SW_DPST"
 			(at 355.6 270.51 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "A DC/AC"
+			(at 356.362 270.764 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31675,8 +31925,9 @@
 				)
 			)
 		)
-		(property "Value" "(dn)"
+		(property "Value" "Lamp 5V 21mA"
 			(at 353.568 100.33 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31710,6 +31961,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 101.6 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "(dn)"
+			(at 353.568 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31796,6 +32057,16 @@
 		(property "Value" "SW_DPST"
 			(at 355.6 370.84 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "DOWN"
+			(at 356.362 371.094 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32527,8 +32798,9 @@
 				)
 			)
 		)
-		(property "Value" "Ω2W"
+		(property "Value" "LED red"
 			(at 353.822 162.56 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32569,6 +32841,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "Ω2W"
+			(at 353.822 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -33407,6 +33690,16 @@
 				)
 			)
 		)
+		(property "Function" "INT"
+			(at 356.362 336.804 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
 			(at 361.95 336.55 0)
 			(hide yes)
@@ -33511,8 +33804,9 @@
 				)
 			)
 		)
-		(property "Value" "V"
+		(property "Value" "Lamp 5V 21mA"
 			(at 354.838 66.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33546,6 +33840,16 @@
 		(property "Description" "Indicator lamp (incandescent), same outline and pin positions as Device:LED; PM2528 N2 uses 5 V 21 mA lamps"
 			(at 359.41 67.31 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "V"
+			(at 354.838 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34142,7 +34446,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 138.43 90)
+		(at 378.46 137.16 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34152,7 +34456,7 @@
 		(dnp no)
 		(uuid "e33a2084-ecdd-48d1-bc11-97be70af9a11")
 		(property "Reference" "R209"
-			(at 375.666 137.16 90)
+			(at 375.666 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34163,7 +34467,7 @@
 			)
 		)
 		(property "Value" "249"
-			(at 380.238 138.43 90)
+			(at 380.238 137.16 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34174,7 +34478,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 378.46 140.208 90)
+			(at 378.46 138.938 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34185,7 +34489,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 138.43 0)
+			(at 378.46 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34196,7 +34500,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 378.46 138.43 0)
+			(at 378.46 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34502,8 +34806,9 @@
 				)
 			)
 		)
-		(property "Value" "V DC/AC"
+		(property "Value" "LED red"
 			(at 353.822 160.02 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34544,6 +34849,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "V DC/AC"
+			(at 353.822 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -35446,8 +35762,9 @@
 				)
 			)
 		)
-		(property "Value" "Vpeak"
+		(property "Value" "LED red"
 			(at 353.822 177.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35488,6 +35805,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "Vpeak"
+			(at 353.822 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
@@ -36052,8 +36380,9 @@
 				)
 			)
 		)
-		(property "Value" "HR"
+		(property "Value" "LED red"
 			(at 352.298 120.65 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36087,6 +36416,16 @@
 		(property "Description" "Light emitting diode"
 			(at 359.41 121.92 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "HR"
+			(at 352.298 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

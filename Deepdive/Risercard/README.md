@@ -1,7 +1,9 @@
 # Risercard
-Testing the expansion boards isn’t exactly convenient. They’re packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. The fix was straightforward: I built a simple riser card
+Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
 
-It’s got a few handy features:
+Testing the expansion boards isn’t exactly convenient. They’re packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. The fix was straightforward: I built a simple riser card.
+
+## Functions
 - Works in any expansion slot, except the ones reserved for the Galvanic Isolation board (N30) and the IEEE488 board (N32).
 - Power LED to show there’s juice (0V/‑5V) coming from the PM2528 into the riser.
 - Another power LED to confirm that same juice is actually reaching the “rised” board.
@@ -9,8 +11,62 @@ It’s got a few handy features:
 - Pin headers so you can tap or inject those 19 signals.
 - Test pins for the same job, if you prefer a quick probe.
 
-## Schematics and PCB
-![Risercard Schematics](assets/Risercard_Schematics.png "Risercard Schematics")
-![Risercard PCB](assets/Risercard_PCB.png "Risercard PCB")
-![Risercard PCB 3D](assets/Risercard_PCB-3D.png "Risercard PCB 3D")
-![Risercard In use](assets/Risercard-InUse.jpg "Risercard In real life")
+## Signal flow
+The riser plugs into a socket on the motherboard and the expansion board plugs into the riser. Every edge connector pin runs through its own jumper, with a test point on both sides of it.
+
+```mermaid
+flowchart LR
+    subgraph N1["Motherboard"]
+        X2x["Socket X20 ... X27,<br/>X31, X34"]
+    end
+    subgraph RIS["Risercard"]
+        TPA["Pins TPA01-TPA19<br/>LED D1"]
+        JP["Jumpers JP1-JP19"]
+        TPB["Test loops TPB01-TPB19<br/>LED D2"]
+        XR["Socket XRiser-2"]
+    end
+    CARD["Expansion board<br/>(N20 ... N34)"]
+    X2x <-. "pins 1-19" .-> TPA
+    TPA <-. "pins 1-19" .-> JP
+    JP <-. "pins 1-19" .-> TPB
+    TPB <-. "pins 1-19" .-> XR
+    XR <-. "pins 1-19" .-> CARD
+    style RIS fill:#fff3a0,color:#000
+```
+
+## Edge connector
+🟦 signal · 🟧 supply / zero
+
+The riser passes all 19 pins straight through, so their meaning depends on the slot: see the edge connector table of the card under test. The two LEDs sit on pins 1 and 2. On N20, N21, N24 and N27 these are supply zero and -5V; other cards leave pin 2 unconnected (N22, N23, N25, N26, N31) or use both pins for signals (N34), so there the LEDs tell you less.
+
+| Pin | Name | Instrument side | Jumper | Card side | Socket pins |
+| -: | - | - | :-: | - | - |
+| 1 | 🟧 **Supply zero** (most slots) | TPA01, R1 (D1) | JP1 | TPB01, R2 (D2) | 1, 2, 3, 4 |
+| 2 | 🟧 **-5V** (N20, N21, N24, N27) | TPA02, D1 | JP2 | TPB02, D2 | 7, 8 |
+| 3 | 🟦 Pin 3 | TPA03 | JP3 | TPB03 | 11, 12 |
+| 4 | 🟦 Pin 4 | TPA04 | JP4 | TPB04 | 15, 16 |
+| 5 | 🟦 Pin 5 | TPA05 | JP5 | TPB05 | 19, 20 |
+| 6 | 🟦 Pin 6 | TPA06 | JP6 | TPB06 | 23, 24 |
+| 7 | 🟦 Pin 7 | TPA07 | JP7 | TPB07 | 27, 28 |
+| 8 | 🟦 Pin 8 | TPA08 | JP8 | TPB08 | 31, 32 |
+| 9 | 🟦 Pin 9 | TPA09 | JP9 | TPB09 | 35, 36 |
+| 10 | 🟦 Pin 10 | TPA10 | JP10 | TPB10 | 39, 40 |
+| 11 | 🟦 Pin 11 | TPA11 | JP11 | TPB11 | 43, 44 |
+| 12 | 🟦 Pin 12 | TPA12 | JP12 | TPB12 | 47, 48 |
+| 13 | 🟦 Pin 13 | TPA13 | JP13 | TPB13 | 51, 52 |
+| 14 | 🟦 Pin 14 | TPA14 | JP14 | TPB14 | 55, 56 |
+| 15 | 🟦 Pin 15 | TPA15 | JP15 | TPB15 | 59, 60 |
+| 16 | 🟦 Pin 16 | TPA16 | JP16 | TPB16 | 63, 64 |
+| 17 | 🟦 Pin 17 | TPA17 | JP17 | TPB17 | 67, 68 |
+| 18 | 🟦 Pin 18 | TPA18 | JP18 | TPB18 | 71, 72 |
+| 19 | 🟦 Pin 19 | TPA19 | JP19 | TPB19 | 75, 76 |
+
+The socket has a 2.54 mm pitch, half the pitch of the Philips edge connector, so each contact strip of the card touches two socket pins. Both are wired; the pins in between are not connected.
+
+## More about this board
+- [Schematics](Schematics.md): the full schematic and the LEDs
+- [PCB](PCB.md): the board layout and 3D view
+- [Photo](Photo.md): the riser in use, with N20 plugged in
+
+---
+Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)

@@ -1,0 +1,24 @@
+# Risercard · Schematics
+Risercard › [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
+
+> [!NOTE]
+> This is my own design, drawn in KiCad. You’ll find the KiCad files in other parts of this repo.
+
+## Full schematic
+![Risercard Schematics](assets/Risercard_Schematics.png "Risercard Schematics")
+
+## Signals
+- **XRiser01** is the edge connector that goes into the motherboard socket. Its 19 pins run straight to the jumpers **JP1**-**JP19**.
+- **TPA01**-**TPA19** are pins on the instrument side of the jumpers, **TPB01**-**TPB19** test loops on the card side.
+- **XRiser-2** is the socket for the expansion board. Signal *n* goes to socket pins 4*n*-1 and 4*n* (pin 1 to pins 1-4); the other socket pins are not connected.
+
+With a jumper removed, the card side can be driven from a pin header or a test loop, while the instrument side can still be measured on its own.
+
+## Power LEDs
+- **D1** with **R1** (470 Ω) sits between pin 1 (supply zero) and pin 2 (-5V) on the instrument side: it lights when the PM2528 supplies the slot.
+- **D2** with **R2** (470 Ω) does the same on the card side: it lights only when **JP1** and **JP2** are in, so the card under test gets its supply.
+
+The LED current is about (5 V - V<sub>LED</sub>) / 470 Ω. Change R1/R2 for a different brightness.
+
+---
+Risercard › [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)

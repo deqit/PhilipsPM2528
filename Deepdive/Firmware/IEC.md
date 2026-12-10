@@ -76,7 +76,7 @@ Character 1 is a space for functions without a sign, such as Ω.
 ### CPU to board (DLEN3)
 The CPU sends an 18-bit word to the SAA1060 D3208 (`0x0365`): a leading 0, byte 1 and byte 2 (each LSB first), and a 1 that selects latch A. A last clock with **DLEN3** low loads the word. The chip checks the leading zero and the word length and ignores a word that fails. Its outputs stay static until the next word.
 
-Byte 1 is the data on DIO1-8. Byte 2 holds the control lines of the HEF4738:
+Byte 1 is the data on DIO1-7; its top bit goes to rtl on the board ([N32](../N32/Operation.md#the-address-loop)). Byte 2 holds the control lines of the HEF4738:
 
 | Mask | Signal | Effect |
 | - | - | - |

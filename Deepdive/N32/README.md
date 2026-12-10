@@ -67,7 +67,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | Pin | Name | I/O | Description | Transceiver |
 | -: | - | :-: | - | - |
 | 1-4 | 🟦 **DIO1-DIO4** | I/O | Data lines 1-4 | D3201 |
-| 14-17 | 🟦 **DIO5-DIO8** | I/O | Data lines 5-8 | D3203 |
+| 14-17 | 🟦 **DIO5-DIO8** | I/O | Data lines 5-8 (DIO8 not used) | D3203 |
 | 5 | 🟦 **REN** | I | Remote enable | D3204 |
 | 6 | 🟦 **EOI** | I/O | End or identify: marks the last byte | D3202 |
 | 7 | 🟦 **DAV** | I/O | Data valid (handshake) | D3202 |
@@ -80,7 +80,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 18-25 | 🟧 **Logic ground** |  | Outguard zero |  |
 
 > [!NOTE]
-> The Philips parts list has no number for the flat cable connector; I call it X3202. The IEC bus socket is X3201, as in the list. It's on my schematic, but not wired yet.
+> The Philips parts list has no number for the flat cable connector; I call it X3202. The IEC bus socket is X3201, as in the list.
 > One Philips page shows **STDO** on X1901 pin 7 instead of 8; the N32 drawing and my motherboard sheet use pin 8.
 
 ## Back panel switches

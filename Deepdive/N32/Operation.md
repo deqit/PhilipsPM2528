@@ -8,7 +8,7 @@
 ```mermaid
 flowchart LR
     N30["N30<br/>Galvanic separation"] -- "DLEN3, DA0, CLOCK" --> D3208["SAA1060 D3208<br/>data + control"]
-    D3208 -- "DIO1-8 out" --> DRV["Transceivers<br/>MC3441 x4"]
+    D3208 -- "DIO1-7 out" --> DRV["Transceivers<br/>MC3441 x4"]
     D3208 -- "rsv, nba, rdy, ENDS" --> HEF["HEF4738V<br/>IEC interface"]
     SW["Address switches<br/>D3209, D3210"] -- "Isr" --> HEF
     OSC["Oscillator<br/>D3216"] -- "CP" --> HEF
@@ -47,7 +47,7 @@ The HEF4738V has no pins for the address. It reads its settings serially on Isr,
 So the address and TON always come from the back panel, and the CPU requests service by setting rsv in its control word.
 
 ## Power-on reset
-The HEF4738V has to start with Ipon high. C3202 charges through R3203 after power-up; until it's above the threshold, the inverter D3216A holds Ipon high. With 10k and 10 µF that's about 100 ms, thousands of oscillator clocks. V3201 (OA95) empties C3202 quickly when the supply drops. On the drawing, D3211 (with R3216 and C3220) passes this on as Ipon and as `pon` to the interrupt logic.
+The HEF4738V has to start with Ipon high. C3202 charges through R3203 after power-up; until it's above the threshold, the inverter D3216A holds Ipon high. With 10k and 10 µF that's about 100 ms, thousands of oscillator clocks. V3201 (OA95) empties C3202 quickly when the supply drops. Ipon also resets latch 2 in D3212 through D3213C.
 
 ## A command from the controller
 This is the listener side, for example when the controller sends `F00`:
@@ -70,7 +70,7 @@ This is the talker side, after the controller has sent the meter's talk address:
 When the meter has set rsv, the HEF4738V pulls SRQ. The controller then polls: the chip reports SP (serial poll active) and TACS together, and the CPU answers with the status byte, using the same talker handshake.
 
 ## Status and control words
-The CPU writes an 18-bit word to the SAA1060 D3208 (**DLEN3**) and reads 16 bits from the HEF4021 registers (**DLEN2**). Byte 1 of the write word goes to DIO1-8; byte 2 holds the control lines. Each SAA1060 output follows its data bit (open collector with a 10k pull-up), so a 1 is high.
+The CPU writes an 18-bit word to the SAA1060 D3208 (**DLEN3**) and reads 16 bits from the HEF4021 registers (**DLEN2**). Byte 1 of the write word goes to DIO1-7, its top bit (Q8) to rtl in the address loop; byte 2 holds the control lines. Each SAA1060 output follows its data bit (open collector with a 10k pull-up), so a 1 is high.
 
 | Byte 2 | SAA1060 output | Signal | Goes to |
 | - | - | - | - |
@@ -104,7 +104,7 @@ The interrupt doesn't pass through N30. INT (from the latches in D3212) switches
 > [!NOTE]
 > Open points, not yet clear from the scan:
 > - The NOR latch D3214 (with **DLEN2** and **STDO**) gates **DA1**. It probably lets the CPU tell a back panel start (EXT START) from a board event.
-> - The drawing gives D3208 pin 13 as `rtl`, into D3209 D6 (return to local). That leaves only seven SAA1060 outputs for the eight data lines, so the drawing's pin numbers for Q1-Q8 are probably wrong. My sheet follows the drawing here until a real board is checked.
+> - The drawing gives D3208 pin 13 (Q8) as `rtl`, into D3209 D6 (return to local). That leaves seven SAA1060 outputs for the data lines, which fits: DIO8 has no receiver and its driver is tied low, so the board works with 7-bit characters. To be checked on a real board.
 
 ---
 N32 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

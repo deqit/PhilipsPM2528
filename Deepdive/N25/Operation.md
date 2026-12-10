@@ -1,5 +1,5 @@
 # RMS Converter (Expansionboard N25) · Operation
-N25 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N25 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
 > The description below is based on the schematics, the Philips documentation and the firmware.

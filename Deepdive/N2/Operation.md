@@ -1,5 +1,5 @@
 # Display Unit (N2) · Operation
-N2 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N2 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
 > The description below is based on the schematics, the Philips documentation, the firmware and one logic-analyser capture of a key press.

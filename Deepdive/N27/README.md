@@ -1,5 +1,5 @@
 # Peak Detector (Expansionboard N27)
-N27 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N27 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 This expansion board captures the highest or lowest value of the AC signal (function Vpeak). It is an option.
 

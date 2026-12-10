@@ -1,5 +1,5 @@
 # Firmware · Task: Display
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · **Display** · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · **Display** · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 
 `TaskDisplay` (0x0f71, TaskFlags bit 4) shows the reading on N2 and sends it to the option boards. It ends in `FinishReadingOutput` (0x0735), which also decides whether the next measurement starts by itself. The task runs with the interrupt off.
 

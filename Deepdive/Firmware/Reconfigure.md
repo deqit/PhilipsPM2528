@@ -1,5 +1,5 @@
 # Firmware · Task: Reconfigure
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 
 `TaskReconfigure` (0x09fa, TaskFlags bit 1) turns the settings in [FuncRange](Memory.md#0x20-funcrange) (0x20) and [Mode](Memory.md#0x21-mode) (0x21) into relay and multiplexer settings, writes them to the expanders D1701-D1703, and then decides whether a measurement can start. It runs after every key press and IEC command, and before every measurement: even with nothing changed, each reading starts by writing the relays again.
 

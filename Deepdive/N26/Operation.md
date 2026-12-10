@@ -1,5 +1,5 @@
 # HF Unit (Expansionboard N26) · Operation
-N26 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N26 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
 > The description below is based on the schematics, the Philips documentation, the firmware and a simulation.

@@ -1,5 +1,5 @@
 # Risercard · Schematics
-Risercard › [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Risercard › [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
 
 > [!NOTE]
 > This is my own design, drawn in KiCad. You’ll find the KiCad files in other parts of this repo.

@@ -1,5 +1,5 @@
 # IEC-Bus Interface (Expansionboard N32) · PCB
-N32 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · **PCB**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N32 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · **PCB**
 
 > [!NOTE]
 > I'm redrawing the PCB in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. The tracks aren't drawn, and the parts that aren't on the schematic yet (the transceivers D3202-D3204, R3208/R3209) are missing. You'll find the KiCad files in other parts of this repo.

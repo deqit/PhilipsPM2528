@@ -1,5 +1,5 @@
 # Current Source (Expansionboard N23) · Switching
-N23 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N23 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 
 N23 has seven relays. They set the measuring current for the Ω ranges and °C. In all other functions they are all off. The CPU drives them directly from port expander D1701 on the mainboard (port bit 0 = on); the port map is on [Firmware › Ports](../Firmware/Ports.md#expander-ports-8243).
 

@@ -1,5 +1,5 @@
 # Firmware · Ports
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**
 
 ## CPU ports
 ### Port 1: ADC control

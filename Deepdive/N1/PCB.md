@@ -1,5 +1,5 @@
 # Motherboard (N1) · PCB
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · **PCB**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · **PCB**
 
 > [!NOTE]
 > I redrew the PCB in KiCad, using the Philips documentation and the real card as a reference. The tracks aren't drawn. You’ll find the KiCad files in other parts of this repo.

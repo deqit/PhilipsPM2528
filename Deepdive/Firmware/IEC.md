@@ -1,5 +1,5 @@
 # Firmware · Task: IEC
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · **IEC** · [Memory](Memory.md) · [Ports](Ports.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · **IEC** · [Memory](Memory.md) · [Ports](Ports.md)
 
 `TaskIec` (0x05c9, TaskFlags bit 0) serves the IEC-bus interface PM9291 ([N32](../N32/README.md)). It has the highest priority of the tasks: the main loop runs it before anything else. The task runs with the interrupt off and in register bank 1, like the interrupt handler.
 

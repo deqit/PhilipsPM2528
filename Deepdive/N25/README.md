@@ -1,5 +1,5 @@
 # RMS Converter (Expansionboard N25)
-N25 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N25 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 This expansion board turns the amplified AC signal from N24 into a DC voltage equal to its true RMS value. The ADC then measures that DC voltage.
 

@@ -1,5 +1,5 @@
 # DC Amplifier (Expansionboard N22) · Switching
-N22 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N22 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 
 N22 has two relays and two switching FETs. The relays set the gain of the amplifier per function and range. The FETs are part of the chopper and switch all the time, in every function.
 

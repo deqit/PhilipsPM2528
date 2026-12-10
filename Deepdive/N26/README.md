@@ -1,5 +1,5 @@
 # HF Unit (Expansionboard N26)
-N26 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N26 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 This expansion board, together with the HF probe PM9211, measures high-frequency AC voltages (function Vhf). It is an option.
 

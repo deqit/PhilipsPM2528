@@ -1,5 +1,5 @@
 # Firmware
-Firmware › **Overview** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › **Overview** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 
 These pages describe the firmware of the PM2528: the overall program flow on this page, one page per task, and how the firmware sees the hardware (addresses, port bits and internal memory). The information comes from the disassembled firmware (Ghidra project in `Firmware/Philips/Ghidra`), checked against the schematics and a few logic-analyser captures.
 

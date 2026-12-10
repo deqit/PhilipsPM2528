@@ -1,5 +1,5 @@
 # IEC-Bus Interface (Expansionboard N32) · Schematics
-N32 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N32 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
 > I'm redrawing the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. The sheet isn't finished yet: the bus transceivers D3202-D3204, the wiring of D3201 and the IEC socket X3201, the bus side of the HEF4738V and the pull-ups R3208/R3209 are still to come. You'll find the KiCad files in other parts of this repo.

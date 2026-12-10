@@ -1,5 +1,5 @@
 # Motherboard (N1) · Switching
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · **Switching** · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · **Switching** · [PCB](PCB.md)
 
 The motherboard holds 27 of the relays, the ADC input multiplexer D1101 and the FET switch V1401. This page shows what each relay switches and in which functions and ranges it is on. The relays on the expansion boards are on the Switching pages of [N22](../N22/Switching.md), [N23](../N23/Switching.md), [N25](../N25/Switching.md), [N26](../N26/Switching.md) and [N27](../N27/Switching.md). All expander port bits are listed on [Firmware › Ports](../Firmware/Ports.md#expander-ports-8243).
 

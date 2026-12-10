@@ -1,5 +1,5 @@
 # BCD Output (Expansionboard N34)
-N34 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N34 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 This expansion board puts the complete reading on a 50-pin socket at the back of the PM2528, in parallel BCD: six digits, the range, the function and the polarity. After every reading it sends a PRINT pulse, so a printer or a data logger knows when to take the data. In return, that device can start a measurement with START DVM. Philips sold it as option PM9292, together with the galvanic separation N30.
 

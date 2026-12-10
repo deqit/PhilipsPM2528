@@ -1,4 +1,6 @@
 # Introduction: A Multimeter with a Microprocessor Soul
+[⬆ Deepdive](../README.md)
+
 Unlike modern instruments that rely on integrated chips, the PM2528 is built with a mixture of analog and logic-level circuits driven by an Intel 8035 microcontroller.
 
 ## Measurement Capabilities

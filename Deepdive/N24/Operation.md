@@ -1,5 +1,5 @@
 # AC Amplifier (Expansionboard N24) · Operation
-N24 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N24 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
 > The description below is based on the schematics, the Philips documentation and the firmware.

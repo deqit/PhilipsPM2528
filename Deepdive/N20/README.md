@@ -1,5 +1,5 @@
 # ADC Control (Expansionboard N20)
-N20 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N20 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 This expansion board is the digital control of the dual-slope ADC. It sits between the CPU, the ADC Analog (N21) and the Counter on the mainboard.
 

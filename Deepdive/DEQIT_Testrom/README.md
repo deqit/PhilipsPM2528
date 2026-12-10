@@ -1,5 +1,5 @@
 # DEQIT Testrom
-DEQIT Testrom › **Overview** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › **Overview** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 The DEQIT Testrom is our own test firmware for the PM2528 CPU, in the folder `Firmware/DEQITTestrom` of this repository. It replaces the original EPROMs with one 2716 in the D1810 socket and is used to test the hardware: the display and indicators, the relays, and a signature-analysis (SA) test of every expander output. It builds on what we learned from the original firmware (see [Firmware](../Firmware/README.md)), but it is a new program, not a modified copy.
 

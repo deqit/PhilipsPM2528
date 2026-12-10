@@ -1,5 +1,5 @@
 # HF Unit (Expansionboard N26) · Switching
-N26 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N26 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 
 N26 has five relays on three drive lines. They connect the HF probe loop in Vhf, and quieten the probe socket when it carries the Pt100 / 4-wire lines. The CPU drives them from port expander D1702 on the mainboard, through the ULN2003 D1704 (port bit 1 = on); the port map is on [Firmware › Ports](../Firmware/Ports.md#expander-ports-8243).
 

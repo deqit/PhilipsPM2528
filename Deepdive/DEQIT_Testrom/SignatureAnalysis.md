@@ -1,5 +1,5 @@
 # DEQIT Testrom · Signature analysis
-DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · **Signature analysis**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · **Signature analysis**
 
 Signature analysis (SA) checks digital circuits with a known bit stream: the firmware writes fixed patterns to the outputs, and a signature analyser compresses what it sees on a line into four characters. When the signature at a test point matches the table on the test's page, the line works; when it doesn't, the fault lies between the CPU and that point.
 

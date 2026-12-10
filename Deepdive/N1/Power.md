@@ -1,5 +1,5 @@
 # Motherboard (N1) · Power sheet
-N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · **Power** · [Switching](Switching.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · **Power** · [Switching](Switching.md) · [PCB](PCB.md)
 
 > [!NOTE]
 > I copied and redrew the schematics in KiCad, using the Philips docs and the real card as a reference, checked against the firmware, a few logic-analyser captures and beeping out the board. You’ll find the KiCad files in other parts of this repo.

@@ -1,5 +1,5 @@
 # Analog Output (Expansionboard N31)
-N31 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N31 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 This expansion board turns the displayed reading into a DC voltage, for example to drive a chart recorder.
 

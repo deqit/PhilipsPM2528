@@ -1,5 +1,5 @@
 # DC Amplifier (Expansionboard N22)
-N22 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N22 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 This expansion board is the high-impedance input amplifier for DC voltage, resistance and current. It sits between the input relays and the ADC.
 

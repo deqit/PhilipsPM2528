@@ -1,5 +1,5 @@
 # DEQIT Testrom · Test 99
-DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md)
 
 Test 99 is the simple display test, and the default test after reset: all six digits show the same digit and count down 9 … 0, one step every 0.5 s, endlessly. It is the quickest check that the CPU runs, the display unit is connected and every segment of every digit works.
 

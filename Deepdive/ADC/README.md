@@ -1,4 +1,6 @@
 # The ADC: Dual-Slope Precision from Discrete Parts
+[⬆ Deepdive](../README.md)
+
 At the heart of the PM2528 is a **dual-slope integrating ADC**, a method widely used in precision multimeters of this era for its excellent noise rejection and accuracy. Unlike modern designs that use a single-chip ADC, the PM2528 implements most of this function across multiple components on multiple modules.
 
 ## The theory

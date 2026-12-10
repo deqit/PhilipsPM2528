@@ -1,5 +1,5 @@
 # Firmware · Interrupts
-Firmware › [Overview](README.md) · [Boot](Boot.md) · **Interrupts** · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · **Interrupts** · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 
 The 8035 has one external interrupt input, and everything that doesn't come from the main loop arrives there: key presses, the external start, IEC board events and the watchdog. `EXTIRQ` (0x003) switches to register bank 1 and saves A; `ExtIrqHandler` (0x0007) finds the source and acts on it. The handler never runs a task itself: it changes the settings and sets task flags, and the main loop does the rest.
 

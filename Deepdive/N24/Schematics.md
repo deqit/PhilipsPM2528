@@ -1,5 +1,5 @@
 # AC Amplifier (Expansionboard N24) · Schematics
-N24 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N24 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
 > I copied and redrew the schematics and PCB in KiCad, using the Philips docs and the real card as a reference. There might be a few small differences since I tweaked them to match my PM2528. You’ll find the KiCad files in other parts of this repo.

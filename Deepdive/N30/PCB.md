@@ -1,5 +1,5 @@
 # Galvanic Separation (Expansionboard N30) · PCB
-N30 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · **PCB**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N30 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · **PCB**
 
 > [!NOTE]
 > I redrew the PCB in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. The tracks aren't drawn. You’ll find the KiCad files in other parts of this repo.

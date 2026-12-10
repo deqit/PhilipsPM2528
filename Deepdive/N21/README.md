@@ -1,5 +1,5 @@
 # ADC Analog (Expansionboard N21)
-N21 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 This expansion board is the analog half of the dual-slope ADC: the integrator, the comparator and the voltage reference.
 

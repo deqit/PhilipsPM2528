@@ -1,5 +1,5 @@
 # ADC Control (Expansionboard N20) · Operation
-N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 This page describes in detail how N20 conducts a measurement.
 

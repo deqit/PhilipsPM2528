@@ -18,36 +18,14 @@ In this repository you'll find:
 - My own test firmware (DEQIT test ROM), for testing the boards with a signature analyser (work in progress)
 - Logic analyzer captures (DSView) and scope screenshots
 - Data sheets of the components and photos of the boards
-- Deepdive: an explanation of how everything works, board by board
+- [Deepdive](Deepdive/README.md): an explanation of how everything works, board by board
 
 Everything you find here is work-in-progress. It might be incomplete, and some parts may not be 100% accurate yet. If you spot something interesting or catch an error, feel free to drop me a message (see [Contact](#contact)).
 
 # The components
-### Overview
-- See [PM2528 Overview](Deepdive/Overview/README.md "A very broad overview")
-### Motherboard, display and firmware
-- See [Motherboard (N1)](Deepdive/N1/README.md "Motherboard (N1)")
-- See [Display Unit (N2)](Deepdive/N2/README.md "Display Unit (N2)")
-- See [Firmware: memory, I/O and ports](Deepdive/Firmware/README.md "Firmware: memory, I/O and ports")
-### Risercard
-- See [PM2528 Risercard](Deepdive/Risercard/README.md "A Risercard for testing the Expansionboards")
-### ADC
-- See [ADC Overview](Deepdive/ADC/README.md "The ADC in more detail")
-- See [ADC Control (Expansionboard N20)](Deepdive/N20/README.md "ADC Control (Expansionboard N20)")
-- See [ADC Analog (Expansionboard N21)](Deepdive/N21/README.md "ADC Analog (Expansionboard N21)")
-### DC and resistance
-- See [DC Amplifier (Expansionboard N22)](Deepdive/N22/README.md "DC Amplifier (Expansionboard N22)")
-- See [Current Source (Expansionboard N23)](Deepdive/N23/README.md "Current Source (Expansionboard N23)")
-### AC
-- See [AC Amplifier (Expansionboard N24)](Deepdive/N24/README.md "AC Amplifier (Expansionboard N24)")
-- See [RMS Converter (Expansionboard N25)](Deepdive/N25/README.md "RMS Converter (Expansionboard N25)")
-- See [HF Unit (Expansionboard N26)](Deepdive/N26/README.md "HF Unit (Expansionboard N26)")
-- See [Peak Detector (Expansionboard N27)](Deepdive/N27/README.md "Peak Detector (Expansionboard N27)")
-### Outguard
-- See [Galvanic Separation (Expansionboard N30)](Deepdive/N30/README.md "Galvanic Separation (Expansionboard N30)")
-- See [Analog Output (Expansionboard N31)](Deepdive/N31/README.md "Analog Output (Expansionboard N31)")
-- See [IEC-Bus Interface (Expansionboard N32)](Deepdive/N32/README.md "IEC-Bus Interface (Expansionboard N32)")
-- See [BCD Output (Expansionboard N34)](Deepdive/N34/README.md "BCD Output (Expansionboard N34)")
+- Start with the [PM2528 Overview](Deepdive/Overview/README.md "A very broad overview")
+- Then dive into the [Deepdive](Deepdive/README.md "How everything works, board by board"): motherboard, display, firmware and every expansionboard
+- See [PM2528 Risercard](Deepdive/Risercard/README.md "A Risercard for testing the Expansionboards") for testing the expansionboards outside the meter
 
 # License
 Everything I made myself is free to use: copy it, change it, build on it and enjoy it as much as you like. I'd appreciate a reference to the [GitHub page of this project](https://github.com/deqit/PhilipsPM2528); if you copy my work, please put a link to it next to the copy.

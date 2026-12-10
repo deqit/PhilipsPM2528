@@ -1,5 +1,5 @@
 # IEC-Bus Interface (Expansionboard N32)
-N32 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N32 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 This expansion board connects the PM2528 to the IEC bus (IEC 625, the European version of IEEE-488/GPIB). A controller on the bus can set the function and range, start a measurement and read the result. The board does the bus protocol in hardware with the Philips HEF4738V; the CPU only exchanges short serial words with it. Philips sold it as option PM9291, together with the galvanic separation N30.
 

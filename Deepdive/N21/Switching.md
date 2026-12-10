@@ -1,5 +1,5 @@
 # ADC Analog (Expansionboard N21) · Switching
-N21 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 
 N21 has no relays. Its analog switches follow the phase of the ADC, not the function or range: every measurement runs through the same sequence. The ADC Control (N20) sets the phase with the signals **AZ**, **UP**, **DN+** and **DN-**.
 

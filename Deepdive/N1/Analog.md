@@ -24,7 +24,7 @@ All three expanders hang on the same bus (P20-P23 and **EXP_PROG**); the chip se
 
 ### Relay drivers 1 (D1701)
 D1701 drives its relays directly; a relay is on when its port bit is 0. Each coil has a BAX12A across it to catch the switch-off spike.
-- P4x and P50-P52 go to the current source N23 (N23_REL23xx); P72 goes to N22 (**N22_RELHI**).
+- P4x and P50-P52 go to the current source N23 (**N23_/I_10mA**, **N23_/I_1mA**, **N23_/I_100uA**, **N23_/I_10uA**, **N23_/OUT_DIRECT**, **N23_/MOHM**, **N23_/DIV_1M**); P72 goes to N22 (**N22_/GAIN_X1**).
 - P53, P60-P63, P70, P71 and P73 drive the motherboard relays for the current shunts and the input routing: K1307, K1610, K1607, K1606, K1608, K1304 with K1305, K1605, and K1301 with K1306.
 
 ![N1 Relay drivers 1](assets/N1_Section_RelayDrivers1.png "N1 Relay drivers 1 (D1701)")
@@ -44,15 +44,15 @@ D1702 drives seven relays through the ULN2003 D1704; these relays are on when th
 
 Each coil has a series resistor with a capacitor across it: the capacitor gives the full voltage at switch-on, the resistor lowers the holding current. K1604 is the exception: P53 drives it directly, like the D1701 relays, so it is on when its bit is 0.
 
-The other bits are logic lines: P60 **/ES_Enable** (external supply for the probe), P61-P63 the multiplexer select **ADCTRL_C/A/B**, P70 **/DH_SAMPLE**, and P71-P73 the relays on N26 (**N26_REL2600C/B/A**). R1707 pulls **N26_REL2600A** to -5 V.
+The other bits are logic lines: P60 **/ES_Enable** (external supply for the probe), P61-P63 the multiplexer select **ADCTRL_C/A/B**, P70 **/DH_SAMPLE**, and P71-P73 the relays on N26 (**N26_/INTEGRATE**, **N26_/VHF**, **N26_/SUM_ZERO**). R1707 pulls **N26_/SUM_ZERO** to -5 V.
 
 ![N1 Relay drivers 2](assets/N1_Section_RelayDrivers2.png "N1 Relay drivers 2 (D1702, D1704)")
 
 ### Relay drivers 3 (D1703)
 D1703 drives its relays directly, like D1701: a relay is on when its bit is 0.
-- **Relays:** P51 K1609, P60 K1403, P61 K1404, P62 K1405, P63 K1406 (the AC feedback relays, with 10n across the coils of K1403-K1406), and P70-P72 K1204, K1203, K1202 (the DC divider). P73 drives K1303 and also N27 (**N27_X10**).
+- **Relays:** P51 K1609, P60 K1403, P61 K1404, P62 K1405, P63 K1406 (the AC feedback relays, with 10n across the coils of K1403-K1406), and P70-P72 K1204, K1203, K1202 (the DC divider). P73 drives K1303 and also N27 (**N27_/X1**).
 - **Status inputs (port 4):** **/DATAHOLD**, the N27 **/BSY** and **/STADC**, and the CFI latch.
-- **Other outputs:** P50 **N27_SEL_UD**, P52 the relay K2501 on N25 (**N25_REL2501**), P53 **N27_/RESET**. R1706 pulls **N27_/RESET** to -5 V.
+- **Other outputs:** P50 **N27_SEL_UD**, P52 the relay K2501 on N25 (**N25_/DIV10**), P53 **N27_/RESET**. R1706 pulls **N27_/RESET** to -5 V.
 
 ![N1 Relay drivers 3](assets/N1_Section_RelayDrivers3.png "N1 Relay drivers 3 (D1703)")
 

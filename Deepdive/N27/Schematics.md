@@ -21,7 +21,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 The signal runs from IN through the [Input amplifiers](#input-amplifiers) and the [Peak select](#peak-select) switch to the [Peak detector](#peak-detector), which charges the hold capacitor C2712. The [Buffer](#buffer) puts the held value on OUT and feeds it back to the comparator. The [Reset](#reset) circuit empties C2712 before a reading, and [Busy / Start ADC](#busy--start-adc) tells the CPU when the peak is stable.
 
 ### Input amplifiers
-R2705 (90k9) and R2704 (10k1) divide the input by 10; relay K2701 (**X10**) shorts R2705, so the input passes at full size. The firmware has X10 on in all ranges except the highest. A2701 amplifies without inverting (low peak, Ǔ), A2702 inverts (high peak, Û). Each has a **Gain** and an **Offset** trimmer. The back-to-back zeners V2717/V2718 between the two outputs limit the signal. The outputs leave as **xLow** and **xHigh**.
+R2705 (90k9) and R2704 (10k1) divide the input by 10; relay K2701 (**/X1**) shorts R2705, so the input passes at full size. The firmware has **/X1** on in all ranges except the highest. A2701 amplifies without inverting (low peak, Ǔ), A2702 inverts (high peak, Û). Each has a **Gain** and an **Offset** trimmer. The back-to-back zeners V2717/V2718 between the two outputs limit the signal. The outputs leave as **xLow** and **xHigh**.
 
 ![N27 Input amplifiers](assets/N27_Section_InputAmplifiers.png "N27 Input amplifiers")
 

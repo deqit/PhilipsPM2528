@@ -6,13 +6,13 @@ N23 has seven relays. They set the measuring current for the Ω ranges and °C. 
 ## Relays
 | Relay | Driven by | Switches |
 | - | - | - |
-| **K2301** | REL2301 (pin 10), D1701 P52 | Ladder tap with trimmer R2321 (200 Ω, 10 mA) to the common node (TP2303) |
-| **K2302** | REL2302 (pin 11), D1701 P51 | Ladder tap with trimmer R2317 (2000 Ω, 1 mA) to the common node |
-| **K2303** | REL2303 (pin 12), D1701 P43 | Ladder tap with trimmer R2313 (20 kΩ, 100 µA) to the common node |
-| **K2304** | REL2304 (pin 13), D1701 P42 | Ladder tap with trimmer R2309 (200 kΩ, 10 µA) to the common node |
-| **K2305** | REL2305 (pin 14), D1701 P41 | Connects the common node to V2309/C2305, so the current goes straight to the output: the low ranges |
-| **K2306** | REL2306 (pin 15), D1701 P40 | Connects the common node to the MΩ shunt R2326 + R2327 and the 9.01 MΩ divider (TP2304) |
-| **K2307** | REL2307 (pin 16), D1701 P50 | Puts the 1 MΩ divider (R2331 trimmer) in parallel with the 9.01 MΩ one |
+| **K2301** | **/I_10mA** (pin 10), D1701 P52 | Ladder tap with trimmer R2321 (200 Ω, 10 mA) to the common node (TP2303) |
+| **K2302** | **/I_1mA** (pin 11), D1701 P51 | Ladder tap with trimmer R2317 (2000 Ω, 1 mA) to the common node |
+| **K2303** | **/I_100uA** (pin 12), D1701 P43 | Ladder tap with trimmer R2313 (20 kΩ, 100 µA) to the common node |
+| **K2304** | **/I_10uA** (pin 13), D1701 P42 | Ladder tap with trimmer R2309 (200 kΩ, 10 µA) to the common node |
+| **K2305** | **/OUT_DIRECT** (pin 14), D1701 P41 | Connects the common node to V2309/C2305, so the current goes straight to the output: the low ranges |
+| **K2306** | **/MOHM** (pin 15), D1701 P40 | Connects the common node to the MΩ shunt R2326 + R2327 and the 9.01 MΩ divider (TP2304) |
+| **K2307** | **/DIV_1M** (pin 16), D1701 P50 | Puts the 1 MΩ divider (R2331 trimmer) in parallel with the 9.01 MΩ one |
 
 ## Per function and range
 ● = energised (closed) · blank = released (open)

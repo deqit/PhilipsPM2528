@@ -46,7 +46,7 @@ flowchart LR
 | 5 | 🟦 **P20** | I/O | Expander bus bit 0, also the serial segment data | CPU |
 | 6 | 🟦 **/INTX** | O | Key pressed (interrupt) | Mainboard (interrupt controller) |
 | 7 | ⬛ - |  | Not connected |  |
-| 8 | 🟧 **-10V coarse** |  | Unregulated supply | Mainboard |
+| 8 | 🟧 **-10VUNREG** |  | Unregulated supply | Mainboard |
 | 9 | 🟧 **Supply zero** |  | ▽2 | Mainboard |
 | 10 | ⬛ - |  | Not connected |  |
 | 11 | 🟦 **P21** | I/O | Expander bus bit 1 | CPU |

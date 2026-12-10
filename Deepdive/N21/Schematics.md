@@ -46,7 +46,7 @@ A2103 (LF355) amplifies the integrator voltage by -20.5 (R2110 121k / R2109 5k9)
 A2104 (LM311) detects the zero crossing of the slope amplifier (through R2112, 442 Ω, at the - input) and gives **COMP** to N20. Its open-collector output pulls to -5 V (GND pin 1), and R2116 (1k05) pulls it up to supply zero, so **COMP** has the 0/-5 V logic levels of N20. C2106 (220 pF) between the inputs filters the input.
 
 The threshold (+ input, pin 2) is a small summing node, held at measuring zero by R2113 (442 Ω). Two trimmers shift it:
-- **R2115 "Zero (course)"** (47k between +15 V and -15 V) adds a fixed offset through R2114 (442k): up to about ±15 mV (calculated: 15 V × 442 Ω / 442 kΩ).
+- **R2115 "Zero (coarse)"** (47k between +15 V and -15 V) adds a fixed offset through R2114 (442k): up to about ±15 mV (calculated: 15 V × 442 Ω / 442 kΩ).
 - **R2104 "DBZ (fine)"** (680k, as a variable resistor in series with R2103, 64k9) adds a fraction of the buffer signal **xBuffer**: 442 Ω / (64k9 + 0…680k), about 0.68 % down to 0.06 %. During ramp-down the buffer carries the reference (±2 V), so the threshold moves by about 1.2 to 13.6 mV and reverses with the reference polarity. The trip point, and with it the moment the counter stops, moves by the same amount for positive and negative inputs.
 
 > [!NOTE]

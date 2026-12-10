@@ -40,7 +40,7 @@ The CPU sees N30 as two I/O addresses:
 4. On a read, the data from the option board (**DA1**) comes back through B3005, and the bus buffer D3005B puts it on D7.
 
 ### Option strap
-The strap X3010-X3012 is read as D6 at address 0x08. Open (or X3010-X3011): D6 = 1, no effect. X3010-X3012: D6 = 0, the firmware forces fast conversion. Which option board goes with which setting comes from a note on the schematic; it isn't proven.
+The strap X3010-X3012 is read as D6 at address 0x08. Open (or X3010-X3011): D6 = 1, no effect. X3010-X3012: D6 = 0, the firmware forces fast conversion. The firmware reads the strap in the routine at ROM address 0x0a02.
 
 ---
 N30 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

@@ -46,12 +46,12 @@ The IEC interface (N32) or the BCD output (N34) isn't a plug-in card: it connect
 ![N1 Outguard connector](assets/N1_Section_OutguardConnector.png "N1 Outguard connector")
 
 ### Display connector
-X201 is the 14-way connector to the display unit N2 (X1 there). It carries the expander bus P20-P23 with its strobe **PROG**, the device-select bits P24/P25 and the peripheral selects **/PS1**, **/PS2** to N2; **N2_/INTX** (pin 6), the key interrupt, comes back to the interrupt controller. Pin 8 gives N2 the unregulated -10 V coarse and pin 9 supply zero ▽2. Pins 7 and 10 are not used.
+X201 is the 14-way connector to the display unit N2 (X1 there). It carries the expander bus P20-P23 with its strobe **PROG**, the device-select bits P24/P25 and the peripheral selects **/PS1**, **/PS2** to N2; **N2_/INTX** (pin 6), the key interrupt, comes back to the interrupt controller. Pin 8 gives N2 the unregulated supply -10VUNREG and pin 9 supply zero ▽2. Pins 7 and 10 are not used.
 
 ![N1 Display connector](assets/N1_Section_DisplayConnector.png "N1 Display connector")
 
 ### Power connector
-X1004 takes the logic winding TR1D: its ends TR1.13 (pin 4) and TR1.15 (pin 5) go to the rectifiers of the [logic supply](Power.md#logic-supply--5-v--10-v-coarse) and to the [mains sync](Digital.md#mains-sync-and-status-port); the centre tap TR1.14 (pin 1) and pin 3 are on ▽2. Pin 2 is not used.
+X1004 takes the logic winding TR1D: its ends TR1.13 (pin 4) and TR1.15 (pin 5) go to the rectifiers of the [logic supply](Power.md#logic-supply--5-v--10vunreg) and to the [mains sync](Digital.md#mains-sync-and-status-port); the centre tap TR1.14 (pin 1) and pin 3 are on ▽2. Pin 2 is not used.
 
 ![N1 Power connector](assets/N1_Section_PowerConnector.png "N1 Power connector")
 

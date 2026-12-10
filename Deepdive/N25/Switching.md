@@ -6,7 +6,7 @@ N25 has one relay. It divides the output by 10 in the highest voltage range, on 
 ## Relay
 | Relay | Driven by | Switches |
 | - | - | - |
-| **K2501** | REL2501 (pin 15), D1703 P52 on the mainboard (port bit 0 = on) | Ties the foot of the output divider (R2501 pin 9) to zero: OUT = ÷10 |
+| **K2501** | **/DIV10** (pin 15), D1703 P52 on the mainboard (port bit 0 = on) | Ties the foot of the output divider (R2501 pin 9) to zero: OUT = ÷10 |
 
 ## Per function and range
 ● = energised (closed) · blank = released (open)

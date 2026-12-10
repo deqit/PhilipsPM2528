@@ -4,7 +4,7 @@ Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [P
 Testing the expansion boards isn’t exactly convenient. They’re packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. The fix was straightforward: I built a simple riser card.
 
 ## Functions
-- Works in any expansion slot, except the ones reserved for the Galvanic Isolation board (N30) and the IEEE488 board (N32).
+- Designed for the expansion boards N20 ... N27 (see [Which slots](#which-slots)).
 - Power LED to show there’s juice (0V/‑5V) coming from the PM2528 into the riser.
 - Another power LED to confirm that same juice is actually reaching the “rised” board.
 - Jumpers to break all 19 signals going to and from the board.
@@ -17,15 +17,15 @@ The riser plugs into a socket on the motherboard and the expansion board plugs i
 ```mermaid
 flowchart LR
     subgraph N1["Motherboard"]
-        X2x["Socket X20 ... X27,<br/>X31, X34"]
+        X2x["Socket X20 ... X27"]
     end
     subgraph RIS["Risercard"]
         TPA["Pins TPA01-TPA19<br/>LED D1"]
         JP["Jumpers JP1-JP19"]
         TPB["Test loops TPB01-TPB19<br/>LED D2"]
-        XR["Socket XRiser-2"]
+        XR["Socket X2"]
     end
-    CARD["Expansion board<br/>(N20 ... N34)"]
+    CARD["Expansion board<br/>(N20 ... N27)"]
     X2x <-. "pins 1-19" .-> TPA
     TPA <-. "pins 1-19" .-> JP
     JP <-. "pins 1-19" .-> TPB
@@ -37,12 +37,12 @@ flowchart LR
 ## Edge connector
 🟦 signal · 🟧 supply / zero
 
-The riser passes all 19 pins straight through, so their meaning depends on the slot: see the edge connector table of the card under test. The two LEDs sit on pins 1 and 2. On N20, N21, N24 and N27 these are supply zero and -5V; other cards leave pin 2 unconnected (N22, N23, N25, N26, N31) or use both pins for signals (N34), so there the LEDs tell you less.
+The riser passes all 19 pins straight through, so their meaning depends on the slot: see the edge connector table of the card under test. The two LEDs sit on pins 1 and 2, which are supply zero and -5V in every slot from X20 to X27.
 
 | Pin | Name | Instrument side | Jumper | Card side | Socket pins |
 | -: | - | - | :-: | - | - |
-| 1 | 🟧 **Supply zero** (most slots) | TPA01, R1 (D1) | JP1 | TPB01, R2 (D2) | 1, 2, 3, 4 |
-| 2 | 🟧 **-5V** (N20, N21, N24, N27) | TPA02, D1 | JP2 | TPB02, D2 | 7, 8 |
+| 1 | 🟧 **Supply zero** | TPA01, R1 (D1) | JP1 | TPB01, R2 (D2) | 1, 2, 3, 4 |
+| 2 | 🟧 **-5V** | TPA02, D1 | JP2 | TPB02, D2 | 7, 8 |
 | 3 | 🟦 Pin 3 | TPA03 | JP3 | TPB03 | 11, 12 |
 | 4 | 🟦 Pin 4 | TPA04 | JP4 | TPB04 | 15, 16 |
 | 5 | 🟦 Pin 5 | TPA05 | JP5 | TPB05 | 19, 20 |
@@ -62,6 +62,16 @@ The riser passes all 19 pins straight through, so their meaning depends on the s
 | 19 | 🟦 Pin 19 | TPA19 | JP19 | TPB19 | 75, 76 |
 
 The socket has a 2.54 mm pitch, half the pitch of the Philips edge connector, so each contact strip of the card touches two socket pins. Both are wired; the pins in between are not connected.
+
+## Which slots
+The riser is designed for the expansion boards N20 ... N27: their slots (X20 ... X27) carry supply zero and -5V on pins 1 and 2, so both power LEDs work. Some cards don't use pin 2 themselves, but the slot still supplies it.
+
+| Board | Use the riser? | Why |
+| - | :-: | - |
+| N20 ... N27 | ✅ | Designed for these. Both power LEDs work. |
+| N30 Galvanic separation | ❌ | Pins 1 and 2 carry /DA0 and /DA1. The LED and resistor between them would load these lines and probably stop them from working properly. |
+| N31 Analog output | ⚠️ | Works, but pin 2 is not connected in this slot, so the power LEDs stay dark. |
+| N32, N34 | – | No edge connector socket, so the riser doesn't fit. |
 
 ## More about this board
 - [Schematics](Schematics.md): the full schematic and the LEDs

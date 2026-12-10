@@ -26,9 +26,9 @@ flowchart LR
     end
     N24 -. "OUT" .-> X24
     X24 -. "OUT" .-> X25
-    EXP -. "REL2501" .-> X25
+    EXP -. "/DIV10" .-> X25
     X25 -. "OUT (RMS_OUT)" .-> MUX
-    X25 <-. "to N25: OUT (N24), REL2501<br/>from N25: OUT (RMS_OUT)" .-> RMS
+    X25 <-. "to N25: OUT (N24), /DIV10<br/>from N25: OUT (RMS_OUT)" .-> RMS
     style N25 fill:#fff3a0,color:#000
 ```
 
@@ -54,7 +54,7 @@ flowchart LR
 | 12 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
 | 13 | 🟦 **OUT** | O | DC voltage = RMS value of IN | ADC input selector (D1101) | TP2503 |
 | 14 | 🟧 **Supply zero** |  | ▽2 via ▽6 (relay) | Mainboard |  |
-| 15 | 🟦 **REL2501** | I | Relay K2501 (÷10) | CPU (D1703) |  |
+| 15 | 🟦 **/DIV10** | I | Relay K2501 (÷10) | CPU (D1703) |  |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | ⬛ - |  | Not connected |  |  |
 | 18 | ⬛ - |  | Not connected |  |  |

@@ -30,9 +30,9 @@ flowchart LR
     X21 -. "+2VRef" .-> X23
     N22 -. "HIOUT2" .-> X22
     X22 -. "HIOUT2 (filter)" .-> X23
-    EXP -. "REL2301-REL2307" .-> X23
+    EXP -. "/I_10mA … /DIV_1M" .-> X23
     X23 -. "Iout" .-> REL
-    X23 <-. "to N23: +2VRef, REL2301-REL2307, HIOUT2 (filter)<br/>from N23: Iout" .-> CS
+    X23 <-. "to N23: +2VRef, /I_10mA … /DIV_1M, HIOUT2 (filter)<br/>from N23: Iout" .-> CS
     style N23 fill:#fff3a0,color:#000
 ```
 
@@ -53,13 +53,13 @@ flowchart LR
 | 7 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
 | 8 | 🟧 **Measuring zero** |  | ▽1, reference zero (to N21 pin 8) | Mainboard | TP2306 |
 | 9 | 🟦 **+2VRef** | I | 2 V reference | N21 | TP2307 |
-| 10 | 🟦 **REL2301** | I | Relay K2301 (200 Ω tap) | CPU (D1701) |  |
-| 11 | 🟦 **REL2302** | I | Relay K2302 (2000 Ω tap) | CPU (D1701) |  |
-| 12 | 🟦 **REL2303** | I | Relay K2303 (20 kΩ tap) | CPU (D1701) |  |
-| 13 | 🟦 **REL2304** | I | Relay K2304 (200 kΩ tap) | CPU (D1701) |  |
-| 14 | 🟦 **REL2305** | I | Relay K2305 (current source direct to the output) | CPU (D1701) |  |
-| 15 | 🟦 **REL2306** | I | Relay K2306 (MΩ ranges: shunt and divider) | CPU (D1701) |  |
-| 16 | 🟦 **REL2307** | I | Relay K2307 (1 MΩ divider in parallel) | CPU (D1701) |  |
+| 10 | 🟦 **/I_10mA** | I | Relay K2301 (200 Ω tap) | CPU (D1701) |  |
+| 11 | 🟦 **/I_1mA** | I | Relay K2302 (2000 Ω tap) | CPU (D1701) |  |
+| 12 | 🟦 **/I_100uA** | I | Relay K2303 (20 kΩ tap) | CPU (D1701) |  |
+| 13 | 🟦 **/I_10uA** | I | Relay K2304 (200 kΩ tap) | CPU (D1701) |  |
+| 14 | 🟦 **/OUT_DIRECT** | I | Relay K2305 (current source direct to the output) | CPU (D1701) |  |
+| 15 | 🟦 **/MOHM** | I | Relay K2306 (MΩ ranges: shunt and divider) | CPU (D1701) |  |
+| 16 | 🟦 **/DIV_1M** | I | Relay K2307 (1 MΩ divider in parallel) | CPU (D1701) |  |
 | 17 | 🟦 **Filter** | I | Filter return: C2305 (1.33 nF) from the output node to the DC amplifier output (Fig 7.22: "FILTER N22/15") | N22 pin 15 (HIOUT2) |  |
 | 18 | 🟧 **Measuring zero** |  | ▽1 | Mainboard | TP2302 |
 | 19 | 🟦 **Iout** | O | Measuring current to the Ω input | Input relays K1301/K1302 | TP2308 |

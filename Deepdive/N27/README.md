@@ -26,9 +26,9 @@ flowchart LR
     end
     N24 -. "OUT" .-> X24
     X24 -. "OUT" .-> X27
-    EXP <-. "to N27: X10, SEL, /RESET<br/>from N27: /BSY, /STADC" .-> X27
+    EXP <-. "to N27: /X1, SEL, /RESET<br/>from N27: /BSY, /STADC" .-> X27
     X27 -. "OUT" .-> MUX
-    X27 <-. "to N27: OUT (N24), X10, SEL, /RESET<br/>from N27: /BSY, /STADC, OUT" .-> PK
+    X27 <-. "to N27: OUT (N24), /X1, SEL, /RESET<br/>from N27: /BSY, /STADC, OUT" .-> PK
     style N27 fill:#fff3a0,color:#000
 ```
 
@@ -48,7 +48,7 @@ flowchart LR
 | 6 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
 | 7 | 🟦 **IN** | I | AC signal | N24 (OUT) |  |
 | 8 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
-| 9 | 🟦 **X10** | I | Relay K2701: shorts the ÷10 divider | CPU (D1703 P73) |  |
+| 9 | 🟦 **/X1** | I | Relay K2701: shorts the ÷10 divider | CPU (D1703 P73) |  |
 | 10 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard |  |
 | 11 | 🟦 **SEL** | I | Peak select: 0 = high peak (Û), 1 = low peak (Ǔ) | CPU (D1703 P50) |  |
 | 12 | 🟦 **OUT** | O | Held peak value | ADC input selector | TP2703 |

@@ -7,7 +7,7 @@ N27 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) ·
 ## Block diagram
 ```mermaid
 flowchart LR
-    IN(["IN (pin 7)<br/>from N24"]) --> DIV["Divider ÷10<br/>K2701: X10"]
+    IN(["IN (pin 7)<br/>from N24"]) --> DIV["Divider ÷10<br/>K2701: /X1"]
     DIV --> A2701["A2701<br/>(Ǔ, low peak)"]
     DIV --> A2702["A2702 inverting<br/>(Û, high peak)"]
     A2701 --> SW["D2701 switch<br/>SEL"]

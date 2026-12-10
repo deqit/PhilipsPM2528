@@ -28,7 +28,7 @@ The HF probe rectifies two signals: the HF input voltage, and the 100 kHz carrie
 
 The firmware only allows the 200 mV and 2 V ranges in Vhf; the 20 V and 200 V ranges come from the probe's 100:1 attenuator.
 
-| Function | K2601 (REL2600A) | K2602 + K2603 (REL2600B) | K2604 + K2605 (REL2600C) |
+| Function | K2601 (**/SUM_ZERO**) | K2602 + K2603 (**/VHF**) | K2604 + K2605 (**/INTEGRATE**) |
 | - | :-: | :-: | :-: |
 | Vhf 200 mV, 2 V | Off | On | On |
 | Ω 4-wire, °C | **On** | Off | Off |

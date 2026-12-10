@@ -8,7 +8,7 @@ N27 has one relay, which sets the input scale, and an analog switch D2701 (HEF40
 ## Relay
 | Relay | Driven by | Switches |
 | - | - | - |
-| **K2701** | X10 (pin 9), D1703 P73 on the mainboard (port bit 0 = on). The same line drives K1303 on the mainboard | Shorts R2705 of the input divider, so the input passes at full size (×1 instead of ÷10) |
+| **K2701** | **/X1** (pin 9), D1703 P73 on the mainboard (port bit 0 = on). The same line drives K1303 on the mainboard | Shorts R2705 of the input divider, so the input passes at full size (×1 instead of ÷10) |
 
 | Function | Range | K2701 | Scale |
 | - | - | :-: | :-: |

@@ -29,11 +29,11 @@ flowchart LR
     end
     PROBE <-. "from probe: +VDC, -VDC<br/>to probe: HF B (100 kHz)" .-> X1
     X1 <-. "to N26: +VDC, -VDC<br/>from N26: HF B (100 kHz)" .-> X26
-    X26 <-. "to N26: +VDC, -VDC, DC AMPL OUTPUT, REL2600A-C<br/>from N26: HF B, DC AMPL INPUT, HF A<br/>Data hold (J)" .-> HF
+    X26 <-. "to N26: +VDC, -VDC, DC AMPL OUTPUT, /SUM_ZERO, /VHF, /INTEGRATE<br/>from N26: HF B, DC AMPL INPUT, HF A<br/>Data hold (J)" .-> HF
     X26 <-. "to N22: DC AMPL INPUT<br/>from N22: DC AMPL OUTPUT" .-> X22
     X22 <-. "to N22: DC AMPL INPUT<br/>from N22: DC AMPL OUTPUT" .-> N22
     X26 -. "HF A" .-> NET
-    EXP -. "REL2600A-C" .-> X26
+    EXP -. "/SUM_ZERO, /VHF, /INTEGRATE" .-> X26
     X26 -. "Data hold (J)" .- DH
     style N26 fill:#fff3a0,color:#000
 ```
@@ -51,10 +51,10 @@ flowchart LR
 | 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
 | 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
 | 5 | ⬛ - |  | Not connected |  |  |
-| 6 | 🟦 **REL2600C** | I | Relays K2604 + K2605 | CPU (D1702) | TP2607 |
-| 7 | 🟦 **REL2600B** | I | Relays K2602 + K2603 | CPU (D1702) | TP2606 |
+| 6 | 🟦 **/INTEGRATE** | I | Relays K2604 + K2605 | CPU (D1702) | TP2607 |
+| 7 | 🟦 **/VHF** | I | Relays K2602 + K2603 | CPU (D1702) | TP2606 |
 | 8 | ⬛ - |  | Not connected |  |  |
-| 9 | 🟦 **REL2600A** | I | Relay K2601 | CPU (D1702) | TP2605 |
+| 9 | 🟦 **/SUM_ZERO** | I | Relay K2601 | CPU (D1702) | TP2605 |
 | 10 | 🟦 **DC AMPL INPUT** | O | To the input of N22 | N22 (HI) |  |
 | 11 | 🟦 **DC AMPL OUTPUT** | I | From the output of N22 | N22 (HIOUT1) |  |
 | 12 | 🟦 **HF A** | O | 100 kHz sinewave, only in Vhf (K2603) | N24 input network (K1610/R1614 junction) |  |

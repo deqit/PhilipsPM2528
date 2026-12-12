@@ -12,7 +12,7 @@ Test 2 checks the outputs of the N2 expanders by signature analysis, like the Ph
 | D201 | P4, P6, P7 | P4: counter, P6/P7: the P6/P7 patterns |
 | D202 | P4-P7 | The four patterns |
 
-D201 P5 (keyboard rows) is an input and isn't written. A step every 5 passes of the main loop (about 50 ms), so one round of 16 steps takes 0.84 s and the LEDs visibly count. The display shows `t02` while the test runs. Select it in the menu (see the [Manual](Manual.md#the-test-menu)).
+D201 P5 (keyboard rows) is an input and isn't written. A step every 5 passes of the main loop (about 50 ms), so one round of 16 steps takes 0.84 s and the LEDs visibly count. The display shows `t 02` while the test runs. Select it in the menu (see the [Manual](Manual.md#the-test-menu)).
 
 | | |
 | - | - |
@@ -21,7 +21,7 @@ D201 P5 (keyboard rows) is an input and isn't written. A step every 5 passes of 
 
 ## What to expect
 **What you see.** The test writes its patterns to the lamp drivers, so the display unit goes haywire: that's normal.
-- The digits keep showing `t02`; the test doesn't touch them.
+- The digits keep showing `t 02`; the test doesn't touch them.
 - The decimal points, the sign (+, −), the Vpeak marks, the mode lamps (INT, EXT, MAN, AUTO, OFFSET, HR, REMOTE) and the unit and function lamps flicker in an apparently random way, about 20 changes per second.
 - The unit and function lamps come from the 4-bit codes on D202 P4 and P5: codes 10-15 light nothing, so these lamps are dark part of the time.
 - The flicker repeats every 0.84 s (16 steps), always in the same order.

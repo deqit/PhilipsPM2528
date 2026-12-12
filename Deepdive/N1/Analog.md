@@ -20,6 +20,8 @@ The signals to the other sheets are the hierarchical labels in the "Sheet interf
 ## Sections
 The CPU drives the relays through three 8243 I/O expanders, each in its own box: [Relay drivers 1](#relay-drivers-1-d1701), [Relay drivers 2](#relay-drivers-2-d1702-d1704) and [Relay drivers 3](#relay-drivers-3-d1703). The [ADC input multiplexer](#adc-input-multiplexer) selects the signal for the ADC.
 
+The small violet values on the expander outputs are the signatures of test 4 of the [DEQIT Testrom](../DEQIT_Testrom/Test04.md#expected-signatures), measured at the 8243 pins with QUAL on the chip's **/CS** (pin 6). D1701 and D1702 count 64 clocks per round (logic 1 = `A70F`), D1703 48 (logic 1 = `59A4`). D1703 P4x carries no signature: test 4 doesn't write it.
+
 All three expanders hang on the same bus (P20-P23 and **EXP_PROG**); the chip select picks one. Each expander has four 4-bit ports, P4-P7. The full list of which bit drives which relay is on the [Firmware](../Firmware/Ports.md#expander-ports-8243) page. Which relay is on in which function and range is on the [Switching](Switching.md) page.
 
 ### Relay drivers 1 (D1701)

@@ -47,12 +47,12 @@ stateDiagram-v2
 
 | State | Display | What happens |
 | - | - | - |
-| `T_TestState_MENU` (0) | `t` and the test number, two digits (`t01`), with decimal points | Entered through `TestEnterMenu`: relays and indicators back to the init state (every test starts from the same state), the number and all four decimal points shown, the countdown started. `TestMenuCountdown` switches one point off every `TS_POINT_TICKS` passes (1 s); after the last one it calls the test's Init (through `TestInit`) and switches to `T_TestState_RUN`. A trigger selects the next test (`TestSelectNext`: 1 → 2 → 1) and enters the menu again, which restarts the countdown |
+| `T_TestState_MENU` (0) | `t` and the test number, two digits (`t 01`), with decimal points | Entered through `TestEnterMenu`: relays and indicators back to the init state (every test starts from the same state), the number and all four decimal points shown, the countdown started. `TestMenuCountdown` switches one point off every `TS_POINT_TICKS` passes (1 s); after the last one it calls the test's Init (through `TestInit`) and switches to `T_TestState_RUN`. A trigger selects the next test (`TestSelectNext`: 1 → 2 → 1) and enters the menu again, which restarts the countdown |
 | `T_TestState_RUN` (1) | The test's own | The test's Step on every pass (through `TestStep`). A trigger enters the menu again, with the same test |
 
 The decimal points are D202 P70-P73 (0 = on); `TestShowPoints` lights points 1 … n. Point 4 (P73) goes out first, point 1 (P70) last.
 
-Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `≡tESt≡` for 2 s, pulsing the watchdog. It's not a test and not a state.
+Test 2 doesn't touch the digits, so `t 02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `≡tESt≡` for 2 s, pulsing the watchdog. It's not a test and not a state.
 
 > [!NOTE]
 > `MOV A,#1` in Boot selects the test the menu starts with. An unknown number becomes test 1.

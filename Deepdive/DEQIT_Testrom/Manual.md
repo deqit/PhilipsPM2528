@@ -50,7 +50,7 @@ On the motherboard the three test points sit near the CPU D1809 and the EPROM so
 After switching on:
 
 1. **Splash screen:** `≡tESt≡` for 2 s.
-2. **Menu:** `t01` (the test number) with all four decimal points lit. Every second one point goes out.
+2. **Menu:** `t 01` (the test number) with all four decimal points lit. Every second one point goes out.
 3. When the last point is out, the test starts.
 
 | You do | In the menu | During a test |
@@ -66,8 +66,8 @@ One press is one trigger, however long you hold it: after a press the button has
 | Test | What you see | Page |
 | - | - | - |
 | 1 | Every digit, decimal point and lamp on N2 in turn, 0.5 s each (21.5 s per round). Check by eye | [Test 1](Test01.md) |
-| 2 | `t02` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
-| 4 | `t04` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
+| 2 | `t 02` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
+| 4 | `t 04` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
 
 ## Troubleshooting
 | Symptom | Check |

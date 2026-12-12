@@ -6,7 +6,7 @@
 ; Tests in this build: 1, 2, 4. New test: add it to TestInit, TestStep, IsTestnumberValid and TestNextNumber.
 ;
 ; States (T_STATE):
-;   T_TestState_MENU  Shows "t" and the test number (t01) with the 4 decimal points. Every
+;   T_TestState_MENU  Shows "t" and the test number (t 01) with the 4 decimal points. Every
 ;                     TS_POINT_TICKS passes one point goes out; when the last one is out, <test>Init
 ;                     and T_TestState_RUN. Trigger: the next test, and the countdown starts again.
 ;                     Entered by TestEnterMenu (relays and indicators back to the init state).
@@ -199,7 +199,7 @@ TestEnterMenu
         JMP        TestShowPoints                             ; returns to our caller
 
 ;**********************
-; Show "t" and test number A (two digits, left-aligned: t01).
+; Show "t", a space and test number A (two digits, left-aligned: t 01).
 ; Destroys: A, R1-R7
 TestShowNumber
         MOV        R1,#0                                      ; R1 = tens
@@ -211,12 +211,12 @@ TestShowNumber
 .ones
         ADD        A,#10                                      ; undo the last subtraction: A = ones
         CALL       Lookup7SegmentCodeForDigit
-        MOV        R4,A                                       ; ones
+        MOV        R5,A                                       ; ones
         MOV        A,R1
         CALL       Lookup7SegmentCodeForDigit
-        MOV        R3,A                                       ; tens
+        MOV        R4,A                                       ; tens
         MOV        R2,#SEG_T                                  ; 't'
-        MOV        R5,#SEG_BLANK
+        MOV        R3,#SEG_BLANK                              ; space between 't' and the number
         MOV        R6,#SEG_BLANK
         MOV        R7,#SEG_BLANK
         JMP        Update7SegmentDisplay                      ; returns to our caller

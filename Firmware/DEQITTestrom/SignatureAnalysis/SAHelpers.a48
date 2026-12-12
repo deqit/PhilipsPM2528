@@ -28,7 +28,7 @@ SA_MARK_OFF     .EQ     $FF-SA_MARK_ON  ; mask to clear the marker
 ; Target kinds (high nibble of the first byte of a target entry).
 SA_K_8243       .EQ     $00             ; 8243 port: address = device select (P2 high nibble) | port 4..7
 SA_K_MOVX       .EQ     $10             ; external memory write (MOVX @R0,A): address = MOVX address (future)
-SA_K_P1         .EQ     $20             ; CPU port P1: address unused, mask selects the bits (future)
+SA_K_P1         .EQ     $20             ; CPU port P1: address unused, mask selects the bits; clock: a dummy PROG pulse
 SA_K_DIGIT      .EQ     $30             ; N2 7-segment digit shift register (future)
 SA_F_HIGH       .EQ     $01             ; flag: take the high nibble of the pattern byte
 
@@ -134,8 +134,11 @@ SaPulseMark
 ; Destroys: A, R0-R3, P2 high nibble (all expanders deselected at the end)
 ;
 ; Value written = (pattern[R6] AND mask) OR (fixed AND NOT mask); with SA_F_HIGH the high nibble
-; of the pattern byte. Kinds other than SA_K_8243 aren't implemented yet: they are read and
+; of the pattern byte. SA_K_8243 and SA_K_P1 are implemented; other kinds are read and
 ; skipped, so a table may already contain them.
+;
+; P1 target: the whole byte goes to P1 (use mask and fixed for the lines that must stay put),
+; then a MOVD with no expander selected gives the PROG pulse = one analyser clock.
 ;
 ; 8243 target: address = device select (high nibble, as on P2) | port (low 2 bits: 00 = P4,
 ; 01 = P5, 10 = P6, 11 = P7). One MOVD = one PROG pulse = one analyser clock.
@@ -177,7 +180,15 @@ SaWriteTarget
         MOV        A,R3
         ANL        A,#$F0
         JZ         .k8243
-        RET                                              ; not SA_K_8243: not implemented yet
+        XRL        A,#SA_K_P1
+        JZ         .kp1
+        RET                                              ; other kinds: not implemented yet
+.kp1
+        MOV        A,R1
+        OUTL       P1,A                                  ; the P1 value (SRUP, WDOG low: fixed bits)
+        ANL        P2,#%00001111                         ; no expander selected
+        MOVD       P4,A                                  ; dummy write: its PROG pulse is the analyser clock
+        RET
 .k8243
         MOV        A,R2
         ORL        A,#$0F

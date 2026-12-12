@@ -1,5 +1,5 @@
 # DEQIT Testrom · Signature analysis
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · **Signature analysis**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · **Signature analysis**
 
 Signature analysis (SA) checks digital circuits with a known bit stream: the firmware writes fixed patterns to the outputs, and a signature analyser compresses what it sees on a line into four characters. When the signature at a test point matches the table on the test's page, the line works; when it doesn't, the fault lies between the CPU and that point.
 
@@ -108,4 +108,4 @@ Signatures are given at the 8243 pins. Behind an inverting stage (the ULN2003s D
 | `DSView/Testrom_D201.2.dsl` | Example capture, D201 pin 2 |
 
 ---
-DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · **Signature analysis**
+DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · **Signature analysis**

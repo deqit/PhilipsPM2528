@@ -33,7 +33,7 @@ Boot
 
         CALL       Splashscreen                               ; "-tESt-" for 1.5 s
 
-        MOV        A,#1                                       ; Number of first test
+        MOV        A,#0                                       ; Number of first test (test 0, as Philips)
         CALL       TestStart
 MainLoop
         CALL       PulseWatchdog
@@ -51,4 +51,7 @@ MainLoop
         .in HelperRoutines.a48
         .in InitRoutines.a48
         .in SignatureAnalysis/SAHelpers.a48
-        .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716): keep this include last
+        .in Tests/Test_00.a48
+        .in Tests/Test_03.a48
+        .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716)
+        .in Tests/Test_99.a48                               ; free-run loop at $07C0-$07FF: keep this include last

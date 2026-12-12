@@ -1,5 +1,5 @@
 # DEQIT Testrom · Manual
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · **Manual** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 How to use the DEQIT Testrom: preparing the meter, building the trigger button, and working the test menu. How the firmware works inside is on the [Overview](README.md) page.
 
@@ -50,13 +50,13 @@ On the motherboard the three test points sit near the CPU D1809 and the EPROM so
 After switching on:
 
 1. **Splash screen:** `≡tESt≡` for 2 s.
-2. **Menu:** `t 01` (the test number) with all four decimal points lit. Every second one point goes out.
+2. **Menu:** `t 00` (the test number, test 0 first) with all four decimal points lit. Every second one point goes out.
 3. When the last point is out, the test starts.
 
 | You do | In the menu | During a test |
 | - | - | - |
 | Nothing | The points count down; at 0 the test starts | The test runs, endlessly |
-| Press the button | The next test (1 → 2 → 4 → 1), the countdown starts again | Back to the menu, same test, countdown starts again |
+| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again |
 
 So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Every time the menu appears, the relays and indicators return to their start state (VDC, highest range, all lamps off).
 
@@ -65,9 +65,12 @@ One press is one trigger, however long you hold it: after a press the button has
 ### The tests
 | Test | What you see | Page |
 | - | - | - |
+| 0 | `t 00`: the CPU passed its RAM and timer test; P1 runs the SA patterns. `Err  1` (RAM) or `Err  2` (timer): the CPU failed | [Test 0](Test00.md) |
 | 1 | Every digit, decimal point and lamp on N2 in turn, 0.5 s each (21.5 s per round). Check by eye | [Test 1](Test01.md) |
 | 2 | `t 02` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
+| 3 | `t 03`; hold a key and its number shows (`S 214` for MAN) | [Test 3](Test03.md) |
 | 4 | `t 04` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
+| 99 | `t 99`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**) | [Test 99](Test99.md) |
 
 ## Troubleshooting
 | Symptom | Check |
@@ -78,4 +81,4 @@ One press is one trigger, however long you hold it: after a press the button has
 | A test never starts | The countdown restarts on every trigger: check that **XC20** stays at 0 V when the button is released |
 
 ---
-DEQIT Testrom › [Overview](README.md) · **Manual** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)

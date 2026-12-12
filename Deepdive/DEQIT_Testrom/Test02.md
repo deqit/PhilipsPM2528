@@ -1,5 +1,5 @@
 # DEQIT Testrom · Test 2
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 1](Test01.md) · **Test 2** · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · **Test 2** · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 Test 2 checks the outputs of the N2 expanders by signature analysis, like the Philips test 2 (display/keyboard LEDs). Every output line of D201 and D202 gets its own pattern; an analyser on a pin shows the signature below when the line works. The general description and the analyser settings are on the [Signature analysis](SignatureAnalysis.md) page.
 
@@ -78,4 +78,4 @@ Test 2 · 64 clocks per round · logic 1 = **A70F**
 | P73 | 16 | Decimal point line 3 | `84UC` | `23U7` |  |
 
 ---
-DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 1](Test01.md) · **Test 2** · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · **Test 2** · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)

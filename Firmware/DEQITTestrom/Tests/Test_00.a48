@@ -1,0 +1,149 @@
+;****************************************************************************************
+; Test 00: the CPU itself, as Philips test 0 (RAM and I/O test of the microprocessor, SA manual 11.3).
+; Phase 1, once at the start (no analyser): RAM test, then timer test. A fault stops the test
+; with "Err 1" (RAM) or "Err 2" (timer) on the display, as the Philips flowchart stops.
+; Phase 2, when both pass: signature analysis on CPU port P1 with the SA engine (table SaTest00).
+; The CPU ports have no write strobe, so every P1 write is followed by one dummy expander write
+; with no expander selected: its PROG pulse is the analyser clock (no QUAL).
+; RAM tested: $18-$1F (register bank 1) and $28-$3F. Registers, stack and test state ($00-$17,
+; $20-$27) are in use while the test runs and are covered by every other test.
+;****************************************************************************************
+
+T00_ERR         .EQ     $28             ; result of phase 1: 0 = pass, 1 = RAM, 2 = timer (written after the RAM test)
+
+;**********************
+; All of test 0 stays in one page (conditional jumps).
+        .no *+255/256*256
+T00PgFirst
+
+;**********************
+; Init: phase 1, then phase 2 or the error code.
+; Destroys: A, C, R0-R7
+TST_Test00Init
+        CALL       T00RamTest                                 ; A = 0: pass
+        JNZ        .fail
+        CALL       T00TimerTest
+        JNZ        .fail
+        MOV        R0,#T00_ERR
+        MOV        @R0,#0
+        MOV        A,#SaTest00\256
+        JMP        SaInit                                     ; returns to our caller
+.fail
+        MOV        R0,#T00_ERR
+        MOV        @R0,A                                      ; "Err  n"
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A
+        MOV        R2,#SEG_E
+        MOV        R3,#SEG_R
+        MOV        R4,#SEG_R
+        MOV        R5,#SEG_BLANK
+        MOV        R7,#SEG_BLANK
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+
+;**********************
+; Step: after a fault nothing (the error stays on the display), otherwise one SA step.
+; Destroys: A, C, R0-R6
+TST_Test00Step
+        MOV        R0,#T00_ERR
+        MOV        A,@R0
+        JNZ        .exit
+        JMP        SaStep                                     ; returns to our caller
+.exit
+        RET
+
+;**********************
+; RAM test of $18-$1F and $28-$3F: every cell $55 and $AA, then every cell its own address
+; (finds shorted or swapped address lines within the tested range).
+; Output: A = 0: pass, 1: fault
+; Destroys: A, R0, R1
+T00RamTest
+        MOV        R0,#$18
+.cell
+        MOV        @R0,#$55
+        MOV        A,@R0
+        XRL        A,#$55
+        JNZ        .bad
+        MOV        @R0,#$AA
+        MOV        A,@R0
+        XRL        A,#$AA
+        JNZ        .bad
+        CALL       T00NextCell
+        JNZ        .cell
+        MOV        R0,#$18                                    ; every cell its own address
+.fill
+        MOV        A,R0
+        MOV        @R0,A
+        CALL       T00NextCell
+        JNZ        .fill
+        MOV        R0,#$18
+.check
+        MOV        A,@R0
+        XRL        A,R0
+        JNZ        .bad
+        CALL       T00NextCell
+        JNZ        .check
+        CLR        A
+        RET
+.bad
+        MOV        A,#1
+        RET
+
+;**********************
+; R0 = the next tested RAM cell: $18 ... $1F, $28 ... $3F.
+; Output: A = 0 after the last cell ($3F), otherwise not 0
+; Destroys: A, R0
+T00NextCell
+        INC        R0
+        MOV        A,R0
+        XRL        A,#$20
+        JNZ        .end
+        MOV        R0,#$28                                    ; skip $20-$27 (test state)
+.end
+        MOV        A,R0
+        XRL        A,#$40
+        RET
+
+;**********************
+; Timer test: the timer (prescaler 32) must overflow after 256 x 32 = 8192 cycles. The loop
+; below takes 4 cycles per inner pass, so the overflow comes in the 8th of the 256-pass rounds
+; (the watchdog pulse adds a few cycles per round), with R3 = 9 left. Accepted: R3 = 6 ... 11.
+; The timer shares register T with the trigger counter: afterwards T is cleared and the counter
+; started again (a trigger during the test is lost).
+; Output: A = 0: pass, 2: fault
+; Destroys: A, R2, R3
+T00TimerTest
+        STOP       TCNT
+        JTF        .clear                                     ; clear the overflow flag
+.clear
+        CLR        A
+        MOV        T,A
+        MOV        R3,#16                                     ; timeout: 16 rounds (about 41 ms)
+        MOV        R2,#0                                      ; 256 passes per round
+        STRT       T
+.wait
+        JTF        .overflow
+        DJNZ       R2,.wait
+        CALL       PulseWatchdog
+        DJNZ       R3,.wait
+        MOV        R3,#0                                      ; no overflow: fault
+.overflow
+        STOP       TCNT
+        CLR        A
+        MOV        T,A
+        STRT       CNT                                        ; trigger counter again
+        MOV        A,R3                                       ; rounds left: 16 - rounds used
+        ADD        A,#$100-6                                  ; C = 1: R3 >= 6
+        JNC        .bad                                       ; R3 < 6: more than 11 rounds used
+        ADD        A,#$100-6                                  ; C = 1: R3 >= 12
+        JC         .bad                                       ; R3 > 11: fewer than 6 rounds used
+        CLR        A
+        RET
+.bad
+        MOV        A,#2
+        RET
+
+T00PgStart      .EQ     T00PgFirst/256
+T00PgLast       .EQ     *-1/256
+        .DO T00PgLast!=T00PgStart
+        .ER F,Test 0 crosses a page boundary
+        .FI

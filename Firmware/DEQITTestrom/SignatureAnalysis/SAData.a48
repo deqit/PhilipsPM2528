@@ -26,7 +26,7 @@
 ; Every target is written once per step. The signature of a line depends only on its pattern
 ; and on the order of the targets that share its /CS; other devices don't count (QUAL).
 ;
-; Each test has a table here (SaTest02, SaTest04); its Init and Step are in its own file
+; Each test has a table here (SaTest00, SaTest02, SaTest04); its Init and Step are in its own file
 ; (Tests/Test_02.a48, ...). The test numbers follow the Philips SA manual (test 2 = display/keyboard, test 4 = analog
 ; control), so a test does the same job as the Philips test with that number. Our patterns and
 ; signatures are our own.
@@ -46,6 +46,15 @@
 SaGetByte
         MOVP       A,@A                                  ; reads the page this instruction is in
         RET
+
+;**********************
+; Test 0: CPU port P1 (Philips test 0: RAM and I/O of the microprocessor). One target, so 16
+; clocks per round, no QUAL. Mask: SAZ (P1.1), HSM (P1.3), ENI (P1.6) toggle; SRUP (marker) and
+; WDOG (watchdog, pulsed by the main loop) stay low; the inputs AZ, POL, /INT0 stay high.
+
+SaTest00
+        .db 5, 1                                         ; 5 passes (50 ms) per step, 1 target
+        .db SA_K_P1, 0, SaPat01\256, %01001010, %10010001
 
 ;**********************
 ; Test 2: display unit N2 outputs (Philips test 2: display/keyboard LEDs).

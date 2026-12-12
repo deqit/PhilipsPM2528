@@ -5,7 +5,8 @@
 ;   $18-$1F  register bank 1, unused
 ;   $20-$26  data for tests
 ;   $27      trigger (XC20) lock-out
-;   $28-$3F  free
+;   $28      test 0: result of the self-test (T00_ERR)
+;   $28-$3F  free (test 0 tests $18-$1F and $28-$3F)
 ;****************************************************************************************
 
 ;**********************
@@ -27,6 +28,7 @@ SEG_E           .EQ     %00000110       ; E: a, d, e, f, g
 SEG_S           .EQ     %00010010       ; S (as 5): a, c, d, f, g
 SEG_DASH        .EQ     %00111111
 SEG_DASH3       .EQ     %00110110       ; three dashes: a, d, g
+SEG_R           .EQ     %00101111       ; r: e, g
 
 
 

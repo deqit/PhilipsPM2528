@@ -3,7 +3,7 @@
 ; (TestStart, TestTask), the test menu with its countdown, the dispatch to the current test
 ; (TestInit, TestStep) and the step timer TestDue.
 ; A test is a task: <test>Init sets its state, <test>Step does at most one step and returns.
-; Tests in this build: 1, 2, 4. New test: add it to TestInit, TestStep, IsTestnumberValid and TestNextNumber.
+; Tests in this build: 0, 1, 2, 3, 4, 99 (the menu order). New test: add it to TestInit, TestStep, IsTestnumberValid and TestNextNumber.
 ;
 ; States (T_STATE):
 ;   T_TestState_MENU  Shows "t" and the test number (t 01) with the 4 decimal points. Every
@@ -89,16 +89,27 @@ TestMenuCountdown
 TestInit
         MOV        R0,#T_NUMBER
         MOV        A,@R0
+        JZ         .testInit00
         XRL        A,#2
         JZ         .testInit02
-        XRL        A,#2!4
+        XRL        A,#2!3
+        JZ         .testInit03
+        XRL        A,#3!4
         JZ         .testInit04
+        XRL        A,#4!99
+        JZ         .testInit99
         MOV        @R0,#1                                     ; 1, or unknown: test 1
         JMP        TST_Test01Init                             ; returns to our caller
+.testInit00
+        JMP        TST_Test00Init
 .testInit02
         JMP        TST_Test02Init
+.testInit03
+        JMP        TST_Test03Init
 .testInit04
         JMP        TST_Test04Init
+.testInit99
+        JMP        TST_Test99Init
 
 ;**********************
 ; Run the current test once: one step if it is due, otherwise nothing.
@@ -107,15 +118,26 @@ TestInit
 TestStep
         MOV        R0,#T_NUMBER
         MOV        A,@R0
+        JZ         .t00
         XRL        A,#2
         JZ         .t02
-        XRL        A,#2!4
+        XRL        A,#2!3
+        JZ         .t03
+        XRL        A,#3!4
         JZ         .t04
+        XRL        A,#4!99
+        JZ         .t99
         JMP        TST_Test01Step
+.t00
+        JMP        TST_Test00Step
 .t02
         JMP        TST_Test02Step
+.t03
+        JMP        TST_Test03Step
 .t04
         JMP        TST_Test04Step
+.t99
+        JMP        TST_Test99Step
 
 ;**********************
 ; Trigger in the menu: select the next test and start the countdown again.
@@ -125,22 +147,24 @@ TestSelectNext
         JMP        TestEnterMenu                              ; returns to our caller
 
 ;**********************
-; T_NUMBER = the next test: 1 -> 2 -> 4 -> 1.
+; T_NUMBER = the next test: 0 -> 1 -> 2 -> 3 -> 4 -> 99 -> 0.
 ; Destroys: A, R0
 TestNextNumber
         MOV        R0,#T_NUMBER
         MOV        A,@R0
-        XRL        A,#1
-        JZ         .to2
-        XRL        A,#1!2
-        JZ         .to4
-        MOV        @R0,#1                                     ; 4 (or anything else) -> 1
+        XRL        A,#4
+        JZ         .to99
+        XRL        A,#4!99
+        JZ         .to0
+        MOV        A,@R0                                      ; 0 ... 3: the next number
+        INC        A
+        MOV        @R0,A
         RET
-.to2
-        MOV        @R0,#2
+.to99
+        MOV        @R0,#99
         RET
-.to4
-        MOV        @R0,#4
+.to0
+        MOV        @R0,#0
         RET
 
 ;**********************
@@ -257,11 +281,10 @@ TestStart
 ; Destroys: R1
 IsTestnumberValid
         MOV        R1,A
-        XRL        A,#1
-        JZ         .ok
-        XRL        A,#1!2
-        JZ         .ok
-        XRL        A,#2!4
+        ADD        A,#$100-5                                  ; C = 0: A = 0 ... 4
+        JNC        .ok
+        MOV        A,R1
+        XRL        A,#99
         JZ         .ok
         MOV        A,#1
         RET

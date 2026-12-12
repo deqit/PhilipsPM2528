@@ -1,5 +1,5 @@
 # DEQIT Testrom
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › **Overview** · [Manual](Manual.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
 
 The DEQIT Testrom is our own test firmware for the PM2528 CPU, in the folder `Firmware/DEQITTestrom` of this repository. It replaces the original EPROM 2514.5 with one 2716 in the D1810 socket and is used to test the hardware: the display and indicators, the relays, and a signature-analysis (SA) test of every expander output. It builds on what we learned from the original firmware (see [Firmware](../Firmware/README.md)), but it is a new program, not a modified copy.
 
@@ -13,9 +13,12 @@ The DEQIT Testrom is our own test firmware for the PM2528 CPU, in the folder `Fi
 
 | Test | Page | What it checks | Philips |
 | - | - | - | - |
+| 0 | [Test 0](Test00.md) | The CPU: internal RAM and timer (self-test), then port P1 by signature analysis | Test 0 |
 | 1 | [Test 1](Test01.md) | Every lamp, digit and decimal point on N2, one at a time (visual) | Test 1 |
 | 2 | [Test 2](Test02.md) | The outputs of the N2 expanders D201 and D202, by signature analysis | Test 2 |
+| 3 | [Test 3](Test03.md) | The keys: shows the key you hold down | Test 3 |
 | 4 | [Test 4](Test04.md) | The motherboard expanders D1701-D1703 and their relays, by signature analysis | Test 4 |
+| 99 | [Test 99](Test99.md) | Free run: the address lines, by signature analysis on ALE | Free run |
 
 How to prepare the meter, build the trigger button and work the menu is in the [Manual](Manual.md). How signature analysis works in this firmware, and how to set up the analyser, is on the [Signature analysis](SignatureAnalysis.md) page.
 
@@ -47,7 +50,7 @@ stateDiagram-v2
 
 | State | Display | What happens |
 | - | - | - |
-| `T_TestState_MENU` (0) | `t` and the test number, two digits (`t 01`), with decimal points | Entered through `TestEnterMenu`: relays and indicators back to the init state (every test starts from the same state), the number and all four decimal points shown, the countdown started. `TestMenuCountdown` switches one point off every `TS_POINT_TICKS` passes (1 s); after the last one it calls the test's Init (through `TestInit`) and switches to `T_TestState_RUN`. A trigger selects the next test (`TestSelectNext`: 1 → 2 → 1) and enters the menu again, which restarts the countdown |
+| `T_TestState_MENU` (0) | `t` and the test number, two digits (`t 01`), with decimal points | Entered through `TestEnterMenu`: relays and indicators back to the init state (every test starts from the same state), the number and all four decimal points shown, the countdown started. `TestMenuCountdown` switches one point off every `TS_POINT_TICKS` passes (1 s); after the last one it calls the test's Init (through `TestInit`) and switches to `T_TestState_RUN`. A trigger selects the next test (`TestSelectNext`: 0 → 1 → 2 → 3 → 4 → 99 → 0) and enters the menu again, which restarts the countdown |
 | `T_TestState_RUN` (1) | The test's own | The test's Step on every pass (through `TestStep`). A trigger enters the menu again, with the same test |
 
 The decimal points are D202 P70-P73 (0 = on); `TestShowPoints` lights points 1 … n. Point 4 (P73) goes out first, point 1 (P70) last.
@@ -98,12 +101,15 @@ Each test page describes its Init and Step.
 | `Tests/TestHelpers.a48` | The state machine (`TestStart`, `TestTask`, `TestEnterMenu`, `TestMenuCountdown`, `TestSelectNext`), `TestShowNumber`, `TestShowPoints`, `TestInit`, `TestStep`, `TestDue`, `IsTestnumberValid`, `TestNextNumber`, `TestNextPressed` |
 | `Tests/Test_01.a48` | Test 1, the visual display test: `TST_Test01Init`, `TST_Test01Step` and its table `Test01Table` (with its own MOVP reader, in one page) |
 | `Tests/Test_02.a48` | SA test 2: `TST_Test02Init`, `TST_Test02Step` |
+| `Tests/Test_00.a48` | Test 0: `TST_Test00Init`, `TST_Test00Step`, the self-test `T00RamTest`, `T00TimerTest` (in one page) |
+| `Tests/Test_03.a48` | Test 3, the key test: `TST_Test03Init`, `TST_Test03Step`, the table `T03Switch` (in one page) |
 | `Tests/Test_04.a48` | SA test 4: `TST_Test04Init`, `TST_Test04Step` |
+| `Tests/Test_99.a48` | Test 99, the free run: `TST_Test99Init`, `TST_Test99Step` and the loop `FreeRun` at 0x7C0-0x7FF; included last |
 | `InitRoutines.a48` | `InitPorts`, `InitTrigger`, `InitRelays`, `InitIndicators` |
 | `DisplayRoutines.a48` | 7-segment table (start of page 2), `Lookup7SegmentCodeForDigit`, `Update7SegmentDisplay`, `Update7SegmentDigit` |
 | `HelperRoutines.a48` | `Delay10msecs`, `PulseWatchdog` |
-| `SignatureAnalysis/SAHelpers.a48` | The generic SA routines: `SaInit`, `SaStep`, `SaWriteTarget`, `SaPulseMark` |
-| `SignatureAnalysis/SAData.a48` | The SA data page (0x700-0x7FF): `SaGetByte`, the test table `SaTest02` and the patterns; included last, and it checks that the page doesn't overflow |
+| `SignatureAnalysis/SAHelpers.a48` | The generic SA routines: `SaInit`, `SaStep`, `SaWriteTarget` (8243 ports and CPU port P1), `SaPulseMark` |
+| `SignatureAnalysis/SAData.a48` | The SA data page (0x700-0x7FF): `SaGetByte`, the test tables `SaTest00`, `SaTest02`, `SaTest04` and the patterns; it checks that the page doesn't overflow |
 | `DSView/sa_pm2528/` | The **SA PM2528** protocol decoder for DSView (signature analysis with qualifier), see [Signature analysis](SignatureAnalysis.md#logic-analyser-dsview) |
 | `DSView/SA-PM2528_DSView.dsc` | DSView configuration: channel names and the decoder set up for D201 pin 2 |
 | `DSView/Testrom_D201.2.dsl` | Example capture: D201 pin 2 during test 2, 5 MHz |
@@ -119,7 +125,9 @@ Each test page describes its Init and Step.
 | 0x200 | 7-segment table, read with `MOVP` by `Lookup7SegmentCodeForDigit` right behind it (same page); display routines and test helpers |
 | 0x300 … | Helper and init routines |
 | 0x400 | SA routines (in one page) |
-| 0x700-0x7FF | SA data page: `SaGetByte`, the SA test tables, the patterns |
+| 0x500 | Tests 0 and 3 |
+| 0x700 | SA data page: `SaGetByte`, the SA test tables, the patterns |
+| 0x7C0-0x7FF | Test 99: the free-run loop |
 
 The assembler stops with an error if code runs into page 2 or into the SA data page, if a table runs past the end of its page, or if a table and its reader end up in different pages.
 
@@ -157,4 +165,4 @@ Each digit is a shift register on N2. `Update7SegmentDisplay` takes the six segm
 The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task ("Assemble 8035 code") runs `sbasm.py` on the open file; assemble `Main.a48`. The result is `TestRom.bin` (about 1.8 KB), to be programmed into a 2716 for the D1810 socket.
 
 ---
-DEQIT Testrom › **Overview** · [Manual](Manual.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)

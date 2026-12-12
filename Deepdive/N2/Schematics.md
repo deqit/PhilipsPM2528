@@ -29,6 +29,8 @@ X1 brings the expander bus P20-P23 with its strobe **PROG**, the device-select b
 ### I/O expanders
 D201 and D202 (8243) share P20-P23 and **PROG**. D212A (HEF4556B, 1-of-4 decoder) decodes P24/P25 into their chip selects while **/PS1** is low: code 00 selects D201, code 01 selects D202. Outputs 2A and 3A are unused. R201 pulls **/INTX** up; a pressed key pulls it low. All 32 port lines go over the bus to the displays, indicators and keys.
 
+The small violet values on the port lines are the signatures of test 2 of the [DEQIT Testrom](../DEQIT_Testrom/Test02.md#expected-signatures), measured at the 8243 pins with QUAL on the chip's **/CS** (pin 6). D201 counts 48 clocks per round (logic 1 = `59A4`), D202 64 (logic 1 = `A70F`). D201 P5x carries no signature: test 2 doesn't write it.
+
 ![N2 I/O expanders](assets/N2_Section_IOExpanders.png "N2 I/O expanders")
 
 ### Digit clock select

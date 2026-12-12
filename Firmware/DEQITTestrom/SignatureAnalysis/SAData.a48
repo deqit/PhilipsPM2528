@@ -26,7 +26,7 @@
 ; Every target is written once per step. The signature of a line depends only on its pattern
 ; and on the order of the targets that share its /CS; other devices don't count (QUAL).
 ;
-; Each test has a table here (SaTest02, SaTest04, ...); its Init and Step are in its own file
+; Each test has a table here (SaTest02, SaTest04); its Init and Step are in its own file
 ; (Tests/Test_02.a48, ...). The test numbers follow the Philips SA manual (test 2 = display/keyboard, test 4 = analog
 ; control), so a test does the same job as the Philips test with that number. Our patterns and
 ; signatures are our own.
@@ -61,6 +61,8 @@ SaTest02
         .db SA_K_8243, SA_D202|6, SaPat23\256, $0F, $00
         .db SA_K_8243|SA_F_HIGH, SA_D202|7, SaPat23\256, $0F, $00
 
+
+
 ;**********************
 ; Test 4: motherboard expanders (Philips test 4: analog control). Slow to easy on the relays.
 ; Candidates for a mask later: D1702 P60 (/ES, probe supply) and P70 (~DH_SAMPLE:)
@@ -79,7 +81,6 @@ SaTest04
         .db SA_K_8243|SA_F_HIGH, SA_D1703|5, SaPat01\256, $0F, $00
         .db SA_K_8243, SA_D1703|6, SaPat23\256, $0F, $00
         .db SA_K_8243|SA_F_HIGH, SA_D1703|7, SaPat23\256, $0F, $00
-
 
 ;**************************************************************************************************************
 ; Patterns (SA_STEPS bytes each). Calculated by AI to be unique.

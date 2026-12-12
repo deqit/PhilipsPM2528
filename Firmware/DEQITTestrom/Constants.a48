@@ -4,18 +4,20 @@
 ;   $08-$17  stack (8 levels)
 ;   $18-$1F  register bank 1, unused
 ;   $20-$26  data for tests
-;   $27-$3F  free
+;   $27      trigger (XC20) lock-out
+;   $28-$3F  free
 ;****************************************************************************************
 
 ;**********************
 ; Memory-locations
 T_NUMBER        .EQ     $20             ; current test number
-T_STEP          .EQ     $21             ; step of the test (SA: 0..15; test 99: next digit)
+T_STEP          .EQ     $21             ; step of the test (test 01: table entry; SA: 0..15)
 T_TICKS         .EQ     $22             ; main-loop passes (10 ms) until the next step
 T_DATA          .EQ     $23             ; SA: offset of the test header in the SA data page
 T_STATE         .EQ     $24             ; state of the main loop, TS_*
-T_ANN_TICKS     .EQ     $25             ; TestAnnounce: passes left in this second, 0 = not shown yet
-T_ANN_SECS      .EQ     $26             ; TestAnnounce: seconds left
+T_MENU_TICKS    .EQ     $25             ; menu: passes left until the next decimal point goes out
+T_MENU_POINTS   .EQ     $26             ; menu: decimal points still on (4..0)
+T_TRIG_LOCK     .EQ     $27             ; trigger: passes left in the lock-out, 0 = ready
 
 
 ; 7-segment codes (bit 0 = segment a ... bit 6 = g, 0 = on)
@@ -23,8 +25,11 @@ SEG_BLANK       .EQ     %01111111
 SEG_T           .EQ     %00000111       ; t: d, e, f, g
 SEG_E           .EQ     %00000110       ; E: a, d, e, f, g
 SEG_S           .EQ     %00010010       ; S (as 5): a, c, d, f, g
-SEG_DASH        .EQ     %00111111       ; -: g
-SPLASH_TICKS    .EQ     150             ; 150 x 10 ms = 1.5 s
+SEG_DASH        .EQ     %00111111
+SEG_DASH3       .EQ     %00110110       ; three dashes: a, d, g
+
+
 
 ; Global Settings
-TS_AnnounceSeconds   .EQ     5               ; seconds the test number is shown before a test starts
+TS_POINT_TICKS  .EQ     100             ; menu: main-loop passes (10 ms) per decimal point: 4 points = 4 s
+TS_TRIG_LOCK    .EQ     20              ; trigger: passes (10 ms) the switch must be released before the next trigger

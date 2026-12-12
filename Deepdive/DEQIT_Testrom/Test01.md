@@ -1,10 +1,10 @@
 # DEQIT Testrom · Test 1
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · **Test 1** · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test 1** · [Test 2](Test02.md) · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)
 
-Test 1 is the visual display test, as the Philips test 1 ("Visual display/keyboard, no S.A."): every lamp, digit and decimal point on N2 lights in turn, one step every 0.5 s, and then the sequence starts again. You check by eye that each part lights, and only that part.
+Test 1 is the visual display test, as the Philips test 1 ("Visual display/keyboard, no S.A."): every lamp, digit and decimal point on N2 lights in turn, one step every 0.5 s, and then the sequence starts again. You check by eye that each part lights, and only that part. It's the first test in the menu: after switching on it starts by itself when the countdown is over (see the [Manual](Manual.md#the-test-menu)).
 
 > [!WARNING]
-> Work in progress. This firmware is a thought process under development: nothing on these pages has been tested on the instrument yet. Code, tables and signatures may still change.
+> **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
 ## Sequence
 The order is the one in the Philips SA manual (11.4, `PM2528_SignatureAnalysis.pdf` p13), with one addition: the °C unit lamp H212, which the Philips list skips. Without it, H212 and output 3 of D211 would never be tested.
@@ -33,4 +33,4 @@ The order is the one in the Philips SA manual (11.4, `PM2528_SignatureAnalysis.p
 | `Tests/Test_01.a48` | `TST_Test01Init`, `TST_Test01Step`, `Test01Offset`, `Test01GetByte`, `Test01Table` |
 
 ---
-DEQIT Testrom › [Overview](README.md) · **Test 1** · [Test 2](Test02.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md)
+DEQIT Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test 1** · [Test 2](Test02.md) · [Test 4](Test04.md) · [Signature analysis](SignatureAnalysis.md)

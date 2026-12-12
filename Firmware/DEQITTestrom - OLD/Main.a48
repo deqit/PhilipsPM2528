@@ -1,0 +1,57 @@
+; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
+        .cr 8048
+        .TF TestRom.bin BIN
+
+        .or $0000
+
+        .in Constants.a48                   ; internal RAM map (no code)
+
+;**********************
+        .no $0000
+RESET   
+        JMP Boot
+
+;**********************
+        .no $0003
+EXTIRQ  
+        RETR
+        
+
+;**********************
+        .no $0007
+TIMIRQ  RETR
+
+
+;**********************
+; Fresh start, here we go!
+
+Boot
+        CALL       InitPorts                                  ; P1: SRUP, HSM, watchdog line low
+        CALL       InitRelays                                 ; Relays as for VDC, highest range
+        CALL       InitIndicators                             ; All indicator LEDs off
+
+        CALL       Splashscreen                               ; "-tESt-" for 1.5 s
+
+        
+        MOV        R7,#1                                      ; Number of first test
+        MOV        A,R7
+
+        CALL       TestStart
+MainLoop
+        CALL       PulseWatchdog
+        CALL       TestTask                                   ; logo, test number or one step of the test
+        CALL       Delay10msecs
+        JMP        MainLoop
+
+;****************************************************************************************
+        .in Splashscreen.a48
+        .in Tests/TestHelpers.a48
+        .in Tests/Test_01.a48
+        .in Tests/Test_02.a48
+        .in Tests/Test_04.a48
+        .in Tests/Test_99.a48
+        .in DisplayRoutines.a48
+        .in HelperRoutines.a48
+        .in InitRoutines.a48
+        .in SignatureAnalysis/SAHelpers.a48
+        .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716): keep this include last

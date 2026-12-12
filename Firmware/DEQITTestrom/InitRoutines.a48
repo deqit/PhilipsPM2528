@@ -5,6 +5,17 @@ InitPorts
         ANL        P1,#%11010011                                  ; SRUP, HSM, WDOG low
         RET
 
+;**********************
+; Trigger (XC20 on T1, see TestNextPressed): counter cleared and started, no lock-out.
+; Destroys: A, R0
+InitTrigger
+        CLR        A
+        MOV        T,A
+        STRT       CNT                                            ; count falling edges on T1
+        MOV        R0,#T_TRIG_LOCK
+        MOV        @R0,#0
+        RET
+
 
 ;****************************************************************************************
 ; Initialisation of all relays, just as the firmware does (taskReconfigure)

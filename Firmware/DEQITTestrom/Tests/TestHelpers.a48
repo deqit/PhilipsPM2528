@@ -1,28 +1,25 @@
 ;****************************************************************************************
 ; Generic test routines: the test state in internal RAM, the state machine of the main loop
-; (TestStart, TestTask), the dispatch to the current test (TestInit, TestStep), the step timer
-; TestDue and the announcement TestAnnounce.
+; (TestStart, TestTask), the test menu with its countdown, the dispatch to the current test
+; (TestInit, TestStep) and the step timer TestDue.
 ; A test is a task: <test>Init sets its state, <test>Step does at most one step and returns.
-; <test>Step starts by calling TestAnnounce with its number: while that answers C = 1, the
-; test shows "t n" (or "tnn") and does nothing else. The helpers never call into a test for it.
-; New test: add it to TestInit, TestStep, IsTestnumberValid and TestNextNumber.
+; Tests in this build: 1, 2, 4. New test: add it to TestInit, TestStep, IsTestnumberValid and TestNextNumber.
 ;
 ; States (T_STATE):
-;   T_TestState_INIT      TestStateInit: <test>Init, once, then T_TestState_ANNOUNCE. Entered by TestEnterInit
-;                (relays and indicators back to the init state, the 5 s prepared).
-;   T_TestState_ANNOUNCE  <test>Step every pass; its TestAnnounce shows "t n" or "tnn" for 5 s, then T_TestState_RUN.
-;   T_TestState_RUN       <test>Step every pass; TestAnnounce answers C = 0 at once.
-; In T_TestState_ANNOUNCE and T_TestState_RUN the actuator selects the next test and enters T_TestState_INIT.
+;   T_TestState_MENU  Shows "t" and the test number (t01) with the 4 decimal points. Every
+;                     TS_POINT_TICKS passes one point goes out; when the last one is out, <test>Init
+;                     and T_TestState_RUN. Trigger: the next test, and the countdown starts again.
+;                     Entered by TestEnterMenu (relays and indicators back to the init state).
+;   T_TestState_RUN   <test>Step every pass. Trigger: back to T_TestState_MENU, same test.
 ;****************************************************************************************
 
 ;**********************
 ; Test state in internal RAM (T_*): see Constants.a48
 ; Statemachine values
-T_TestState_INIT         .EQ     0
-T_TestState_ANNOUNCE     .EQ     1
-T_TestState_RUN          .EQ     2
+T_TestState_MENU         .EQ     0
+T_TestState_RUN          .EQ     1
 
-TS_SECOND       .EQ     100             ; main-loop passes per second
+TS_POINTS       .EQ     4               ; decimal points at the start of the countdown (all four)
 
 ;**********************
 ; Is the next step due? Counts T_TICKS down by one per call; due when it reaches 0 (or was 0).
@@ -44,21 +41,60 @@ TestDue
         RET
 
 ;**********************
-; Start test T_NUMBER: set its state. An unknown number becomes test 99.
+; The state machine, called on every main-loop pass.
+; Destroys: A, C, R0-R7
+TestTask
+        CALL       TestNextPressed                            ; C = 1: trigger
+        MOV        R0,#T_STATE
+        MOV        A,@R0                                      ; (MOV keeps C)
+        JZ         .menu
+        JNC        .run
+        JMP        TestEnterMenu                              ; trigger during a test: back to the menu
+.run
+        JMP        TestStep
+.menu
+        JNC        .countdown
+        JMP        TestSelectNext                             ; trigger in the menu: next test
+.countdown
+        JMP        TestMenuCountdown
+
+;**********************
+; T_TestState_MENU, no trigger: count down. Every TS_POINT_TICKS passes one decimal point goes
+; out; after the last one the test starts (<test>Init, T_TestState_RUN).
+; Destroys: A, C, R0-R7
+TestMenuCountdown
+        MOV        R0,#T_MENU_TICKS
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        JNZ        .exit
+        MOV        @R0,#TS_POINT_TICKS                        ; next point
+        MOV        R0,#T_MENU_POINTS
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        CALL       TestShowPoints
+        MOV        R0,#T_MENU_POINTS
+        MOV        A,@R0
+        JNZ        .exit
+        MOV        R0,#T_STATE                                ; countdown over: start the test
+        MOV        @R0,#T_TestState_RUN
+        JMP        TestInit                                   ; returns to our caller
+.exit
+        RET
+
+;**********************
+; Start test T_NUMBER: set its state. An unknown number becomes test 1.
 ; Destroys: A, C, R0-R7 (whatever the test's Init uses)
 TestInit
         MOV        R0,#T_NUMBER
         MOV        A,@R0
-        XRL        A,#1
-        JZ         .testInit01
-        XRL        A,#1!2                                     ; A = number XOR 2
+        XRL        A,#2
         JZ         .testInit02
-        XRL        A,#2!4                                     ; A = number XOR 4
+        XRL        A,#2!4
         JZ         .testInit04
-        MOV        @R0,#99                                    ; 99, or unknown: test 99
-        JMP        TST_Test99Init                                 ; returns to our caller
-.testInit01
-        JMP        TST_Test01Init
+        MOV        @R0,#1                                     ; 1, or unknown: test 1
+        JMP        TST_Test01Init                             ; returns to our caller
 .testInit02
         JMP        TST_Test02Init
 .testInit04
@@ -71,14 +107,10 @@ TestInit
 TestStep
         MOV        R0,#T_NUMBER
         MOV        A,@R0
-        XRL        A,#1
-        JZ         .t01
-        XRL        A,#1!2
+        XRL        A,#2
         JZ         .t02
         XRL        A,#2!4
         JZ         .t04
-        JMP        TST_Test99Step                                   ; fallback to test 99
-.t01
         JMP        TST_Test01Step
 .t02
         JMP        TST_Test02Step
@@ -86,34 +118,14 @@ TestStep
         JMP        TST_Test04Step
 
 ;**********************
-; The state machine, called on every main-loop pass.
-; Destroys: A, C, R0-R7
-TestTask
-        MOV        R0,#T_STATE
-        MOV        A,@R0
-        JZ         TestStateInit                              
-        CALL       TestNextPressed                            
-        JC         TestSelectNext
-        JMP        TestStep                                   
-
-;**********************
-; T_TestState_INIT: start the test (<test>Init), once, then T_TestState_ANNOUNCE.
-; Destroys: A, C, R0-R7
-TestStateInit
-        CALL       TestInit
-        MOV        R0,#T_STATE
-        MOV        @R0,#T_TestState_ANNOUNCE
-        RET
-
-;**********************
-; The actuator was pressed: select the next test and start it.
+; Trigger in the menu: select the next test and start the countdown again.
 ; Destroys: A, C, R0-R7
 TestSelectNext
         CALL       TestNextNumber
-        JMP        TestEnterInit                              ; returns to our caller
+        JMP        TestEnterMenu                              ; returns to our caller
 
 ;**********************
-; T_NUMBER = the next test: 1 -> 2 -> 4 -> 99 -> 1.
+; T_NUMBER = the next test: 1 -> 2 -> 4 -> 1.
 ; Destroys: A, R0
 TestNextNumber
         MOV        R0,#T_NUMBER
@@ -122,9 +134,7 @@ TestNextNumber
         JZ         .to2
         XRL        A,#1!2
         JZ         .to4
-        XRL        A,#2!4
-        JZ         .to99
-        MOV        @R0,#1                                     ; 99 (or anything else) -> 1
+        MOV        @R0,#1                                     ; 4 (or anything else) -> 1
         RET
 .to2
         MOV        @R0,#2
@@ -132,74 +142,64 @@ TestNextNumber
 .to4
         MOV        @R0,#4
         RET
-.to99
-        MOV        @R0,#99
-        RET
 
 ;**********************
-; Has the actuator been pressed (select the next test)?
-; Placeholder: the actuator isn't implemented yet (planned: pulses on XC20, counted on T1).
-; Output: C = 1: pressed
+; Has the trigger been given (menu: next test; test: back to the menu)?
+; The trigger is a pulse switch on XC20 (TP1013), the T1 counter input, as in the Philips SA
+; manual: released = logic 1 (0 V), pressed = logic 0 (-5 V). N20 must be removed (it drives XC20),
+; and the switch must drive both levels or have a pull-up to 0 V (the net has none).
+; The counter (started by InitTrigger) counts every falling edge of T1 in hardware, so a short
+; pulse between two passes isn't missed. After a trigger the counter is ignored until T1 has been
+; high (released) for TS_TRIG_LOCK passes: the bounce of press and release gives one trigger.
+; Output: C = 1: trigger (once per press)
+; Destroys: A, R0
 TestNextPressed
+        MOV        R0,#T_TRIG_LOCK
+        MOV        A,@R0
+        JZ         .check
+        JNT1       .held                                      ; T1 low: switch still pressed
+        DEC        A                                          ; released: count the lock-out down
+        MOV        @R0,A
+        JMP        .discard
+.held
+        MOV        @R0,#TS_TRIG_LOCK                          ; lock-out starts again
+.discard
+        CLR        A
+        MOV        T,A                                        ; drop the bounce
+.none
         CLR        C
         RET
-
-;**********************
-; Enter T_TestState_INIT: relays and indicators back to the init state
-; Every test starts from the same state
-; Destroys: A, C, R0-R7
-TestEnterInit
-        CALL       InitRelays
-        CALL       InitIndicators
-        MOV        R0,#T_STATE
-        MOV        @R0,#T_TestState_INIT
-        MOV        R0,#T_ANN_SECS
-        MOV        @R0,#TS_AnnounceSeconds
-        MOV        R0,#T_ANN_TICKS
-        MOV        @R0,#0                                     ; not shown yet
-        RET
-
-;**********************
-; Announcement, called by <test>Step with A = its number, before anything else.
-; T_TestState_ANNOUNCE: the first call shows "t" and the number; C = 1 for 5 s, then T_TestState_RUN and C = 0.
-; T_TestState_RUN: C = 0 at once.
-; Output: C = 1: announcing, the test does nothing else this pass
-; Destroys: A, C, R0-R7
-TestAnnounce
-        MOV        R1,A
-        MOV        R0,#T_STATE
-        MOV        A,@R0
-        XRL        A,#T_TestState_RUN
-        JZ         .done
-        MOV        R0,#T_ANN_TICKS
-        MOV        A,@R0
-        JNZ        .count
-        MOV        @R0,#TS_SECOND                             ; first call: show the number
-        MOV        A,R1
-        CALL       TestShowNumber
-        JMP        .busy
-.count
-        DEC        A
-        MOV        @R0,A
-        JNZ        .busy
-        MOV        @R0,#TS_SECOND                             ; one second over
-        MOV        R0,#T_ANN_SECS
-        MOV        A,@R0
-        DEC        A
-        MOV        @R0,A
-        JNZ        .busy
-        MOV        R0,#T_STATE                                ; 5 s over
-        MOV        @R0,#T_TestState_RUN
-.done
-        CLR        C
-        RET
-.busy
+.check
+        MOV        A,T
+        JZ         .none                                      ; no edge since the last pass
+        MOV        @R0,#TS_TRIG_LOCK
+        CLR        A
+        MOV        T,A
         CLR        C
         CPL        C
         RET
 
 ;**********************
-; Show "t" and test number A (left-aligned), for TestAnnounce.
+; Enter T_TestState_MENU: relays and indicators back to the init state, "t" and the test number,
+; all four decimal points, countdown started.
+; Destroys: A, C, R0-R7
+TestEnterMenu
+        CALL       InitRelays
+        CALL       InitIndicators
+        MOV        R0,#T_STATE
+        MOV        @R0,#T_TestState_MENU
+        MOV        R0,#T_MENU_TICKS
+        MOV        @R0,#TS_POINT_TICKS
+        MOV        R0,#T_MENU_POINTS
+        MOV        @R0,#TS_POINTS
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        CALL       TestShowNumber
+        MOV        A,#TS_POINTS
+        JMP        TestShowPoints                             ; returns to our caller
+
+;**********************
+; Show "t" and test number A (two digits, left-aligned: t01).
 ; Destroys: A, R1-R7
 TestShowNumber
         MOV        R1,#0                                      ; R1 = tens
@@ -213,9 +213,6 @@ TestShowNumber
         CALL       Lookup7SegmentCodeForDigit
         MOV        R4,A                                       ; ones
         MOV        A,R1
-        JNZ        .digit
-        DEC        A                                          ; no tens: $FF = blank
-.digit
         CALL       Lookup7SegmentCodeForDigit
         MOV        R3,A                                       ; tens
         MOV        R2,#SEG_T                                  ; 't'
@@ -224,21 +221,39 @@ TestShowNumber
         MOV        R7,#SEG_BLANK
         JMP        Update7SegmentDisplay                      ; returns to our caller
 
+;**********************
+; Show A (0-4) decimal points: D202 P7, active low, P70 = point 1 ... P73 = point 4.
+; Points 1..A on, the others off: P7 = ($0F shifted left A times) AND $0F.
+; Destroys: A, R1
+TestShowPoints
+        MOV        R1,A
+        INC        R1                                         ; DJNZ below: A shifts
+        MOV        A,#%00001111
+        JMP        .next
+.shift
+        RL         A
+.next
+        DJNZ       R1,.shift
+        ANL        A,#%00001111
+        MOV        R1,A
+        MOV        A,#%01011111
+        OUTL       P2,A                                       ; select N2 / D202
+        MOV        A,R1
+        MOVD       P7,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET
+
 ;************************************************************************************************************************************
-; Start the state machine with test A: enter T_TestState_INIT. Called once, from Boot,
+; Start the state machine with test A: enter T_TestState_MENU. Called once, from Boot.
 ; Destroys: A, C, R0-R7
 TestStart
         CALL       IsTestnumberValid                          ; check if A contains a valid testnumber.
         MOV        R0,#T_NUMBER
         MOV        @R0,A                                      ; Store current testnumber in memory
-        JMP        TestEnterInit                              ; returns to our caller
-
-
-;************************************************************************************************************************************
-; The helpers
+        JMP        TestEnterMenu                              ; returns to our caller
 
 ;**********************
-; Check if a test exists. Input is A. If A is a valid test, returns A, otherwise 99 (default-test)
+; Check if a test exists. Input is A. If A is a valid test, returns A, otherwise 1 (default test)
 ; Destroys: R1
 IsTestnumberValid
         MOV        R1,A
@@ -248,9 +263,8 @@ IsTestnumberValid
         JZ         .ok
         XRL        A,#2!4
         JZ         .ok
-        MOV        A,#99
+        MOV        A,#1
         RET
 .ok
         MOV        A,R1
         RET
-

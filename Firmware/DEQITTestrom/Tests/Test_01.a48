@@ -28,9 +28,6 @@ TST_Test01Init
 ; Step: show entry T_STEP, then go to the next one (after the last: the first).
 ; Destroys: A, C, R0-R7
 TST_Test01Step
-        MOV        A,#1
-        CALL       TestAnnounce                               ; C = 1: "t 1" still shown
-        JC         .exit
         CALL       TestDue
         JNC        .exit
         CALL       Test01Offset                               ; A = entry offset

@@ -12,12 +12,7 @@ TST_Test02Init
         JMP        SaInit                                     ; returns to our caller
 
 ;**********************
-; Step: first the announcement (TestAnnounce), then one step if it is due.
+; Step: one step if it is due.
 ; Destroys: A, C, R0-R6
 TST_Test02Step
-        MOV        A,#2
-        CALL       TestAnnounce                               ; C = 1: "t 2" still shown
-        JC         .exit
         JMP        SaStep                                     ; returns to our caller
-.exit
-        RET

@@ -29,28 +29,25 @@ Boot
         CALL       InitPorts                                  ; P1: SRUP, HSM, watchdog line low
         CALL       InitRelays                                 ; Relays as for VDC, highest range
         CALL       InitIndicators                             ; All indicator LEDs off
+        CALL       InitTrigger                                ; T1 counter for the XC20 trigger
 
         CALL       Splashscreen                               ; "-tESt-" for 1.5 s
 
-        
-        MOV        R7,#99                                      ; Number of first test
-        MOV        A,R7
-
+        MOV        A,#1                                       ; Number of first test
         CALL       TestStart
 MainLoop
         CALL       PulseWatchdog
-        CALL       TestTask                                   ; logo, test number or one step of the test
+        CALL       TestTask                                   ; menu with countdown, or one step of the test
         CALL       Delay10msecs
         JMP        MainLoop
 
 ;****************************************************************************************
         .in Splashscreen.a48
-        .in Tests/TestHelpers.a48
         .in Tests/Test_01.a48
         .in Tests/Test_02.a48
         .in Tests/Test_04.a48
-        .in Tests/Test_99.a48
         .in DisplayRoutines.a48
+        .in Tests/TestHelpers.a48
         .in HelperRoutines.a48
         .in InitRoutines.a48
         .in SignatureAnalysis/SAHelpers.a48

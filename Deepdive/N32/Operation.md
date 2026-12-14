@@ -47,7 +47,7 @@ The HEF4738V has no pins for the address. It reads its settings serially on Isr,
 So the address and TON always come from the back panel, and the CPU requests service by setting rsv in its control word.
 
 ## Power-on reset
-The HEF4738V has to start with Ipon high. C3202 charges through R3203 after power-up; until it's above the threshold, the inverter D3216A holds Ipon high. With 10k and 10 µF that's about 100 ms, thousands of oscillator clocks. V3201 (OA95) empties C3202 quickly when the supply drops. Ipon also resets latch 2 in D3212 through D3213C.
+The HEF4738V has to start with Ipon high. C3202 charges through R3203 after power-up; until it's above the threshold, the inverter D3216A holds Ipon high. With 10k and 10 µF that's about 100 ms, thousands of oscillator clocks. V3201 (OA95) empties C3202 quickly when the supply drops. When Ipon goes low, D3211B (PON modification) makes a short pulse from it that resets latch 2 in D3212 through D3213C.
 
 ## A command from the controller
 This is the listener side, for example when the controller sends `F00`:

@@ -1,0 +1,87 @@
+;****************************************************************************************
+; The 7-segment table lives at the start of the page. Lookup7SegmentCodeForDigit reads it.
+; which reads its own page: the routine must stay in the same page.
+        .DO *>$0200
+        .ER F,Code before SevenSegmentDisplayBitPatterns runs past $0200
+        .FI
+        .no $0200
+
+;**********************
+SevenSegmentDisplayBitPatterns
+        .db %01111111   ; (blank)
+        .db %01000000   ; '0'
+        .db %01111001   ; '1'
+        .db %00100100   ; '2'
+        .db %00110000   ; '3'
+        .db %00011001   ; '4'
+        .db %00010010   ; '5'
+        .db %00000010   ; '6'
+        .db %01111000   ; '7'
+        .db %00000000   ; '8'
+        .db %00010000   ; '9'
+        .db %00001000   ; 'A'
+        .db %00000011   ; 'b'
+        .db %01000110   ; 'C'
+        .db %00100001   ; 'd'
+        .db %00000110   ; 'E'
+        .db %00001110   ; 'F'
+
+
+;**********************
+; Input: A = 0-F, $FF = blank. Output: A = 7-segment code.
+Lookup7SegmentCodeForDigit
+        INC        A                                       ; $FF -> 0: the blank
+        JZ         .lookup
+        DEC        A
+        ANL        A,#%00001111                            ; for now only the first few characters
+        INC        A                                       ; skip the blank
+.lookup
+        ADD        A,#SevenSegmentDisplayBitPatterns\256   ; offset within page 2
+        MOVP       A,@A                                    ; reads the page of this instruction
+        RET
+
+PgTable .EQ SevenSegmentDisplayBitPatterns/$100
+PgLookup .EQ *-1/$100
+        .DO PgLookup!=PgTable
+        .ER F,SevenSegmentDisplayBitPatterns and Lookup7SegmentCodeForDigit must be in the same page (MOVP)
+        .FI
+
+;**********************
+; Digits Left to Right: R2, R3, R4, R5, R6, R7
+; Destroys A
+Update7SegmentDisplay
+        MOV        A,#%10111111                                  ; Digit 0
+        OUTL       P2,A
+        MOV        A,R7
+        CALL Update7SegmentDigit
+        MOV        A,#%10101111                                  ; Digit 1
+        OUTL       P2,A
+        MOV        A,R6
+        CALL Update7SegmentDigit
+        MOV        A,#%10011111
+        OUTL       P2,A                                          ; Digit 2,3
+        MOV        A,R5
+        CALL Update7SegmentDigit
+        MOV        A,R4
+        CALL Update7SegmentDigit
+        MOV        A,#%10001111
+        OUTL       P2,A                                          ; Digit 4,5
+        MOV        A,R3
+        CALL Update7SegmentDigit
+        MOV        A,R2
+        CALL Update7SegmentDigit
+        ANL        P2,#%00001111                                 ; Deselect all IO-expanders
+        RET
+
+
+;**********************
+; Shift one digit pattern into its shift register on N2, bit 0 (segment a) first, via P20.
+; Pattern: bit 0-6 = segments a-g, 0 = segment on. Bit 7 is 0 in all patterns of the original firmware
+; Input: A = pattern. Destroys: A, R1. Prereq: P2 selects the digit (or digit pair).
+Update7SegmentDigit
+        MOV R1,#$08
+.loopDigit
+        MOVD P4,A
+        RR   A
+        DJNZ R1,.loopDigit
+        RET

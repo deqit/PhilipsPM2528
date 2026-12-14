@@ -1,0 +1,111 @@
+# dIAG28 Testrom · Manual
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+
+How to use the dIAG28 Testrom: preparing the meter, building the trigger button, and working the test menu. How the firmware works inside is on the [Internals](Internals.md) page.
+
+> [!WARNING]
+> **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
+
+## What you need
+- A 2716 EPROM (2 KB), programmed with `dIAG28.bin` from `Firmware/dIAG28_Testrom` (see [Building](Internals.md#building)).
+- A trigger button: a pushbutton and a 10 kΩ resistor (see [The trigger button](#the-trigger-button)).
+- For tests 2 and 4: a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Firmware/dIAG28_Testrom/DSView`).
+
+## Preparing the meter
+1. Switch the meter off and pull the mains plug.
+2. Take the Philips EPROM 2514.5 out of socket **D1810** on the motherboard and put the testrom in its place. D1813 (2515.6) may stay: the testrom runs in 0x000-0x7FF and never selects D1813.
+3. Take out the ADC Control card **N20** (socket X20). It drives **XC20**, the line the trigger button uses, and with N20 in place the **SRUP** round marker of the SA tests would also start conversions.
+4. Connect the trigger button (below).
+5. Switch on.
+
+## The trigger button
+The testrom is operated with one button on **XC20**, the counter input T1 of the CPU, as in the Philips SA procedure. The front-panel keys are left alone, so a keyboard test can use them.
+
+The logic runs between -5 V (logic 0) and supply zero ▽2 (0 V, logic 1). With N20 out nothing drives **XC20**, and the line has no pull-up of its own, so the button needs one:
+
+```text
+ 0 V (▽2, logic 1) ──── 10 kΩ ────┐
+                                    ├──── XC20 (CPU T1)
+-5 V (logic 0) ───── pushbutton ───┘
+```
+
+Released, **XC20** is at 0 V; pressed, it's at -5 V. The firmware counts the falling edge, so a press is a trigger. It debounces the button itself: no capacitor needed.
+
+### Where to connect it
+Either in the empty N20 socket, or on the motherboard test points:
+
+| Signal | N20 socket X20 | Motherboard N1 |
+| - | :-: | :-: |
+| 0 V (▽2, logic 1) | pin 1 | TP1007 |
+| -5 V (logic 0) | pin 2 | TP1006 |
+| **XC20** | pin 15 | TP1013 |
+
+The socket is the easiest: a small plug-in board can carry the resistor and the button. See the [N20 edge connector](../N20/README.md#edge-connector) for the pin numbering.
+
+On the motherboard the three test points sit near the CPU D1809 and the EPROM sockets: TP1006 and TP1007 next to the display connector X201, TP1013 (marked XC20 on the board) in the row of test pins under D1810.
+
+![N1 trigger connection points](assets/Testrom_N1_TriggerPoints.png "N1 PCB: the connection points of the trigger button")
+
+## The test menu
+After switching on:
+
+1. **Splash screen:** `dIAG28` for 2 s.
+2. **Menu:** `t00` (the test number, test 0 first) with all four decimal points lit. Every second one point goes out.
+3. When the last point is out, the test starts.
+
+| You do | In the menu | During a test |
+| - | - | - |
+| Nothing | The points count down; at 0 the test starts | The test runs, endlessly |
+| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again |
+
+So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Every time the menu appears, the relays and indicators return to their start state (VDC, highest range, all lamps off).
+
+One press is one trigger, however long you hold it: after a press the button has to be released for 200 ms before the next press counts. A press during the splash screen is remembered and selects the next test as soon as the menu appears.
+
+### The tests
+| Test | What you see | Page |
+| - | - | - |
+| 0 | `t00`: the CPU passed its RAM and timer test; P1 runs the SA patterns. `Err  1` (RAM) or `Err  2` (timer): the CPU failed | [Test 0](Test00.md) |
+| 1 | Every digit, decimal point and lamp on N2 in turn, 0.5 s each (21.5 s per round). Check by eye | [Test 1](Test01.md) |
+| 2 | `t02` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
+| 3 | `t03`; hold a key and its number shows behind it (`t03.214` for MAN) | [Test 3](Test03.md) |
+| 4 | `t04` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
+| 99 | `t99`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**) | [Test 99](Test99.md) |
+
+## Connecting the analyser
+For the SA tests (0, 2, 4 and 99) you connect a signature analyser, or a logic analyser with the **SA PM2528** decoder (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
+
+### Analyser settings
+| Setting | Edge | Signal |
+| - | - | - |
+| START | Rising | **SRUP** (P1.2, CPU pin 29, TP1004) |
+| STOP | Rising | **SRUP** (TP1004) |
+| CLOCK | Falling | **PROG** (CPU pin 25, TP1005) |
+| QUAL | Low | /CS of the device under test (N2: from D212; motherboard: the D170x select) |
+| GROUND | | -5 V (logic 0, TP1003) |
+
+Some tests differ: tests 0 and 99 use no QUAL, and test 99 clocks on **ALE** instead of **PROG**. The test's page gives the settings that apply.
+
+With a logic analyser, sample at **5 MHz or more**. A **PROG** pulse is only about 1.8 µs low: at 1 MHz it's just 1–2 samples, and a pulse can fall between samples, which gives a wrong signature.
+
+### Where to connect
+**SRUP**, **PROG** and the ground are test pins on the motherboard N1, next to the CPU D1809: TP1004 (**SRUP**) and TP1005 (**PROG**) under the CPU, TP1003 (-5 V) above it, next to the CP and RESET test pins. They're marked SRUP, PROG and -5V on the board.
+
+![N1 analyser connection points](assets/Testrom_N1_AnalyserPoints.png "N1 PCB: the connection points of the signature analyser")
+
+QUAL goes to /CS (pin 6) of the expander under test, DATA to the pin you're measuring (see the test's page). On the motherboard N1 the /CS of D1701, D1702 and D1703 comes from D1803 (pins 12, 11 and 10); the dashed lines show which pin feeds which expander:
+
+![N1 /CS lines](assets/Testrom_N1_CSLines.png "N1 PCB: the /CS lines of D1701-D1703 (QUAL)")
+
+On the display unit N2 the /CS of D201 and D202 comes from D212 (pins 4 and 5): see [Test 2](Test02.md#what-to-expect).
+
+## Troubleshooting
+| Symptom | Check |
+| - | - |
+| Nothing on the display | The testrom in D1810 (notch, pins); the watchdog: without its pulses the CPU is reset over and over |
+| The menu never moves to the next test | The button: **XC20** must be at 0 V released and at -5 V pressed. Is N20 out? |
+| The menu jumps through the tests by itself | **XC20** floats: the pull-up is missing or not connected to 0 V |
+| A test never starts | The countdown restarts on every trigger: check that **XC20** stays at 0 V when the button is released |
+
+---
+dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

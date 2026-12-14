@@ -135,7 +135,7 @@ A pressed key reads 0 on its row. The key matrix is on the [N2](../N2/Operation.
 ### N2 D202: function, unit, sign and decimal point
 | Port | Mask | Meaning |
 | - | - | - |
-| P4 | `1111` | Unit: |
+| P4 | `1111` | Unit, to a 74LS145 decoder (codes 1010-1111 light no lamp): |
 |  | `0000` | &emsp;Ω |
 |  | `0001` | &emsp;kΩ |
 |  | `0010` | &emsp;MΩ |
@@ -145,7 +145,7 @@ A pressed key reads 0 on its row. The key matrix is on the [N2](../N2/Operation.
 |  | `0110` | &emsp;mA |
 |  | `1000` | &emsp;mV |
 |  | `1001` | &emsp;V |
-| P5 | `1111` | Function LED code, the same numbers as FuncRange: |
+| P5 | `1111` | Function LED code, the same numbers as FuncRange, to a 74LS145 decoder (codes 1010-1111 light no lamp): |
 |  | `0000` | &emsp;VDC |
 |  | `0001` | &emsp;VAC |
 |  | `0010` | &emsp;VDC+AC |
@@ -156,12 +156,12 @@ A pressed key reads 0 on its row. The key matrix is on the [N2](../N2/Operation.
 |  | `0111` | &emsp;°C |
 |  | `1000` | &emsp;Vhf |
 |  | `1001` | &emsp;Vpeak (IDs 9, 10 and 11) |
-| P6 | `1...` | Vpeak high mark |
-|  | `.1..` | Vpeak low mark |
-|  | `..11` | Sign: |
+| P6 | `1...` | Vpeak high mark (1 = on) |
+|  | `.1..` | Vpeak low mark (1 = on) |
+|  | `..11` | Sign (1 = on): |
 |  | `..01` | &emsp;+ |
 |  | `..10` | &emsp;- |
-| P7 | `1111` | Decimal-point position |
+| P7 | `1111` | Decimal-point position (0 = on) |
 
 ### N2 digits
 When a digit group is selected (P2 = `10..:....`), each 8243 write clocks the digit's shift register, which takes bit 0 (P20) as the next segment bit. 1 = segment off.

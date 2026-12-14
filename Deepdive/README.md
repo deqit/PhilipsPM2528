@@ -7,7 +7,7 @@ An explanation of how the PM2528 works, board by board. If you're new to the met
 - See [Motherboard (N1)](N1/README.md "Motherboard (N1)")
 - See [Display Unit (N2)](N2/README.md "Display Unit (N2)")
 - See [Firmware: memory, I/O and ports](Firmware/README.md "Firmware: memory, I/O and ports")
-- See [DEQIT Testrom: our own test firmware](DEQIT_Testrom/README.md "DEQIT Testrom: test firmware for repair and signature analysis")
+- See [dIAG28 Testrom: our own test firmware](dIAG28_Testrom/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
 ### ADC
 - See [ADC Overview](ADC/README.md "The ADC in more detail")
 - See [ADC Control (Expansionboard N20)](N20/README.md "ADC Control (Expansionboard N20)")

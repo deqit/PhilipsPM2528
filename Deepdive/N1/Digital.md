@@ -28,14 +28,14 @@ The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-
 - **Port 2:** P20-P23 are the expander bus and the high address bits, P24-P27 the device select.
 - **T0** outputs the 2 MHz clock (6 MHz / 3) for the ADC, **T1** counts the overflow pulses (**XC20**) of the ADC counter.
 - D1808B inverts ALE for the address latch. R1810 (12k1 to ▽2) pulls its LS-TTL output up to a proper CMOS high level, as R1811, R1812 and R1814 do on the other D1808 outputs. (R1810 is not on Fig 7.5; its place follows from the component layout and is still to be checked on the board.)
-- The small violet values on the Port 1 lines are the signatures of test 0 of the [DEQIT Testrom](../DEQIT_Testrom/Test00.md#expected-signatures), measured at the CPU pins: 16 clocks per round on **PROG**, no QUAL (logic 1 = `UP73`).
+- The small violet values on the Port 1 lines are the signatures of test 0 of the [dIAG28 Testrom](../dIAG28_Testrom/Test00.md#expected-signatures), measured at the CPU pins: 16 clocks per round on **PROG**, no QUAL (logic 1 = `UP73`).
 
 ![N1 CPU](assets/N1_Section_CPU.png "N1 CPU (P8035)")
 
 ### Address latch and program memory (2 x 2716)
 - **D1804 / D1805 (HEF40175):** the address latch. On ALE they hold the low address byte (A0-A7) from the data bus.
 - **D1810 / D1813 (2716):** the firmware, 2 × 2 KB. D1810 holds 2514.5 (0x000-0x7FF), D1813 holds 2515.6 (0x800-0xFFF). P20-P22 are address lines A8-A10; P23 acts as A11 and selects one of the two, through **/D1810OE** / **/D1813OE** from the [Memory read decoding](#memory-read-decoding).
-- The small violet values on the address pins of D1810 are the signatures of test 99, the free run, of the [DEQIT Testrom](../DEQIT_Testrom/Test99.md#expected-signatures): 64 clocks per round on **ALE**, no QUAL (logic 1 = `A70F`). The addresses are the same on D1813.
+- The small violet values on the address pins of D1810 are the signatures of test 99, the free run, of the [dIAG28 Testrom](../dIAG28_Testrom/Test99.md#expected-signatures): 64 clocks per round on **ALE**, no QUAL (logic 1 = `A70F`). The addresses are the same on D1813.
 
 ![N1 Address latch and program memory](assets/N1_Section_AddressMemory.png "N1 Address latch and program memory")
 

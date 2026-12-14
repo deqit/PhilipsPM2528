@@ -15,7 +15,7 @@ In this repository you'll find:
 - PCB layouts (KiCad), with 3D views
 - KiCad libraries: symbols, footprints and 3D models for the Philips-specific parts
 - Schematic/PCB of a risercard, for testing the expansionboards
-- My own test firmware (DEQIT test ROM), for testing the boards with a signature analyser (work in progress)
+- My own test firmware (dIAG28 Testrom), for testing the boards with a signature analyser (work in progress)
 - Logic analyzer captures (DSView) and scope screenshots
 - Data sheets of the components and photos of the boards
 - [Deepdive](Deepdive/README.md): an explanation of how everything works, board by board
@@ -31,7 +31,8 @@ Everything you find here is work-in-progress. It might be incomplete, and some p
 Everything I made myself is free to use: copy it, change it, build on it and enjoy it as much as you like. I'd appreciate a reference to the [GitHub page of this project](https://github.com/deqit/PhilipsPM2528); if you copy my work, please put a link to it next to the copy.
 
 - **Documentation, Deepdive pages, images, captures, schematics and PCB layouts:** [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), full text in [LICENSE](LICENSE). You may share and adapt them for any purpose, also commercially, as long as you give credit (© Dethmer, DEQIT), link to this project and say if you made changes.
-- **Code (the DEQIT test ROM in `Firmware/DEQITTestrom`):** [MIT License](https://opensource.org/licenses/MIT), see [Firmware/DEQITTestrom/LICENSE](Firmware/DEQITTestrom/LICENSE).
+- **Code (the dIAG28 Testrom in `Firmware/dIAG28_Testrom`):** [MIT License](https://opensource.org/licenses/MIT), see [Firmware/dIAG28_Testrom/LICENSE](Firmware/dIAG28_Testrom/LICENSE). The DSView decoder in `Firmware/dIAG28_Testrom/DSView/sa_pm2528` is an exception, see the next item.
+- **DSView decoder SA PM2528 (`Firmware/dIAG28_Testrom/DSView/sa_pm2528`):** [GNU General Public License, version 2 or later (GPL-2.0-or-later)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), as stated in the header of `pd.py`. It's based on the libsigrokdecode 'Signature' decoder (© 2019 Shirow Miura), so it keeps that decoder's license.
 
 This covers my own work only. The third-party material listed under [Legal notice](#legal-notice) keeps its own copyright. The Ghidra project holds the Philips firmware: my annotations are covered by CC BY 4.0, the firmware itself isn't.
 

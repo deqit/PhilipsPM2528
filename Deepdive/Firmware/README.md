@@ -5,7 +5,7 @@ These pages describe the firmware of the PM2528: the overall program flow on thi
 
 The hardware itself is described on the [Motherboard (N1)](../N1/README.md) and [Display Unit (N2)](../N2/README.md) pages.
 
-For testing the hardware there's also our own test firmware, the [DEQIT Testrom](../DEQIT_Testrom/README.md): it replaces the Philips EPROM and offers a display test and signature-analysis tests, chosen with a menu.
+For testing the hardware there's also our own test firmware, the [dIAG28 Testrom](../dIAG28_Testrom/README.md): it replaces the Philips EPROM and offers a display test and signature-analysis tests, chosen with a menu.
 
 ## The CPU
 | Item | Value |

@@ -1,0 +1,129 @@
+;****************************************************************************************
+; Test 03: the keys, as Philips test 3 (key test). Our version shows the key instead of
+; sending signatures: every main-loop pass it scans the switch matrix of N2 and shows the
+; switch that is pressed behind the test number ("t03.214" for MAN); no key: "t03". Two keys at once: the first one
+; found (column order P40, P41, P42, P43, P60).
+; Matrix (N2): the columns are driven low one at a time, D201 P40-P43 and P60 (through
+; V201-V205); the rows are read on D201 P50-P53 (pulled up by R202-R205, 0 = key closed).
+;****************************************************************************************
+
+;**********************
+; All of test 3 stays in one page (conditional jumps, MOVP for the switch numbers): checked at
+; the end of this file. Start on the next page boundary (nothing if already on one).
+        .no *+255/256*256
+T03PgFirst
+
+;**********************
+; Init: nothing to prepare (the display still shows "t03" from the menu).
+TST_Test03Init
+        RET
+
+;**********************
+; Step: scan the matrix and show the result.
+; Destroys: A, C, R0-R7
+TST_Test03Step
+        MOV        R7,#0                                      ; R7 = column 0..4
+        MOV        R4,#%11111110                              ; P4 value: column R7 low (0-3)
+.column
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        MOV        A,R4
+        MOVD       P4,A                                       ; column 4: $F (P40-P43 high)
+        MOV        A,R7
+        XRL        A,#4
+        JNZ        .read
+        MOV        A,#%00001010
+        MOVD       P6,A                                       ; column 4: P60 low, LEDs as InitIndicators
+.read
+        MOVD       A,P5                                       ; rows, 0 = key closed
+        MOV        R6,A
+        MOV        A,#%00001011
+        MOVD       P6,A                                       ; P60 high again
+        MOV        R5,#0                                      ; R5 = row 0..3
+.row
+        MOV        A,R6
+        RRC        A
+        MOV        R6,A
+        JNC        .found                                     ; row bit 0: key closed
+        INC        R5
+        MOV        A,R5
+        XRL        A,#4
+        JNZ        .row
+        MOV        A,R4
+        RL         A
+        ORL        A,#%00000001                               ; next column low (after P43: all high)
+        MOV        R4,A
+        INC        R7
+        MOV        A,R7
+        XRL        A,#5
+        JNZ        .column
+        CALL       T03ColumnsLow
+        MOV        A,#%00001111                               ; no key: no decimal point
+        CALL       T03ShowPoint
+        MOV        A,#3                                       ; "t03"
+        JMP        TestShowNumber                             ; returns to our caller
+.found
+        CALL       T03ColumnsLow
+        MOV        A,R7                                       ; switch = table[column * 4 + row]
+        RL         A
+        RL         A
+        ADD        A,R5
+        ADD        A,#T03Switch\256
+        MOVP       A,@A                                       ; BCD: $01 ... $18 = S201 ... S218
+        MOV        R0,A
+        ANL        A,#$0F
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A                                       ; ones
+        MOV        A,R0
+        SWAP       A
+        ANL        A,#$0F
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A                                       ; tens
+        MOV        A,#2
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R5,A                                       ; the "2" of S2xx
+        MOV        A,#3
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R4,A                                       ; "3" of "t03"
+        CLR        A
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R3,A                                       ; "0" of "t03"
+        MOV        R2,#SEG_T
+        MOV        A,#%00001011                               ; P72 low: point of H204, "t03.2xx"
+        CALL       T03ShowPoint
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+
+;**********************
+; Write A to the decimal points: D202 P7, active low, P70-P73 = points of H202-H205.
+; Destroys: A, R1
+T03ShowPoint
+        MOV        R1,A
+        MOV        A,#%01011111
+        OUTL       P2,A                                       ; select N2 / D202
+        MOV        A,R1
+        MOVD       P7,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET
+
+;**********************
+; All columns low again, as InitIndicators leaves them (so a key still raises /INTX).
+; Destroys: A
+T03ColumnsLow
+        CLR        A
+        MOVD       P4,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET
+
+; Switch (BCD, S2xx) per column and row (column * 4 + row). P42 has only rows 0 and 1.
+T03Switch
+        .db $01, $02, $03, $04                                ; P40: S201 V DC, S202 V AC, S203 V DC/AC, S204 Ohm 2W
+        .db $05, $06, $07, $08                                ; P41: S205 Ohm 4W, S206 A DC, S207 A DC/AC, S208 degC
+        .db $09, $10, $09, $10                                ; P42: S209 Vhf, S210 Vpeak (rows 2, 3: no switch)
+        .db $14, $13, $12, $11                                ; P43: S214 MAN, S213 EXT, S212 INT, S211 HR
+        .db $18, $17, $16, $15                                ; P60: S218 OFFSET, S217 UP, S216 DOWN, S215 AUTO
+
+T03PgStart      .EQ     T03PgFirst/256
+T03PgLast       .EQ     *-1/256
+        .DO T03PgLast!=T03PgStart
+        .ER W,Test 3 crosses a page boundary
+        .FI

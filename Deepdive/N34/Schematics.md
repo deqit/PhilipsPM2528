@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N34 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs as a reference. I don't have the board, so it follows the drawing. You’ll find the KiCad files in other parts of this repo.
+> I redrew the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N34 Schematics](assets/N34_Schematics.png "N34 Schematics")
@@ -52,7 +52,7 @@ The five resistor networks R3414-R3418 (7 × 8k2, common pin to Vc) pull up the 
 > Fig. 7.46 draws one "8k2 to Vc" per group and doesn't say which network pin goes to which output, so the network pins on my schematic are a guess. Also, the drawing shows no pull-up on 10⁵ bits 2 and 8 (pins 12 and 37), although they are open-collector outputs. These will be checked on a real board.
 
 ### PRINT
-D3406 (HEF4528B) holds two monostables. The falling edge of **DLEN3** at the end of the transfer triggers D3406A (R3401 19k6, C3402 4n7: about 40 µs). Its falling output triggers D3406B (R3413 100k, C3403 22n: about 900 µs). D3403C inverts that into the negative PRINT pulse on pin 48.
+D3406 (HEF4528B) holds two monostables. The falling edge of **DLEN3** at the end of the transfer triggers D3406A (R3401 19k6, C3402 4n7: about 40 µs). Its falling output triggers D3406B (R3413 100k, C3403 22n: about 900 µs). D3403C inverts that into the negative **PRINT** pulse on pin 48.
 
 ![N34 PRINT](assets/N34_Section_Print.png "N34 PRINT")
 

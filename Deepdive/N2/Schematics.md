@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N2 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs and the real PCB as a reference. You’ll find the KiCad files in other parts of this repo.
+> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N2 Schematics](assets/N2_Schematics.png "N2 Schematics")
@@ -63,7 +63,7 @@ The function and mode LEDs (H301-H310, H390-H395) sit inside the keys and shine 
 ![N2 Switch matrix](assets/N2_Section_Keyboard.png "N2 Switch matrix")
 
 ### Power
-A201 (µA7905) makes the display supply (-5Vdisp) from the unregulated -10 V of the motherboard, so the display current doesn't load the logic supply. C204-C214 decouple the ICs, V206 protects the -5 V rail against a positive voltage. The supply pins of D212 and D213 are drawn here as separate units.
+A201 (µA7905) makes the display supply (**-5Vdisp**) from the unregulated -10 V of the motherboard, so the display current doesn't load the logic supply. C204-C214 decouple the ICs, V206 protects the -5 V rail against a positive voltage. The supply pins of D212 and D213 are drawn here as separate units.
 
 ![N2 Power](assets/N2_Section_Power.png "N2 Power")
 

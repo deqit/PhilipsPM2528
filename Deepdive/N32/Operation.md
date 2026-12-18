@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N32 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I don't have this board. The description below is based on the Philips drawing, the data sheets, the firmware and the programming manual. The firmware side is on the [Firmware: IEC](../Firmware/IEC.md) page.
+> I don't have this board. The description below is based on the schematics, the data sheets, the firmware and the programming manual. The firmware side is on the [Firmware: IEC](../Firmware/IEC.md) page.
 
 ## Block diagram
 ```mermaid
@@ -22,12 +22,13 @@ flowchart LR
     HEF --> INT["Interrupt logic<br/>D3212-D3215"] -- "STDO" --> B1801(["B1801 on N1<br/>→ /INT0"])
 ```
 
-## The HEF4738V
+## How it works
+### The HEF4738V
 The HEF4738V holds the complete interface logic of an IEC/IEEE device: source and acceptor handshake, talker (with serial poll and talk-only), listener, service request, remote/local, parallel poll, device clear and device trigger. It decodes the addresses and commands on the bus by itself, so the CPU only sees the data bytes and the state of the interface.
 
 The bus lines reach it through the MC3441 transceivers, which invert: the chip's bus inputs (/IDIO1-7, /IDAV, /IATN, ...) are active low. Data bytes going out don't pass through the HEF4738V: they go straight from the SAA1060 to the DIO drivers, and the chip only runs the handshake for them.
 
-## The address loop
+### The address loop
 The HEF4738V has no pins for the address. It reads its settings serially on Isr, from an external parallel-in, serial-out shift register, all the time:
 - D3216 (three inverters with R3204 and C3203) is a free-running oscillator of roughly 1.4 MHz. It clocks the HEF4738V (CP) and the shift registers D3209 and D3210. The data sheet allows up to 2 MHz.
 - When Ored is high, D3209 and D3210 (HEF4014B, 16 stages in a row) load their inputs. When it's low, they shift them out of D3210 into Isr.
@@ -40,19 +41,25 @@ The HEF4738V has no pins for the address. It reads its settings serially on Isr,
 | D3210 D1 | lon | Tied low: no listen-only |
 | D3210 D0 | lt | Tied high: talker and listener exclude each other |
 | D3209 D7 | rsv | rsv' from D3208, grounded by the SRQ off switch (S3201, seventh switch) |
-| D3209 D6 | rtl | From D3208 pin 13, with a 10k pull-up (see the note below) |
+| D3209 D6 | rtl | Tied low |
 | D3209 D5 | ist | Tied low |
 | D3209 D4-D0 | - | Tied low, unused stages |
 
 So the address and TON always come from the back panel, and the CPU requests service by setting rsv in its control word.
 
-## Power-on reset
-The HEF4738V has to start with Ipon high. C3202 charges through R3203 after power-up; until it's above the threshold, the inverter D3216A holds Ipon high. With 10k and 10 µF that's about 100 ms, thousands of oscillator clocks. V3201 (OA95) empties C3202 quickly when the supply drops. When Ipon goes low, D3211B (PON modification) makes a short pulse from it that resets latch 2 in D3212 through D3213C.
+### Power-on reset
+The HEF4738V has to start with Ipon high. C3202 charges through R3203 after power-up; until it's above the threshold, the inverter D3216A holds Ipon high. With 10k and 10 µF that's about 100 ms, thousands of oscillator clocks. V3201 (OA95) empties C3202 quickly when the supply drops. When Ipon goes low, D3211B (with R3216 and C3220) makes a short pulse from it that resets latch 2 in D3212 through D3213C.
+
+### Interrupts
+The interrupt doesn't pass through N30. INT (from the latches in D3212) switches on V3202 (BC559B), which drives **STDO** into the optocoupler B1801 on the motherboard, the same one the EXT START input uses. B1801 sets **/INT0** on the CPU. The interrupt handler reads the status and clears the latch with `clear sense`. See [Firmware: Interrupts](../Firmware/Interrupts.md#iec-board-events).
+
+### Serial poll
+When the meter has set rsv, the HEF4738V pulls **SRQ**. The controller then polls: the chip reports SP (serial poll active) and TACS together, and the CPU answers with the status byte, using the same talker handshake.
 
 ## A command from the controller
 This is the listener side, for example when the controller sends `F00`:
-1. The controller sends the meter's listen address with ATN true. The HEF4738V recognises its address and becomes listener.
-2. A data byte arrives with the DAV handshake. The HEF4738V holds NDAC and sets **dvd** (data valid) high.
+1. The controller sends the meter's listen address with **ATN** true. The HEF4738V recognises its address and becomes listener.
+2. A data byte arrives with the **DAV** handshake. The HEF4738V holds **NDAC** and sets **dvd** (data valid) high.
 3. dvd sets the interrupt latch in D3212; V3202 drives **STDO** and the CPU is interrupted through B1801.
 4. The CPU pulses **DLEN2**: D3207 and D3206 load the status and the byte, and the CPU clocks them out on **DA1** (16 bits, status first).
 5. The CPU takes the byte and accepts it: it sets **/rdy** high in its control word (**DLEN3**). The HEF4738V completes the handshake.
@@ -62,15 +69,12 @@ This is the listener side, for example when the controller sends `F00`:
 This is the talker side, after the controller has sent the meter's talk address:
 1. The HEF4738V sets **TACS** (talker active). That reaches the CPU in the status, and through D3213/D3216 it enables the DIO drivers (DBOE).
 2. For each character the CPU puts the byte on D3208 Q1-Q8 and pulls **/nba** (new byte available) low.
-3. The HEF4738V runs the source handshake on DAV, NRFD and NDAC. When the byte has been taken, the HS latch in D3212 is set (STRS).
+3. The HEF4738V runs the source handshake on **DAV**, **NRFD** and **NDAC**. When the byte has been taken, the HS latch in D3212 is set (by **O/DAV**).
 4. The CPU sees HS, releases /nba (which clears HS) and sends the next character.
-5. With the last character (ETX) the CPU also sets **ENDS**, so it goes out with EOI.
-
-## Serial poll
-When the meter has set rsv, the HEF4738V pulls SRQ. The controller then polls: the chip reports SP (serial poll active) and TACS together, and the CPU answers with the status byte, using the same talker handshake.
+5. With the last character (ETX) the CPU also sets **ENDS**, so it goes out with **EOI**.
 
 ## Status and control words
-The CPU writes an 18-bit word to the SAA1060 D3208 (**DLEN3**) and reads 16 bits from the HEF4021 registers (**DLEN2**). Byte 1 of the write word goes to DIO1-7, its top bit (Q8) to rtl in the address loop; byte 2 holds the control lines. Each SAA1060 output follows its data bit (open collector with a 10k pull-up), so a 1 is high.
+The CPU writes an 18-bit word to the SAA1060 D3208 (**DLEN3**) and reads 16 bits from the HEF4021 registers (**DLEN2**). Byte 1 of the write word goes to DIO1-8 (Q8 to DIO8); byte 2 holds the control lines. Each SAA1060 output follows its data bit (open collector with a 10k pull-up), so a 1 is high.
 
 | Byte 2 | SAA1060 output | Signal | Goes to |
 | - | - | - | - |
@@ -88,23 +92,20 @@ The status register D3207 is clocked out first, MSB first:
 | Status | D3207 input | Signal | Meaning |
 | - | - | - | - |
 | `1...:....` | P7 | `HS` | Byte taken by the bus (talker handshake) |
-| `.1..:....` | P6 | `ENDR` | EOI received |
+| `.1..:....` | P6 | `ENDR` | EOI received (10k pull-up R3208) |
 | `..1.:....` | P5 | `TACS` | Talker active |
 | `...1:....` | P4 | `SP` | Serial poll active |
-| `....:1...` | P3 | `ATNR` | ATN received |
+| `....:1...` | P3 | `ATNR` | ATN received (10k pull-up R3209) |
 | `....:.1..` | P2 | `LOC` | 1 = local, 0 = remote |
 | `....:..1.` | P1 | `TRG` | Device trigger (GET) received, latched |
 | `....:...1` | P0 | `dvd` | Received byte waiting |
 
-D3206 follows with the received byte: its top input is tied to +5 V and the others take DIO7-DIO1 from the receivers. That's why the firmware masks the byte to 7 bits.
-
-## Interrupts
-The interrupt doesn't pass through N30. INT (from the latches in D3212) switches on V3202 (BC559B), which drives **STDO** into the optocoupler B1801 on the motherboard, the same one the EXT START input uses. B1801 sets **/INT0** on the CPU. The interrupt handler reads the status and clears the latch with `clear sense`. See [Firmware: Interrupts](../Firmware/Interrupts.md#iec-board-events).
+D3206 follows with the received byte: its top input is tied to +5 V and the others take DIO7-DIO1 from the receivers. DIO8 has no receiver, which is why the firmware masks the byte to 7 bits.
 
 > [!NOTE]
-> Open points, not yet clear from the scan:
+> Open points:
 > - The NOR latch D3214 (with **DLEN2** and **STDO**) gates **DA1**. It probably lets the CPU tell a back panel start (EXT START) from a board event.
-> - The drawing gives D3208 pin 13 (Q8) as `rtl`, into D3209 D6 (return to local). That leaves seven SAA1060 outputs for the data lines, which fits: DIO8 has no receiver and its driver is tied low, so the board works with 7-bit characters. To be checked on a real board.
+> - D3208 pin 13 (Q8) drives DIO8, and rtl in the address loop is tied low. To be checked on a real board.
 
 ---
 N32 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

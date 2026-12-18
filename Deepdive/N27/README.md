@@ -7,7 +7,7 @@ This expansion board captures the highest or lowest value of the AC signal (func
 - Scaling the signal from N24 (×1 or ×0.1)
 - Selecting the high peak (Û) or the low peak (Ǔ)
 - Holding the peak on a capacitor, with a reset by the CPU
-- Telling the CPU when a peak is captured and stable (/BSY, /STADC)
+- Telling the CPU when a peak is captured and stable (**/BSY**, **/STADC**)
 
 ## Signal flow
 N27 takes the output of the AC amplifier and hands the held peak to the ADC. The CPU controls it and waits for its status lines. All its signals go through its socket X27 on the motherboard.

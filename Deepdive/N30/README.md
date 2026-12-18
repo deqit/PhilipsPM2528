@@ -4,10 +4,10 @@
 This expansion board connects the CPU to the option boards on the "outguard" side: the IEC (GPIB) interface [N32](../N32/README.md) or the BCD output [N34](../N34/README.md), and the analog output [N31](../N31/README.md). The measuring circuit floats with the input terminals, so these connections have to be isolated. N30 does that with optocouplers.
 
 ## Functions
-- Turning CPU bus writes and reads into a serial interface (DA0, CLOCK)
-- Selecting one of three serial devices (DLEN1, DLEN2, DLEN3)
+- Turning CPU bus writes and reads into a serial interface (**DA0**, **CLOCK**)
+- Selecting one of three serial devices (**DLEN1**, **DLEN2**, **DLEN3**)
 - Isolating all lines with optocouplers (CNX35)
-- Reading back the serial data from the option boards (DA1)
+- Reading back the serial data from the option boards (**DA1**)
 - Reading an option strap
 
 ## Signal flow
@@ -68,7 +68,7 @@ flowchart LR
 | 19 | 🟦 **A3** | I | CPU address bit 3 | CPU |  |
 
 > [!NOTE]
-> The Philips drawing shows DA0 and DA1 both on pin 2; I haven't traced that on the board yet.
+> The Philips drawing shows **DA0** and **DA1** both on pin 2; I haven't traced that on the board yet.
 
 ## More about this board
 - [Operation](Operation.md): the bus, a serial transfer and the option strap

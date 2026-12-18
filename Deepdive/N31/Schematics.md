@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs as a reference. I don't have the board, so it follows the drawing. You’ll find the KiCad files in other parts of this repo.
+> I redrew the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N31 Schematics](assets/N31_Schematics.png "N31 Schematics")
@@ -23,7 +23,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **-7V** | – | Negative supply for the output amplifier, made by the charge pump | TP3104
 
 ## Sections
-The serial data goes into the [Receiver and digit adder](#receiver-and-digit-adder) and on to the [BCD down counters](#bcd-down-counters), which turn the selected digits into a pulse width. The [PWM switch + filter](#pwm-switch--filter) makes a DC voltage of it, and the [Output buffer](#output-buffer) drives the HI/LO jacks. The [Digit selector](#digit-selector), the [Oscillator](#oscillator), the [LOAD pulse](#load-pulse) and the [Charge pump](#charge-pump) support this.
+The serial data goes into the [Receiver and digit adder](#receiver-and-digit-adder) and on to the [BCD down counters](#bcd-down-counters), which turn the selected digits into a pulse width. The [PWM switch + filter](#pwm-switch--filter) makes a DC voltage of it, and the [Output buffer](#output-buffer) drives the **HI**/**LO** jacks. The [Digit selector](#digit-selector), the [Oscillator](#oscillator), the [LOAD pulse](#load-pulse) and the [Charge pump](#charge-pump) support this.
 
 ### Receiver and digit adder
 The shift registers D3101/D3102 (HEF4094, in cascade) take in the serial data. The clock counter D3103 (HEF4040) counts the clock pulses, and D3110A (HEF4085) closes the clock gate D3113C early: after 16 clocks in positions F/G, after 20 in D/E. The registers then hold the last 16 bits that were sent. **DLEN1** low resets D3103 and strobes the outputs of both registers.
@@ -45,7 +45,7 @@ The analog switches D3115 (HEF4066) connect the filter input to **Vref** while *
 ![N31 PWM switch and filter](assets/N31_Section_PWMFilter.png "N31 PWM switch and filter")
 
 ### Output buffer
-A3101 (Philips OQ0051) with the dual FET V3101 (BFQ12) at its input is a unity-gain buffer, so the filter isn't loaded. **Voffset** (R3105) trims the offset of the FET pair. The output (**OUT**, TP3102) goes through R3107 (100 Ω) and C3106 to the HI/LO jacks.
+A3101 (Philips OQ0051) with the dual FET V3101 (BFQ12) at its input is a unity-gain buffer, so the filter isn't loaded. **Voffset** (R3105) trims the offset of the FET pair. The output (**OUT**, TP3102) goes through R3107 (100 Ω) and C3106 to the **HI**/**LO** jacks.
 
 The reference comes from A3101 as well: its REF pin (about 1.23 V) feeds the divider R3101, R3102 and the **Cal** trimmer R3103, which sets **Vref** to 1.024 V.
 

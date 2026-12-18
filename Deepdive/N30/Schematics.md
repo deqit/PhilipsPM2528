@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N30 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs as a reference. I don't have the board, so it follows the drawing. You’ll find the KiCad files in other parts of this repo.
+> I redrew the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N30 Schematics](assets/N30_Schematics.png "N30 Schematics")
@@ -18,20 +18,20 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **DA1 return** | xDA1 | DA1 from the outguard side after optocoupler B3005, on the CPU side; read as D7 at 0x08 | |
 
 ## Sections
-The CPU writes to the [Address decoding and latches](#address-decoding-and-latches); the [Opto driver](#opto-driver) passes the latched bits to the [Isolation](#isolation) block, which carries them to the outguard side and brings DA1 back. The [Read buffer and strap](#read-buffer-and-strap) puts DA1 and the option strap on the data bus.
+The CPU writes to the [Address decoding and latches](#address-decoding-and-latches); the [Opto driver](#opto-driver) passes the latched bits to the [Isolation](#isolation) block, which carries them to the outguard side and brings **DA1** back. The [Read buffer and strap](#read-buffer-and-strap) puts **DA1** and the option strap on the data bus.
 
 ### Address decoding and latches
-D3001C inverts /WR. D3002A (WR and A3) and D3002D (READ and A3) mark an access to 0x08, D3002C (WR and A4) a write to 0x10. D3003A holds the data bit DA0, D3004A/B hold the two device select bits. D3002B and D3001F combine the accesses to 0x08 and trigger D3003B, which works as a one-shot (about 15 µs, R3001/C3006 with V3001) and makes the CLOCK pulse.
+D3001C inverts **/WR**. D3002A (WR and A3) and D3002D (**READ** and A3) mark an access to 0x08, D3002C (WR and A4) a write to 0x10. D3003A holds the data bit **DA0**, D3004A/B hold the two device select bits. D3002B and D3001F combine the accesses to 0x08 and trigger D3003B, which works as a one-shot (about 15 µs, R3001/C3006 with V3001) and makes the **CLOCK** pulse.
 
 ![N30 Address decoding and latches](assets/N30_Section_AddressLatches.png "N30 Address decoding and latches")
 
 ### Opto driver
-D3005A (HEF40097, always enabled through /EO4 on -5 V) drives the LEDs of the four optocouplers with DA0, CLOCK and the two select bits.
+D3005A (HEF40097, always enabled through /EO4 on -5 V) drives the LEDs of the four optocouplers with **DA0**, **CLOCK** and the two select bits.
 
 ![N30 Opto driver](assets/N30_Section_OptoDriver.png "N30 Opto driver")
 
 ### Isolation
-B3001-B3004 (CNX35) carry DA0, CLOCK and the two select bits through R3002-R3005 (464 Ω) from the CPU side (-5 V/0 V) to the outguard side (+5 V outguard), with R3008-R3014 (2k05) as collector resistors. On the outguard side, D3006A buffers DA0, D3006B/C with C3010 shape the CLOCK pulse, and D3007A (HEF4555) decodes the two select bits into DLEN1, DLEN2 and DLEN3; its fourth output (value 0xC0) is not connected, so that value selects nothing. B3005 carries DA1 back: D3006E/D drive its LED, and its transistor (R3006 2k05 to zero) gives **xDA1** on the CPU side.
+B3001-B3004 (CNX35) carry **DA0**, **CLOCK** and the two select bits through R3002-R3005 (464 Ω) from the CPU side (-5 V/0 V) to the outguard side (+5 V outguard), with R3008-R3014 (2k05) as collector resistors. On the outguard side, D3006A buffers **DA0**, D3006B/C with C3010 shape the **CLOCK** pulse, and D3007A (HEF4555) decodes the two select bits into **DLEN1**, **DLEN2** and **DLEN3**; its fourth output (value 0xC0) is not connected, so that value selects nothing. B3005 carries **DA1** back: D3006E/D drive its LED, and its transistor (R3006 2k05 to zero) gives **xDA1** on the CPU side.
 
 ![N30 Isolation](assets/N30_Section_Isolation.png "N30 Isolation")
 

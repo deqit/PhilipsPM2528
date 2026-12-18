@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N23 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs and the real card as a reference. You’ll find the KiCad files in other parts of this repo.
+> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N23 Schematics](assets/N23_Schematics.png "N23 Schematics")
@@ -18,6 +18,8 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Shunt** | – | Top of the MΩ shunt R2326 + R2327 (K2306) | TP2304
 
 ## Sections
+The [Current source](#current-source) drives its current through the [Range ladder](#range-ladder), where the relays pick the tap and with it the current. In the [MΩ ranges](#mω-ranges) a shunt takes most of it, and the [Output](#output) relay passes the result to **Iout**.
+
 ### Current source
 A2301 (LM208) and V2301 (BC557B) form a Howland current source. A2301 holds the voltage between the **Source** node (TP2305, V2301's emitter) and the selected ladder tap at 2 × **+2VRef** = 4 V: R2306 (402k) against R2303 (200k) plus R2301/R2302 (487 Ω each). R2305 (200k) and **Rout** (R2304, 1K5) to measuring zero balance the bridge, so the output resistance gets as high as possible. R2307 (38k3) from +15 V gives V2301 a minimum current; R2322 and R2323 (200 Ω each) are the first 400 Ω of the ladder.
 

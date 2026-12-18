@@ -1,6 +1,9 @@
 # ADC Analog (Expansionboard N21) · Operation
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
+> [!NOTE]
+> The description below is based on the schematics, the Philips documentation, the firmware and scope traces of the real card.
+
 This page describes in detail what N21 does during a measurement.
 
 ## Block diagram
@@ -33,7 +36,7 @@ In the scope-screendumps, you'll also see these signals:
 > [!NOTE]
 > The scope ground was on the -5 V rail (logic 0), so logic swings 0–5 V on screen and analog 0 V appears at +5 V.
 
-## A Measurement Cycle from the ADC Analog's perspective
+## A measurement cycle from the ADC Analog's perspective
 The next image shows an overview, including the most important signals.
 
 ![N21 MeasurementCycle](assets/N21_MeasurementCycle.png "N21 - A complete measurement-cycle")

@@ -1,6 +1,9 @@
 # ADC Control (Expansionboard N20) · Operation
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
+> [!NOTE]
+> The description below is based on the schematics, the Philips documentation, the firmware and scope traces of the real card.
+
 This page describes in detail how N20 conducts a measurement.
 
 ## Block diagram
@@ -58,7 +61,7 @@ In the scope-screendumps, you'll also see these signals:
 > [!NOTE]
 > The scope ground was on the -5 V rail (logic 0), so logic swings 0–5 V on screen and analog 0 V appears at +5 V.
 
-## A Measurement Cycle from the ADC Control's perspective
+## A measurement cycle from the ADC Control's perspective
 The next image shows an overview, including the most important signals.
 
 ![N20 MeasurementCycle](assets/N20_MeasurementCycle.png "N20 - A complete measurement-cycle")

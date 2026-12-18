@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs and the real card as a reference. You’ll find the KiCad files in other parts of this repo.
+> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N21 Schematics](assets/N21_Schematics.png "N21 Schematics")
@@ -20,6 +20,8 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **UP, DN+, DN-, AZ** | xUP, xDN+, xDN-, xAZ | The phase signals of N20, shifted to +5/-5 V for the switches | |
 
 ## Sections
+The [Input selector](#input-selector) connects the input, a reference or zero to the [Buffer](#buffer), which drives the [Integrator](#integrator). The [Slope amplifier](#slope-amplifier) makes the integrator voltage steep near zero for the [Comparator](#comparator), which gives **COMP** to N20. [Auto-zero](#auto-zero) closes the loop around them between conversions. The [Voltage reference](#voltage-reference) makes the two references, and the [Level shifter](#level-shifter) converts the control signals from N20 for the switches.
+
 ### Input selector
 D2101 (HEF4066) connects one of four signals to the buffer (**Switch**, TP2104): **INPUT** through R2101 (8k66), **+2VRef**, **x-2VRef** or measuring zero. C2110 (4.7 nF) and C2111 (4.22 nF) decouple the two references at the switch. The [Switching](Switching.md) page shows which switch is closed in each ADC phase.
 
@@ -67,7 +69,7 @@ Makes **+2VRef** (TP2101, also on pin 7 for N23) and **x-2VRef** (TP2102) for th
 - The reference element is the zener V2107 (BZV14), with about 2 mA through R9 (1k) of the network. A2106 (LM201) holds its cathode at 0 V, so its output sits at -Vz (about -6.5 V).
 - The network divides -Vz down to **x-2VRef**: R2 (15k400) against the chain R3…R7, R2120 and **CAL-** (R2121, 100 Ω).
 - A2105 (LM208) holds the centre node of the network (pin 4) at 0 V by driving **+2VRef** through V2106. **+2VRef** is the mirror of **x-2VRef**: R1 (15k377) plus R8 and **CAL+** (R2118, 33 Ω) against R2.
-- So **-2VRef** depends only on Vz and the chain, and **+2VRef** follows it. Calibrate -2VRef first, then +2VRef.
+- So **-2VRef** depends only on Vz and the chain, and **+2VRef** follows it. Calibrate **-2VRef** first, then **+2VRef**.
 - Jumpers A, B and C short R7 (650 Ω), R6 (1k3) and R5 (2k6) of the chain, D shorts R8 (21.5 Ω). Together with R2120 (AFR: selected during production) they bring a zener of 6.2 to 6.8 V within reach of **CAL-** and **CAL+**. On my card A and B are open, C and D closed, and R2120 is 590 Ω: the factory measured Vz at about 6.50 V.
 
 The reference sets the gain of the whole meter: a positive input ramps down with **+2VRef**, a negative one with **-2VRef**.

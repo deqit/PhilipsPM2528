@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N22 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I copied and redrew the schematics and PCB in KiCad, using the Philips docs and the real card as a reference. You’ll find the KiCad files in other parts of this repo.
+> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N22 Schematics](assets/N22_Schematics.png "N22 Schematics")
@@ -17,13 +17,15 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **Chopper Amp** | – | Output of the chopper amplifier A2202 | TP2203
 
 ## Sections
+**HI** runs through the [Input protection](#input-protection) into the [Input amplifier](#input-amplifier), whose output goes through the [Gain switch](#gain-switch) to the ADC. The [Offset current](#offset-current) source feeds its FET pair. The chopper channel ([Chopper](#chopper), [Chopper amplifier](#chopper-amplifier) and [Demodulator](#demodulator), clocked by the [Oscillator](#oscillator)) measures the offset and corrects the input amplifier; the [Spike compensation](#spike-compensation) cancels the switching spikes of the chopper.
+
 ### Input protection
-Low-leakage BAV45 diodes (V2203/V2204) clamp HI to a node near zero (R2212, 909 Ω). BAW62 diodes (V2207/V2208) with BZX79-C3V6 zeners (V2209/V2210) reference that node to the amplifier output; R2223 and R2224 (20k5 from ±15 V) bias the diode-zener junctions.
+Low-leakage BAV45 diodes (V2203/V2204) clamp **HI** to a node near zero (R2212, 909 Ω). BAW62 diodes (V2207/V2208) with BZX79-C3V6 zeners (V2209/V2210) reference that node to the amplifier output; R2223 and R2224 (20k5 from ±15 V) bias the diode-zener junctions.
 
 ![N22 Input protection](assets/N22_Section_InputProtection.png "N22 Input protection")
 
 ### Input amplifier
-HI goes through C2201 (470 nF, with R2201 681k to zero) to gate 1 of the dual FET V2201 (BFQ10). The drains, loaded by R2205 and R2221 (48k7 to +15 V), drive A2201. The amplifier has its own local loop (R2228 4M7 / R2225 196 Ω, with R2211 and C2205). Gate 2 gets the offset correction from the [Demodulator](#demodulator).
+**HI** goes through C2201 (470 nF, with R2201 681k to zero) to gate 1 of the dual FET V2201 (BFQ10). The drains, loaded by R2205 and R2221 (48k7 to +15 V), drive A2201. The amplifier has its own local loop (R2228 4M7 / R2225 196 Ω, with R2211 and C2205). Gate 2 gets the offset correction from the [Demodulator](#demodulator).
 
 ![N22 Input amplifier](assets/N22_Section_InputAmplifier.png "N22 Input amplifier")
 
@@ -33,12 +35,12 @@ V2206 is the tail current source of the FET pair: the zener V2202 (4.7 V, fed by
 ![N22 Offset current](assets/N22_Section_OffsetCurrent.png "N22 Offset current")
 
 ### Gain switch
-The output of A2201 is **HIOUT1** (TP2204); through R2235 (100 Ω) it is also **HIOUT2**, the signal to the ADC. The feedback divider R2233 (14k7) + R2232 (**Gain ×10** trim) goes to **LO**, and R2234 (1k96) connects LO to zero. K2201 and K2202 short HIOUT1 and HIOUT2 to LO: closed = ×1, open = ×10. The [Switching](Switching.md) page lists the relay states per function and range. Two back-to-back BZX87-C5V1 zeners (V2213/V2214) clamp the output.
+The output of A2201 is **HIOUT1** (TP2204); through R2235 (100 Ω) it is also **HIOUT2**, the signal to the ADC. The feedback divider R2233 (14k7) + R2232 (**Gain ×10** trim) goes to **LO**, and R2234 (1k96) connects **LO** to zero. K2201 and K2202 short **HIOUT1** and **HIOUT2** to **LO**: closed = ×1, open = ×10. The [Switching](Switching.md) page lists the relay states per function and range. Two back-to-back BZX87-C5V1 zeners (V2213/V2214) clamp the output.
 
 ![N22 Gain switch](assets/N22_Section_GainSwitch.png "N22 Gain switch")
 
 ### Chopper
-HI also goes through the low-pass R2202/C2202 and R2204 to the chopper V2205 (BSV81), which shorts the signal to zero about 325 times per second (clock **/Chopper**). The **Voff** trimmer R2217 injects ±15 µA through R2238 into the chopper's source resistor R2213 (2.05 Ω), which gives about ±30 µV of offset correction.
+**HI** also goes through the low-pass R2202/C2202 and R2204 to the chopper V2205 (BSV81), which shorts the signal to zero about 325 times per second (clock **/Chopper**). The **Voff** trimmer R2217 injects ±15 µA through R2238 into the chopper's source resistor R2213 (2.05 Ω), which gives about ±30 µV of offset correction.
 
 ![N22 Chopper](assets/N22_Section_Chopper.png "N22 Chopper")
 

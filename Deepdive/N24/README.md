@@ -6,7 +6,7 @@ This expansion board is the wideband amplifier for the AC functions. Its output 
 ## Functions
 - Amplifying the AC input signal over a wide frequency range
 - Keeping its own DC offset at zero with a slow chopper servo
-- Detecting signals with a crest factor that is too high (CFI)
+- Detecting signals with a crest factor that is too high (**CFI**)
 
 N24 has no relays: the gain is set by the input network on the mainboard, and the firmware doesn't touch this board.
 

@@ -4355,7 +4355,7 @@
 		)
 		(uuid "f3217a87-4e23-4b0c-9b59-779129f7fbcb")
 	)
-	(text "Rampup, Autozero (to ADC)"
+	(text "RampUp and AutoZero"
 		(exclude_from_sim no)
 		(at 63.5 86.106 0)
 		(effects
@@ -4366,7 +4366,17 @@
 		)
 		(uuid "3cf90303-50d8-43fd-9bb3-b868bd69e20b")
 	)
-	(text "Determine end of RampUp phase"
+	(text "Modification according SM"
+		(exclude_from_sim no)
+		(at 175.26 120.142 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "51724934-a813-4c08-b6c6-14ca3800f885")
+	)
+	(text "End of RampUp"
 		(exclude_from_sim no)
 		(at 254 53.086 0)
 		(effects
@@ -4388,7 +4398,7 @@
 		)
 		(uuid "67184f15-9686-4541-897a-32b1b1fff6e9")
 	)
-	(text "Detect Rampup-end, Rampdown, polarity (to ADC)"
+	(text "Polarity and RampDown"
 		(exclude_from_sim no)
 		(at 63.5 136.906 0)
 		(effects
@@ -4410,7 +4420,7 @@
 		)
 		(uuid "8709bcb0-ab0b-4e5f-b2c0-fcb064294023")
 	)
-	(text "Generate local signals"
+	(text "RampDown control"
 		(exclude_from_sim no)
 		(at 254 94.996 0)
 		(effects
@@ -4431,7 +4441,7 @@
 		)
 		(uuid "b4a9fb89-ccff-4171-b037-c170e569b039")
 	)
-	(text "Invert counterpulses"
+	(text "Counter clock inverter"
 		(exclude_from_sim no)
 		(at 254 20.066 0)
 		(effects
@@ -4442,7 +4452,7 @@
 		)
 		(uuid "cb158c06-fc86-4941-a7f0-c038fe43ed69")
 	)
-	(text "Counter-control"
+	(text "Counter control"
 		(exclude_from_sim no)
 		(at 63.5 17.526 0)
 		(effects
@@ -4453,7 +4463,7 @@
 		)
 		(uuid "ce165586-985a-400d-9098-16d288756018")
 	)
-	(text "Gated Counter-overflow (to uP)"
+	(text "Counter overflow gate"
 		(exclude_from_sim no)
 		(at 63.5 181.356 0)
 		(effects
@@ -4720,6 +4730,12 @@
 		(uuid "9bbc643b-2972-49b1-a984-4025dde59a12")
 	)
 	(junction
+		(at 170.18 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a49324fa-bbed-419f-ab08-f7e5629c1de7")
+	)
+	(junction
 		(at 189.23 149.86)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4826,6 +4842,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e4236ff9-aca4-4a2e-a95c-314ae6205b51")
+	)
+	(junction
+		(at 180.34 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e772d392-6035-4c3d-a84c-40a926fc9a83")
 	)
 	(junction
 		(at 134.62 201.93)
@@ -5326,6 +5348,16 @@
 			(type default)
 		)
 		(uuid "2aab7713-363c-433e-b91e-dccf802a50cc")
+	)
+	(wire
+		(pts
+			(xy 170.18 118.11) (xy 180.34 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c9d48f8-76dc-4b18-a49d-9716a14a9f8d")
 	)
 	(wire
 		(pts
@@ -6106,6 +6138,16 @@
 			(type default)
 		)
 		(uuid "81f00542-79d2-440c-b0a2-766a4b5fc024")
+	)
+	(wire
+		(pts
+			(xy 170.18 115.57) (xy 170.18 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84f1f9fd-cd87-41df-be48-b53076127651")
 	)
 	(wire
 		(pts
@@ -7116,6 +7158,16 @@
 			(type default)
 		)
 		(uuid "daee3a1e-69fa-4ce2-8946-06b7759c2318")
+	)
+	(wire
+		(pts
+			(xy 180.34 118.11) (xy 180.34 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db66360e-d834-43d4-aff6-ae1434fa6990")
 	)
 	(wire
 		(pts

@@ -20,7 +20,7 @@ flowchart LR
 ## How it works
 The HF probe rectifies two signals: the HF input voltage, and the 100 kHz carrier from N26. N26 changes the carrier level until both rectified voltages are equal. The PM2528 then measures the RMS value of the carrier, which is a clean 100 kHz signal, instead of the HF signal itself.
 
-1. The two rectified probe signals (+VDC, -VDC) are added through R2602, R2603 and R2604.
+1. The two rectified probe signals (**+VDC**, **-VDC**) are added through R2602, R2603 and R2604.
 2. K2604 and R2609 feed the sum to the input of N22. C2607 closes the loop from N22's output, so N22 acts as an integrator.
 3. The integrator output (TP2602) steers two controlled amplifier stages, and so sets the 100 kHz level.
 4. The carrier leaves through V2606 and C2617 on pin 13, to the probe. K2603 also connects it to pin 12.

@@ -67,7 +67,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | Pin | Name | I/O | Description | Transceiver |
 | -: | - | :-: | - | - |
 | 1-4 | 🟦 **DIO1-DIO4** | I/O | Data lines 1-4 | D3201 |
-| 14-17 | 🟦 **DIO5-DIO8** | I/O | Data lines 5-8 (DIO8 not used) | D3203 |
+| 14-17 | 🟦 **DIO5-DIO8** | I/O | Data lines 5-8 (DIO8 only sent) | D3203 |
 | 5 | 🟦 **REN** | I | Remote enable | D3204 |
 | 6 | 🟦 **EOI** | I/O | End or identify: marks the last byte | D3202 |
 | 7 | 🟦 **DAV** | I/O | Data valid (handshake) | D3202 |

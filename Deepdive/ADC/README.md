@@ -10,7 +10,7 @@ An integrating ADC is a type of analog-to-digital converter that converts an unk
 First, the unknown input voltage charges an integrator (an opamp with a capacitor in the feedback loop) for a fixed period. The output voltage of this integrator ramps up linearly.
 
 ### Ramp-Down (De-integration)
-Then, a known precise reference voltage of opposite polarity is applied, discharging the capacitor. The time required to bring the integrator’s output back to zero is measured. This gives the relationship:
+Then, a known precise reference voltage of opposite polarity is applied, discharging the capacitor. The time required to bring the integrator's output back to zero is measured. This gives the relationship:
 
 >Vin = (Tdown / Tup) × Vref
 
@@ -71,7 +71,7 @@ The signals used/shown on this page (see also the image above):
 | **purple trace** | ADC Integrator | ADC Analog | ADC Analog |
 
 ## A Measurement Cycle from the CPU's perspective
-Let’s walk through a full measurement cycle, based on scope captures and logic traces.
+Let's walk through a full measurement cycle, based on scope captures and logic traces.
 
 > [!NOTE]
 > In the images below, the analogue traces are offset by +5V. That's because the digital 0V is -5V in reference to the analogue 0V and this is the way to show two signals in one screenshot (apart from Photoshop).

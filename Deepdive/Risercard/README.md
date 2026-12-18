@@ -1,11 +1,11 @@
 # Risercard
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
 
-Testing the expansion boards isn’t exactly convenient. They’re packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. The fix was straightforward: I built a simple riser card.
+Testing the expansion boards isn't exactly convenient. They're packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. The fix was straightforward: I built a simple riser card.
 
 ## Functions
 - Designed for the expansion boards N20 ... N27 (see [Which slots](#which-slots)).
-- Power LED to show there’s juice (0V/‑5V) coming from the PM2528 into the riser.
+- Power LED to show there's juice (0V/‑5V) coming from the PM2528 into the riser.
 - Another power LED to confirm that same juice is actually reaching the “rised” board.
 - Jumpers to break all 19 signals going to and from the board.
 - Pin headers so you can tap or inject those 19 signals.

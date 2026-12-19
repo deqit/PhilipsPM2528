@@ -1,0 +1,41 @@
+;****************************************************************************************
+; Shared by tests 5 and 6: result digits of horizontal bars and their display.
+;****************************************************************************************
+
+BAR_TOP         .EQ     %00000001       ; segment a
+BAR_MIDDLE      .EQ     %01000000       ; segment g
+BAR_BOTTOM      .EQ     %00001000       ; segment d
+
+;**********************
+; One bar of the digit at @R1: A = BAR_*, C = 1: on, C = 0: off.
+; Destroys: A
+BarSet
+        JC         .on
+        ORL        A,@R1
+        MOV        @R1,A
+        RET
+.on
+        CPL        A
+        ANL        A,@R1
+        MOV        @R1,A
+        RET
+
+;**********************
+; Wait 50 ms, then show "t0n.ABC": A = test number n, R5-R7 = digits 4-6 (7-segment codes).
+; Destroys: A, R1-R4
+TestShowBars
+        MOV        R4,A
+        MOV        R1,#5
+.delay
+        CALL       Delay10msecs                               ; destroys R2, R3
+        DJNZ       R1,.delay
+        MOV        A,R4
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R4,A
+        CLR        A
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R3,A
+        MOV        R2,#SEG_T
+        MOV        A,#%00001011                               ; point after "t0n" (P72)
+        CALL       TestWritePoints
+        JMP        Update7SegmentDisplay                      ; returns to our caller

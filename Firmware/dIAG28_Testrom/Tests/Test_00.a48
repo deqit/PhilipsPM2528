@@ -16,10 +16,6 @@
 
 T00_ERR         .EQ     $28             ; result of phase 1: 0 = pass, 1 = RAM, 2 = timer (written after the RAM test)
 
-;**********************
-; All of test 0 stays in one page (conditional jumps).
-        .no *+255/256*256
-T00PgFirst
 
 ;**********************
 ; Init: phase 1, then phase 2 or the error code.
@@ -226,8 +222,3 @@ T00TimerTest
         MOV        A,#2
         RET
 
-T00PgStart      .EQ     T00PgFirst/256
-T00PgLast       .EQ     *-1/256
-        .DO T00PgLast!=T00PgStart
-        .ER F,Test 0 crosses a page boundary
-        .FI

@@ -1,0 +1,127 @@
+;****************************************************************************************
+; Test 06: the interrupt controller, as Philips test 6 (no signature analysis). Three sources
+; reach /INT (D1817A): the watchdog (/WDTO sets D1811A), the keys (/INTX clocks D1811A) and
+; the external start (B1801 clocks D1816B, which also pulls /INT0, P1.7, low). ENI (P1.6) high
+; clears both latches; the menu keeps it high, this test keeps it low (armed) and pulses it.
+; The testrom never enables interrupts: JNI reads /INT directly.
+; Every main-loop pass is one window (about 100 ms); the result is shown as "t06.ABC", each
+; digit with its three horizontal bars, all three lit = good:
+;   A  watchdog      top: /INT low at the time-out; middle: /INT0 high; bottom: ENI clears /INT.
+;                    Runs by itself with the phases of WdPhase (time-out 7.4 s)
+;   B  key           press any key. top: /INT low; middle: /INT0 high; bottom: ENI clears /INT
+;   C  EXT START     short the rear BNC. top: /INT0 low; middle: /INT low; bottom: ENI clears both
+; A /INT with /INT0 high and no watchdog time-out counts as a key.
+;****************************************************************************************
+
+T06_DIGITS      .EQ     $29             ; digits A, B, C ($29-$2B, 7-segment codes)
+
+;**********************
+; Init: digits empty, watchdog phases from the start, latches armed (ENI low).
+; Destroys: R0
+TST_Test06Init
+        CALL       WdInit
+        MOV        R0,#T06_DIGITS
+        MOV        @R0,#SEG_BLANK
+        INC        R0
+        MOV        @R0,#SEG_BLANK
+        INC        R0
+        MOV        @R0,#SEG_BLANK
+        ORL        P1,#%10000000                              ; /INT0 an input
+        ANL        P1,#%10111111                              ; ENI low: the latches are armed
+        RET
+
+;**********************
+; Step: one window, then the result.
+; Destroys: A, C, R0-R7
+TST_Test06Step
+        CALL       WdPhase                                    ; A = event
+        MOV        R1,#T06_DIGITS                             ; @R1 = digit A
+        XRL        A,#WD_EV_FIRED
+        JZ         .watchdog
+        XRL        A,#WD_EV_FIRED!WD_EV_NOFIRE
+        JNZ        .poll
+        MOV        @R1,#SEG_BLANK                             ; no time-out: no interrupt to see
+        JMP        .show
+.watchdog
+        CALL       T06Check                                   ; the pulses have started again
+        JMP        .show
+.poll
+        IN         A,P1
+        JB7        .noExt
+        MOV        R1,#T06_DIGITS+2                           ; /INT0 low: EXT START, digit C
+        CLR        C
+        CPL        C
+        MOV        A,#BAR_TOP                                 ; top: /INT0 low
+        CALL       BarSet
+        CALL       T06IntLow
+        MOV        A,#BAR_MIDDLE                              ; middle: /INT low as well
+        CALL       BarSet
+        CALL       T06Clear
+        JMP        .show
+.noExt
+        JNI        .int
+        JMP        .show
+.int
+        MOV        R0,#$20
+        MOVX       A,@R0
+        JB5        .key
+        JMP        .show                                      ; D5 = 0: the watchdog, next window
+.key
+        INC        R1                                         ; digit B
+        CALL       T06Check
+.show
+        MOV        R4,#4                                      ; 40 ms more: a window of about 100 ms, as in
+.delay                                                        ; test 5, so WD_STARVE windows are 12 s
+        CALL       Delay10msecs                               ; destroys R2, R3
+        DJNZ       R4,.delay
+        MOV        R0,#T06_DIGITS
+        MOV        A,@R0
+        MOV        R5,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R6,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R7,A
+        MOV        A,#6
+        JMP        TestShowBars                               ; returns to our caller
+
+;**********************
+; Watchdog or key at digit @R1: top: /INT low; middle: /INT0 high; then T06Clear.
+; Destroys: A, C
+T06Check
+        CALL       T06IntLow
+        MOV        A,#BAR_TOP
+        CALL       BarSet
+        IN         A,P1
+        RLC        A                                          ; C = /INT0 high
+        MOV        A,#BAR_MIDDLE
+        CALL       BarSet
+                                                              ; falls into T06Clear
+
+;**********************
+; Pulse ENI, then the bottom bar of digit @R1: /INT and /INT0 both high again.
+; Destroys: A, C
+T06Clear
+        ORL        P1,#%01000000
+        ANL        P1,#%10111111                              ; ENI pulse: both latches cleared
+        CALL       T06IntLow
+        JC         .set                                       ; /INT still low: C = 0 below
+        IN         A,P1
+        RLC        A                                          ; C = /INT0 high
+        JMP        .bar
+.set
+        CLR        C
+.bar
+        MOV        A,#BAR_BOTTOM
+        JMP        BarSet
+
+;**********************
+; Output: C = 1: /INT low. Destroys: nothing else
+T06IntLow
+        CLR        C
+        JNI        .low
+        RET
+.low
+        CPL        C
+        RET

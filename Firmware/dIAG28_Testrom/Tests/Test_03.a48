@@ -1,17 +1,14 @@
 ;****************************************************************************************
-; Test 03: the keys, as Philips test 3 (key test). Our version shows the key instead of
-; sending signatures: every main-loop pass it scans the switch matrix of N2 and shows the
-; switch that is pressed behind the test number ("t03.214" for MAN); no key: "t03". Two keys at once: the first one
-; found (column order P40, P41, P42, P43, P60).
+; Test 03: the keys, as Philips test 3 (key test). Every main-loop pass it scans the switch
+; matrix of N2 and shows the switch that is pressed behind the test number ("t03.214" for MAN);
+; no key: "t03". Two keys at once: the first one found (column order P40, P41, P42, P43, P60).
+; Signatures: each scan starts with an SRUP pulse and always scans all five columns, so every
+; window has the same D201 accesses (PROG clocks with /CS of D201 low). Each column is low at
+; its own place in the scan: its signature (the block signature) appears on the row of a
+; pressed key and on /INTX.
 ; Matrix (N2): the columns are driven low one at a time, D201 P40-P43 and P60 (through
 ; V201-V205); the rows are read on D201 P50-P53 (pulled up by R202-R205, 0 = key closed).
 ;****************************************************************************************
-
-;**********************
-; All of test 3 stays in one page (conditional jumps, MOVP for the switch numbers): checked at
-; the end of this file. Start on the next page boundary (nothing if already on one).
-        .no *+255/256*256
-T03PgFirst
 
 ;**********************
 ; Init: nothing to prepare (the display still shows "t03" from the menu).
@@ -22,6 +19,8 @@ TST_Test03Init
 ; Step: scan the matrix and show the result.
 ; Destroys: A, C, R0-R7
 TST_Test03Step
+        CALL       SaPulseMark                                ; SRUP: START/STOP of the analyser window
+        MOV        R3,#$FF                                    ; R3 = first key (column * 4 + row), $FF = none
         MOV        R7,#0                                      ; R7 = column 0..4
         MOV        R4,#%11111110                              ; P4 value: column R7 low (0-3)
 .column
@@ -44,7 +43,16 @@ TST_Test03Step
         MOV        A,R6
         RRC        A
         MOV        R6,A
-        JNC        .found                                     ; row bit 0: key closed
+        JC         .next                                      ; row bit 1: no key
+        MOV        A,R3
+        CPL        A
+        JNZ        .next                                      ; a key was found before: keep the first
+        MOV        A,R7                                       ; R3 = column * 4 + row
+        RL         A
+        RL         A
+        ADD        A,R5
+        MOV        R3,A
+.next
         INC        R5
         MOV        A,R5
         XRL        A,#4
@@ -56,20 +64,20 @@ TST_Test03Step
         INC        R7
         MOV        A,R7
         XRL        A,#5
-        JNZ        .column
+        JNZ        .column                                    ; always all five columns: same clocks every scan
         CALL       T03ColumnsLow
+        MOV        A,R3
+        CPL        A
+        JNZ        .found
         MOV        A,#%00001111                               ; no key: no decimal point
         CALL       T03ShowPoint
         MOV        A,#3                                       ; "t03"
         JMP        TestShowNumber                             ; returns to our caller
 .found
-        CALL       T03ColumnsLow
-        MOV        A,R7                                       ; switch = table[column * 4 + row]
-        RL         A
-        RL         A
-        ADD        A,R5
+        MOV        A,R3                                       ; switch = table[column * 4 + row]
         ADD        A,#T03Switch\256
         MOVP       A,@A                                       ; BCD: $01 ... $18 = S201 ... S218
+T03AfterMovp                                                  ; MOVP reads this page: the table must be in it
         MOV        R0,A
         ANL        A,#$0F
         CALL       Lookup7SegmentCodeForDigit
@@ -122,8 +130,12 @@ T03Switch
         .db $14, $13, $12, $11                                ; P43: S214 MAN, S213 EXT, S212 INT, S211 HR
         .db $18, $17, $16, $15                                ; P60: S218 OFFSET, S217 UP, S216 DOWN, S215 AUTO
 
-T03PgStart      .EQ     T03PgFirst/256
-T03PgLast       .EQ     *-1/256
-        .DO T03PgLast!=T03PgStart
-        .ER W,Test 3 crosses a page boundary
+T03PgMovp       .EQ     T03AfterMovp/256
+T03PgTable      .EQ     T03Switch/256
+T03PgTableEnd   .EQ     *-1/256
+        .DO T03PgTable!=T03PgMovp
+        .ER F,T03Switch is not in the page of its MOVP
+        .FI
+        .DO T03PgTableEnd!=T03PgMovp
+        .ER F,T03Switch crosses a page boundary
         .FI

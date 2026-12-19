@@ -1,10 +1,13 @@
 ;****************************************************************************************
-; Splash screen: "dIAG28" for a few seconds
-; Pulses the watchdog every 10 ms while it waits.
-; Destroys: A, R1-R7
+; Splash screen: "dIAG28" for 2 s, with one decimal point running back and forth over the
+; four points (P70-P73 of D202, H202-H205), like KITT. All points off at the end.
+; Pulses the watchdog every 10 ms while it waits. Runs before any test, so its D202 writes
+; don't disturb the signatures.
+; Destroys: A, F0, R1-R7
 ;****************************************************************************************
 
 SPLASH_TICKS    .EQ     200             ; 200 x 10 ms = 2 s
+KITT_TICKS      .EQ     8               ; 80 ms per point
 
 Splashscreen
         MOV        R2,#SEG_D
@@ -14,9 +17,30 @@ Splashscreen
         MOV        R6,#SEG_2
         MOV        R7,#SEG_8
         CALL       Update7SegmentDisplay
-        MOV        R4,#SPLASH_TICKS
+        CLR        F0                                         ; F0 = direction: 0 = to the right
+        MOV        R5,#%00000001                              ; R5 = point: P70 (H202)
+        MOV        R4,#SPLASH_TICKS/KITT_TICKS
+.step
+        MOV        A,R5
+        CPL        A                                          ; points are active low
+        CALL       T03ShowPoint                               ; D202 P7, destroys R1
+        MOV        R6,#KITT_TICKS
 .wait
         CALL       PulseWatchdog
         CALL       Delay10msecs                               ; destroys R2, R3
-        DJNZ       R4,.wait
-        RET
+        DJNZ       R6,.wait
+        MOV        A,R5
+        JF0        .left
+        RL         A
+        JMP        .moved
+.left
+        RR         A
+.moved
+        MOV        R5,A
+        ANL        A,#%00001001                               ; at an end (P70 or P73)?
+        JZ         .next
+        CPL        F0                                         ; turn around
+.next
+        DJNZ       R4,.step
+        MOV        A,#%00001111                               ; all points off
+        JMP        T03ShowPoint

@@ -1,5 +1,5 @@
 # dIAG28 Testrom · Signature analysis
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
 
 Signature analysis (SA) checks digital circuits with a known bit stream: the firmware writes fixed patterns to the outputs, and a signature analyser compresses what it sees on a line into four characters. When the signature at a test point matches the table on the test's page, the line works; when it doesn't, the fault lies between the CPU and that point.
 
@@ -36,7 +36,7 @@ With START and STOP on the same signal, a dedicated analyser such as the HP 5004
 
 Sample at **5 MHz or more**. A **PROG** pulse is only about 1.8 µs low: at 1 MHz it's just 1–2 samples, and a pulse can fall between samples, which gives a wrong signature.
 
-To help with debugging, the decoder shows the number of counted clocks next to each signature, e.g. `54H9 (48 clocks)`. A round has 16 steps, and each step writes every port of the device once, so a device with three ports written gives 48 clocks and one with four ports 64. A Warnings row marks a signature that differs from the one in the previous window ("Unstable"), which points to a bad probe contact or sampling rather than a fault, warns once when a CLOCK pulse is shorter than 3 samples (sample rate too low), and shows "Logic 0" or "Logic 1" when the signature is `0000` or the logic-1 value for the counted clocks (48: `59A4`, 64: `A70F`): a stuck line, or the probe on ground or the logic-1 reference.
+To help with debugging, the decoder shows the number of counted clocks next to each signature, e.g. `54H9 (48 clocks)`. A round has 16 steps, and each step writes every port of the device once, so a device with three ports written gives 48 clocks and one with four ports 64. A Warnings row marks a signature that differs from the one in the previous window ("Unstable"), which points to a bad probe contact or sampling rather than a fault, warns once when a CLOCK pulse is shorter than 3 samples (sample rate too low), and shows "Logic 0" or "Logic 1" when the signature is `0000` or the logic-1 value for the counted clocks, whatever their number (for example 17: `UFP6`, 48: `59A4`, 64: `A70F`): a stuck line, or the probe on ground or the logic-1 reference.
 
 `Firmware/dIAG28_Testrom/DSView` also holds a ready configuration and an example capture:
 - `SA-PM2528_DSView.dsc`: open it with *File › Load Configuration*. It names the channels (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA), sets 5 MHz and adds the SA PM2528 decoder with START = **SRUP**, CLOCK = **PROG**, QUAL = /CS and DATA.
@@ -70,4 +70,4 @@ Target kinds for MOVX writes (option bus), P1 bits and the display digits are re
 Signatures are given at the 8243 pins. Behind an inverting stage (the ULN2003s D1704 and D203) the signature is the pin value XOR the logic-1 value: the test pages give it in the **Inverted** column. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)

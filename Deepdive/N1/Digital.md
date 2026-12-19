@@ -61,7 +61,7 @@ D1806 (HEF4737) is a 4½-decade counter. It counts the clock pulses (**CPC**) th
 The CPU has a single interrupt input. Three sources share it:
 - **Keys:** pressing a key on N2 pulls **/INTX** low. D1814B buffers it and clocks D1811A.
 - **External start and IEC bus:** see [External start](#external-start). B1801 sets D1816B (through D1808C), which pulls **/INT0** (P1.7) low. The CPU checks P1.7 to see which kind of interrupt it got, and clears D1816B with a pulse on **ENI** (P1.6).
-- **Watchdog:** D1807A (HEF4528) is a retriggerable one-shot. The firmware pulses **WDOG** (P1.5) every 10 ms. If the pulses stop, **/WDTO** goes low, which also causes an interrupt; the firmware sees **/WDTO** at address 0x20 and restarts itself.
+- **Watchdog:** D1807A (HEF4528) is a retriggerable one-shot. The firmware pulses **WDOG** (P1.5) every 10 ms. If the pulses stop, **/WDTO** (the ~Q output, pin 7) goes to logic 1 after about 7.4 s, which also causes an interrupt. D1814 inverts it, so the firmware sees bit D5 = 0 at address 0x20 and restarts itself. A **WDOG** pulse restarts the one-shot on its rising edge, and **/WDTO** drops back to logic 0 at once.
 
 D1817A (AND) combines the sources into **/INT** for the CPU, through R1813.
 
@@ -89,7 +89,7 @@ S1801A (50/60 Hz) selects the clock for the ADC (**CP**). At 50 Hz it's T0 (2 MH
 - R1805 (51k1 to -5 V) and R1806 (511 to ▽2) hold the - input at about -50 mV. So A1801 (LM311) gives a short pulse at every zero crossing, twice per mains period. Fig 7.5 draws the - input straight to ▽2, which would leave R1805 without a purpose and the comparator without a threshold; R1806's place follows from the component layout (still to be checked on the board).
 - D1807B (one-shot) and D1811B (flip-flop, dividing by two) make two phase signals, which D1817C/D turn into **D7** and **D6**.
 - The firmware waits for one of them before each conversion, so every conversion starts at the same point of the mains period. It alternates between the two phases on successive conversions.
-- **D1814A (HEF40098)** puts these on the data bus when the CPU reads address 0x20, together with **/WDTO** (D5) and the ADC TEST switch S1801B (D4).
+- **D1814A (HEF40098)** puts these on the data bus when the CPU reads address 0x20, together with **/WDTO** (D5, inverted: 0 = time-out) and the ADC TEST switch S1801B (D4).
 
 ![N1 Mains Sync](assets/N1_Section_MainsSync.png "N1 Mains sync and status port")
 

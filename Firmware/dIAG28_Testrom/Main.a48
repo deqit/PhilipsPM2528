@@ -1,6 +1,6 @@
 ; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
         .cr 8048
-        .TF dIAG28.bin BIN
+        .TF dIAG28.bin,BIN
 
         .or $0000
 
@@ -36,22 +36,30 @@ Boot
         MOV        A,#1                                       ; Number of first test
         CALL       TestStart
 MainLoop
-        CALL       PulseWatchdog
+        CALL       MainPulseWatchdog                          ; not while test 5 starves it
         CALL       TestTask                                   ; menu with countdown, or one step of the test
         CALL       Delay10msecs
         JMP        MainLoop
 
 ;****************************************************************************************
+; Code layout: no file starts on a fixed page, except the 7-segment table ($0200), the SA data
+; page ($0700) and the free-run loop of test 99 ($07C0). The assembler stops on a conditional
+; jump that leaves its page, and each MOVP table checks that it is in the page of its MOVP.
+; After a change that gives such an error, change the order of the includes below.
         .in Splashscreen.a48
-        .in Tests/Test_01.a48
+        .in Tests/TestWatchdog.a48                          ; shared by tests 5 and 6
+        .in Tests/Test_01.a48                               ; its table moves to the next page if it doesn't fit (MOVP)
+        .in InitRoutines.a48
+        .in DisplayRoutines.a48                             ; 7-segment table at $0200
+        .in SignatureAnalysis/SAHelpers.a48
+        .in Tests/TestHelpers.a48
+        .in Tests/Test_03.a48
+        .in Tests/Test_06.a48
+        .in Tests/Test_05.a48
+        .in Tests/Test_00.a48
+        .in HelperRoutines.a48
+        .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716)
         .in Tests/Test_02.a48
         .in Tests/Test_04.a48
-        .in DisplayRoutines.a48
-        .in Tests/TestHelpers.a48
-        .in HelperRoutines.a48
-        .in InitRoutines.a48
-        .in SignatureAnalysis/SAHelpers.a48
-        .in Tests/Test_00.a48
-        .in Tests/Test_03.a48
-        .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716)
+        .in Tests/TestBars.a48                              ; shared by tests 5 and 6
         .in Tests/Test_99.a48                               ; free-run loop at $07C0-$07FF: keep this include last

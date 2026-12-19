@@ -1,5 +1,5 @@
 # dIAG28 Testrom · Manual
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
 How to use the dIAG28 Testrom: preparing the meter, building the trigger button, and working the test menu. How the firmware works inside is on the [Internals](Internals.md) page.
 
@@ -9,7 +9,7 @@ How to use the dIAG28 Testrom: preparing the meter, building the trigger button,
 ## What you need
 - A 2716 EPROM (2 KB), programmed with `dIAG28.bin` from `Firmware/dIAG28_Testrom` (see [Building](Internals.md#building)).
 - A trigger button: a pushbutton and a 10 kΩ resistor (see [The trigger button](#the-trigger-button)).
-- For tests 2 and 4: a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Firmware/dIAG28_Testrom/DSView`).
+- For tests 2 and 4 (and optionally 3): a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Firmware/dIAG28_Testrom/DSView`).
 
 ## Preparing the meter
 1. Switch the meter off and pull the mains plug.
@@ -49,14 +49,14 @@ On the motherboard the three test points sit near the CPU D1809 and the EPROM so
 ## The test menu
 After switching on:
 
-1. **Splash screen:** `dIAG28` for 2 s.
+1. **Splash screen:** `dIAG28` for 2 s, with a decimal point running back and forth.
 2. **Menu:** `t00` (the test number, test 0 first) with all four decimal points lit. Every second one point goes out.
 3. When the last point is out, the test starts.
 
 | You do | In the menu | During a test |
 | - | - | - |
 | Nothing | The points count down; at 0 the test starts | The test runs, endlessly |
-| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again; after test 0 the menu goes on with test 1 |
+| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 5 → 6 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again; after test 0 the menu goes on with test 1 |
 
 So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Test 0 is the exception: once it's stopped it's finished, and the menu shows `t01`, so without a further press test 1 follows. Every time the menu appears, the relays and indicators return to their start state (VDC, highest range, all lamps off).
 
@@ -68,12 +68,14 @@ One press is one trigger, however long you hold it: after a press the button has
 | 0 | `t00.0` while the CPU tests its RAM and timer (only a flash), then `t00.1`: the self-test passed and P1 runs the SA patterns. `E1.cc.bb` (RAM: cell and wrong bits) or `E2.  nn` (timer: round of the overflow, `--` = none): the CPU failed | [Test 0](Test00.md) |
 | 1 | Every digit, decimal point and lamp on N2 in turn, 0.5 s each (21.5 s per round). Check by eye | [Test 1](Test01.md) |
 | 2 | `t02` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
-| 3 | `t03`; hold a key and its number shows behind it (`t03.214` for MAN) | [Test 3](Test03.md) |
+| 3 | `t03`; hold a key and its number shows behind it (`t03.214` for MAN). Optionally measure the keys with the analyser | [Test 3](Test03.md) |
 | 4 | `t04` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
+| 5 | `t05.ABC`: three digits of bars for the watchdog, the mains sync and the ADC TEST switch. For A and B all bars lit (≡) = good; the watchdog digit fills in over the first round (several seconds); C shows `-` with the switch in normal, `=` in TEST | [Test 5](Test05.md) |
+| 6 | `t06.ABC`: three digits of bars for the watchdog, key and EXT START interrupts. Press a key and short the rear EXT START BNC; the watchdog digit fills in by itself after about 9 s. All bars lit (≡) = good | [Test 6](Test06.md) |
 | 99 | `t99`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**, TP1008) | [Test 99](Test99.md) |
 
 ## Connecting the analyser
-For the SA tests (0, 2, 4 and 99) you connect a signature analyser, or a logic analyser with the **SA PM2528** decoder (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
+For the SA tests (0, 2, 3, 4 and 99) you connect a signature analyser, or a logic analyser with the **SA PM2528** decoder (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
 
 ### Analyser settings
 | Setting | Edge | Signal |
@@ -102,10 +104,10 @@ On the display unit N2 the /CS of D201 and D202 comes from D212 (pins 4 and 5): 
 ## Troubleshooting
 | Symptom | Check |
 | - | - |
-| Nothing on the display | The testrom in D1810 (notch, pins); the watchdog: without its pulses the CPU is reset over and over |
+| Nothing on the display | The testrom in D1810 (notch, pins), the clock and **/RESET**. The watchdog isn't the cause: it only raises an interrupt, and the testrom doesn't enable interrupts |
 | The menu never moves to the next test | The button: **XC20** must be at 0 V released and at -5 V pressed. Is N20 out? |
 | The menu jumps through the tests by itself | **XC20** floats: the pull-up is missing or not connected to 0 V |
 | A test never starts | The countdown restarts on every trigger: check that **XC20** stays at 0 V when the button is released |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

@@ -13,8 +13,7 @@ The signals on the connectors are listed on the [overview page](README.md#connec
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
 | **Clock** | xClock | Oscillator output (about 1.4 MHz): CP of the HEF4738V and the address registers | |
-| **Power-on** | xPowerOn | Ipon of the HEF4738V: high for about 100 ms after power-up | |
-| **Power-on pulse** | xPowerOnDelay | Short pulse when xPowerOn goes low: resets latch 2 of D3212 | |
+| **Power-on** | xPowerOn | Short pulse (about 7 µs) about 100 ms after power-up: Ipon of the HEF4738V, and resets latch 2 of D3212 | |
 | **Address loop** | xISR | Serial address and settings from D3210 into Isr | |
 | **Load** | – (Ored) | HEF4738V output: high = load the address registers, low = shift | |
 | **Status load** | xDLEN2 | **DLEN2** through C3221/R3206: loads D3206/D3207 | |
@@ -46,9 +45,9 @@ Three inverters of D3216 (HEF4049B) with R3204 (10k) and C3203 (33p) form a free
 ![N32 Clock oscillator](assets/N32_Section_ClockOscillator.png "N32 Clock oscillator")
 
 ### Power-on reset
-C3202 (10 µ) charges through R3203 (10k) after power-up. Until it passes the threshold, inverter D3216A holds **xPowerOn** (Ipon of the HEF4738V) high, for about 100 ms. V3201 (OA95) discharges C3202 quickly when the supply drops.
+C3202 (10 µ) charges through R3203 (10k) after power-up. Until it passes the threshold, the output of inverter D3216A stays high, for about 100 ms. V3201 (OA95) discharges C3202 quickly when the supply drops.
 
-D3211B (XOR) compares **xPowerOn** with a copy delayed by R3216 (10k) and C3220 (1n, to +5 V). While the two differ, its output **xPowerOnDelay** is high: a pulse of roughly 0.1-0.2 ms when **xPowerOn** goes low at the end of the reset. **xPowerOn** itself goes straight to Ipon.
+D3211B (XOR) compares that output with a copy delayed by R3216 (10k) and C3220 (1n, to +5 V). While the two differ, its output **xPowerOn** is high: a pulse of about 7 µs (10 clocks of the oscillator) when the inverter output goes low. **xPowerOn** is Ipon of the HEF4738V and also resets latch 2 of D3212. During the first 100 ms both XOR inputs are high, so Ipon stays low until the pulse comes.
 
 ![N32 Power-on reset](assets/N32_Section_PowerOnReset.png "N32 Power-on reset")
 
@@ -96,10 +95,10 @@ The control logic connects the HEF4738V, the CPU and the bus. It raises the inte
 
 **Device trigger (latch 3, xTRG).** **xOtrg** (GET from the controller) sets latch 3, the status bit TRG; **xClearTrigger** clears it.
 
-**Drivers and ATN (latch 2).** **xTE** sets latch 2; **xPowerOnDelay** or **xClearSense** (D3213C) resets it.
+**Drivers and ATN (latch 2).** **xTE** sets latch 2; **xPowerOn** or **xClearSense** (D3213C) resets it.
 - D3213D (OR) and the inverter D3216C combine latch 2 with **xTACS** into **x/DBusOE**: the DIO drivers are on only while the meter is the active talker or latch 2 is set.
 - D3215D (NAND) and D3216B combine latch 2 with **xatn** into **xTest** for the **ATN** driver (see [Bus transceivers](#bus-transceivers)).
-- The firmware never sets TE or atn, so in normal use latch 2 only matters at power-up: **xPowerOnDelay** clears it, so the drivers can't come up switched on.
+- The firmware never sets TE or atn, so in normal use latch 2 only matters at power-up: **xPowerOn** clears it, so the drivers can't come up switched on.
 
 **Talker active (xTACS).** D3211C (XOR, other input on +5 V) inverts **xOta** (talker addressed), and D3214D (NOR) combines it with **I/ATN**: **xTACS** is high while the meter is addressed as talker and the controller has released ATN. It is status bit TACS, enables the DIO drivers and feeds the TACS/LOC change detector.
 

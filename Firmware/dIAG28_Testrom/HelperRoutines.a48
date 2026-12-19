@@ -11,6 +11,16 @@ Delay10msecs
         RET
 
 ;**********************
+; The main loop's watchdog pulse: none while test 5 starves the watchdog (T_TestState_STARVE).
+; Destroys: A, R0
+MainPulseWatchdog
+        MOV        R0,#T_STATE
+        MOV        A,@R0
+        XRL        A,#T_TestState_STARVE
+        JNZ        PulseWatchdog
+        RET
+
+;**********************
 ; Pulse the watchdog, as the original MainLoop does (0x09dc).
 PulseWatchdog
         ORL        P1,#%00100000

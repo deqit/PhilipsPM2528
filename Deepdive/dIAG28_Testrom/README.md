@@ -1,5 +1,5 @@
 # dIAG28 Testrom
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
 The dIAG28 Testrom is our own test firmware for the PM2528. It takes the place of the original EPROM 2514.5 in socket D1810 and turns the meter into its own test set: it checks the digital side of the instrument, from the CPU through the display unit to the expanders that drive the relays, so a fault can be traced to a card, a chip or a single line. It builds on what we learned from the original firmware (see [Firmware](../Firmware/README.md)), but it is a new program, not a modified copy.
 
@@ -21,8 +21,10 @@ The Philips service documentation describes a diagnostic procedure with a separa
 | [0](Test00.md) | The CPU: internal RAM and timer, then port P1 | Display (pass or error), then analyser | Test 0 |
 | [1](Test01.md) | Every lamp, digit and decimal point on the display unit N2 | By eye | Test 1 |
 | [2](Test02.md) | The outputs of the N2 expanders D201 and D202 | Analyser | Test 2 |
-| [3](Test03.md) | The keys of the N2 keyboard | Display shows the key you hold | Test 3 |
+| [3](Test03.md) | The keys of the N2 keyboard | Display shows the key you hold; analyser optional | Test 3 |
 | [4](Test04.md) | The motherboard expanders D1701-D1703 and the lines to the relays and option cards | Analyser | Test 4 |
+| [5](Test05.md) | The mains sync, the watchdog and the ADC TEST switch | Display (bars) | Test 5 |
+| [6](Test06.md) | The interrupt controller: watchdog, key and external-start interrupts | Display (bars) | Test 6 |
 | [99](Test99.md) | The address lines of the CPU (free run) | Analyser | Free run |
 
 ## Signature analysis
@@ -37,4 +39,4 @@ Signature analysis writes fixed bit streams to the outputs and lets an analyser 
 | [Internals](Internals.md) | How the firmware works: program flow, the test state machine, the SA engine, memory map and building |
 
 ---
-dIAG28 Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+dIAG28 Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

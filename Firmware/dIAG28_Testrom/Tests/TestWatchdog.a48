@@ -1,0 +1,100 @@
+;****************************************************************************************
+; Shared by tests 5 and 6: the watchdog phases.
+;****************************************************************************************
+
+;**********************
+; The watchdog phases, one call per window (a main-loop pass; both tests make it about 100 ms,
+; because the phases count windows, not time). State: T_STEP =
+; phase, T_TICKS = windows left in the phase.
+;   0 pulsed   WD_PULSED windows (about 1 s): the main loop pulses the watchdog.
+;   1 starved  T_STATE = T_TestState_STARVE, so the main loop stops pulsing (MainPulseWatchdog),
+;              until D5 = 0 (time-out, 7.4 s) or WD_STARVE windows (12 s) have passed.
+;   2 recover  The pulses again, for WD_RECOVER windows.
+; D5 of the status port (0x20) is /WDTO inverted by D1814: 0 = time-out.
+WD_PULSED       .EQ     10
+WD_STARVE       .EQ     120
+WD_RECOVER      .EQ     5
+
+WD_EV_NONE      .EQ     0
+WD_EV_PULSED    .EQ     1               ; end of the pulsed phase; C = 1: D5 stayed 1 all the time
+WD_EV_FIRED     .EQ     2               ; D5 = 0 while starved; the pulses have started again
+WD_EV_NOFIRE    .EQ     3               ; no time-out within WD_STARVE windows; the pulses have started again
+WD_EV_RECOVERED .EQ     4               ; end of the recover phase; C = 1: D5 = 1 again
+
+;**********************
+; Start with the pulsed phase.
+; Destroys: R0
+WdInit
+        MOV        R0,#T_STEP
+        MOV        @R0,#0
+        MOV        R0,#T_TICKS
+        MOV        @R0,#WD_PULSED
+        RET
+
+;**********************
+; One window. Output: A = WD_EV_*, C (see the events).
+; Destroys: A, C, R0, R2, R3
+WdPhase
+        MOV        R0,#$20
+        MOVX       A,@R0
+        MOV        R2,A                                       ; R2 = the status port
+        MOV        R0,#T_TICKS
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        MOV        R3,A                                       ; R3 = windows left in the phase
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        JB0        .starved
+        JB1        .recover
+        MOV        A,R2                                       ; phase 0: pulsed
+        JB5        .pulsedHigh
+        MOV        A,@R0
+        ORL        A,#$80                                     ; D5 was 0 while pulsed
+        MOV        @R0,A
+.pulsedHigh
+        MOV        A,R3
+        JNZ        .none
+        MOV        A,@R0
+        CPL        A
+        RLC        A                                          ; C = 1: D5 stayed 1
+        MOV        @R0,#1
+        MOV        R0,#T_TICKS
+        MOV        @R0,#WD_STARVE
+        MOV        R0,#T_STATE
+        MOV        @R0,#T_TestState_STARVE                    ; the main loop stops pulsing
+        MOV        A,#WD_EV_PULSED
+        RET
+.none
+        CLR        A
+        RET
+.starved
+        MOV        A,R2
+        JB5        .starvedHigh
+        MOV        R3,#WD_EV_FIRED
+        JMP        .toRecover
+.starvedHigh
+        MOV        A,R3
+        JNZ        .none
+        MOV        R3,#WD_EV_NOFIRE
+.toRecover
+        MOV        @R0,#2
+        MOV        R0,#T_TICKS
+        MOV        @R0,#WD_RECOVER
+        MOV        R0,#T_STATE
+        MOV        @R0,#T_TestState_RUN                       ; the main loop pulses again
+        CALL       PulseWatchdog                              ; and a pulse right now
+        MOV        A,R3
+        RET
+.recover
+        MOV        A,R3
+        JNZ        .none
+        MOV        A,R2
+        RLC        A
+        RLC        A
+        RLC        A                                          ; C = D5: 1 = high again
+        MOV        @R0,#0
+        MOV        R0,#T_TICKS
+        MOV        @R0,#WD_PULSED
+        MOV        A,#WD_EV_RECOVERED
+        RET

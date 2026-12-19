@@ -48,7 +48,7 @@ The HEF4738V has no pins for the address. It reads its settings serially on Isr,
 So the address and TON always come from the back panel, and the CPU requests service by setting rsv in its control word.
 
 ### Power-on reset
-The HEF4738V has to start with Ipon high. C3202 charges through R3203 after power-up; until it's above the threshold, the inverter D3216A holds Ipon high. With 10k and 10 µF that's about 100 ms, thousands of oscillator clocks. V3201 (OA95) empties C3202 quickly when the supply drops. When Ipon goes low, D3211B (with R3216 and C3220) makes a short pulse from it that resets latch 2 in D3212 through D3213C.
+The HEF4738V is reset by a high pulse on Ipon. C3202 charges through R3203 after power-up; until it's above the threshold, the output of inverter D3216A stays high. With 10k and 10 µF that's about 100 ms. V3201 (OA95) empties C3202 quickly when the supply drops. When the inverter output goes low, D3211B (with R3216 and C3220) makes a pulse of about 7 µs from it, roughly 10 oscillator clocks. That pulse is Ipon, and through D3213C it also resets latch 2 in D3212.
 
 ### Interrupts
 The interrupt doesn't pass through N30. INT (from the latches in D3212) switches on V3202 (BC559B), which drives **STDO** into the optocoupler B1801 on the motherboard, the same one the EXT START input uses. B1801 sets **/INT0** on the CPU. The interrupt handler reads the status and clears the latch with `clear sense`. See [Firmware: Interrupts](../Firmware/Interrupts.md#iec-board-events).

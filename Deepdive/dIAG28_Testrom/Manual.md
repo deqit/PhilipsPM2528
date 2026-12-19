@@ -56,21 +56,21 @@ After switching on:
 | You do | In the menu | During a test |
 | - | - | - |
 | Nothing | The points count down; at 0 the test starts | The test runs, endlessly |
-| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again |
+| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again; after test 0 the menu goes on with test 1 |
 
-So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Every time the menu appears, the relays and indicators return to their start state (VDC, highest range, all lamps off).
+So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Test 0 is the exception: once it's stopped it's finished, and the menu shows `t01`, so without a further press test 1 follows. Every time the menu appears, the relays and indicators return to their start state (VDC, highest range, all lamps off).
 
 One press is one trigger, however long you hold it: after a press the button has to be released for 200 ms before the next press counts. A press during the splash screen is remembered and selects the next test as soon as the menu appears.
 
 ### The tests
 | Test | What you see | Page |
 | - | - | - |
-| 0 | `t00`: the CPU passed its RAM and timer test; P1 runs the SA patterns. `Err  1` (RAM) or `Err  2` (timer): the CPU failed | [Test 0](Test00.md) |
+| 0 | `t00.0` while the CPU tests its RAM and timer (only a flash), then `t00.1`: the self-test passed and P1 runs the SA patterns. `E1.cc.bb` (RAM: cell and wrong bits) or `E2.  nn` (timer: round of the overflow, `--` = none): the CPU failed | [Test 0](Test00.md) |
 | 1 | Every digit, decimal point and lamp on N2 in turn, 0.5 s each (21.5 s per round). Check by eye | [Test 1](Test01.md) |
 | 2 | `t02` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
 | 3 | `t03`; hold a key and its number shows behind it (`t03.214` for MAN) | [Test 3](Test03.md) |
 | 4 | `t04` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
-| 99 | `t99`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**) | [Test 99](Test99.md) |
+| 99 | `t99`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**, TP1008) | [Test 99](Test99.md) |
 
 ## Connecting the analyser
 For the SA tests (0, 2, 4 and 99) you connect a signature analyser, or a logic analyser with the **SA PM2528** decoder (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
@@ -84,7 +84,7 @@ For the SA tests (0, 2, 4 and 99) you connect a signature analyser, or a logic a
 | QUAL | Low | /CS of the device under test (N2: from D212; motherboard: the D170x select) |
 | GROUND | | -5 V (logic 0, TP1003) |
 
-Some tests differ: tests 0 and 99 use no QUAL, and test 99 clocks on **ALE** instead of **PROG**. The test's page gives the settings that apply.
+Some tests differ: tests 0 and 99 use no QUAL, and test 99 clocks on **ALE** (TP1008) instead of **PROG** (with a logic analyser on the rising edge, see [Test 99](Test99.md#setup)). The test's page gives the settings that apply.
 
 With a logic analyser, sample at **5 MHz or more**. A **PROG** pulse is only about 1.8 µs low: at 1 MHz it's just 1–2 samples, and a pulse can fall between samples, which gives a wrong signature.
 

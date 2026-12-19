@@ -26,15 +26,15 @@ stateDiagram-v2
     [*] --> MENU: TestStart
     MENU --> MENU: trigger, next test
     MENU --> RUN: countdown over, Init of the test
-    RUN --> MENU: trigger, same test
+    RUN --> MENU: trigger, same test (after test 0: test 1)
 ```
 
 | State | Display | What happens |
 | - | - | - |
 | `T_TestState_MENU` (0) | `t` and the test number, two digits (`t01`), with decimal points | Entered through `TestEnterMenu`: relays and indicators back to the init state (every test starts from the same state), the number and all four decimal points shown, the countdown started. `TestMenuCountdown` switches one point off every `TS_POINT_TICKS` passes (1 s); after the last one it calls the test's Init (through `TestInit`) and switches to `T_TestState_RUN`. A trigger selects the next test (`TestSelectNext`: 0 → 1 → 2 → 3 → 4 → 99 → 0) and enters the menu again, which restarts the countdown |
-| `T_TestState_RUN` (1) | The test's own | The test's Step on every pass (through `TestStep`). A trigger enters the menu again, with the same test |
+| `T_TestState_RUN` (1) | The test's own | The test's Step on every pass (through `TestStep`). A trigger enters the menu again, with the same test; after test 0 `TestTask` sets `T_NUMBER` to 1 first, so the menu goes on with test 1 |
 
-The decimal points are D202 P70-P73 (0 = on); `TestShowPoints` lights points 1 … n. Point 4 (P73) goes out first, point 1 (P70) last.
+The decimal points are D202 P70-P73 (0 = on), the points of the digits in R2-R5 of `Update7SegmentDisplay`; `TestShowPoints` lights points 1 … n, `TestWritePoints` writes any pattern (test 0 uses it for `t00.0` and its error codes). Point 4 (P73) goes out first, point 1 (P70) last.
 
 Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `dIAG28` for 2 s, pulsing the watchdog. It's not a test and not a state.
 
@@ -73,12 +73,12 @@ What each test does is on its own page; the code behind it:
 
 | Test | Init | Step | In the code |
 | - | - | - | - |
-| 0 | The self-test: `T00RamTest`, then `T00TimerTest`; on a fault the error code and no phase 2, otherwise `SaInit` with `SaTest00` | `SaStep` (after an error: nothing) | `Tests/Test_00.a48`. CPU ports have no write strobe, so after every P1 write `SaWriteTarget` makes a dummy expander write with no expander selected: its **PROG** pulse is the analyser clock. All of test 0 stays in one page |
+| 0 | `t00.0`, then the self-test: `T00RamTest` (returns the cell in R0 and the wrong bits in R1), then `T00TimerTest` (returns the rounds left in R3; round = 17 − R3, 0 = no overflow). On a fault the error code (`E1.cc.bb` or `E2.  nn`, result in `T00_ERR`) and no phase 2; otherwise `t00.1` and `SaInit` with `SaTest00` | `SaStep` (after an error: nothing) | `Tests/Test_00.a48`. CPU ports have no write strobe, so after every P1 write `SaWriteTarget` makes a dummy expander write with no expander selected: its **PROG** pulse is the analyser clock. For the same reason the display is written only in Init, before the first round marker: every display write is a **PROG** pulse too. All of test 0 stays in one page |
 | 1 | Entry 0 of `Test01Table` | The next entry every 50 passes (0.5 s), wrapping after the last | `Tests/Test_01.a48`. One entry of 4 bytes per step: the digit (0-9, or blank), D201 P7:P6, D202 P5:P4 and D202 P7:P6. Each entry is the complete state of N2, so every step also switches off the lamp of the step before. The table is read with MOVP, which reads the page it is in, so the reader `Test01GetByte` sits right in front of it; the assembler moves both to the next page if they wouldn't fit, and stops if the table has the wrong length or crosses a page |
 | 2 | `SaInit` with `SaTest02` | `SaStep` | `Tests/Test_02.a48`; the table in `SignatureAnalysis/SAData.a48`: 7 targets |
 | 3 | Nothing (the display still shows `t03` from the menu) | Scans the key matrix on every pass and shows the first closed key behind the test number with the decimal point of H204 (`t03.214`; `T03Switch` gives its switch number), or `t03` with no point | `Tests/Test_03.a48`; all of test 3 stays in one page, so it starts on a new page |
 | 4 | `SaInit` with `SaTest04` | `SaStep` | `Tests/Test_04.a48`; the table in `SignatureAnalysis/SAData.a48`: 11 targets |
-| 99 | Nothing | Jumps into `FreeRun` and returns only after a trigger | `Tests/Test_99.a48`, included after the SA data so the loop ends at 0x7FF |
+| 99 | Nothing | Jumps into `FreeRun` and returns only after a trigger | `Tests/Test_99.a48`, included after the SA data so the loop ends at 0x7FF. The trigger check jumps out to `FreeRunExit` (a RET just before the loop, in the same page), so the loop skips no byte: 64 addresses, 64 clocks |
 
 `TestInit` and `TestStep` in `Tests/TestHelpers.a48` pick the routines by test number. A new test also goes into `IsTestnumberValid` and `TestNextNumber`.
 

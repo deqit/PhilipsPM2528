@@ -33,7 +33,7 @@ Boot
 
         CALL       Splashscreen
 
-        MOV        A,#1                                       ; Number of first test (test 0, as Philips)
+        MOV        A,#1                                       ; Number of first test
         CALL       TestStart
 MainLoop
         CALL       PulseWatchdog

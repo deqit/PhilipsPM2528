@@ -10,7 +10,8 @@
 ;                     TS_POINT_TICKS passes one point goes out; when the last one is out, <test>Init
 ;                     and T_TestState_RUN. Trigger: the next test, and the countdown starts again.
 ;                     Entered by TestEnterMenu (relays and indicators back to the init state).
-;   T_TestState_RUN   <test>Step every pass. Trigger: back to T_TestState_MENU, same test.
+;   T_TestState_RUN   <test>Step every pass. Trigger: back to T_TestState_MENU, same test
+;                     (after test 0: test 1).
 ;****************************************************************************************
 
 ;**********************
@@ -49,7 +50,12 @@ TestTask
         MOV        A,@R0                                      ; (MOV keeps C)
         JZ         .menu
         JNC        .run
-        JMP        TestEnterMenu                              ; trigger during a test: back to the menu
+        MOV        R0,#T_NUMBER                               ; trigger during a test: back to the menu
+        MOV        A,@R0
+        JNZ        .same
+        MOV        @R0,#1                                     ; test 0 is finished: the menu goes on with test 1
+.same
+        JMP        TestEnterMenu
 .run
         JMP        TestStep
 .menu
@@ -258,7 +264,13 @@ TestShowPoints
         RL         A
 .next
         DJNZ       R1,.shift
-        ANL        A,#%00001111
+        ANL        A,#%00001111                               ; falls through
+
+;**********************
+; Write A to the decimal points: D202 P7, active low, P70-P73 = points of H202-H205
+; (the digits of R2-R5 in Update7SegmentDisplay).
+; Destroys: A, R1
+TestWritePoints
         MOV        R1,A
         MOV        A,#%01011111
         OUTL       P2,A                                       ; select N2 / D202

@@ -8,7 +8,7 @@
 ![N1 Schematics Analog](assets/N1_Schematics_Analog.png "N1 Schematics - Analog")
 
 ## Local signals
-The signals to the other sheets are the hierarchical labels in the "Sheet interface" box. These are the local ones. The analog sheet has no test points.
+The signals to the other sheets are the hierarchical labels in the "Sheet interface" box. These are the local ones, followed by the sheet-interface signals that have a test point on this sheet.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -16,6 +16,8 @@ The signals to the other sheets are the hierarchical labels in the "Sheet interf
 | **Chip selects** | /D1701CS, /D1702CS, /D1703CS | From the peripheral select (D1803B) on the [Digital sheet](Digital.md#peripheral-select) | |
 | **Relay bits** | P40-P43, P50-P52 | D1702 port bits, level-shifted by the zeners, into the ULN2003 D1704 | |
 | **Mux select** | ADCTRL_A, ADCTRL_B, ADCTRL_C | D1702 P62, P63, P61 to the level shifter D1705 | |
+| **ADC test** | – | ADC TEST node: R1104 to GND1, R1105 to input Y0 of the [ADC input multiplexer](#adc-input-multiplexer) | TP1014 (ADCTest) |
+| **Ground** (interface) | GND1 | Measuring ground | TP1015 (GND1) |
 
 ## Sections
 The CPU drives the relays through three 8243 I/O expanders, each in its own box: [Relay drivers 1](#relay-drivers-1-d1701), [Relay drivers 2](#relay-drivers-2-d1702-d1704) and [Relay drivers 3](#relay-drivers-3-d1703). The [ADC input multiplexer](#adc-input-multiplexer) selects the signal for the ADC.

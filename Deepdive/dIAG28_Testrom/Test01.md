@@ -6,6 +6,9 @@ Test 1 is the visual display test, as the Philips test 1 ("Visual display/keyboa
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
+## Setup
+No analyser: you check by eye. Take out N20 (see the warning above) and connect the trigger button to **XC20**, as described in [The trigger button](Manual.md#the-trigger-button); you need it only to leave the test.
+
 ## Sequence
 The order is the one in the Philips SA manual (11.4, `PM2528_SignatureAnalysis.pdf` p13), with one addition: the °C unit lamp H212, which the Philips list skips. Without it, H212 and output 3 of D211 would never be tested.
 

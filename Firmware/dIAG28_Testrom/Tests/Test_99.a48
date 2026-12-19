@@ -2,8 +2,8 @@
 ; Test 99: free run, after the Philips free-run test (SA manual 11.2). Philips used a free-run
 ; simulator in the ROM socket: the CPU then reads NOPs and the address lines count. We run a
 ; loop over the last 64 bytes of the ROM, $07C0-$07FF, so the address lines count the same way.
-; Every instruction in the loop is fetched in all its cycles, so there is one ALE per address:
-; 64 ALE pulses per pass, $07C0 ... $07FF, then the JMP back to $07C0.
+; Every instruction in the loop is fetched in all its cycles and no byte is skipped, so there is
+; one ALE per address: 64 ALE pulses per pass, $07C0 ... $07FF, then the JMP back to $07C0.
 ;
 ; Analyser: START/STOP = SRUP (TP RUP, rising, as all our tests), CLOCK = ALE (falling), no QUAL.
 ; The loop pulses SRUP at $07C0, the watchdog, then checks the trigger counter (T1, XC20): after a
@@ -23,6 +23,12 @@ TST_Test99Step
         JMP        FreeRun
 
 ;**********************
+; The way out of the loop: outside it, so that the loop skips no byte (a skipped byte would
+; leave its address out: 63 clocks). It must be in the page of the loop (JNZ).
+FreeRunExit
+        RET                                                  ; back to the main loop
+
+;**********************
 ; The loop, $07C0-$07FF.
         .DO *>$07C0
         .ER F,Code before the free-run loop runs past $07C0
@@ -34,8 +40,6 @@ FreeRun
         ORL        P1,#%00100000                             ; watchdog pulse
         ANL        P1,#%11011111
         MOV        A,T                                       ; trigger counted?
-        JZ         .run
-        RET                                                  ; yes: back to the main loop
-.run
-        .no $07FE,$00                                        ; NOPs up to $07FD
+        JNZ        FreeRunExit                               ; yes: out of the loop
+        .no $07FE,$00                                        ; NOPs $07CB-$07FD
         JMP        FreeRun                                   ; $07FE-$07FF

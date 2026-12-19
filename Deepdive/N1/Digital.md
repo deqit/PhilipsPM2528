@@ -8,16 +8,24 @@
 ![N1 Schematics Digital](assets/N1_Schematics_Digital.png "N1 Schematics - Digital")
 
 ## Local signals
-The signals to the other sheets are the hierarchical labels in the "Sheet interface" box. These are the local ones. The digital sheet has no test points.
+The signals to the other sheets are the hierarchical labels in the "Sheet interface" box. These are the local ones, followed by the sheet-interface signals that have a test point on this sheet. The test points sit around the CPU D1809 (see the [PCB](PCB.md)).
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
 | **Data bus** | DB0-DB7 | CPU data bus: address latch, EPROMs, counter, status port | |
 | **Address** | A0-A7, P20-P22 | Low address byte from the latch; P20-P22 are A8-A10 | |
-| **Bus control** | /ALE, /PSEN, /RD, /WR | Strobes of the CPU | |
-| **EPROM enables** | /D1810OE, /D1813OE | From D1815A/B; each drives /CE and /OE of its EPROM | |
-| **Interrupt** | /INT, /INT0, ENI, /WDTO | Interrupt to the CPU, interrupt source flag, its reset, watchdog time-out | |
+| **Bus control** | ALE, /PSEN, /RD, /WR | Strobes of the CPU | TP1008 (ALE), TP1010 (/PSEN), TP1011 (/RD), TP1009 (/WR) |
+| | /ALE | ALE inverted by D1808B: the clock of the address latch D1804/D1805 | |
+| **EPROM enables** | x/D1810OE, x/D1813OE | From D1815A/B; each drives /CE and /OE of its EPROM | |
+| **Interrupt** | /INT, /INT0, ENI, /WDTO | Interrupt to the CPU, interrupt source flag, its reset, watchdog time-out | TP1012 (/INT) |
+| **Reset** | /RESET | Power-on reset of the CPU (C1805, V1803) | TP1001 (/RESET) |
 | **CFI** | SCFI, /CFI | Crest-factor overload from N24, latched; read by the CPU through D1703 | |
+| **ADC control** (interface) | SRUP | Start Ramp-Up, from the CPU to N20; also the round marker of the [dIAG28 Testrom](../dIAG28_Testrom/SignatureAnalysis.md) | TP1004 (SRUP) |
+| | XC20 | Counter-overflow pulse from N20 to T1 of the CPU; the trigger-button line of the testrom | TP1013 (XC20) |
+| | N20_CP | ADC clock to N20, selected by S1801A (see [CP selection](#cp-selection)) | TP1002 (CP) |
+| **Expanders** (interface) | PROG | Strobe of the 8243 expanders | TP1005 (PROG) |
+| **Supply** (interface) | -5V | Logic supply, logic 0 | TP1003, TP1006 (-5V) |
+| | GND2 | Logic ground, 0 V = logic 1 | TP1007 (GND2) |
 
 ## Sections
 The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-latch-and-program-memory-2-x-2716). The [Peripheral select](#peripheral-select) picks the I/O expander, the [Counter](#counter) holds the ADC result and the [Memory read decoding](#memory-read-decoding) makes the read strobes. The [Interrupt controller](#interrupt-controller) combines the key, [External start](#external-start) and watchdog interrupts. [CP selection](#cp-selection) sets the ADC clock for 50 or 60 Hz, the [Mains sync and status port](#mains-sync-and-status-port) lets the CPU start each conversion in step with the mains, and the [CFI latch](#cfi-latch) remembers a crest-factor overload. Two resistors give the data lines to N30 a defined level ([PullUps for N30](#pullups-for-n30)).
@@ -27,14 +35,14 @@ The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-
 - **Port 1** carries the ADC control lines (**AZ**, **SAZ**, **SRUP**, **HSM**, **POL**), the watchdog trigger (**WDOG**) and the interrupt lines (**ENI**, **/INT0**).
 - **Port 2:** P20-P23 are the expander bus and the high address bits, P24-P27 the device select.
 - **T0** outputs the 2 MHz clock (6 MHz / 3) for the ADC, **T1** counts the overflow pulses (**XC20**) of the ADC counter.
-- D1808B inverts ALE for the address latch. R1810 (12k1 to ▽2) pulls its LS-TTL output up to a proper CMOS high level, as R1811, R1812 and R1814 do on the other D1808 outputs. (R1810 is not on Fig 7.5; its place follows from the component layout and is still to be checked on the board.)
+- D1808B inverts ALE for the address latch (**/ALE**; ALE itself is on test pin TP1008). R1810 (12k1 to ▽2) pulls its LS-TTL output up to a proper CMOS high level, as R1811, R1812 and R1814 do on the other D1808 outputs. (R1810 is not on Fig 7.5; its place follows from the component layout and is still to be checked on the board.)
 - The small violet values on the Port 1 lines are the signatures of test 0 of the [dIAG28 Testrom](../dIAG28_Testrom/Test00.md#expected-signatures), measured at the CPU pins: 16 clocks per round on **PROG**, no QUAL (logic 1 = `UP73`).
 
 ![N1 CPU](assets/N1_Section_CPU.png "N1 CPU (P8035)")
 
 ### Address latch and program memory (2 x 2716)
-- **D1804 / D1805 (HEF40175):** the address latch. On ALE they hold the low address byte (A0-A7) from the data bus.
-- **D1810 / D1813 (2716):** the firmware, 2 × 2 KB. D1810 holds 2514.5 (0x000-0x7FF), D1813 holds 2515.6 (0x800-0xFFF). P20-P22 are address lines A8-A10; P23 acts as A11 and selects one of the two, through **/D1810OE** / **/D1813OE** from the [Memory read decoding](#memory-read-decoding).
+- **D1804 / D1805 (HEF40175):** the address latch. These are edge-triggered flip-flops, clocked through D1808B by the inverted ALE: on the falling edge of ALE they take the low address byte (A0-A7) from the data bus and hold it for the rest of the cycle. So A0-A7 change just after ALE falls, about 100 ns later, not while ALE is high as with a transparent latch.
+- **D1810 / D1813 (2716):** the firmware, 2 × 2 KB. D1810 holds 2514.5 (0x000-0x7FF), D1813 holds 2515.6 (0x800-0xFFF). P20-P22 are address lines A8-A10; P23 acts as A11 and selects one of the two, through **x/D1810OE** / **x/D1813OE** from the [Memory read decoding](#memory-read-decoding).
 - The small violet values on the address pins of D1810 are the signatures of test 99, the free run, of the [dIAG28 Testrom](../dIAG28_Testrom/Test99.md#expected-signatures): 64 clocks per round on **ALE**, no QUAL (logic 1 = `A70F`). The addresses are the same on D1813.
 
 ![N1 Address latch and program memory](assets/N1_Section_AddressMemory.png "N1 Address latch and program memory")
@@ -70,7 +78,7 @@ S1801A (50/60 Hz) selects the clock for the ADC (**CP**). At 50 Hz it's T0 (2 MH
 ![N1 CP selection](assets/N1_Section_CPSelection.png "N1 CP selection")
 
 ### Memory read decoding
-- **EPROM select:** D1815A/B combine **/PSEN** with P23 (and its inverse from D1808E) into **/D1810OE** and **/D1813OE**.
+- **EPROM select:** D1815A/B combine **/PSEN** with P23 (and its inverse from D1808E) into **x/D1810OE** and **x/D1813OE**.
 - **IORD** is the I/O read strobe: **/RD** low and **/DH_SAMPLE** high. The counter, the status port and N30 use it.
 - With **/DH_SAMPLE** low, a `MOVX` read goes to the EPROMs instead, so the CPU could read its own program as data (probably meant for a checksum). The firmware never uses this.
 

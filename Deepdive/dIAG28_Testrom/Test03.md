@@ -6,6 +6,9 @@ Test 3 checks the keys of the N2 keyboard, like the Philips test 3 (key test). P
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
+## Setup
+No analyser: the display shows the result. Take out N20 (see the warning above) and connect the trigger button to **XC20**, as described in [The trigger button](Manual.md#the-trigger-button); you need it only to leave the test.
+
 ## What it does
 On every pass of the main loop (10 ms) the test scans the matrix: it pulls one column low at a time and reads the four rows. A closed key pulls its row low.
 

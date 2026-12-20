@@ -66,11 +66,6 @@ flowchart LR
 
 The logic runs between -5 V (logic 0) and supply zero (logic 1), see [Logic levels](Schematics.md#logic-levels).
 
-## More about this board
-- [Operation](Operation.md): a measurement cycle, step by step
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-
 _N20 is pure CMOS logic: it has no relays or analog switches._
 
 ---

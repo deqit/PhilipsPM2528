@@ -62,11 +62,6 @@ flowchart LR
 | 18 | 🟦 **DA0** | I | Serial data, LSB first | CPU (via N30) |  |
 | 19 | 🟦 **CLOCK** | I | Serial clock, 24 pulses per transfer | CPU (via N30) |  |
 
-## More about this board
-- [Operation](Operation.md): a data transfer step by step, and the output scaling
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-
 _N31 has no relays. Its PWM switch is described on the Schematics page._
 
 ---

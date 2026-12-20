@@ -87,9 +87,6 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 One 7-way DIP switch at the back (S3201) sets the bus address (switches 1-5: A5-A1, 0 to 31), talk-only (switch 6, TON: the meter sends its readings without a controller) and SRQ off (switch 7: blocks service requests). The HEF4738V reads them all the time, so a change takes effect at once. The firmware can't read them.
 
 ## More about this board
-- [Operation](Operation.md): the address loop, a command from the controller, a reading to the controller, interrupts
-- [Schematics](Schematics.md): the full schematic, local signals and a description of each section
-- [PCB](PCB.md): the board layout and a 3D view (tracks not drawn)
 - [Firmware: IEC](../Firmware/IEC.md): the commands, the output format and the serial words from the CPU's side
 
 _N32 has no relays or analog switches._

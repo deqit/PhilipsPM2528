@@ -60,11 +60,5 @@ flowchart LR
 | 18 | ⬛ - |  | Not connected |  |  |
 | 19 | 🟧 **Measuring zero** |  | ▽1 via ▽5 | Mainboard | TP2702 |
 
-## More about this board
-- [Operation](Operation.md): a peak measurement, step by step
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-- [Switching](Switching.md): the relay and the peak-select switches
-
 ---
 N27 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

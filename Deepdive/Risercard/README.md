@@ -73,10 +73,5 @@ The riser is designed for the expansion boards N20 ... N27: their slots (X20 ...
 | N31 Analog output | ⚠️ | Works, but pin 2 is not connected in this slot, so the power LEDs stay dark. |
 | N32, N34 | – | No edge connector socket, so the riser doesn't fit. |
 
-## More about this board
-- [Schematics](Schematics.md): the full schematic and the LEDs
-- [PCB](PCB.md): the board layout and 3D view
-- [Photo](Photo.md): the riser in use, with N20 plugged in
-
 ---
 Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)

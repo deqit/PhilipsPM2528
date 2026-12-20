@@ -65,11 +65,5 @@ flowchart LR
 | 18 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
 | 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector), 0/-5 V | ADC Control | TP2109 |
 
-## More about this board
-- [Operation](Operation.md): a measurement cycle, step by step
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-- [Switching](Switching.md): the analog switches per ADC phase
-
 ---
 N21 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

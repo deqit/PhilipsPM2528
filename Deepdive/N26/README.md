@@ -69,11 +69,5 @@ flowchart LR
 > [!NOTE]
 > The edge connector is called K1 in my schematic, X2601 on the mainboard.
 
-## More about this board
-- [Operation](Operation.md): how the HF probe loop works
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-- [Switching](Switching.md): the relays per function and range
-
 ---
 N26 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

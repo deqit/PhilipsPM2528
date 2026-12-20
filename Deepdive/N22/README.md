@@ -70,11 +70,5 @@ flowchart LR
 | 18 | 🟦 **/GAIN_X1** | I | Drives the gain relays K2201/K2202 (energised = ×1) | CPU (port expander D1701) |  |
 | 19 | 🟧 **Supply zero** |  | ▽2 via ▽7 | Mainboard |  |
 
-## More about this board
-- [Operation](Operation.md): how the amplifier works, and the gain per range
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-- [Switching](Switching.md): the relays and switching FETs per function and range
-
 ---
 N22 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

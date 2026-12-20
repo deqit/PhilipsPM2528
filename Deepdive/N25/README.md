@@ -60,11 +60,5 @@ flowchart LR
 | 18 | ⬛ - |  | Not connected |  |  |
 | 19 | ⬛ - |  | Not connected |  |  |
 
-## More about this board
-- [Operation](Operation.md): rectifier, square and divide, averaging and output
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-- [Switching](Switching.md): the relay per function and range
-
 ---
 N25 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

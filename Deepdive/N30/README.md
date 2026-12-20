@@ -70,11 +70,6 @@ flowchart LR
 > [!NOTE]
 > The Philips drawing shows **DA0** and **DA1** both on pin 2; I haven't traced that on the board yet.
 
-## More about this board
-- [Operation](Operation.md): the bus, a serial transfer and the option strap
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-
 _N30 has no relays or analog switches._
 
 ---

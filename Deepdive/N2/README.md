@@ -54,11 +54,6 @@ flowchart LR
 | 13 | 🟦 **P24** | I | Device select bit 0 | CPU |
 | 14 | 🟦 **P25** | I | Device select bit 1 | CPU |
 
-## More about this board
-- [Operation](Operation.md): how the digits, indicators and keyboard work
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-
 _N2 has no relays or analog switches._
 
 ---

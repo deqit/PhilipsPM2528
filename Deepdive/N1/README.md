@@ -61,13 +61,5 @@ flowchart LR
 
 The firmware side of all this (port bits, addresses, internal memory) is described on the [Firmware](../Firmware/README.md) page.
 
-## More about this board
-- [Main sheet](MainSheet.md): card sockets, input terminals, AC amplifier networks, probe socket
-- [Digital](Digital.md): CPU, EPROMs, decoding, counter, interrupts, mains sync
-- [Analog](Analog.md): relay drivers and the ADC input multiplexer
-- [Power](Power.md): transformer, rectifiers and regulators
-- [Switching](Switching.md): which relay is on in which function and range, and the ADC multiplexer
-- [PCB](PCB.md): the board layout and 3D view
-
 ---
 N1 › **Overview** · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

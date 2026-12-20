@@ -69,11 +69,6 @@ flowchart LR
 | 18 | ⬛ - |  | Not connected |  |  |
 | 19 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard |  |
 
-## More about this board
-- [Operation](Operation.md): signal path, offset servo and crest factor indicator
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-
 _N24 has no relays. Its only switches are the chopper FETs of the offset servo, described under Operation._
 
 ---

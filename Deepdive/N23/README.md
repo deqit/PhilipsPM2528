@@ -64,11 +64,5 @@ flowchart LR
 | 18 | 🟧 **Measuring zero** |  | ▽1 | Mainboard | TP2302 |
 | 19 | 🟦 **Iout** | O | Measuring current to the Ω input | Input relays K1301/K1302 | TP2308 |
 
-## More about this board
-- [Operation](Operation.md): how the current source works, and the current per range
-- [Schematics](Schematics.md): the full schematic, local signals and the sections
-- [PCB](PCB.md): the board layout and 3D view
-- [Switching](Switching.md): the relays per function and range
-
 ---
 N23 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

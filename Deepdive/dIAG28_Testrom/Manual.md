@@ -53,6 +53,8 @@ After switching on:
 2. **Menu:** `t00` (the test number, test 0 first) with all four decimal points lit. Every second one point goes out.
 3. When the last point is out, the test starts.
 
+![Test menu showing t01](assets/Testrom_Menu_countdown.jpg "The test menu: test 1 selected, all four decimal points lit at the start of the countdown")
+
 | You do | In the menu | During a test |
 | - | - | - |
 | Nothing | The points count down; at 0 the test starts | The test runs, endlessly |

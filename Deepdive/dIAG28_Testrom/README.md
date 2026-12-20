@@ -3,6 +3,8 @@
 
 The dIAG28 Testrom is our own test firmware for the PM2528. It takes the place of the original EPROM 2514.5 in socket D1810 and turns the meter into its own test set: it checks the digital side of the instrument, from the CPU through the display unit to the expanders that drive the relays, so a fault can be traced to a card, a chip or a single line. It builds on what we learned from the original firmware (see [Firmware](../Firmware/README.md)), but it is a new program, not a modified copy.
 
+![PM2528 front panel showing dIAG28](assets/Testrom_Splashscreen.jpg "The PM2528 with the dIAG28 Testrom: the start-up screen")
+
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 

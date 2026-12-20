@@ -28,8 +28,8 @@ TST_Test01Init
 ; Step: show entry T_STEP, then go to the next one (after the last: the first).
 ; Destroys: A, C, R0-R7
 TST_Test01Step
-        CALL       TestDue
-        JNC        .exit
+        CALL       TestIsStepDue
+        JNC        .exit                                      ; not yet
         CALL       Test01Offset                               ; A = entry offset
         CALL       Test01GetByte                              ; digit 0-9, $FF = blank
         CALL       Lookup7SegmentCodeForDigit

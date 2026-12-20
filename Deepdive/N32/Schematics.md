@@ -29,13 +29,13 @@ The signals on the connectors are listed on the [overview page](README.md#connec
 | **Status** | xOdvd, xTRG, xOloc, xOsp, xTACS, xHS | Inputs of the status register D3207 | |
 | **HEF4738V outputs** | xOta, xOtrg | Talker addressed, device trigger | |
 | **Talker active** | xTACS | xOta while ATN is released (D3211C, D3214D): status bit, DIO driver enable, interrupt on change | |
-| **Interrupt** | xINT | Interrupt latch output, drives V3202 → **STDO** | |
+| **Interrupt** | xINT | Interrupt latch output, drives V3202 → **REM_Start** | |
 
 ## Sections
-The flat cable comes in on the [Connector](#connector). The [Clock oscillator](#clock-oscillator) and the [Power-on reset](#power-on-reset) run the HEF4738V in the [IEC 625 interface](#iec-625-interface), which reads the back panel switches through the [IEC address](#iec-address) loop. The CPU writes to the [Serial to parallel](#serial-to-parallel) converter and reads back through [Bus data to CPU](#bus-data-to-cpu) and the [Status register and **DA1** output](#status-register-and-da1-output); the [DLEN2 pulse](#dlen2-pulse) loads those registers. The [Control logic and **STDO** driver](#control-logic-and-stdo-driver) holds the latches and raises the interrupt. The [Bus transceivers](#bus-transceivers) connect it all to the IEC socket.
+The flat cable comes in on the [Connector](#connector). The [Clock oscillator](#clock-oscillator) and the [Power-on reset](#power-on-reset) run the HEF4738V in the [IEC 625 interface](#iec-625-interface), which reads the back panel switches through the [IEC address](#iec-address) loop. The CPU writes to the [Serial to parallel](#serial-to-parallel) converter and reads back through [Bus data to CPU](#bus-data-to-cpu) and the [Status register and **DA1** output](#status-register-and-da1-output); the [DLEN2 pulse](#dlen2-pulse) loads those registers. The [Control logic and **REM_Start** driver](#control-logic-and-rem_start-driver) holds the latches and raises the interrupt. The [Bus transceivers](#bus-transceivers) connect it all to the IEC socket.
 
 ### Connector
-X3202 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (**DA0**, **CLOCK**, **DLEN2**, **DLEN3**), returns **DA1**, and passes **STDO** to the optocoupler B1801. The board runs on the outguard supply on pins 9 and 10; pins 6 and 7 are free.
+X3202 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (**DA0**, **CLOCK**, **DLEN2**, **DLEN3**), returns **DA1**, and passes **REM_Start** to the optocoupler B1801. The board runs on the outguard supply on pins 9 and 10; pins 6 and 7 are free.
 
 ![N32 Connector](assets/N32_Section_Connector.png "N32 Connector")
 
@@ -75,11 +75,11 @@ The received data lines I/D1-I/D7 go to the HEF4738V and to D3206 (HEF4021B), wi
 ![N32 Bus data to CPU](assets/N32_Section_BusData.png "N32 Bus data to CPU")
 
 ### Status register and DA1 output
-D3207 (HEF4021B) loads the status on **xDLEN2**: dvd (P0), TRG (P1, **xTRG**), LOC (P2), SP (P4), TACS (P5) and HS (P7). P3 (ATNR, **I/ATN**) and P6 (ENDR, **IEOI**) come straight from the bus receivers, with 10k pull-ups R3209 and R3208. Its serial output goes through D3213A (HEF4071B, OR) to **DA1**. The NOR latch D3214A/B drives the other input of D3213A: it forces **DA1** high after an external start (see [Control logic](#control-logic-and-stdo-driver)).
+D3207 (HEF4021B) loads the status on **xDLEN2**: dvd (P0), TRG (P1, **xTRG**), LOC (P2), SP (P4), TACS (P5) and HS (P7). P3 (ATNR, **I/ATN**) and P6 (ENDR, **IEOI**) come straight from the bus receivers, with 10k pull-ups R3209 and R3208. Its serial output goes through D3213A (HEF4071B, OR) to **DA1**. The NOR latch D3214A/B drives the other input of D3213A: it forces **DA1** high after an external start (see [Control logic](#control-logic-and-rem_start-driver)).
 
 ![N32 Status register and DA1 output](assets/N32_Section_StatusRegister.png "N32 Status register and DA1 output")
 
-### Control logic and STDO driver
+### Control logic and REM_Start driver
 The control logic connects the HEF4738V, the CPU and the bus. It raises the interrupt, tells the CPU what caused it, keeps four flags in D3212 (HEF4043B, four RS latches), decides when the data drivers are on, and makes the talker-active signal **xTACS**.
 
 **Interrupt (latch 1, xINT).** D3215C (NAND) sets latch 1 on three kinds of event:
@@ -87,9 +87,9 @@ The control logic connects the HEF4738V, the CPU and the bus. It raises the inte
 - A device trigger (**xOtrg**), through D3214C (NOR).
 - A change of TACS or LOC: D3211D (XOR) compares **xTACS** with **xOloc**, and D3211A compares that with a copy delayed by R3207/C3206 (about 1 µs). Every change gives a short pulse into D3214C.
 
-**xINT** goes through D3215A (inverter) and R3205 to V3202 (BC559B), which pulls **STDO** to +5 V, into the optocoupler B1801 on the motherboard and on to the CPU's /INT0. R3201 (22k6) pulls **STDO** down. The CPU clears the latch with **xClearSense**.
+**xINT** goes through D3215A (inverter) and R3205 to V3202 (BC559B), which pulls **REM_Start** to +5 V, into the optocoupler B1801 on the motherboard and on to the CPU's /INT0. R3201 (22k6) pulls **REM_Start** down. The CPU clears the latch with **xClearSense**.
 
-**Interrupt source (D3214A/B).** B1801 is shared with the EXT START input on the back panel, so the CPU has to tell an external start from a board event. D3214A/B form a NOR latch: **STDO** sets it, **DLEN2** or **xINT** (D3213B, OR) holds it reset. Its output goes through D3213A into **DA1** (see [Status register and DA1 output](#status-register-and-da1-output)). After a board interrupt **DA1** carries the status; when **STDO** was high without **xINT** (an external start), the latch forces **DA1** to all ones.
+**Interrupt source (D3214A/B).** B1801 is shared with the EXT START input on the back panel, so the CPU has to tell an external start from a board event. D3214A/B form a NOR latch: **REM_Start** sets it, **DLEN2** or **xINT** (D3213B, OR) holds it reset. Its output goes through D3213A into **DA1** (see [Status register and DA1 output](#status-register-and-da1-output)). After a board interrupt **DA1** carries the status; when **REM_Start** was high without **xINT** (an external start), the latch forces **DA1** to all ones.
 
 **Byte taken (latch 0, xHS).** For each character the CPU pulls **xI/nba** low (new byte available), which releases the reset of latch 0. When the HEF4738V asserts DAV for the byte (**O/DAV**), the latch is set: status bit HS. The CPU then releases **xI/nba**, which clears HS, and sends the next character.
 
@@ -102,7 +102,7 @@ The control logic connects the HEF4738V, the CPU and the bus. It raises the inte
 
 **Talker active (xTACS).** D3211C (XOR, other input on +5 V) inverts **xOta** (talker addressed), and D3214D (NOR) combines it with **I/ATN**: **xTACS** is high while the meter is addressed as talker and the controller has released ATN. It is status bit TACS, enables the DIO drivers and feeds the TACS/LOC change detector.
 
-![N32 Control logic and STDO driver](assets/N32_Section_ControlLogic.png "N32 Control logic and STDO driver")
+![N32 Control logic and REM_Start driver](assets/N32_Section_ControlLogic.png "N32 Control logic and REM_Start driver")
 
 ### Serial to parallel
 D3208 (SAA1060) takes the 18-bit **DLEN3** word from the CPU. Q1-Q8 carry the outgoing character to the DIO drivers (Q8 is **xrtl**), Q9-Q16 are the control lines: **xrsv**, **xI/nba**, **xI/rdy**, **xENDS**, **xClearSense**, **xTE**, **xClearTrigger** and **xatn**. The outputs are open collector; R3210, R3211, R3214 and R3215 pull them up to +5 V.

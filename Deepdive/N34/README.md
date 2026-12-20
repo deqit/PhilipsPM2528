@@ -9,7 +9,7 @@ This expansion board puts the complete reading on a 50-pin socket at the back of
 - Building digit 10⁵, with overload coded as 1010
 - Driving all outputs as open collector with 8k2 pull-ups to +5 V or an external +12…+15 V
 - A **PRINT** pulse of about 900 µs after every reading
-- START DVM: an external start command, passed to the CPU as an interrupt (**STDO**)
+- START DVM: an external start command, passed to the CPU as an interrupt (**REM_Start**)
 
 The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the BCD output floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../Overview/README.md#outguard-zero)).
 
@@ -32,8 +32,8 @@ flowchart LR
     CPU -. "bus" .-> X30
     X30 <-. "to N30: bus, DA1<br/>from N30: DA0, CLOCK, DLEN2, DLEN3" .-> N30
     X30 <-. "to N34: DA0, CLOCK, DLEN2, DLEN3<br/>from N34: DA1" .-> X1901
-    X1901 <-. "flat cable<br/>to N34: DA0, CLOCK, DLEN2, DLEN3<br/>from N34: DA1, STDO" .-> BCD
-    X1901 -. "STDO" .-> B1801
+    X1901 <-. "flat cable<br/>to N34: DA0, CLOCK, DLEN2, DLEN3<br/>from N34: DA1, REM_Start" .-> BCD
+    X1901 -. "REM_Start" .-> B1801
     B1801 -. "/INT0" .-> CPU
     BCD <-. "to back panel: result, codes, PRINT<br/>from back panel: START DVM" .-> EXT
     style N34 fill:#fff3a0,color:#000
@@ -56,7 +56,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 5 | 🟦 **CLOCK** | I | Serial clock | N30 (via X1901) |
 | 6 | ⬛ - |  | Not connected |  |
 | 7 | ⬛ - |  | Not connected |  |
-| 8 | 🟦 **STDO** | O | Start request: drives the LED of optocoupler B1801 | Mainboard: B1801 pin 1 (shared with EXT START) |
+| 8 | 🟦 **REM_Start** | O | Start request: drives the LED of optocoupler B1801 (STDO in the Philips drawings) | Mainboard: B1801 pin 1 (shared with EXT START) |
 | 9 | 🟧 **Outguard zero** |  | GNDOG | Mainboard |
 | 10 | 🟧 **+5V** |  | Outguard supply (+5VOG) | Mainboard |
 
@@ -82,7 +82,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 
 > [!NOTE]
 > The owner's manual shows pin 49 as the only supply input; pin 23 is not connected.
-> One Philips page shows **STDO** on X1901 pin 7 instead of 8; the N34 drawing and my motherboard sheet use pin 8. I still have to beep it.
+> One Philips page shows this line (STDO there) on X1901 pin 7 instead of 8; the N34 drawing and my motherboard sheet use pin 8. I still have to beep it.
 > The Philips parts list calls the BCD socket X3401. On the component layout and on my schematic it's X3402, and X3401 is the flat cable connector.
 
 ## More about this board

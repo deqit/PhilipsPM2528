@@ -22,7 +22,7 @@ The signals on the connectors are listed on the [overview page](README.md#connec
 The [Cable connector](#cable-connector) brings the serial bus from N30. The [Serial to parallel](#serial-to-parallel) converters latch the two words; the [Digit 10⁵](#digit-10⁵) logic makes the top digit, and the [Output stage](#output-stage) puts everything on the socket. [PRINT](#print) signals new data to the outside, [START DVM](#start-dvm) lets the outside start a measurement.
 
 ### Cable connector
-X3401 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (**DA0**, **CLOCK**, **DLEN2**, **DLEN3**), returns **DA1**, and passes **STDO** to the start optocoupler B1801. It also carries the outguard supply (+5VOG, GNDOG); the whole board runs on it.
+X3401 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (**DA0**, **CLOCK**, **DLEN2**, **DLEN3**), returns **DA1**, and passes **REM_Start** to the start optocoupler B1801. It also carries the outguard supply (+5VOG, GNDOG); the whole board runs on it.
 
 ![N34 Cable connector](assets/N34_Section_CableConnector.png "N34 Cable connector")
 
@@ -59,7 +59,7 @@ D3406 (HEF4528B) holds two monostables. The falling edge of **DLEN3** at the end
 ### START DVM
 R3411, R3410 and R3407 feed the START DVM input to the base of V3401 (BC547B). A low input switches V3401 off; its collector (pulled up by R3406) then rises:
 - it clocks D3405B (HEF4013B, D = 1), whose /Q pulls **DA1** low until **DLEN2** clears it;
-- through D3403B and R3408 it switches on V3402 (BC557B), which drives **STDO** into optocoupler B1801 on the motherboard.
+- through D3403B and R3408 it switches on V3402 (BC557B), which drives **REM_Start** into optocoupler B1801 on the motherboard.
 
 ![N34 START DVM](assets/N34_Section_StartDVM.png "N34 START DVM")
 

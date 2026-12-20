@@ -19,7 +19,7 @@ flowchart LR
     PU --> SOCK(["BCD socket X3402"])
     SOCK -- "START DVM" --> V3401["Input<br/>V3401"]
     V3401 --> LATCH["Latch D3405"] -- "DA1" --> N30
-    V3401 --> V3402["Driver V3402"] -- "STDO" --> B1801(["B1801 on N1<br/>→ /INT0"])
+    V3401 --> V3402["Driver V3402"] -- "REM_Start" --> B1801(["B1801 on N1<br/>→ /INT0"])
 ```
 
 ## A reading from N34's perspective
@@ -125,7 +125,7 @@ A device on the socket can start a measurement with a low pulse on pin 46 (15 µ
 R3411 pulls the input up, R3410 and R3407 divide it into the base of V3401. While the input is high, V3401 conducts and its collector is low. A low pulse switches V3401 off, and R3406 pulls the collector high.
 
 ### Two actions
-- **STDO:** the collector, inverted by D3403B, switches the PNP V3402 on. V3402 drives current into **STDO**, which runs through X1901 pin 8 straight to the LED of optocoupler B1801 (pin 1) on the motherboard. That's the optocoupler of the rear EXT START BNC as well, which feeds the same LED through V1903 and R1904; it pulls **/INT0** low and interrupts the CPU.
+- **REM_Start:** the collector, inverted by D3403B, switches the PNP V3402 on. V3402 drives current into **REM_Start**, which runs through X1901 pin 8 straight to the LED of optocoupler B1801 (pin 1) on the motherboard. That's the optocoupler of the rear EXT START BNC as well, which feeds the same LED through V1903 and R1904; it pulls **/INT0** low and interrupts the CPU.
 - **DA1:** the rising collector also clocks the flip-flop D3405B (D = 1), so its /Q output pulls **DA1** low. **DLEN2** high clears it again.
 
 ### What the firmware does with it

@@ -1,54 +1,35 @@
 ;****************************************************************************************
-; Generic test routines: the test state in internal RAM, the state machine of the main loop
-; (TestStart, TestTask), the test menu with its countdown, the dispatch to the current test
-; (TestInit, TestStep) and the step timer TestDue.
+; Test-routines to handle the Test-statemachine, XC20-key
+;
 ; A test is a task: <test>Init sets its state, <test>Step does at most one step and returns.
-; Tests in this build: 0, 1, 2, 3, 4, 5, 6, 99 (the menu order). New test: add it to TestInit, TestStep, IsTestnumberValid and TestNextNumber.
 ;
 ; States (T_STATE):
-;   T_TestState_MENU  Shows "t" and the test number (t01) with the 4 decimal points. Every
-;                     TS_POINT_TICKS passes one point goes out; when the last one is out, <test>Init
-;                     and T_TestState_RUN. Trigger: the next test, and the countdown starts again.
-;                     Entered by TestEnterMenu (relays and indicators back to the init state).
-;   T_TestState_RUN   <test>Step every pass. Trigger: back to T_TestState_MENU, same test
-;                     (after test 0: test 1).
-;   T_TestState_STARVE As RUN, but the main loop doesn't pulse the watchdog: test 5 sets it while
-;                     it waits for the watchdog to fire.
+; ** T_TestState_MENU
+; Shows "t" and the test number (t01).
+; Starts with 4 decimal points, counting down to 0 decimal points.
+; When countdown finished, call <test>Init of the selected test -> T_TestState_RUN
+;
+; ** T_TestState_RUN
+; Calls <test>Step every pass
+; Trigger detected -> T_T_TestState_MENU
+;
+; ** T_TestState_STARVE
+; Same as RUN, but not pulsing the watchdog (for test05, watchdog-test)
 ;****************************************************************************************
 
 ;**********************
-; Test state in internal RAM (T_*): see Constants.a48
 ; Statemachine values
 T_TestState_MENU         .EQ     0
 T_TestState_RUN          .EQ     1
 T_TestState_STARVE       .EQ     2               ; RUN, but the main loop doesn't pulse the watchdog (test 5)
 
-TS_POINTS       .EQ     4               ; decimal points at the start of the countdown (all four)
-
-;**********************
-; Is the next step due? Counts T_TICKS down by one per call; due when it reaches 0 (or was 0).
-; A test that reloads T_TICKS with n after a step steps every n passes (n = 0: every pass).
-; Output: C = 1: do the step now
-; Destroys: A, R0
-TestDue
-        MOV        R0,#T_TICKS
-        MOV        A,@R0
-        JZ         .due
-        DEC        A
-        MOV        @R0,A
-        JZ         .due
-        CLR        C
-        RET
-.due
-        CLR        C
-        CPL        C
-        RET
+TS_POINTS       .EQ     4                        ; decimal points at the start of the countdown (all four)
 
 ;**********************
 ; The state machine, called on every main-loop pass.
 ; Destroys: A, C, R0-R7
 TestTask
-        CALL       TestNextPressed                            ; C = 1: trigger
+        CALL       TestIsNextPressed                          ; C = 1: trigger
         MOV        R0,#T_STATE
         MOV        A,@R0                                      ; (MOV keeps C)
         JZ         .menu
@@ -66,6 +47,26 @@ TestTask
         JMP        TestSelectNext                             ; trigger in the menu: next test
 .countdown
         JMP        TestMenuCountdown
+
+;**********************
+; Is the next test-step due?
+; Some testst (test01, SA-tests) define the length of a step-test for timing-purposes
+; Output: C = 1: do the step
+; Destroys: A, R0, C
+TestIsStepDue
+        MOV        R0,#T_TICKS
+        MOV        A,@R0
+        JZ         .due
+        DEC        A
+        MOV        @R0,A
+        JZ         .due
+        CLR        C
+        RET
+.due
+        CLR        C
+        CPL        C
+        RET
+
 
 ;**********************
 ; T_TestState_MENU, no trigger: count down. Every TS_POINT_TICKS passes one decimal point goes
@@ -202,7 +203,7 @@ TestNextNumber
 ; high (released) for TS_TRIG_LOCK passes: the bounce of press and release gives one trigger.
 ; Output: C = 1: trigger (once per press)
 ; Destroys: A, R0
-TestNextPressed
+TestIsNextPressed
         MOV        R0,#T_TRIG_LOCK
         MOV        A,@R0
         JZ         .check
@@ -302,7 +303,7 @@ TestWritePoints
 ;************************************************************************************************************************************
 ; Start the state machine with test A: enter T_TestState_MENU. Called once, from Boot.
 ; Destroys: A, C, R0-R7
-TestStart
+TestStartStatemachine
         CALL       IsTestnumberValid                          ; check if A contains a valid testnumber.
         MOV        R0,#T_NUMBER
         MOV        @R0,A                                      ; Store current testnumber in memory

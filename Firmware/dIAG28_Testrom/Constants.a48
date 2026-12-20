@@ -1,13 +1,12 @@
 ;****************************************************************************************
 ; Internal RAM map (8035: 64 bytes, $00-$3F)
 ;   $00-$07  register bank 0, R0-R7 (R2-R7 also the digit registers of Update7SegmentDisplay)
-;   $08-$17  stack (8 levels)
-;   $18-$1F  register bank 1, unused
-;   $20-$26  data for tests
+;   $08-$17  stack
+;   $18-$1F  register bank 1
+;   $20-$26  data for tests-handling
 ;   $27      trigger (XC20) lock-out
-;   $28      test 0: result of the self-test (T00_ERR)
 ;   $29-$2B  test 6: result digits A, B, C (T06_DIGITS)
-;   $2C-$3F  free (test 0 tests $18-$1F and $28-$3F)
+;   $2C-$3F  free
 ;****************************************************************************************
 
 ;**********************
@@ -20,25 +19,22 @@ T_STATE         .EQ     $24             ; state of the main loop, TS_*
 T_MENU_TICKS    .EQ     $25             ; menu: passes left until the next decimal point goes out
 T_MENU_POINTS   .EQ     $26             ; menu: decimal points still on (4..0)
 T_TRIG_LOCK     .EQ     $27             ; trigger: passes left in the lock-out, 0 = ready
+T_ERROR         .EQ     $28             ; Result (temp) of test
 
+;**********************
+; Global Settings
+TS_POINT_TICKS  .EQ     100             ; menu: main-loop passes (10 ms) per decimal point (100x10ms = 1 second)
+TS_TRIG_LOCK    .EQ     20              ; trigger: passes (10 ms) the testswitch must be released before the next trigger
 
+;**********************
 ; 7-segment codes (bit 0 = segment a ... bit 6 = g, 0 = on)
 SEG_BLANK       .EQ     %01111111
 SEG_T           .EQ     %00000111       ; t: d, e, f, g
 SEG_E           .EQ     %00000110       ; E: a, d, e, f, g
-SEG_S           .EQ     %00010010       ; S (as 5): a, c, d, f, g
 SEG_DASH        .EQ     %00111111
-SEG_DASH3       .EQ     %00110110       ; three dashes: a, d, g
-SEG_R           .EQ     %00101111       ; r: e, g
 SEG_D           .EQ     %00100001       ; d: b, c, d, e, g
 SEG_I           .EQ     %01001111       ; I: e, f
 SEG_A           .EQ     %00001000       ; A: a, b, c, e, f, g
 SEG_G           .EQ     %01000010       ; G: a, c, d, e, f
 SEG_2           .EQ     %00100100       ; 2: a, b, d, e, g
 SEG_8           .EQ     %00000000       ; 8: all segments
-
-
-
-; Global Settings
-TS_POINT_TICKS  .EQ     100             ; menu: main-loop passes (10 ms) per decimal point: 4 points = 4 s
-TS_TRIG_LOCK    .EQ     20              ; trigger: passes (10 ms) the switch must be released before the next trigger

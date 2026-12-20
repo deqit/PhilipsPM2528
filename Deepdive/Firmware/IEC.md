@@ -27,7 +27,7 @@ flowchart TD
 Boot asks the board for its status once (`ReadInterfaceStatus`). When it answers with anything other than 0x00 or 0xFF, InterfaceCtrl (0x3B) bit 4 marks the board as present. Without it the IEC code never runs, and the readings go to the BCD output instead. See [Boot](Boot.md#iec-board-detection).
 
 ## Events
-The board raises the interrupt (**STDO** → **/INT0**) when its state changes: a character arrived, the meter was addressed, a device trigger, a serial poll. The interrupt handler reads the board status into InterfaceStatus (0x3A) and requests the IEC task. A serial poll is answered in the handler itself, see [Interrupts](Interrupts.md#iec-board-events).
+The board raises the interrupt (**REM_Start** → **/INT0**) when its state changes: a character arrived, the meter was addressed, a device trigger, a serial poll. The interrupt handler reads the board status into InterfaceStatus (0x3A) and requests the IEC task. A serial poll is answered in the handler itself, see [Interrupts](Interrupts.md#iec-board-events).
 
 ## Listening
 The IEC task reads the character from the board, masks it to 7 bits and passes it to the parser (`IecParseCommand`, 0x0530). Then it completes the acceptor handshake. The commands are short text codes:

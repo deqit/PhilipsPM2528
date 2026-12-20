@@ -41,7 +41,7 @@ Each expansion board plugs into its own 19-pin socket (X20-X27, X30, X31). The p
 ![N1 Plug-in cards](assets/N1_Section_PlugInCards.png "N1 Plug-in cards")
 
 ### Outguard connector
-The IEC interface (N32) or the BCD output (N34) isn't a plug-in card: it connects with a 10-way flat cable to X1901. On the motherboard, X1901 is wired to the option bus of the N30 socket (**DA0**, **DA1**, **CLOCK**, **DLEN2**, **DLEN3**) and to the outguard supply; its pin 8 (**STDO**) goes to the start optocoupler B1801.
+The IEC interface (N32) or the BCD output (N34) isn't a plug-in card: it connects with a 10-way flat cable to X1901. On the motherboard, X1901 is wired to the option bus of the N30 socket (**DA0**, **DA1**, **CLOCK**, **DLEN2**, **DLEN3**) and to the outguard supply; its pin 8 (**REM_Start**, STDO in the Philips drawings) goes to the start optocoupler B1801.
 
 ![N1 Outguard connector](assets/N1_Section_OutguardConnector.png "N1 Outguard connector")
 

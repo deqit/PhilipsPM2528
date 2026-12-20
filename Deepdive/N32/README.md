@@ -9,7 +9,7 @@ This expansion board connects the PM2528 to the IEC bus (IEC 625, the European v
 - The IEC bus protocol in the HEF4738V: handshakes, addressing, talker and listener, serial poll, remote/local, device clear and device trigger
 - Driving and receiving the bus lines with four MC3441 bus transceivers
 - Reading the address and talk-only switches on the back panel, through two HEF4014 shift registers
-- An interrupt to the CPU when something happens on the bus (**STDO**)
+- An interrupt to the CPU when something happens on the bus (**REM_Start**)
 - Its own clock oscillator and power-on reset for the HEF4738V
 
 The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the IEC bus floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../Overview/README.md#outguard-zero)).
@@ -33,8 +33,8 @@ flowchart LR
     CPU -. "bus" .-> X30
     X30 <-. "to N30: bus, DA1<br/>from N30: DA0, CLOCK, DLEN2, DLEN3" .-> N30
     X30 <-. "to N32: DA0, CLOCK, DLEN2, DLEN3<br/>from N32: DA1" .-> X1901
-    X1901 <-. "flat cable<br/>to N32: DA0, CLOCK, DLEN2, DLEN3<br/>from N32: DA1, STDO" .-> IEC
-    X1901 -. "STDO" .-> B1801
+    X1901 <-. "flat cable<br/>to N32: DA0, CLOCK, DLEN2, DLEN3<br/>from N32: DA1, REM_Start" .-> IEC
+    X1901 -. "REM_Start" .-> B1801
     B1801 -. "/INT0" .-> CPU
     IEC <-. "both ways: DIO1-8, DAV, NRFD, NDAC, EOI<br/>to the bus: SRQ<br/>from the bus: ATN, IFC, REN" .-> BUS
     style N32 fill:#fff3a0,color:#000
@@ -57,7 +57,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 5 | 🟦 **CLOCK** | I | Serial clock | N30 (via X1901) |
 | 6 | ⬛ - |  | Not connected |  |
 | 7 | ⬛ - |  | Not connected |  |
-| 8 | 🟦 **STDO** | O | Interrupt request: drives the LED of optocoupler B1801 | Mainboard: B1801 pin 1 (shared with EXT START) |
+| 8 | 🟦 **REM_Start** | O | Interrupt request: drives the LED of optocoupler B1801 (STDO in the Philips drawings) | Mainboard: B1801 pin 1 (shared with EXT START) |
 | 9 | 🟧 **Outguard zero** |  | GNDOG | Mainboard |
 | 10 | 🟧 **+5V** |  | Outguard supply (+5VOG) | Mainboard |
 
@@ -81,7 +81,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 
 > [!NOTE]
 > The Philips parts list has no number for the flat cable connector; I call it X3202. The IEC bus socket is X3201, as in the list.
-> One Philips page shows **STDO** on X1901 pin 7 instead of 8; the N32 drawing and my motherboard sheet use pin 8.
+> One Philips page shows this line (STDO there) on X1901 pin 7 instead of 8; the N32 drawing and my motherboard sheet use pin 8.
 
 ## Back panel switches
 One 7-way DIP switch at the back (S3201) sets the bus address (switches 1-5: A5-A1, 0 to 31), talk-only (switch 6, TON: the meter sends its readings without a controller) and SRQ off (switch 7: blocks service requests). The HEF4738V reads them all the time, so a change takes effect at once. The firmware can't read them.

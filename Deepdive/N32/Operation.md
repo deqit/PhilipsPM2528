@@ -19,7 +19,7 @@ flowchart LR
     HEF -- "dvd, TACS, SP, LOC, TRG" --> D3207["HEF4021 D3207<br/>status"]
     D3207 -- "DA1" --> N30
     D3206 --> D3207
-    HEF --> INT["Interrupt logic<br/>D3212-D3215"] -- "STDO" --> B1801(["B1801 on N1<br/>→ /INT0"])
+    HEF --> INT["Interrupt logic<br/>D3212-D3215"] -- "REM_Start" --> B1801(["B1801 on N1<br/>→ /INT0"])
 ```
 
 ## How it works
@@ -51,7 +51,7 @@ So the address and TON always come from the back panel, and the CPU requests ser
 The HEF4738V is reset by a high pulse on Ipon. C3202 charges through R3203 after power-up; until it's above the threshold, the output of inverter D3216A stays high. With 10k and 10 µF that's about 100 ms. V3201 (OA95) empties C3202 quickly when the supply drops. When the inverter output goes low, D3211B (with R3216 and C3220) makes a pulse of about 7 µs from it, roughly 10 oscillator clocks. That pulse is Ipon, and through D3213C it also resets latch 2 in D3212.
 
 ### Interrupts
-The interrupt doesn't pass through N30. INT (from the latches in D3212) switches on V3202 (BC559B), which drives **STDO** into the optocoupler B1801 on the motherboard, the same one the EXT START input uses. B1801 sets **/INT0** on the CPU. The interrupt handler reads the status and clears the latch with `clear sense`. See [Firmware: Interrupts](../Firmware/Interrupts.md#iec-board-events).
+The interrupt doesn't pass through N30. INT (from the latches in D3212) switches on V3202 (BC559B), which drives **REM_Start** into the optocoupler B1801 on the motherboard, the same one the EXT START input uses. B1801 sets **/INT0** on the CPU. The interrupt handler reads the status and clears the latch with `clear sense`. See [Firmware: Interrupts](../Firmware/Interrupts.md#iec-board-events).
 
 ### Serial poll
 When the meter has set rsv, the HEF4738V pulls **SRQ**. The controller then polls: the chip reports SP (serial poll active) and TACS together, and the CPU answers with the status byte, using the same talker handshake.
@@ -60,7 +60,7 @@ When the meter has set rsv, the HEF4738V pulls **SRQ**. The controller then poll
 This is the listener side, for example when the controller sends `F00`:
 1. The controller sends the meter's listen address with **ATN** true. The HEF4738V recognises its address and becomes listener.
 2. A data byte arrives with the **DAV** handshake. The HEF4738V holds **NDAC** and sets **dvd** (data valid) high.
-3. dvd sets the interrupt latch in D3212; V3202 drives **STDO** and the CPU is interrupted through B1801.
+3. dvd sets the interrupt latch in D3212; V3202 drives **REM_Start** and the CPU is interrupted through B1801.
 4. The CPU pulses **DLEN2**: D3207 and D3206 load the status and the byte, and the CPU clocks them out on **DA1** (16 bits, status first).
 5. The CPU takes the byte and accepts it: it sets **/rdy** high in its control word (**DLEN3**). The HEF4738V completes the handshake.
 6. When dvd falls, the CPU sets /rdy low again for the next byte.
@@ -104,7 +104,7 @@ D3206 follows with the received byte: its top input is tied to +5 V and the othe
 
 > [!NOTE]
 > Open points:
-> - The NOR latch D3214 (with **DLEN2** and **STDO**) gates **DA1**. It probably lets the CPU tell a back panel start (EXT START) from a board event.
+> - The NOR latch D3214 (with **DLEN2** and **REM_Start**) gates **DA1**. It probably lets the CPU tell a back panel start (EXT START) from a board event.
 > - D3208 pin 13 (Q8) drives DIO8, and rtl in the address loop is tied low. To be checked on a real board.
 
 ---

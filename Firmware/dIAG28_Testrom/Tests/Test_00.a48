@@ -14,7 +14,7 @@
 ; $20-$27) are in use while the test runs and are covered by every other test.
 ;****************************************************************************************
 
-T00_ERR         .EQ     $28             ; result of phase 1: 0 = pass, 1 = RAM, 2 = timer (written after the RAM test)
+
 
 
 ;**********************
@@ -27,7 +27,7 @@ TST_Test00Init
         JNZ        .ramFail
         CALL       T00TimerTest
         JNZ        .timerFail
-        MOV        R0,#T00_ERR
+        MOV        R0,#T_ERROR
         MOV        @R0,#0
         MOV        A,#1
         CALL       T00ShowPhase                               ; "t00.1", before the first round marker
@@ -57,7 +57,7 @@ TST_Test00Init
         CALL       Lookup7SegmentCodeForDigit
         MOV        R3,A
         MOV        R2,#SEG_E
-        MOV        R0,#T00_ERR
+        MOV        R0,#T_ERROR
         MOV        @R0,#1
         MOV        A,#%00000101                               ; points after "1" (P71) and the cell (P73)
         JMP        T00Show                                    ; returns to our caller
@@ -91,7 +91,7 @@ TST_Test00Init
         MOV        R2,#SEG_E
         MOV        R4,#SEG_BLANK
         MOV        R5,#SEG_BLANK
-        MOV        R0,#T00_ERR
+        MOV        R0,#T_ERROR
         MOV        @R0,#2
         MOV        A,#%00001101                               ; point after "2" (P71)
         JMP        T00Show                                    ; returns to our caller
@@ -123,7 +123,7 @@ T00Show
 ; Step: after a fault nothing (the error stays on the display), otherwise one SA step.
 ; Destroys: A, C, R0-R6
 TST_Test00Step
-        MOV        R0,#T00_ERR
+        MOV        R0,#T_ERROR
         MOV        A,@R0
         JNZ        .exit
         JMP        SaStep                                     ; returns to our caller

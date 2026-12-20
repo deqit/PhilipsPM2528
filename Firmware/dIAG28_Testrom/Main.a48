@@ -4,37 +4,35 @@
 
         .or $0000
 
-        .in Constants.a48                   ; internal RAM map (no code)
+        .in Constants.a48                                       ; RAM-map, other global constants
 
-;**********************
+
+;******************************************************************
         .no $0000
 RESET   
         JMP Boot
 
-;**********************
         .no $0003
 EXTIRQ  
         RETR
-        
 
-;**********************
         .no $0007
 TIMIRQ  RETR
+TestDue
 
-
-;**********************
+;******************************************************************
 ; Fresh start, here we go!
 
 Boot
-        CALL       InitPorts
+        CALL       InitPortP1
         CALL       InitRelays
         CALL       InitIndicators
-        CALL       InitTrigger                                ; T1 counter for the XC20 trigger
+        CALL       InitTrigger                                ; T1 counter test-select-switch
 
         CALL       Splashscreen
 
         MOV        A,#1                                       ; Number of first test
-        CALL       TestStart
+        CALL       TestStartStatemachine
 MainLoop
         CALL       MainPulseWatchdog                          ; not while test 5 starves it
         CALL       TestTask                                   ; menu with countdown, or one step of the test
@@ -42,13 +40,14 @@ MainLoop
         JMP        MainLoop
 
 ;****************************************************************************************
-; Code layout: no file starts on a fixed page, except the 7-segment table ($0200), the SA data
-; page ($0700) and the free-run loop of test 99 ($07C0). The assembler stops on a conditional
-; jump that leaves its page, and each MOVP table checks that it is in the page of its MOVP.
-; After a change that gives such an error, change the order of the includes below.
+; Using includes to be able to shuffle code, because relative jumps must be made on the same page.
+; Fixed:
+; - $0200: 7-segment-table
+; - $700: SA-data
+; - $7C0: Test 99 - MUST be on this location because of SA-values.
         .in Splashscreen.a48
-        .in Tests/TestWatchdog.a48                          ; shared by tests 5 and 6
-        .in Tests/Test_01.a48                               ; its table moves to the next page if it doesn't fit (MOVP)
+        .in Tests/TestWatchdog.a48                          
+        .in Tests/Test_01.a48                               
         .in InitRoutines.a48
         .in DisplayRoutines.a48                             ; 7-segment table at $0200
         .in SignatureAnalysis/SAHelpers.a48
@@ -61,5 +60,5 @@ MainLoop
         .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716)
         .in Tests/Test_02.a48
         .in Tests/Test_04.a48
-        .in Tests/TestBars.a48                              ; shared by tests 5 and 6
+        .in Tests/TestBars.a48                              
         .in Tests/Test_99.a48                               ; free-run loop at $07C0-$07FF: keep this include last

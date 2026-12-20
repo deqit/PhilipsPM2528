@@ -1,0 +1,39 @@
+{
+    "$schema": "https://images.onerom.org/configs/schema.json",
+    "version": 1,
+    "name": "Philips PM2528",
+    "description": "Original Philips Firmware + dIAG28",
+    "categories": [
+        "firmware"
+    ],
+    "rom_sets": [
+        {
+            "type": "multi",
+            "description": "Original Philips Firmware, 2 sockets",
+            "roms": [
+                {
+                    "description": "2514.5",
+                    "file": "Philips\\2514.5.BIN",
+                    "type": "2716"
+                },
+                {
+                    "description": "2515.6",
+                    "file": "Philips\\2515.6.BIN",
+                    "type": "2716",
+                    "oe":"ignore"
+                }
+            ]
+        },
+        {
+            "type": "single",
+            "description": "dIAG28",
+            "roms": [
+                {
+                    "description": "dIAG28",
+                    "file": "dIAG28_Testrom\\diag28.bin",
+                    "type": "2716"
+                }
+            ]
+        }
+    ]
+}

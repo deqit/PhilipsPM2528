@@ -1,5 +1,5 @@
 # dIAG28 Testrom · Signature analysis
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
 
 Signature analysis (SA) checks digital circuits with a known bit stream: the firmware writes fixed patterns to the outputs, and a signature analyser compresses what it sees on a line into four characters. When the signature at a test point matches the table on the test's page, the line works; when it doesn't, the fault lies between the CPU and that point.
 
@@ -18,14 +18,14 @@ A signature analyser needs four signals: START and STOP mark the measuring windo
 | QUAL | /CS of the expander under test | Low only while the CPU talks to that expander, so writes to the other expanders aren't counted |
 | DATA | The pin you measure | An expander output, or any point behind it: a driver, a connector pin, a relay coil |
 
-Four tests use another CLOCK, all without QUAL: tests 7, 9 and 10 clock on **/WR** (TP1009), because N30 sits on the CPU bus and not behind an expander, and test 99 on **ALE** (TP1008).
+Five tests use another CLOCK, all without QUAL: tests 7, 9, 10 and 11 clock on **/WR** (TP1009), because N30 sits on the CPU bus and not behind an expander, and test 12 on **ALE** (TP1008).
 
 **SRUP**, **PROG** and -5 V (logic 0, the analyser's ground) are on test pins of the motherboard N1, marked SRUP, PROG and -5V. How to connect the analyser is in the [Manual](Manual.md#connecting-the-analyser).
 
 ## How the testrom does it
 - A **test** writes a **pattern** to a list of output ports (targets): 16 steps per round, every target once per step, in a fixed order. The rounds repeat endlessly.
 - Each round starts with a short pulse on **SRUP** (P1.2), the round marker. Its rising edge is both START and STOP, so one window covers exactly one round.
-- The analyser counts **writes, not CPU cycles**: it clocks on **PROG** (tests 7, 9 and 10: on **/WR**) and only counts accesses to the device under test. Delays, code changes or other devices never change a signature.
+- The analyser counts **writes, not CPU cycles**: it clocks on **PROG** (tests 7, 9, 10 and 11: on **/WR**) and only counts accesses to the device under test. Delays, code changes or other devices never change a signature.
 - Every output line of a device gets its own balanced pattern (8 × 1, 8 × 0 per round), so a stuck line, an open line and a short between any two pins of the chip all show a wrong signature.
 - Input ports aren't written, and a test can hold lines that must stay put at a fixed value (see [Data format](#data-format)).
 
@@ -47,7 +47,7 @@ To help with debugging, the decoder shows the number of counted clocks next to e
 ![DSView: SA PM2528 on D201 pin 2](assets/Testrom_D201.2_screenshot.png)
 
 ## Patterns
-Tests 9 and 10 have their own data, see [Test 9](Test09.md#the-philips-data) and [Test 10](Test10.md#the-philips-data). In the other tests, in step i (bits b0-b3) every port gets the value below. All 16 lines differ; P4 is the plain step counter.
+Tests 9 and 10 have their own data, see [Test 9](Test09.md#the-philips-data) and [Test 10](Test10.md#the-philips-data), and so has [Test 11](Test11.md#part-sa-signatures). In the other tests, in step i (bits b0-b3) every port gets the value below. All 16 lines differ; P4 is the plain step counter.
 
 | Port | Bit 3 | Bit 2 | Bit 1 | Bit 0 | Values, steps 0-15 |
 | - | - | - | - | - | - |
@@ -57,7 +57,7 @@ Tests 9 and 10 have their own data, see [Test 9](Test09.md#the-philips-data) and
 | P7 | b3⊕(b0·b1) | b0⊕b1⊕b2⊕b3 | b0⊕b2⊕b3 | b0⊕b1⊕b3 | `0 7 5 A 6 1 3 C F 8 A 5 9 E C 3` |
 
 ## Data format
-Tests and patterns are pure data in `SignatureAnalysis/SAData.a48`, the SA data page, so a new test or device needs table entries, not code. Tests 9 and 10 are the exception: they send serial words, so they have their own code and data in `Tests/Test_09.a48` and `Tests/Test_10.a48`.
+Tests and patterns are pure data in `SignatureAnalysis/SAData.a48`, the SA data page, so a new test or device needs table entries, not code. Tests 9, 10 and 11 are the exception: they send serial words, so they have their own code and data in `Tests/Test_09.a48`, `Tests/Test_10.a48` and `Tests/Test_11.a48`.
 
 | Item | Layout |
 | - | - |
@@ -69,7 +69,7 @@ Tests and patterns are pure data in `SignatureAnalysis/SAData.a48`, the SA data 
 The engine knows three target kinds: an 8243 port (`SA_K_8243`), CPU port P1 (`SA_K_P1`, test 0) and a MOVX write to an I/O address (`SA_K_MOVX`, test 7). A kind for the display digits is reserved; the engine skips it until it's implemented.
 
 ## Reading a signature
-Signatures are given at the 8243 pins (tests 0, 7, 9, 10 and 99: at the pins named on the test's page). Behind an inverting stage (the ULN2003s D1704 and D203) the signature is the pin value XOR the logic-1 value: the test pages give it in the **Inverted** column. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
+Signatures are given at the 8243 pins (tests 0, 7, 9, 10, 11 and 12: at the pins named on the test's page). Behind an inverting stage (the ULN2003s D1704 and D203) the signature is the pin value XOR the logic-1 value: the test pages give it in the **Inverted** column. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)

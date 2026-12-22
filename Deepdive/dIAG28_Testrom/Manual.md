@@ -1,5 +1,5 @@
 # dIAG28 Testrom · Manual
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
 How to use the dIAG28 Testrom: preparing the meter, building the trigger button, and working the test menu. How the firmware works inside is on the [Internals](Internals.md) page.
 
@@ -20,7 +20,7 @@ How to use the dIAG28 Testrom: preparing the meter, building the trigger button,
 
 ## Preparing the meter
 1. Switch the meter off and pull the mains plug.
-2. Take both Philips EPROMs out of their sockets on the motherboard, 2514.5 from **D1810** and 2515.6 from **D1813**, and put `diag28_lo.bin` in D1810 and `diag28_hi.bin` in D1813. With a One ROM, only D1810 is filled (see [What you need](#what-you-need)). Always change both: tests 5, 6 and 7 run from D1813, and with the Philips EPROM (or nothing) in that socket they crash.
+2. Take both Philips EPROMs out of their sockets on the motherboard, 2514.5 from **D1810** and 2515.6 from **D1813**, and put `diag28_lo.bin` in D1810 and `diag28_hi.bin` in D1813. With a One ROM, only D1810 is filled (see [What you need](#what-you-need)). Always change both: tests 5 to 11 run from D1813, and with the Philips EPROM (or nothing) in that socket they crash.
 3. Take out the ADC Control card **N20** (socket X20). It drives **XC20**, the line the trigger button uses, and with N20 in place the **SRUP** round marker of the SA tests would also start conversions.
 4. Connect the trigger button (below).
 5. Switch on.
@@ -56,7 +56,7 @@ On the motherboard the three test points sit near the CPU D1809 and the EPROM so
 ## The test menu
 After switching on:
 
-1. **Splash screen:** `dIAG28` for 2 s, with a decimal point running back and forth.
+1. **Splash screen:** `dIAG28` for 2 s.
 2. **Menu:** `t00` (the test number, test 0 first) with all four decimal points lit. Every second one point goes out.
 3. When the last point is out, the test starts.
 
@@ -65,7 +65,7 @@ After switching on:
 | You do | In the menu | During a test |
 | - | - | - |
 | Nothing | The points count down; at 0 the test starts | The test runs, endlessly |
-| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again; after test 0 the menu goes on with test 1 |
+| Press the button | The next test (0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again; after test 0 the menu goes on with test 1 |
 
 So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Test 0 is the exception: once it's stopped it's finished, and the menu shows `t01`, so without a further press test 1 follows. Every time the menu appears, the relays and indicators return to their start state (VDC, highest range, all lamps off).
 
@@ -85,10 +85,12 @@ One press is one trigger, however long you hold it: after a press the button has
 | 8 | `t08.ABC`, blank until you short START DVM on the BCD socket of N34: the latch (A) and the interrupt (B), all bars lit (≡) = good, and what the original firmware would read (C: `0` or `1`) | [Test 8](Test08.md) |
 | 9 | `t09.APP`: link START DVM on the BCD socket of N34 to an output, and the display shows its pin number (PP); all bars of A lit (≡) = recognised. Measure N34 with the analyser (CLOCK on **/WR**, TP1009) | [Test 9](Test09.md) |
 | 10 | `t10.A`: measure the receiver of N31 with the analyser (CLOCK on **/WR**, TP1009). A key goes to `t10.b`, `t10.C` and `t10.d`: fixed readings, for a voltmeter on the analog output (`t10.b` also for the analyser, with the signals of N31 itself) | [Test 10](Test10.md) |
-| 99 | `t99`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**, TP1008) | [Test 99](Test99.md) |
+| 11 | `t11.APP`: N32 tests itself, with its jumper in TEST and two links on the bus socket. A = `≡`: good, otherwise the number of the first wrong check; PP = the IEC address on the switches. A key goes to `t11. SA`: signatures (CLOCK on **/WR**, TP1009), and back | [Test 11](Test11.md) |
+| 12 | `t12`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**, TP1008) | [Test 12](Test12.md) |
+| 99 | A demo of the 7-segment display and the LEDs in the buttons: text, a snake, a wave, a slot machine, lights, a big bang and a finale (29 s per round) | [Test 99](Test99.md) |
 
 ## Connecting the analyser
-For the SA tests (0, 2, 3, 4, 7, 9, 10 and 99) you connect a signature analyser, or a logic analyser with the **SA PM2528** decoder (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
+For the SA tests (0, 2, 3, 4, 7, 9, 10, 11 and 12) you connect a signature analyser, or a logic analyser with the **SA PM2528** decoder (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
 
 ### Analyser settings
 | Setting | Edge | Signal |
@@ -99,7 +101,7 @@ For the SA tests (0, 2, 3, 4, 7, 9, 10 and 99) you connect a signature analyser,
 | QUAL | Low | /CS of the device under test (N2: from D212; motherboard: the D170x select) |
 | GROUND | | -5 V (logic 0, TP1003) |
 
-Some tests differ: tests 0, 7, 9, 10 and 99 use no QUAL, tests 7, 9 and 10 clock on the rising edge of **/WR** (TP1009) instead of **PROG** (see [Test 7](Test07.md#setup); part B of test 10 runs on the oscillator of N31, see [Test 10](Test10.md#part-b-the-counters)), and test 99 clocks on **ALE** (TP1008) (with a logic analyser on the rising edge, see [Test 99](Test99.md#setup)). The test's page gives the settings that apply.
+Some tests differ: tests 0, 7, 9, 10, 11 and 12 use no QUAL, tests 7, 9, 10 and 11 clock on the rising edge of **/WR** (TP1009) instead of **PROG** (see [Test 7](Test07.md#setup); part B of test 10 runs on the oscillator of N31, see [Test 10](Test10.md#part-b-the-counters)), and test 12 clocks on **ALE** (TP1008) (with a logic analyser on the rising edge, see [Test 12](Test12.md#setup)). The test's page gives the settings that apply.
 
 With a logic analyser, sample at **5 MHz or more**. A **PROG** pulse is only about 1.8 µs low: at 1 MHz it's just 1–2 samples, and a pulse can fall between samples, which gives a wrong signature.
 
@@ -120,8 +122,8 @@ On the display unit N2 the /CS of D201 and D202 comes from D212 (pins 4 and 5): 
 | Nothing on the display | `diag28_lo.bin` in D1810 (notch, pins), the clock and **/RESET**. The watchdog isn't the cause: it only raises an interrupt, and the testrom doesn't enable interrupts |
 | The menu never moves to the next test | The button: **XC20** must be at 0 V released and at -5 V pressed. Is N20 out? |
 | The menu jumps through the tests by itself | **XC20** floats: the pull-up is missing or not connected to 0 V |
-| Tests 0-4 work, but the meter hangs or behaves oddly when test 5, 6, 7 or 8 starts | `diag28_hi.bin` in D1813: missing, the wrong file, or the Philips EPROM still in place. With a One ROM: the flying lead from X1 to pin 18 of D1813 |
+| Tests 0-4 work, but the meter hangs or behaves oddly when one of the tests 5 to 11 starts | `diag28_hi.bin` in D1813: missing, the wrong file, or the Philips EPROM still in place. With a One ROM: the flying lead from X1 to pin 18 of D1813 |
 | A test never starts | The countdown restarts on every trigger: check that **XC20** stays at 0 V when the button is released |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

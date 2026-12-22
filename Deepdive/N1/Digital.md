@@ -43,7 +43,7 @@ The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-
 ### Address latch and program memory (2 x 2716)
 - **D1804 / D1805 (HEF40175):** the address latch. These are edge-triggered flip-flops, clocked through D1808B by the inverted ALE: on the falling edge of ALE they take the low address byte (A0-A7) from the data bus and hold it for the rest of the cycle. So A0-A7 change just after ALE falls, about 100 ns later, not while ALE is high as with a transparent latch.
 - **D1810 / D1813 (2716):** the firmware, 2 × 2 KB. D1810 holds 2514.5 (0x000-0x7FF), D1813 holds 2515.6 (0x800-0xFFF). P20-P22 are address lines A8-A10; P23 acts as A11 and selects one of the two, through **x/D1810OE** / **x/D1813OE** from the [Memory read decoding](#memory-read-decoding).
-- The small violet values on the address pins of D1810 are the signatures of test 99, the free run, of the [dIAG28 Testrom](../dIAG28_Testrom/Test99.md#expected-signatures): 64 clocks per round on **ALE**, no QUAL (logic 1 = `A70F`). The addresses are the same on D1813.
+- The small violet values on the address pins of D1810 are the signatures of test 12, the free run, of the [dIAG28 Testrom](../dIAG28_Testrom/Test12.md#expected-signatures): 64 clocks per round on **ALE**, no QUAL (logic 1 = `A70F`). The addresses are the same on D1813.
 
 ![N1 Address latch and program memory](assets/N1_Section_AddressMemory.png "N1 Address latch and program memory")
 

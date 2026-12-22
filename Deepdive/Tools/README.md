@@ -8,9 +8,10 @@ These are the tools I use, or have used, to reverse engineer the PM2528: what ea
 | - | - |
 | Reading the EPROMs | [XGecu T48](#xgecu-t48) |
 | Understanding the firmware | [Ghidra](#ghidra) |
-| Measuring | [DSLogic Plus and DSView](#dslogic-plus-and-dsview), [Siglent SDS2000X Plus](#siglent-sds2000x-plus), [Brymen BM869s](#brymen-bm869s), [Risercard](#risercard) |
+| Measuring | [DSLogic Plus and DSView](#dslogic-plus-and-dsview), [Siglent SDS2000X Plus](#siglent-sds2000x-plus), [Risercard](#risercard) |
 | Drawing schematics and PCBs | [KiCad](#kicad) |
 | Developing and running the test firmware | [Visual Studio Code](#visual-studio-code), [SB-Assembler](#sb-assembler), [One ROM](#one-rom) |
+| Assistance | [Claude Code](#claude-code) |
 
 ## On the bench
 ### XGecu T48
@@ -26,10 +27,6 @@ The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView 
 A mixed-signal oscilloscope: analog and digital channels on one screen. That's just what the ADC needs, where the ramp of the integrator and the logic that controls it belong together.
 - Results: the traces of [ADC Control N20](../N20/Operation.md#scope-traces), [ADC Analog N21](../N21/Operation.md#scope-traces) and the [ADC overview](../ADC/README.md)
 - Website: [Siglent SDS2000X Plus](https://www.siglenteu.com/digital-oscilloscopes/sds2000xp/)
-
-### Brymen BM869s
-A handheld multimeter, for tracing connections on the boards and measuring components in circuit.
-- Website: [Brymen](https://www.brymen.com/)
 
 ### Risercard
 My own riser card. It lifts an expansion board out of the meter and brings all 19 signals to test pins, with a jumper in every line. See the [Risercard](../Risercard/README.md) page.
@@ -58,6 +55,11 @@ An open-source ROM replacement: a small board that sits in a ROM socket and beha
 A free, open-source program for schematics and PCB layouts. I redrew every board in it, made the symbols, footprints and 3D models for the Philips parts, and designed the riser card. The schematic images, PCB images and 3D views on the Deepdive pages come from KiCad too.
 - In this repository: the boards in `Schematics`, the libraries in `Schematics/_KiCad`
 - Website: [KiCad](https://www.kicad.org/)
+
+## Assistance
+### Claude Code
+An AI assistant from Anthropic that works in the terminal, directly on the files of a project. I used it as an assistant for various tasks.
+- Website: [Claude Code](https://claude.com/claude-code)
 
 ---
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; **Tools**

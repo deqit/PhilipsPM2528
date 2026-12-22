@@ -32,6 +32,8 @@ The signals on the connectors are listed on the [overview page](README.md#connec
 | **Interrupt** | xINT | Interrupt latch output, drives V3202 → **REM_Start** | |
 
 ## Sections
+The small violet values are the signatures of [test 11, part SA](../dIAG28_Testrom/Test11.md#part-sa-signatures) of the dIAG28 Testrom: address 22, 895 clocks per round on the rising edge of **/WR**, no QUAL (logic 1 = `4HF3`). They need the link between pins 12 and 8 of X3001, and they are calculated, not measured on a real board. Only the [IEC address](#iec-address) section has its own set.
+
 The flat cable comes in on the [Connector](#connector). The [Clock oscillator](#clock-oscillator) and the [Power-on reset](#power-on-reset) run the HEF4738V in the [IEC 625 interface](#iec-625-interface), which reads the back panel switches through the [IEC address](#iec-address) loop. The CPU writes to the [Serial to parallel](#serial-to-parallel) converter and reads back through [Bus data to CPU](#bus-data-to-cpu) and the [Status register and **DA1** output](#status-register-and-da1-output); the [DLEN2 pulse](#dlen2-pulse) loads those registers. The [Control logic and **REM_Start** driver](#control-logic-and-rem_start-driver) holds the latches and raises the interrupt. The [Bus transceivers](#bus-transceivers) connect it all to the IEC socket.
 
 ### Connector
@@ -63,6 +65,8 @@ D3209 and D3210 (HEF4014B) form one 16-stage parallel-in, serial-out register. W
 - C3207 (220p) on the output.
 
 ![N32 IEC address](assets/N32_Section_IECAddress.png "N32 IEC address")
+
+Here the violet value at the output of D3210 is the signature for address 22 (A5, A3 and A2 on), and the lines below give the value for each single switch. They belong to [test 11](../dIAG28_Testrom/Test11.md#the-address-switches-with-an-analyser) of the dIAG28 Testrom: 12 clocks per round on the falling edge of **xClock**, no QUAL (logic 1 = `0UP7`). They are the values Philips printed, but not measured on a real board. They only fit if A5 is shifted out first, while the schematic has A1 first: see the note on that page.
 
 ### IEC 625 interface
 D3205 (HEF4738V) holds the complete IEC interface logic. On the left side are the clock, power-on, the address loop and the handshake with the CPU (/Irdy, /Inba), plus the status outputs that go to D3207 and the latches. On the right are the received data lines /IDIO1-/IDIO7 and the bus side: the handshake inputs and outputs, /IATN, /IIFC, /IREN and /OSRQ, all to the [Bus transceivers](#bus-transceivers). Icats is tied low. The parallel poll outputs (OPP, OP1-OP3), Odcd, Oclr, Otct, /IIDY and /ORQS aren't used.

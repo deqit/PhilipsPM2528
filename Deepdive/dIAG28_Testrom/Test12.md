@@ -1,7 +1,7 @@
-# dIAG28 Testrom · Test 99
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+# dIAG28 Testrom · Test 12
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · **Test 12** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
-Test 99 is the free run, after the Philips free-run test. Philips put a free-run simulator in the ROM socket, so the CPU read NOPs and its address lines counted. We can't do without the ROM, so the test runs a loop of NOPs at the end of the ROM, 0x7C0-0x7FF: the address lines count the same way, and the signatures check the CPU, the address latch and the address and data lines up to the ROM. The number 99 is provisional.
+Test 12 is the free run, after the Philips free-run test. Philips put a free-run simulator in the ROM socket, so the CPU read NOPs and its address lines counted. We can't do without the ROM, so the test runs a loop of NOPs at the end of the ROM, 0x7C0-0x7FF: the address lines count the same way, and the signatures check the CPU, the address latch and the address and data lines up to the ROM.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -17,10 +17,10 @@ The loop, 64 bytes:
 | 0x7CB-0x7FD | NOPs |
 | 0x7FE | JMP 0x7C0 |
 
-Every instruction in the loop is fetched in all its cycles and no byte is skipped, so there is one **ALE** pulse per address: 64 clocks per round, one round every 160 µs. The way out (a RET) lies outside the loop: a jump over a byte inside it would leave that address out and give 63 clocks. The display shows `t99`; the button ends the test.
+Every instruction in the loop is fetched in all its cycles and no byte is skipped, so there is one **ALE** pulse per address: 64 clocks per round, one round every 160 µs. The way out (a RET) lies outside the loop: a jump over a byte inside it would leave that address out and give 63 clocks. The display shows `t12`; the button ends the test.
 
 ## Setup
-All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1810. The general settings are in the [Manual](Manual.md#connecting-the-analyser); test 99 differs in two ways: CLOCK is **ALE** instead of **PROG**, and there is no QUAL.
+All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1810. The general settings are in the [Manual](Manual.md#connecting-the-analyser); test 12 differs in two ways: CLOCK is **ALE** instead of **PROG**, and there is no QUAL.
 
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
@@ -51,7 +51,7 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 - A logic analyser (DSView): clock on the **rising** edge. A logic analyser samples the data at the first sample after the edge, so on the falling edge it catches the old address in one window and the new one in the next, and the signatures jump (`A70F`, `0000`, `F5U7` on A0). A higher sample rate doesn't help: the address really changes at that edge. Between the rising and the falling edge the latch doesn't change, so the rising edge gives the same signatures as the analyser (measured: A0 `62UC` in every window).
 
 ## What to expect
-**What you see.** `t99` on the display, nothing else.
+**What you see.** `t12` on the display, nothing else.
 
 ## Expected signatures
 64 clocks per round, logic 1 = **A70F**. The first clock of a window reads address 0x7C2.
@@ -67,4 +67,4 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | A6-A10 | `A70F` |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · **Test 12** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

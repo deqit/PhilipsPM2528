@@ -110,7 +110,9 @@ TestInit
         JZ         .testInit05
         XRL        A,#5!6
         JZ         .testInit06
-        XRL        A,#6!99
+        XRL        A,#6!7
+        JZ         .testInit07
+        XRL        A,#7!99
         JZ         .testInit99
         MOV        @R0,#1                                     ; 1, or unknown: test 1
         JMP        TST_Test01Init                             ; returns to our caller
@@ -130,6 +132,11 @@ TestInit
 .testInit06
         SEL        MB1                                        ; test 6 is in bank 1
         CALL       TST_Test06Init
+        SEL        MB0
+        RET
+.testInit07
+        SEL        MB1                                        ; test 7 is in bank 1
+        CALL       TST_Test07Init
         SEL        MB0
         RET
 .testInit99
@@ -153,7 +160,9 @@ TestStep
         JZ         .t05
         XRL        A,#5!6
         JZ         .t06
-        XRL        A,#6!99
+        XRL        A,#6!7
+        JZ         .t07
+        XRL        A,#7!99
         JZ         .t99
         JMP        TST_Test01Step
 .t00
@@ -174,6 +183,11 @@ TestStep
         CALL       TST_Test06Step
         SEL        MB0
         RET
+.t07
+        SEL        MB1                                        ; test 7 is in bank 1
+        CALL       TST_Test07Step
+        SEL        MB0
+        RET
 .t99
         JMP        TST_Test99Step
 
@@ -185,16 +199,16 @@ TestSelectNext
         JMP        TestEnterMenu                              ; returns to our caller
 
 ;**********************
-; T_NUMBER = the next test: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 99 -> 0.
+; T_NUMBER = the next test: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 99 -> 0.
 ; Destroys: A, R0
 TestNextNumber
         MOV        R0,#T_NUMBER
         MOV        A,@R0
-        XRL        A,#6
+        XRL        A,#7
         JZ         .to99
-        XRL        A,#6!99
+        XRL        A,#7!99
         JZ         .to0
-        MOV        A,@R0                                      ; 0 ... 5: the next number
+        MOV        A,@R0                                      ; 0 ... 6: the next number
         INC        A
         MOV        @R0,A
         RET
@@ -326,7 +340,7 @@ TestStartStatemachine
 ; Destroys: R1
 IsTestnumberValid
         MOV        R1,A
-        ADD        A,#$100-7                                  ; C = 0: A = 0 ... 6
+        ADD        A,#$100-8                                  ; C = 0: A = 0 ... 7
         JNC        .ok
         MOV        A,R1
         XRL        A,#99

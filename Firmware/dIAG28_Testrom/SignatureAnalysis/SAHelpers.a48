@@ -27,7 +27,7 @@ SA_MARK_OFF     .EQ     $FF-SA_MARK_ON  ; mask to clear the marker
 
 ; Target kinds (high nibble of the first byte of a target entry).
 SA_K_8243       .EQ     $00             ; 8243 port: address = device select (P2 high nibble) | port 4..7
-SA_K_MOVX       .EQ     $10             ; external memory write (MOVX @R0,A): address = MOVX address (future)
+SA_K_MOVX       .EQ     $10             ; external memory write (MOVX @R0,A): address = MOVX address, value = the whole byte; clock: /WR
 SA_K_P1         .EQ     $20             ; CPU port P1: address unused, mask selects the bits; clock: a dummy PROG pulse
 SA_K_DIGIT      .EQ     $30             ; N2 7-segment digit shift register (future)
 SA_F_HIGH       .EQ     $01             ; flag: take the high nibble of the pattern byte
@@ -91,17 +91,16 @@ SaStep
         MOV        A,R5
         ADD        A,#SA_H_SIZE
         MOV        R5,A                                  ; R5 = first target
-        MOV        A,R4
-        JZ         .next                                 ; a test without targets only waits
-.target
-        CALL       SaWriteTarget                         ; R5 -> next target
-        DJNZ       R4,.target
-.next
         MOV        A,R6
         INC        A
         ANL        A,#SA_STEPS-1                         ; next step, 15 -> 0 (SA_STEPS = 16)
         MOV        R0,#T_STEP
         MOV        @R0,A
+        MOV        A,R4
+        JZ         .exit                                 ; a test without targets only waits
+.target
+        CALL       SaWriteTarget                         ; R5 -> next target
+        DJNZ       R4,.target                            ; (test 7 counts the cycles from the last write to RET)
 .exit
         RET
 
@@ -129,7 +128,7 @@ SaPulseMark
 ; Destroys: A, R0-R3, P2 high nibble (all expanders deselected at the end)
 ;
 ; Value written = (pattern[R6] AND mask) OR (fixed AND NOT mask); with SA_F_HIGH the high nibble
-; of the pattern byte. SA_K_8243 and SA_K_P1 are implemented; other kinds are read and
+; of the pattern byte. SA_K_8243, SA_K_P1 and SA_K_MOVX are implemented; other kinds are read and
 ; skipped, so a table may already contain them.
 ;
 ; P1 target: the whole byte goes to P1 (use mask and fixed for the lines that must stay put),
@@ -177,12 +176,20 @@ SaWriteTarget
         JZ         .k8243
         XRL        A,#SA_K_P1
         JZ         .kp1
+        XRL        A,#SA_K_P1!SA_K_MOVX
+        JZ         .kmovx
         RET                                              ; other kinds: not implemented yet
 .kp1
         MOV        A,R1
         OUTL       P1,A                                  ; the P1 value (SRUP, WDOG low: fixed bits)
         ANL        P2,#%00001111                         ; no expander selected
         MOVD       P4,A                                  ; dummy write: its PROG pulse is the analyser clock
+        RET
+.kmovx
+        MOV        A,R2
+        MOV        R0,A                                  ; the address
+        MOV        A,R1
+        MOVX       @R0,A                                 ; its /WR pulse is the analyser clock
         RET
 .k8243
         MOV        A,R2

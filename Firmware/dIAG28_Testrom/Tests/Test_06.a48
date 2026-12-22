@@ -11,16 +11,15 @@
 ;   B  key           press any key. top: /INT low; middle: /INT0 high; bottom: ENI clears /INT
 ;   C  EXT START     short the rear BNC. top: /INT0 low; middle: /INT low; bottom: ENI clears both
 ; A /INT with /INT0 high and no watchdog time-out counts as a key.
+; T_STATUS00, T_STATUS01, T_STATUS02 = digits A, B, C (7-segment codes).
 ;****************************************************************************************
-
-T06_DIGITS      .EQ     $29             ; digits A, B, C ($29-$2B, 7-segment codes)
 
 ;**********************
 ; Init: digits empty, watchdog phases from the start, latches armed (ENI low).
 ; Destroys: R0
 TST_Test06Init
         CALL       WdInit
-        MOV        R0,#T06_DIGITS
+        MOV        R0,#T_STATUS00
         MOV        @R0,#SEG_BLANK
         INC        R0
         MOV        @R0,#SEG_BLANK
@@ -35,7 +34,7 @@ TST_Test06Init
 ; Destroys: A, C, R0-R7
 TST_Test06Step
         CALL       WdPhase                                    ; A = event
-        MOV        R1,#T06_DIGITS                             ; @R1 = digit A
+        MOV        R1,#T_STATUS00                             ; @R1 = digit A
         XRL        A,#WD_EV_FIRED
         JZ         .watchdog
         XRL        A,#WD_EV_FIRED!WD_EV_NOFIRE
@@ -48,7 +47,7 @@ TST_Test06Step
 .poll
         IN         A,P1
         JB7        .noExt
-        MOV        R1,#T06_DIGITS+2                           ; /INT0 low: EXT START, digit C
+        MOV        R1,#T_STATUS02                             ; /INT0 low: EXT START, digit C
         CLR        C
         CPL        C
         MOV        A,#BAR_TOP                                 ; top: /INT0 low
@@ -76,7 +75,7 @@ TST_Test06Step
         CALL       Delay10msecs                               ; destroys R2, R3
         SEL        MB1
         DJNZ       R4,.delay
-        MOV        R0,#T06_DIGITS
+        MOV        R0,#T_STATUS00
         MOV        A,@R0
         MOV        R5,A
         INC        R0

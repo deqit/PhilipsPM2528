@@ -5,8 +5,8 @@
 ;   $18-$1F  register bank 1
 ;   $20-$26  data for tests-handling
 ;   $27      trigger (XC20) lock-out
-;   $29-$2B  test 6: result digits A, B, C (T06_DIGITS)
-;   $2C-$3F  free
+;   $28-$2A  status cells of the running test (T_STATUS00-T_STATUS02)
+;   $2B-$3F  free
 ;****************************************************************************************
 
 ;**********************
@@ -19,7 +19,13 @@ T_STATE         .EQ     $24             ; state of the main loop, TS_*
 T_MENU_TICKS    .EQ     $25             ; menu: passes left until the next decimal point goes out
 T_MENU_POINTS   .EQ     $26             ; menu: decimal points still on (4..0)
 T_TRIG_LOCK     .EQ     $27             ; trigger: passes left in the lock-out, 0 = ready
-T_ERROR         .EQ     $28             ; Result (temp) of test
+
+; Status cells: shared by all tests, because only one test runs at a time. Each test gives them its
+; own meaning and must set them in its Init. Keep them in a row: test 6 steps through them with INC.
+;                                         test 0      test 5     test 6     test 7
+T_STATUS00      .EQ     $28             ; error code  digit A    digit A    results (T07_F_*)
+T_STATUS01      .EQ     $29             ; -           -          digit B    signals (T07_M_*)
+T_STATUS02      .EQ     $2A             ; -           -          digit C    -
 
 ;**********************
 ; Global Settings
@@ -36,5 +42,8 @@ SEG_D           .EQ     %00100001       ; d: b, c, d, e, g
 SEG_I           .EQ     %01001111       ; I: e, f
 SEG_A           .EQ     %00001000       ; A: a, b, c, e, f, g
 SEG_G           .EQ     %01000010       ; G: a, c, d, e, f
+SEG_0           .EQ     %01000000       ; 0: a, b, c, d, e, f
+SEG_1           .EQ     %01111001       ; 1: b, c
 SEG_2           .EQ     %00100100       ; 2: a, b, d, e, g
+SEG_3           .EQ     %00110000       ; 3: a, b, c, d, g
 SEG_8           .EQ     %00000000       ; 8: all segments

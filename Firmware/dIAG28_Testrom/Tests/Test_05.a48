@@ -11,6 +11,7 @@
 ;   B  mains sync    top: D7 pulses; bottom: D6 pulses; middle: D7, D6, D7 each half a period
 ;                    apart (46-66 Hz). T05Sync with the wait loops
 ;   C  TEST switch   middle: always (the switch is read); bottom: S1801B in TEST
+; T_STATUS00 = digit A (7-segment code).
 ; The testrom never enables interrupts, so a firing watchdog only pulls /INT low.
 ;****************************************************************************************
 
@@ -19,7 +20,7 @@
 ; Destroys: R0
 TST_Test05Init
         CALL       WdInit
-        MOV        R0,#T_DATA
+        MOV        R0,#T_STATUS00
         MOV        @R0,#SEG_BLANK
         RET
 
@@ -28,8 +29,8 @@ TST_Test05Init
 ; Destroys: A, C, F0, R0-R7
 TST_Test05Step
         CALL       T05Sync                                    ; digit 5: B (R6)
-        CALL       T05Watchdog                                ; T_DATA = digit A
-        MOV        R0,#T_DATA
+        CALL       T05Watchdog                                ; T_STATUS00 = digit A
+        MOV        R0,#T_STATUS00
         MOV        A,@R0
         MOV        R5,A                                       ; digit 4: A
         MOV        R0,#$20
@@ -215,7 +216,7 @@ T05Ret                                                        ; T05Period: retur
 ; Destroys: A, C, R0-R3
 T05Watchdog
         CALL       WdPhase                                    ; A = event
-        MOV        R1,#T_DATA                                 ; @R1 = digit A
+        MOV        R1,#T_STATUS00                             ; @R1 = digit A
         JZ         .ret
         DEC        A
         JZ         .pulsed

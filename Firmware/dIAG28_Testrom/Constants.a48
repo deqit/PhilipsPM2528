@@ -5,8 +5,8 @@
 ;   $18-$1F  register bank 1
 ;   $20-$26  data for tests-handling
 ;   $27      trigger (XC20) lock-out
-;   $28-$2A  status cells of the running test (T_STATUS00-T_STATUS02)
-;   $2B-$3F  free
+;   $28-$2B  status cells of the running test (T_STATUS00-T_STATUS03)
+;   $2C-$3F  free
 ;****************************************************************************************
 
 ;**********************
@@ -21,11 +21,12 @@ T_MENU_POINTS   .EQ     $26             ; menu: decimal points still on (4..0)
 T_TRIG_LOCK     .EQ     $27             ; trigger: passes left in the lock-out, 0 = ready
 
 ; Status cells: shared by all tests, because only one test runs at a time. Each test gives them its
-; own meaning and must set them in its Init. Keep them in a row: test 6 steps through them with INC.
-;                                         test 0      test 5     test 6     test 7
-T_STATUS00      .EQ     $28             ; error code  digit A    digit A    results (T07_F_*)
-T_STATUS01      .EQ     $29             ; -           -          digit B    signals (T07_M_*)
-T_STATUS02      .EQ     $2A             ; -           -          digit C    -
+; own meaning and must set them in its Init. Keep them in a row: tests 6 and 8 step through them with INC.
+;                                         test 0      test 5     test 6     test 7             test 8
+T_STATUS00      .EQ     $28             ; error code  digit A    digit A    results (T07_F_*)  digit A
+T_STATUS01      .EQ     $29             ; -           -          digit B    signals (T07_M_*)  digit B
+T_STATUS02      .EQ     $2A             ; -           -          digit C    -                  digit C
+T_STATUS03      .EQ     $2B             ; -           -          -          -                  state (T08_S_*)
 
 ;**********************
 ; Global Settings

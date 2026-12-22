@@ -77,4 +77,6 @@ MainLoop
         .in Tests/Test_05.a48
         .no $0200                                           ; page start: test 7 has conditional jumps that must not cross a page
         .in Tests/Test_07.a48
+        .no $0300                                           ; page start: test 8, for the same reason
+        .in Tests/Test_08.a48
         .no $0800,$00                                       ; fill the 2716

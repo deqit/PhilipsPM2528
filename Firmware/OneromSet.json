@@ -35,13 +35,19 @@
             ]
         },
         {
-            "type": "single",
+            "type": "multi",
             "description": "dIAG28 Testrom",
             "roms": [
                 {
-                    "description": "dIAG28",
-                    "file": "dIAG28_Testrom\\diag28.bin",
+                    "description": "dIAG28 lo (D1810)",
+                    "file": "dIAG28_Testrom\\diag28_lo.bin",
                     "type": "2716"
+                },
+                {
+                    "description": "dIAG28 hi (D1813)",
+                    "file": "dIAG28_Testrom\\diag28_hi.bin",
+                    "type": "2716",
+                    "oe":"ignore"
                 }
             ]
         }

@@ -72,7 +72,9 @@ TST_Test06Step
 .show
         MOV        R4,#4                                      ; 40 ms more: a window of about 100 ms, as in
 .delay                                                        ; test 5, so WD_STARVE windows are 12 s
+        SEL        MB0                                        ; helper in bank 0
         CALL       Delay10msecs                               ; destroys R2, R3
+        SEL        MB1
         DJNZ       R4,.delay
         MOV        R0,#T06_DIGITS
         MOV        A,@R0

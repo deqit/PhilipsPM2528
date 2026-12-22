@@ -123,9 +123,15 @@ TestInit
 .testInit04
         JMP        TST_Test04Init
 .testInit05
-        JMP        TST_Test05Init
+        SEL        MB1                                        ; test 5 is in bank 1
+        CALL       TST_Test05Init
+        SEL        MB0
+        RET
 .testInit06
-        JMP        TST_Test06Init
+        SEL        MB1                                        ; test 6 is in bank 1
+        CALL       TST_Test06Init
+        SEL        MB0
+        RET
 .testInit99
         JMP        TST_Test99Init
 
@@ -159,9 +165,15 @@ TestStep
 .t04
         JMP        TST_Test04Step
 .t05
-        JMP        TST_Test05Step
+        SEL        MB1                                        ; test 5 is in bank 1
+        CALL       TST_Test05Step
+        SEL        MB0
+        RET
 .t06
-        JMP        TST_Test06Step
+        SEL        MB1                                        ; test 6 is in bank 1
+        CALL       TST_Test06Step
+        SEL        MB0
+        RET
 .t99
         JMP        TST_Test99Step
 

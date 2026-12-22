@@ -26,6 +26,7 @@ BarSet
 TestShowBars
         MOV        R4,A
         MOV        R1,#5
+        SEL        MB0                                        ; all helpers below are in bank 0
 .delay
         CALL       Delay10msecs                               ; destroys R2, R3
         DJNZ       R1,.delay
@@ -38,4 +39,6 @@ TestShowBars
         MOV        R2,#SEG_T
         MOV        A,#%00001011                               ; point after "t0n" (P72)
         CALL       TestWritePoints
-        JMP        Update7SegmentDisplay                      ; returns to our caller
+        CALL       Update7SegmentDisplay
+        SEL        MB1
+        RET

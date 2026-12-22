@@ -83,7 +83,9 @@ WdPhase
         MOV        @R0,#WD_RECOVER
         MOV        R0,#T_STATE
         MOV        @R0,#T_TestState_RUN                       ; the main loop pulses again
+        SEL        MB0                                        ; helper in bank 0
         CALL       PulseWatchdog                              ; and a pulse right now
+        SEL        MB1
         MOV        A,R3
         RET
 .recover

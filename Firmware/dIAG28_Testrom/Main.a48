@@ -1,6 +1,6 @@
 ; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
         .cr 8048
-        .TF dIAG28.bin,BIN
+        .TF dIAG28_lo.bin,BIN                                   ; bank 0: D1810, $000-$7FF (bank 1: see below)
 
         .or $0000
 
@@ -43,22 +43,36 @@ MainLoop
 ; Using includes to be able to shuffle code, because relative jumps must be made on the same page.
 ; Fixed:
 ; - $0200: 7-segment-table
+; - $0500: Test 00
 ; - $700: SA-data
 ; - $7C0: Test 99 - MUST be on this location because of SA-values.
         .in Splashscreen.a48
-        .in Tests/TestWatchdog.a48                          
         .in Tests/Test_01.a48                               
         .in InitRoutines.a48
         .in DisplayRoutines.a48                             ; 7-segment table at $0200
         .in SignatureAnalysis/SAHelpers.a48
         .in Tests/TestHelpers.a48
         .in Tests/Test_03.a48
-        .in Tests/Test_06.a48
-        .in Tests/Test_05.a48
-        .in Tests/Test_00.a48
         .in HelperRoutines.a48
+        .no $0500                                           ; page start: test 0 has conditional jumps that must not cross a page
+        .in Tests/Test_00.a48
         .in SignatureAnalysis/SAData.a48                    ; SA data page ($0700, last page of the 2716)
         .in Tests/Test_02.a48
         .in Tests/Test_04.a48
-        .in Tests/TestBars.a48                              
-        .in Tests/Test_99.a48                               ; free-run loop at $07C0-$07FF: keep this include last
+        .in Tests/Test_99.a48                               ; free-run loop at $07C0-$07FF: keep this include last in bank 0
+
+;****************************************************************************************
+; Bank 1: the second ROM, D1813, $800-$FFF, in its own file. The sbasm 8048 overlay only knows
+; $000-$7FF, so the addresses start at $0000 again: the listing shows $000 for $800.
+; JMP and CALL go to the bank of the last SEL MBx, and sbasm doesn't check that:
+; - bank 0 calls bank 1:   SEL MB1, CALL, SEL MB0 (RET restores the address, not the MB setting)
+; - bank 1 calls bank 0:   SEL MB0, CALL, SEL MB1
+; - conditional jumps and DJNZ stay in their page, MOVP reads its own page: no SEL needed.
+; Code in bank 0 always runs with MB0 selected, code in bank 1 with MB1.
+        .TF dIAG28_hi.bin,BIN                               ; before .or: .or closes an open BIN file
+        .or $0000
+        .in Tests/TestWatchdog.a48
+        .in Tests/TestBars.a48
+        .in Tests/Test_06.a48
+        .in Tests/Test_05.a48
+        .no $0800,$00                                       ; fill the 2716

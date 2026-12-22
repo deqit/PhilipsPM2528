@@ -1,0 +1,213 @@
+;****************************************************************************************
+; Test 10: the analog output N31, as Philips test 10. Not tested on a real card: made from the
+; schematic and checked in an emulator only.
+;
+; Preparation: N30 and N31 in their sockets. A key on the front panel goes to the next part, the
+; display shows which one:
+;   t10.A   Philips test 10A, the receiver (DIGIT SELECT in position C): signature analysis with the
+;           data of the original Philips test ROM, recovered from the signatures printed in the SA
+;           manual (2026-12-22).
+;           10 words of 26 writes: select, 24 bits (LSB first), select off. The bytes are $55 and then
+;           always $23 more. START/STOP = SRUP, CLOCK = /WR (TP1009, rising), no QUAL: 260 clocks,
+;           logic 1 = C340. All writes are in the round, so the edges of START and STOP don't matter.
+;           GROUND is -5 V: link X3001 pin 12 to pin 8, as in test 7.
+;   t10.b   Philips test 10B, the counters (DIGIT SELECT in position A): the reading 173456, always the
+;           same, so the PWM counters repeat every period. START/STOP = LOAD, CLOCK = oscillator.
+;           Also for a voltmeter on the output HI/LO.
+;   t10.C   The reading 000000 and
+;   t10.d   the reading 239999, for a voltmeter.
+; The fixed readings are sent again every 0.5 s: another position of DIGIT SELECT needs a new transfer.
+;
+; The select goes off 10 us after the last bit, while its CLOCK pulse (15 us) is still high. The
+; Philips test ROM did that too: the counter D3103 then stops at 23 (signatures of D3103 and D3101 pin 10).
+; T_STATUS00 = part (0-3), T_STATUS01 = next byte of part A, T_STATUS02 = 1: a key was down.
+;****************************************************************************************
+
+T10_DLEN1       .EQ     %00000000       ; 0x10: DLEN1 high
+T10_NONE        .EQ     %11000000       ; 0x10: no DLEN line high
+T10_WORDS       .EQ     10              ; words per round
+T10_FIRST       .EQ     $55             ; first byte of the round
+T10_ADD         .EQ     $23             ; from byte to byte
+T10_TICKS       .EQ     2               ; passes (10 ms) per word, part A
+T10_REPEAT      .EQ     50              ; passes between two transfers of a fixed reading
+
+;**********************
+; Destroys: A, R0-R7
+TST_Test10Init
+        MOV        R0,#T_STATUS02
+        MOV        @R0,#1                                     ; a key that is still down doesn't count
+        MOV        R0,#T_STATUS00
+        MOV        @R0,#0
+                                                              ; falls into T10Start
+;**********************
+; Start part T_STATUS00: first word at once, and show it.
+; Destroys: A, R0-R7
+T10Start
+        CLR        A
+        MOV        R0,#T_STEP
+        MOV        @R0,A
+        MOV        R0,#T_TICKS
+        MOV        @R0,A
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        ADD        A,#$0A                                     ; "A", "b", "C", "d"
+        SEL        MB0                                        ; helpers in bank 0
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R5,A
+        MOV        R2,#SEG_T
+        MOV        R3,#SEG_1
+        MOV        R4,#SEG_0
+        MOV        R6,#SEG_BLANK
+        MOV        R7,#SEG_BLANK
+        MOV        A,#%00001011                               ; point after "t10" (P72)
+        CALL       TestWritePoints
+        CALL       Update7SegmentDisplay
+        SEL        MB1
+        RET
+
+;**********************
+; Destroys: A, C, R0-R7
+TST_Test10Step
+        CALL       T10Key
+        JNC        .noKey
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        INC        A
+        ANL        A,#%00000011
+        MOV        @R0,A
+        CALL       T10Start
+.noKey
+        SEL        MB0
+        CALL       TestIsStepDue
+        SEL        MB1
+        JC         .due
+        RET
+.due
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        JZ         T10PartA
+        MOV        R0,#T_TICKS                                ; a fixed reading
+        MOV        @R0,#T10_REPEAT
+        DEC        A
+        MOV        R1,A
+        RL         A
+        ADD        A,R1                                       ; 3 bytes per reading
+        ADD        A,#T10Readings\256
+        MOV        R1,A
+        MOVP       A,@A                                       ; reads the page this instruction is in
+        MOV        R4,A
+        INC        R1
+        MOV        A,R1
+        MOVP       A,@A
+        MOV        R5,A
+        INC        R1
+        MOV        A,R1
+        MOVP       A,@A
+T10MovpEnd
+        MOV        R6,A
+        JMP        T10Word                                    ; returns to our caller
+T10PartA
+        MOV        R0,#T_TICKS
+        MOV        @R0,#T10_TICKS
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        JNZ        .next
+        SEL        MB0
+        CALL       SaPulseMark                                ; word 0: START/STOP of the window
+        SEL        MB1
+        MOV        R0,#T_STATUS01
+        MOV        @R0,#T10_FIRST
+.next
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        INC        A
+        MOV        @R0,A
+        XRL        A,#T10_WORDS
+        JNZ        .bytes
+        MOV        @R0,A                                      ; the last word: 0 is next
+.bytes
+        MOV        R0,#T_STATUS01
+        MOV        A,@R0
+        MOV        R4,A
+        ADD        A,#T10_ADD
+        MOV        R5,A
+        ADD        A,#T10_ADD
+        MOV        R6,A
+        ADD        A,#T10_ADD
+        MOV        @R0,A
+                                                              ; falls into T10Word
+;**********************
+; Send R4, R5, R6 (D1 D0, D3 D2, D5 D4) to N31, LSB first.
+; Destroys: A, R0-R3
+T10Word
+        MOV        R0,#$10
+        MOV        R1,#$08
+        MOV        A,#T10_DLEN1
+        MOVX       @R0,A                                      ; DLEN1 high
+        MOV        A,R4
+        MOV        R3,#8
+        CALL       T10Bits
+        MOV        A,R5
+        MOV        R3,#8
+        CALL       T10Bits
+        MOV        A,R6
+        MOV        R3,#7
+        CALL       T10Bits
+        CALL       T09Wait
+        RR         A
+        MOVX       @R1,A                                      ; the last bit
+        MOV        A,#T10_NONE
+        MOVX       @R0,A                                      ; exactly 4 cycles (10 us) later: DLEN1 low
+        JMP        T09Wait                                    ; returns to our caller
+
+;**********************
+; Send R3 bits of A, LSB first, each after a wait of 0.2 ms. Output: A rotated by R3. Destroys: R2, R3
+T10Bits
+        CALL       T09Wait
+        RR         A                                          ; the next bit to bit 7 = DA0
+        MOVX       @R1,A                                      ; and a CLOCK pulse
+        DJNZ       R3,T10Bits
+        RET
+
+;**********************
+; New key press? With all five columns of the key matrix low any key pulls a row low. P40-P43 are low since
+; InitIndicators, P60 is made low here for a moment (P61-P63 as InitIndicators).
+; Output: C = 1: a key went down since the last pass. Destroys: A, R0, R1
+T10Key
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        MOV        A,#%00001010
+        MOVD       P6,A                                       ; P60 low
+        MOVD       A,P5                                       ; rows, 0 = key closed
+        MOV        R1,A
+        MOV        A,#%00001011
+        MOVD       P6,A                                       ; P60 high again
+        ANL        P2,#%00001111                              ; deselect all expanders
+        MOV        A,R1
+        ORL        A,#%11110000
+        CPL        A
+        JZ         .store
+        MOV        A,#1
+.store
+        MOV        R0,#T_STATUS02
+        XCH        A,@R0                                      ; A = the pass before
+        CPL        A
+        ANL        A,@R0
+        RRC        A                                          ; C = down now and not before
+        RET
+
+; Readings, D1 D0 first
+T10Readings
+        .db $56,$34,$17                                       ; b: 173456 (Philips: 1734 in the counters)
+        .db $00,$00,$00                                       ; C: 000000
+        .db $99,$99,$23                                       ; d: 239999, the largest without overload
+T10ReadingsEnd
+T10PgMovp       .EQ     T10MovpEnd-1/$100
+T10PgTable      .EQ     T10Readings/$100
+T10PgTableEnd   .EQ     T10ReadingsEnd-1/$100
+        .DO T10PgMovp!=T10PgTable
+        .ER F,T10Readings is not in the page of its MOVP
+        .FI
+        .DO T10PgTable!=T10PgTableEnd
+        .ER F,T10Readings crosses a page
+        .FI

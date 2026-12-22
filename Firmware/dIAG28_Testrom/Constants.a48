@@ -22,12 +22,12 @@ T_TRIG_LOCK     .EQ     $27             ; trigger: passes left in the lock-out, 
 
 ; Status cells: shared by all tests, because only one test runs at a time. Each test gives them its
 ; own meaning and must set them in its Init. Keep them in a row: tests 6, 8 and 9 step through them with INC.
-;                                         test 0      test 5     test 6     test 7             test 8           test 9
-T_STATUS00      .EQ     $28             ; error code  digit A    digit A    results (T07_F_*)  digit A          D3404 Q1-Q8
-T_STATUS01      .EQ     $29             ; -           -          digit B    signals (T07_M_*)  digit B          D3404 Q9-Q16
-T_STATUS02      .EQ     $2A             ; -           -          digit C    -                  digit C          D3401 Q1-Q8
-T_STATUS03      .EQ     $2B             ; -           -          -          -                  state (T08_S_*)  D3401 Q9-Q16
-T_STATUS04      .EQ     $2C             ; -           -          -          -                  -                flags (T09_F_*)
+;                                         test 0      test 5     test 6     test 7             test 8           test 9                   test 10
+T_STATUS00      .EQ     $28             ; error code  digit A    digit A    results (T07_F_*)  digit A          D3404 Q1-Q8              part (0-3)
+T_STATUS01      .EQ     $29             ; -           -          digit B    signals (T07_M_*)  digit B          D3404 Q9-Q16             next byte
+T_STATUS02      .EQ     $2A             ; -           -          digit C    -                  digit C          D3401 Q1-Q8              key down
+T_STATUS03      .EQ     $2B             ; -           -          -          -                  state (T08_S_*)  D3401 Q9-Q16             -
+T_STATUS04      .EQ     $2C             ; -           -          -          -                  -                flags (T09_F_*)          -
 
 ;**********************
 ; Global Settings

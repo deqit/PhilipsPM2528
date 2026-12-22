@@ -1,6 +1,6 @@
 ;****************************************************************************************
 ; The tests in bank 1 by number, for TestInit and TestStep (Tests/TestHelpers.a48). Bank 0 is nearly
-; full, so the choice between them is made here. T_NUMBER is 5 ... 9.
+; full, so the choice between them is made here. T_NUMBER is 5 ... 10.
 ;****************************************************************************************
 
 ;**********************
@@ -16,7 +16,9 @@ TestInitHigh
         JZ         .t07
         XRL        A,#7!8
         JZ         .t08
-        JMP        TST_Test09Init                             ; returns to our caller
+        XRL        A,#8!9
+        JZ         .t09
+        JMP        TST_Test10Init                             ; returns to our caller
 .t05
         JMP        TST_Test05Init
 .t06
@@ -25,6 +27,8 @@ TestInitHigh
         JMP        TST_Test07Init
 .t08
         JMP        TST_Test08Init
+.t09
+        JMP        TST_Test09Init
 
 ;**********************
 ; Destroys: A, C, R0-R7
@@ -39,7 +43,9 @@ TestStepHigh
         JZ         .t07
         XRL        A,#7!8
         JZ         .t08
-        JMP        TST_Test09Step                             ; returns to our caller
+        XRL        A,#8!9
+        JZ         .t09
+        JMP        TST_Test10Step                             ; returns to our caller
 .t05
         JMP        TST_Test05Step
 .t06
@@ -48,3 +54,5 @@ TestStepHigh
         JMP        TST_Test07Step
 .t08
         JMP        TST_Test08Step
+.t09
+        JMP        TST_Test09Step

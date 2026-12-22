@@ -1,45 +1,247 @@
 ;****************************************************************************************
-; Test 99: free run, after the Philips free-run test (SA manual 11.2). Philips used a free-run
-; simulator in the ROM socket: the CPU then reads NOPs and the address lines count. We run a
-; loop over the last 64 bytes of the ROM, $07C0-$07FF, so the address lines count the same way.
-; Every instruction in the loop is fetched in all its cycles and no byte is skipped, so there is
-; one ALE per address: 64 ALE pulses per pass, $07C0 ... $07FF, then the JMP back to $07C0.
+; Test 99: a demo of the 7-segment display. Not a Philips test, only for fun. Seven scenes, over and over:
+;   1  text: "HELLO PHILIPS 2528" from right to left (7 segments can't make an M)
+;   2  snake: four segments run around the outside of the display, clockwise and back
+;   3  wave: the horizontal bars go up and down
+;   4  slot machine: random digits, that stop one by one from left to right: "dIAG28"
+;   5  lights: the LEDs in the buttons and a running decimal point (Tests/Test_99_Lights.a48), and an eight running through each digit
+;   6  big bang: two lights collide, the blast rolls outward, three times; the name stays behind
+;      (Tests/Test_99_BangLeds.a48 and Tests/Test_99_Bang.a48)
+;   7  finale: "dIAG28" blinks (1 Hz, on purpose not faster)
 ;
-; Analyser: START/STOP = SRUP (TP RUP, rising, as all our tests), CLOCK = ALE (falling), no QUAL.
-; The loop pulses SRUP at $07C0, the watchdog, then checks the trigger counter (T1, XC20): after a
-; trigger it returns to the main loop, which goes back to the menu.
-;
-; This file goes after the SA data (Main.a48): the loop must end at the end of the ROM.
+; Every frame is worked out from the step number alone, straight into R2-R7: these are RAM $02-$07, so
+; the scenes work in register bank 1 and write them with MOV @R1. Update7SegmentDisplay then shows them.
+; T_STEP = step in the scene, T_STATUS00 = offset of the scene in T99Scenes.
+; Bank 1: R1 = digit (2-7), R5 = random number (kept), R6 = pointer to the scene's address, R7 = step.
 ;****************************************************************************************
 
+; Scene 5, the digits (in the gap in front of the page): one segment runs in an eight, each digit is
+; one step ahead of its left neighbour
+T99Eight
+        MOV        A,R7
+        ADD        A,R1
+        ANL        A,#%00000111
+        ADD        A,#T99Path8\256
+        MOVP       A,@A
+        JMP        T99Put
+T99Path8
+        .db %1111110,%1111101,%0111111,%1101111               ; a, b, g, e
+        .db %1110111,%1111011,%0111111,%1011111               ; d, c, g, f
+T99Path8End
+T99PgEight1     .EQ     T99Eight/$100
+T99PgEight2     .EQ     T99Path8End-1/$100
+        .DO T99PgEight1!=T99PgEight2
+        .ER F,T99Eight and T99Path8 are not in one page
+        .FI
+
+        .DO *>$0600
+        .ER F,Code before test 99 runs past $0600
+        .FI
+        .no $0600                                             ; one page: JMPP, MOVP and the conditional jumps
 ;**********************
-; Init: nothing to prepare.
-TST_Test99Init
+; The next frame, if it is due. Destroys: A, C, R0-R7, register bank 1
+TST_Test99Step
+        CALL       TestIsStepDue
+        JC         .due
+        RET
+.due
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        ADD        A,#T99Scenes\256
+        MOV        R1,A
+        MOVP       A,@A                                       ; passes per step
+        MOV        R0,#T_TICKS
+        MOV        @R0,A
+        INC        R1
+        MOV        A,R1
+        INC        A                                          ; A = pointer to the scene's address
+        CALL       T99Draw                                    ; R2-R7 = the frame; keeps R1
+        MOV        R0,#T_STEP
+        INC        @R0
+        MOV        A,R1
+        MOVP       A,@A                                       ; number of steps
+        XRL        A,@R0
+        JNZ        .show
+        MOV        @R0,A                                      ; step 0 of
+        JMP        T99Next                                    ; the next scene (Tests/Test_99_Next.a48)
+.show
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+
+;**********************
+; Draw a frame in R2-R7. Input: A = pointer to the address of the scene.
+; Each scene gives the pattern for digit R1 and goes to T99Put, which comes back for the next digit.
+T99Draw
+        SEL        RB1
+        MOV        R6,A
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        MOV        R7,A
+        MOV        R1,#2                                      ; the left digit
+        MOV        A,R6
+        JMPP       @A
+
+; Scene 1: characters step ... step + 5 of the text
+T99Text
+        MOV        A,R7
+        ADD        A,R1
+        ADD        A,#T99Message-2\256
+        MOVP       A,@A
+        JMP        T99Put
+
+; Scene 3: each digit is one step ahead of its left neighbour
+T99Wave
+        MOV        A,R7
+        ADD        A,R1
+        ANL        A,#%00000011
+        ADD        A,#T99Bars\256
+        MOVP       A,@A
+        JMP        T99Put
+
+; Scene 5 is outside this page
+T99ToLights
+        JMP        T99Lights
+
+; Scene 6 too
+T99ToBang
+        JMP        T99Bang
+
+; The hidden scene too
+T99ToRain
+        JMP        T99Rain
+
+; Scene 7: the name on for 8 steps, off for 8 (all LEDs are off since scene 6)
+T99Finale
+        JMP        T99Keys                                    ; comes back at T99Blink
+T99Blink
+        MOV        A,R7
+        JB3        T99Blank
+        JMP        T99Name
+T99Blank
+        MOV        A,#SEG_BLANK
+        JMP        T99Put
+
+; Scene 4: every 8 steps one more digit stops
+T99Slot
+        MOV        A,R7
+        RR         A
+        RR         A
+        RR         A
+        ANL        A,#%00000111                               ; number of digits that have stopped
+        INC        A
+        CPL        A
+        ADD        A,R1                                       ; C = 1: this one still turns
+        JNC        T99Name
+        MOV        A,R5
+        RL         A
+        ADD        A,R7
+        ADD        A,#$35
+        MOV        R5,A
+        ANL        A,#%00001111
+        ADD        A,#$100-10                                 ; 10-15 become 0-5
+        JC         .digit
+        ADD        A,#10
+.digit
+        CALL       Lookup7SegmentCodeForDigit
+        JMP        T99Put
+T99Name
+        MOV        A,R1
+        ADD        A,#T99dIAG28-2\256
+T99Look                                                       ; A = offset of the pattern in this page
+        MOVP       A,@A
+                                                              ; falls into T99Put
+T99Put
+        MOV        @R1,A
+        INC        R1
+        MOV        A,R1
+        XRL        A,#8
+        JZ         T99Done
+        MOV        A,R6
+        JMPP       @A                                         ; the same scene, next digit
+T99Done
+        SEL        RB0
         RET
 
-;**********************
-; Step: run the free-run loop (returns at the trigger).
-TST_Test99Step
-        JMP        FreeRun
+; Scene 2: all digits blank, then switch four segments of the path on
+T99Snake
+        MOV        @R1,#SEG_BLANK
+        INC        R1
+        MOV        A,R1
+        XRL        A,#8
+        JNZ        T99Snake
+        MOV        A,R7
+        JB5        .direction                                 ; steps 32-63: the other way round
+        CPL        A
+.direction
+        MOV        R7,A
+        MOV        R4,#4                                      ; length
+.segment
+        MOV        A,R7
+        INC        R7
+        ANL        A,#%00001111
+        ADD        A,#T99Path\256
+        MOVP       A,@A
+        MOV        R3,A
+        ANL        A,#%00000111
+        MOV        R1,A                                       ; digit
+        MOV        A,R3
+        SWAP       A
+        ANL        A,#%00000111
+        MOV        R3,A                                       ; segment: 1 = a ... 6 = f
+        MOV        A,#%01111111
+.shift
+        RL         A
+        DJNZ       R3,.shift
+        ANL        A,@R1
+        MOV        @R1,A                                      ; 0 = on
+        DJNZ       R4,.segment
+        JMP        T99Done
 
-;**********************
-; The way out of the loop: outside it, so that the loop skips no byte (a skipped byte would
-; leave its address out: 63 clocks). It must be in the page of the loop (JNZ).
-FreeRunExit
-        RET                                                  ; back to the main loop
+; Passes per step, steps, address
+T99Scenes
+        .db 20,25,T99Text\256
+        .db 6,64,T99Snake\256
+        .db 10,40,T99Wave\256
+        .db 9,58,T99Slot\256
+        .db 6,80,T99ToLights\256                              ; 4 x 20 steps; scene 6 switches the last function LED off
+        .db 5,48,T99ToBang\256                                ; 3 x 16 steps
+        .db 6,48,T99Finale\256                                ; 3 x 16 steps: three blinks
+T99_HIDDEN      .EQ     *-T99Scenes
+        .db 6,72,T99ToRain\256                                ; only if unlocked, see T99Next
+T99_END         .EQ     *-T99Scenes
 
-;**********************
-; The loop, $07C0-$07FF.
-        .DO *>$07C0
-        .ER F,Code before the free-run loop runs past $07C0
+; Around the display, anticlockwise from the top right: high nibble = segment (1 = a ... 6 = f), low = digit (2-7)
+T99Path
+        .db $17,$16,$15,$14,$13,$12                           ; top
+        .db $62,$52                                           ; left
+        .db $42,$43,$44,$45,$46,$47                           ; bottom
+        .db $37,$27                                           ; right
+
+T99Bars
+        .db SEG_BLANK-BAR_TOP,SEG_BLANK-BAR_MIDDLE,SEG_BLANK-BAR_BOTTOM,SEG_BLANK-BAR_MIDDLE
+
+; What a digit shows while the wave passes: 8, 0, top and bottom bar
+T99Blast
+        .db SEG_8,SEG_0,SEG_0,SEG_BLANK-BAR_TOP-BAR_BOTTOM,SEG_BLANK-BAR_TOP-BAR_BOTTOM
+T99_BLAST_LEN   .EQ     *-T99Blast
+
+T99dIAG28
+        .db SEG_D,SEG_I,SEG_A,SEG_G,SEG_2,SEG_8
+
+T99dEqIt
+        .db SEG_D,SEG_E,SEG_Q,SEG_I,SEG_T,SEG_BLANK
+
+; Four patterns: the fourth is the first blank of T99Message
+T99Drops
+        .db SEG_BLANK-BAR_TOP,SEG_BLANK-BAR_MIDDLE,SEG_BLANK-BAR_BOTTOM
+T99Message
+        .db SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK
+        .db SEG_H,SEG_E,SEG_L,SEG_L,SEG_0,SEG_BLANK
+        .db SEG_P,SEG_H,SEG_I,SEG_L,SEG_I,SEG_P,SEG_5,SEG_BLANK
+        .db SEG_2,SEG_5,SEG_2,SEG_8
+        .db SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK
+T99End
+T99PgStart      .EQ     TST_Test99Step/$100
+T99PgEnd        .EQ     T99End-1/$100
+        .DO T99PgStart!=T99PgEnd
+        .ER F,Test 99 doesn't fit in one page
         .FI
-        .no $07C0,$00
-FreeRun
-        ORL        P1,#%00000100                             ; SRUP: START/STOP of the window
-        ANL        P1,#%11111011
-        ORL        P1,#%00100000                             ; watchdog pulse
-        ANL        P1,#%11011111
-        MOV        A,T                                       ; trigger counted?
-        JNZ        FreeRunExit                               ; yes: out of the loop
-        .no $07FE,$00                                        ; NOPs $07CB-$07FD
-        JMP        FreeRun                                   ; $07FE-$07FF

@@ -26,3 +26,31 @@ PulseWatchdog
         ORL        P1,#%00100000
         ANL        P1,#%11011111
         RET
+
+;**********************
+; Show A (0-4) decimal points: D202 P7, active low, P70 = point 1 ... P73 = point 4.
+; Points 1..A on, the others off: P7 = ($0F shifted left A times) AND $0F.
+; Destroys: A, R1
+TestShowPoints
+        MOV        R1,A
+        INC        R1                                         ; DJNZ below: A shifts
+        MOV        A,#%00001111
+        JMP        .next
+.shift
+        RL         A
+.next
+        DJNZ       R1,.shift
+        ANL        A,#%00001111                               ; falls through
+
+;**********************
+; Write A to the decimal points: D202 P7, active low, P70-P73 = points of H202-H205
+; (the digits of R2-R5 in Update7SegmentDisplay).
+; Destroys: A, R1
+TestWritePoints
+        MOV        R1,A
+        MOV        A,#%01011111
+        OUTL       P2,A                                       ; select N2 / D202
+        MOV        A,R1
+        MOVD       P7,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET

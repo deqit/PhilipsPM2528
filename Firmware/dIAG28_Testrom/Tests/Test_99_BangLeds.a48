@@ -1,0 +1,21 @@
+;****************************************************************************************
+; Test 99, scene 6, the LEDs: INT, EXT, MAN, AUTO, OFFSET and HIGH RES. flash at the impact.
+; Placed in the gap in front of the free-run loop; goes on in Tests/Test_99_Bang.a48.
+;****************************************************************************************
+T99Bang
+        MOV        A,#%01011111
+        OUTL       P2,A                                       ; select N2 / D202
+        MOVD       P5,A                                       ; low 4 bits 1111: the function LED of scene 5 off
+        MOVD       P7,A                                       ; and its decimal point
+        ANL        P2,#%11101111                              ; D202 -> D201
+        MOV        A,R7
+        ANL        A,#%00001110
+        XRL        A,#6
+        JZ         .leds                                      ; steps 6 and 7 of a blast: on
+        MOV        A,#$FA
+.leds
+        INC        A                                          ; $01: all on, $FB: all off (see T99Leds)
+        MOVD       P6,A
+        SWAP       A
+        MOVD       P7,A
+        JMP        T99BangDigit

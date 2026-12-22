@@ -1,0 +1,17 @@
+;****************************************************************************************
+; Test 99, Init. Placed in the gap in front of the table of test 1; Step and the scenes are in
+; Tests/Test_99.a48.
+;****************************************************************************************
+
+;**********************
+; Destroys: A, F1, R0
+TST_Test99Init
+        CLR        F1                                         ; the hidden scene is locked again
+        CLR        A
+        MOV        R0,#T_STEP
+        MOV        @R0,A
+        MOV        R0,#T_TICKS
+        MOV        @R0,A                                      ; first frame at once
+        MOV        R0,#T_STATUS00
+        MOV        @R0,A                                      ; scene 1
+        RET

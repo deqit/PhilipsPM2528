@@ -2,7 +2,7 @@
 ; Internal RAM map (8035: 64 bytes, $00-$3F)
 ;   $00-$07  register bank 0, R0-R7 (R2-R7 also the digit registers of Update7SegmentDisplay)
 ;   $08-$17  stack
-;   $18-$1F  register bank 1
+;   $18-$1F  register bank 1 (used by test 99)
 ;   $20-$26  data for tests-handling
 ;   $27      trigger (XC20) lock-out
 ;   $28-$2C  status cells of the running test (T_STATUS00-T_STATUS04)
@@ -23,6 +23,7 @@ T_TRIG_LOCK     .EQ     $27             ; trigger: passes left in the lock-out, 
 ; Status cells: shared by all tests, because only one test runs at a time. Each test gives them its
 ; own meaning and must set them in its Init. Keep them in a row: tests 6, 8 and 9 step through them with INC.
 ;                                         test 0      test 5     test 6     test 7             test 8           test 9                   test 10                 test 11
+; Test 99: scene (only T_STATUS00).
 T_STATUS00      .EQ     $28             ; error code  digit A    digit A    results (T07_F_*)  digit A          D3404 Q1-Q8              part (0-3)              address
 T_STATUS01      .EQ     $29             ; -           -          digit B    signals (T07_M_*)  digit B          D3404 Q9-Q16             next byte               expected status
 T_STATUS02      .EQ     $2A             ; -           -          digit C    -                  digit C          D3401 Q1-Q8              key down                byte sent
@@ -44,6 +45,10 @@ SEG_D           .EQ     %00100001       ; d: b, c, d, e, g
 SEG_I           .EQ     %01001111       ; I: e, f
 SEG_A           .EQ     %00001000       ; A: a, b, c, e, f, g
 SEG_G           .EQ     %01000010       ; G: a, c, d, e, f
+SEG_H           .EQ     %00001001       ; H: b, c, e, f, g
+SEG_L           .EQ     %01000111       ; L: d, e, f
+SEG_P           .EQ     %00001100       ; P: a, b, e, f, g
+SEG_Q           .EQ     %00011000       ; q: a, b, c, f, g
 SEG_0           .EQ     %01000000       ; 0: a, b, c, d, e, f
 SEG_1           .EQ     %01111001       ; 1: b, c
 SEG_2           .EQ     %00100100       ; 2: a, b, d, e, g

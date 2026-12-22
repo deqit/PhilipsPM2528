@@ -1,0 +1,50 @@
+;****************************************************************************************
+; Test 99, scene 5: the LEDs in the buttons. Placed in the gap in front of test 0; the digits of this
+; scene and the rest of the test are in Tests/Test_99.a48.
+; The function LEDs go to and fro, one at a time (they share the decoder D210); INT, EXT, MAN and AUTO
+; fill up and empty; OFFSET and HIGH RES. take turns. One decimal point runs to and fro.
+;****************************************************************************************
+T99Lights
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        MOV        A,R7
+        ANL        A,#%00000111
+        ADD        A,#T99Leds\256
+        MOVP       A,@A                                       ; reads the page this instruction is in
+        MOVD       P6,A
+        SWAP       A
+        MOVD       P7,A
+        ORL        P2,#%00010000                              ; D201 -> D202
+        MOV        A,R7
+.modulo
+        ADD        A,#$100-20                                 ; 20 steps to and fro
+        JC         .modulo
+        ADD        A,#20
+        ADD        A,#$100-10
+        JNC        .to
+        CPL        A                                          ; 10 ... 19: back, 9 ... 0
+.to
+        ADD        A,#10
+        MOVD       P5,A                                       ; function LED 0-9
+        MOV        A,R7
+.points
+        ADD        A,#$100-6                                  ; 6 steps to and fro
+        JC         .points
+        ADD        A,#T99Points+6\256
+        MOVP       A,@A
+        MOVD       P7,A
+        JMP        T99Eight
+
+; High nibble: D201 P7, P70-P73 = INT, EXT, MAN, AUTO (0 = on). Low nibble: D201 P6, P61 = OFFSET,
+; P63 = HIGH RES. (0 = on), P62 = REMOTE (0 = off), P60 = key column (1). The last one is all off.
+T99Leds
+        .db $E9,$C9,$89,$09,$13,$33,$73,$FB
+; Decimal points: D202 P7, P70-P73 = H202-H205 (0 = on)
+T99Points
+        .db %1110,%1101,%1011,%0111,%1011,%1101
+T99LedsEnd
+T99PgLed1       .EQ     T99Lights/$100
+T99PgLed2       .EQ     T99LedsEnd-1/$100
+        .DO T99PgLed1!=T99PgLed2
+        .ER F,T99Lights and its tables are not in one page
+        .FI

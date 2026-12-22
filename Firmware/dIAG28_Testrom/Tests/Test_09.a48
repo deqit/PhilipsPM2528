@@ -1,0 +1,389 @@
+;****************************************************************************************
+; Test 09: the outputs of the BCD output N34, as Philips test 9. Not tested on a real card: made from
+; the schematic and checked in an emulator only.
+;
+; Preparation: N30 in its socket, N34 connected to X1901.
+;
+; 1. Signature analysis with the data of the original Philips test ROM, recovered from the signatures
+;    printed in the SA manual (2026-12-22): all of them match, so that manual can be used as it is.
+;    A round is 33 words: 16 x (DLEN2 to D3404, then DLEN3 to D3401, both with the word of this step) and
+;    then the last DLEN2 word once more. A word is 21 writes: select, leading 0, 16 bits (LSB first), 1
+;    (latch A), select off, load pulse (DA0 = 1).
+;    START/STOP = SRUP, CLOCK = /WR (TP1009, rising), no QUAL: 33 x 21 = 693 clocks, logic 1 = 5CU2.
+;    The writes are 0.2 ms apart (30 us in the original firmware), so the speed of the optocouplers
+;    doesn't matter, except for the load pulse: 25 us after DLEN drops, inside the 40 us pulse of
+;    D3406A (signatures 1188 and 4A7A on its pins 6 and 7).
+;    GROUND is -5 V: link X3001 pin 12 to pin 8, as in test 7.
+;
+; 2. Pin finder, no analyser needed: link START DVM (X3402 pin 46) to an output of the socket. A falling
+;    edge on it sets the latch D3405B, which pulls DA1 low; the DLEN2 word of the next step clears
+;    it. DA1 is read after each word: low after the first word = an output of D3404, low only after
+;    the second = an output of D3401 (or PRINT). Each output falls in its own set of steps.
+;    Pins 11 and 34 fall in the same steps: the display alternates between them.
+;    Shown after each round (about 1.1 s) as "t09.APP":
+;      A  probe   top: DA1 = 0 seen; bottom: DA1 = 1 seen; middle: the pin is recognised
+;      PP pin     the pin of X3402 that is linked, two dashes = not recognised
+; T_STATUS00-T_STATUS03 = outputs that still match in this round (bit 0 = Q1/Q9): D3404 Q1-Q8, Q9-Q16,
+; D3401 Q1-Q8, Q9-Q16; T_STATUS04 = T09_F_*.
+;****************************************************************************************
+
+T09_DLEN2       .EQ     %10000000       ; 0x10: DLEN2 high
+T09_DLEN3       .EQ     %01000000       ; 0x10: DLEN3 high
+T09_NONE        .EQ     %11000000       ; 0x10: no DLEN line high
+T09_TICKS       .EQ     5               ; passes (10 ms) per step
+
+T09_F_ZERO      .EQ     %00000001       ; DA1 = 0 seen
+T09_F_ONE       .EQ     %00000010       ; DA1 = 1 seen
+T09_F_NOPRINT   .EQ     %00000100       ; not PRINT: that falls after every second word, never after the first
+T09_F_SWAP      .EQ     %01000000       ; changes every round: show pin 11 for 34
+T09_F_FIRST     .EQ     %10000000       ; the first round isn't complete: don't show it
+
+;**********************
+; Init: one step (15) before the first round, so that step 0 knows what the outputs were.
+; Destroys: A, R0
+TST_Test09Init
+        CALL       T09Clear
+        MOV        R0,#T_STATUS04
+        MOV        @R0,#T09_F_FIRST
+        MOV        R0,#T_STEP
+        MOV        @R0,#SA_STEPS-1
+        MOV        R0,#T_TICKS
+        MOV        @R0,#0                                     ; first step at once
+        RET
+
+;**********************
+; Start of a round: all outputs possible, no flags, T09_F_SWAP the other way.
+; Destroys: A, R0
+T09Clear
+        MOV        R0,#T_STATUS00
+        MOV        @R0,#$FF
+        INC        R0
+        MOV        @R0,#$FF
+        INC        R0
+        MOV        @R0,#$FF
+        INC        R0
+        MOV        @R0,#$FF
+        INC        R0
+        MOV        A,@R0
+        CPL        A
+        ANL        A,#T09_F_SWAP
+        MOV        @R0,A
+        RET
+
+;**********************
+; Step: if it is due, send both words, read DA1 after each, and drop the outputs that don't match.
+; Destroys: A, C, R0-R7
+TST_Test09Step
+        SEL        MB0                                        ; helpers in bank 0
+        CALL       TestIsStepDue
+        SEL        MB1
+        JC         .due
+        RET
+.due
+        MOV        R0,#T_TICKS
+        MOV        @R0,#T09_TICKS
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        MOV        R6,A                                       ; R6 = step
+        JNZ        .words
+        SEL        MB0
+        CALL       SaPulseMark                                ; step 0: START/STOP of the window
+        SEL        MB1
+.words
+        MOV        A,R6
+        CALL       T09GetStep                                 ; R4, R5 = the word of this step
+        MOV        A,#T09_DLEN2
+        CALL       T09Word
+        CALL       T09ReadDA1                                 ; C = 1: DA1 low
+        CLR        A
+        RLC        A
+        MOV        R7,A                                       ; bit 0 = low after the first word
+        MOV        A,#T09_DLEN3
+        CALL       T09Word
+        CALL       T09ReadDA1
+        MOV        A,R7
+        JB0        .noPrint                                   ; bit 1 stays 0: an output of D3404
+        JNC        .noPrint
+        MOV        R7,#%00000010                              ; bit 1 = low after the second word only
+        JMP        .match
+.noPrint
+        MOV        R0,#T_STATUS04
+        MOV        A,@R0
+        ORL        A,#T09_F_NOPRINT
+        MOV        @R0,A
+.match
+        MOV        A,R4
+        MOV        R2,A
+        MOV        A,R5
+        MOV        R3,A                                       ; R2, R3 = this step
+        MOV        A,R6
+        DEC        A
+        ANL        A,#SA_STEPS-1
+        CALL       T09GetStep                                 ; R4, R5 = the step before
+        MOV        R0,#T_STATUS00
+        CALL       T09Match                                   ; D3404
+        MOV        A,R7
+        RR         A
+        MOV        R7,A
+        MOV        A,R2                                       ; D3401: Q5-Q7 pass the 10E5 logic
+        CALL       T09Digit5
+        MOV        R2,A
+        MOV        A,R4
+        CALL       T09Digit5
+        MOV        R4,A
+        CALL       T09Match
+        MOV        A,R6
+        INC        A
+        ANL        A,#SA_STEPS-1
+        MOV        R0,#T_STEP
+        MOV        @R0,A
+        JZ         .round
+        RET
+.round
+        MOV        A,#SA_STEPS-1
+        CALL       T09GetStep
+        MOV        A,#T09_DLEN2
+        CALL       T09Word                                    ; the 33rd word: changes no output
+        JMP        T09Show                                    ; returns to our caller
+
+;**********************
+; Two bytes of outputs at @R0: keep those that fell in this step (R7 bit 0 = 1: an edge was seen) or
+; those that didn't (0).
+; Input: R4, R5 = the step before, R2, R3 = this step, R0 = the status cell of Q1-Q8
+; Output: R0 = the next cell. Destroys: A
+T09Match
+        MOV        A,R2
+        CPL        A
+        ANL        A,R4                                       ; 1 = fell
+        CALL       .cell
+        MOV        A,R3
+        CPL        A
+        ANL        A,R5
+.cell
+        XCH        A,R7
+        JB0        .edge
+        XCH        A,R7
+        CPL        A
+        JMP        .keep
+.edge
+        XCH        A,R7
+.keep
+        ANL        A,@R0
+        MOV        @R0,A
+        INC        R0
+        RET
+
+;**********************
+; The 10E5 logic of N34 (D3402, D3403): with overload (Q7 = 1) output 1 (Q5) is 0 and output 2 (Q6) is 1.
+; Input: A = Q1-Q8 of D3401. Output: A = the same with the pins of the socket in bits 4-6
+T09Digit5
+        JB6        .overload
+        RET
+.overload
+        ANL        A,#%11101111
+        ORL        A,#%00100000
+        RET
+
+;**********************
+; Input: A = step. Output: R4 = Q1-Q8, R5 = Q9-Q16. Destroys: A
+T09GetStep
+        ANL        A,#%00000111                               ; the words repeat after 8 steps
+        ADD        A,#T09Words\256
+        MOV        R5,A
+        MOVP       A,@A                                       ; reads the page this instruction is in
+        MOV        R4,A
+        MOV        A,R5
+        ADD        A,#8
+        MOVP       A,@A
+T09GetEnd
+        MOV        R5,A
+        RET
+
+; Q1-Q8 are 00011110 (steps 7, 0, 1 ... 6) and its 7 rotations, Q9-Q16 are 11010010 and its rotations.
+T09Words
+        .db $D2,$5A,$4B,$69,$2D,$A5,$B4,$96                   ; Q1-Q8
+        .db $4B,$96,$2D,$5A,$B4,$69,$D2,$A5                   ; Q9-Q16
+T09WordsEnd
+T09PgGet        .EQ     T09GetEnd-1/$100
+T09PgWords      .EQ     T09Words/$100
+T09PgWordsEnd   .EQ     T09WordsEnd-1/$100
+        .DO T09PgGet!=T09PgWords
+        .ER F,T09Words is not in the page of its MOVP
+        .FI
+        .DO T09PgWords!=T09PgWordsEnd
+        .ER F,T09Words crosses a page
+        .FI
+
+;**********************
+; Read DA1 and note what was seen. (The read gives a CLOCK pulse; both DLEN lines are low, so the
+; SAA1060s ignore it.)
+; Output: C = 1: DA1 low. Destroys: A, R0
+T09ReadDA1
+        MOV        R0,#$08
+        MOVX       A,@R0
+        CPL        A
+        RLC        A                                          ; C = 1: low
+        MOV        R0,#T_STATUS04
+        MOV        A,@R0
+        JC         .zero
+        ORL        A,#T09_F_ONE
+        MOV        @R0,A
+        RET
+.zero
+        ORL        A,#T09_F_ZERO
+        MOV        @R0,A
+        RET
+
+        .no $0500                                             ; page start, for the conditional jumps below
+;**********************
+; The round is complete: show the pin and start the next round.
+; Destroys: A, C, R0-R7
+T09Show
+        MOV        R0,#T_STATUS04
+        MOV        A,@R0
+        MOV        R4,A                                       ; R4 = T09_F_*
+        JB7        .clear                                     ; only the step before the first round
+        CALL       T09FindPin                                 ; A = pin (BCD), 0 = none
+        MOV        R3,A
+        MOV        R5,#SEG_BLANK                              ; digit 4: A
+        MOV        A,R4
+        CPL        A
+        JB0        .noZero
+        MOV        R5,#SEG_BLANK-BAR_TOP
+.noZero
+        JB1        .noOne
+        MOV        A,R5
+        ANL        A,#$FF-BAR_BOTTOM
+        MOV        R5,A
+.noOne
+        MOV        R6,#SEG_DASH
+        MOV        R7,#SEG_DASH
+        MOV        A,R3
+        JZ         .show
+        MOV        A,R5
+        ANL        A,#$FF-BAR_MIDDLE
+        MOV        R5,A
+        MOV        R6,#SEG_BLANK
+        SEL        MB0                                        ; helper in bank 0
+        MOV        A,R3
+        CALL       Lookup7SegmentCodeForDigit                 ; (uses the low nibble)
+        MOV        R7,A
+        MOV        A,R3
+        SWAP       A
+        ANL        A,#%00001111
+        JZ         .tens
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A
+.tens
+        SEL        MB1
+.show
+        CALL       T09Clear
+        MOV        A,#9
+        JMP        TestShowBars                               ; returns to our caller
+.clear
+        JMP        T09Clear                                   ; returns to our caller
+
+;**********************
+; Which output matched the whole round?
+; Output: A = its pin on X3402 (BCD), 0 = none. Destroys: C, R0, R1, R2, R3
+T09FindPin
+        MOV        A,R4
+        ANL        A,#T09_F_NOPRINT
+        JZ         .print
+        MOV        R0,#T_STATUS00
+        MOV        R1,#T09Pins\256
+        MOV        R2,#4
+.cell
+        MOV        A,@R0
+        MOV        R3,#8
+.bit
+        RRC        A
+        JC         .found
+        INC        R1
+        DJNZ       R3,.bit
+        INC        R0
+        DJNZ       R2,.cell
+        CLR        A
+        RET
+.print
+        MOV        A,#$48
+        RET
+.found
+        MOV        A,R1
+        MOVP       A,@A                                       ; reads the page this instruction is in
+T09FindEnd
+        MOV        R1,A
+        XRL        A,#$34
+        JNZ        .pin
+        MOV        A,R4
+        ANL        A,#T09_F_SWAP
+        JZ         .pin
+        MOV        R1,#$11
+.pin
+        MOV        A,R1
+        RET
+
+T09Pins
+        .db $01,$02,$26,$27,$03,$04,$28,$29                   ; D3404 Q1-Q8:  10E0, 10E1 (bits 1, 2, 4, 8)
+        .db $05,$06,$30,$31,$07,$08,$32,$33                   ; D3404 Q9-Q16: 10E2, 10E3
+        .db $09,$10,$34,$35,$11,$12,$37,$16                   ; D3401 Q1-Q8:  10E4, 10E5 (bits 1, 2, 8), POL.2
+        .db $40,$17,$18,$42,$13,$14,$38,$39                   ; D3401 Q9-Q16: POL.4, FUNC, RANGE
+T09PinsEnd
+T09PgCode       .EQ     T09FindEnd-1/$100
+T09PgStart      .EQ     T09Pins/$100
+T09PgEnd        .EQ     T09PinsEnd-1/$100
+        .DO T09PgCode!=T09PgStart
+        .ER F,T09Pins is not in the page of its MOVP
+        .FI
+        .DO T09PgStart!=T09PgEnd
+        .ER F,T09Pins crosses a page
+        .FI
+
+;**********************
+; Send one word: A = select, R4 = Q1-Q8, R5 = Q9-Q16. Then wait 1.5 ms, until PRINT (0.9 ms) is over.
+; Destroys: A, R0-R3
+T09Word
+        MOV        R0,#$10
+        MOVX       @R0,A                                      ; DLEN2 or DLEN3 high
+        CALL       T09Wait
+        MOV        R1,#$08
+        CLR        A
+        CALL       T09Write                                   ; the leading 0
+        MOV        A,R4
+        CALL       T09Byte
+        MOV        A,R5
+        CALL       T09Byte
+        MOV        A,#%10000000
+        CALL       T09Write                                   ; 1: latch A
+        MOV        A,#T09_NONE
+        MOVX       @R0,A                                      ; DLEN low
+        MOV        R2,#3
+.off
+        DJNZ       R2,.off                                    ; 10 cycles (25 us) from write to write
+        CALL       T09Write                                   ; the load pulse, DA0 = 1
+        MOV        R3,#7
+.wait
+        CALL       T09Wait
+        DJNZ       R3,.wait
+        RET
+
+;**********************
+; Send byte A, LSB first. Destroys: A, R2, R3
+T09Byte
+        MOV        R3,#8
+.bit
+        RR         A                                          ; the next bit to bit 7 = DA0
+        CALL       T09Write
+        DJNZ       R3,.bit
+        RET
+
+;**********************
+; Write A to 0x08 (@R1): DA0 = bit 7 and a CLOCK pulse. Then wait 0.2 ms. Destroys: R2
+T09Write
+        MOVX       @R1,A
+                                                              ; falls into T09Wait
+T09Wait
+        MOV        R2,#40
+.wait
+        DJNZ       R2,.wait
+        RET

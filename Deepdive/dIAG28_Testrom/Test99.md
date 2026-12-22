@@ -1,5 +1,5 @@
 # dIAG28 Testrom · Test 99
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
 Test 99 is the free run, after the Philips free-run test. Philips put a free-run simulator in the ROM socket, so the CPU read NOPs and its address lines counted. We can't do without the ROM, so the test runs a loop of NOPs at the end of the ROM, 0x7C0-0x7FF: the address lines count the same way, and the signatures check the CPU, the address latch and the address and data lines up to the ROM. The number 99 is provisional.
 
@@ -67,4 +67,4 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | A6-A10 | `A70F` |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

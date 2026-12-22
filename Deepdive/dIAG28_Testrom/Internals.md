@@ -1,5 +1,5 @@
 # dIAG28 Testrom · Internals
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
 
 How the dIAG28 Testrom works inside. The source is in the folder `Firmware/dIAG28_Testrom` of this repository. How to use the testrom is in the [Manual](Manual.md); the signature-analysis scheme, the patterns and the data format are on the [Signature analysis](SignatureAnalysis.md) page.
 
@@ -34,16 +34,16 @@ stateDiagram-v2
 
 | State | Display | What happens |
 | - | - | - |
-| `T_TestState_MENU` (0) | `t` and the test number, two digits (`t01`), with decimal points | Entered through `TestEnterMenu`: relays and indicators back to the init state (every test starts from the same state), the number and all four decimal points shown, the countdown started. `TestMenuCountdown` switches one point off every `TS_POINT_TICKS` passes (1 s); after the last one it calls the test's Init (through `TestInit`) and switches to `T_TestState_RUN`. A trigger selects the next test (`TestSelectNext`, `TestNextNumber`: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 99 → 0) and enters the menu again, which restarts the countdown |
+| `T_TestState_MENU` (0) | `t` and the test number, two digits (`t01`), with decimal points | Entered through `TestEnterMenu`: relays and indicators back to the init state (every test starts from the same state), the number and all four decimal points shown, the countdown started. `TestMenuCountdown` switches one point off every `TS_POINT_TICKS` passes (1 s); after the last one it calls the test's Init (through `TestInit`) and switches to `T_TestState_RUN`. A trigger selects the next test (`TestSelectNext`, `TestNextNumber`: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 99 → 0) and enters the menu again, which restarts the countdown |
 | `T_TestState_RUN` (1) | The test's own | The test's Step on every pass (through `TestStep`). A trigger enters the menu again, with the same test; after test 0 `TestTask` sets `T_NUMBER` to 1 first, so the menu goes on with test 1 |
 | `T_TestState_STARVE` (2) | The test's own | As `T_TestState_RUN`, but `MainPulseWatchdog` skips the watchdog pulse. Only `WdPhase` (tests 5 and 6) sets and clears it, for the starved phase of the watchdog check. A trigger enters the menu, as in `T_TestState_RUN` |
 
-The decimal points are D202 P70-P73 (0 = on), the points of the digits in R2-R5 of `Update7SegmentDisplay`; `TestShowPoints` lights points 1 … n, `TestWritePoints` writes any pattern (test 0 uses it for `t00.0` and its error codes, `TestShowBars` for the point of `t05.` and `t06.`). Test 3 and the splash screen use their own copy, `T03ShowPoint`. Point 4 (P73) goes out first, point 1 (P70) last.
+The decimal points are D202 P70-P73 (0 = on), the points of the digits in R2-R5 of `Update7SegmentDisplay`; `TestShowPoints` lights points 1 … n, `TestWritePoints` writes any pattern (test 0 uses it for `t00.0` and its error codes, `TestShowBars` for the point of `t05.` to `t10.`). Test 3 and the splash screen use their own copy, `T03ShowPoint`. Point 4 (P73) goes out first, point 1 (P70) last.
 
 Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `dIAG28` for 2 s, with one decimal point running back and forth over the four points (80 ms per point, `KITT_TICKS`; F0 holds the direction; written with `T03ShowPoint`), pulsing the watchdog. At the end all points go out. It's not a test and not a state.
 
 > [!NOTE]
-> `MOV A,#1` in Boot selects the test the menu starts with (test 1). `IsTestnumberValid` accepts 0-6 and 99; any other number becomes test 1.
+> `MOV A,#1` in Boot selects the test the menu starts with (test 1). `IsTestnumberValid` accepts 0-10 and 99; any other number becomes test 1.
 
 ## The trigger
 The trigger is a pushbutton on **XC20**, the T1 input of the CPU, as in the Philips SA procedure; N20, which normally drives **XC20**, is taken out. The keys stay free for a keyboard test. The [Manual](Manual.md#the-trigger-button) shows the button and where to connect it.
@@ -52,7 +52,7 @@ The trigger is a pushbutton on **XC20**, the T1 input of the CPU, as in the Phil
 - `TestIsNextPressed` reads the counter (`MOV A,T`). Not 0: a trigger (C = 1); the counter is cleared and a lock-out starts.
 - During the lock-out the counter is cleared on every pass. While T1 is low (button held) the lock-out starts again, so it ends `TS_TRIG_LOCK` passes (200 ms) after the release. The bounce of press and release gives one trigger.
 
-The interrupt input isn't used: a key press, an external start and a watchdog time-out all arrive on **/INT** (see [Interrupts](../Firmware/Interrupts.md)), and **ENI** is left high, which holds both interrupt latches cleared. Only test 6 sets it low to arm them; `TestEnterMenu` sets it high again, and sets **/INT0** (P1.7) high as well, so it is an input.
+The interrupt input isn't used: a key press, an external start and a watchdog time-out all arrive on **/INT** (see [Interrupts](../Firmware/Interrupts.md)), and **ENI** is left high, which holds both interrupt latches cleared. Only tests 6 and 8 set it low to arm them; `TestEnterMenu` sets it high again, and sets **/INT0** (P1.7) high as well, so it is an input.
 
 ## Tests as tasks
 Every test is a task of the main loop. It has two entry points, `TST_TestnnInit` and `TST_TestnnStep` (nn = the test number: `TST_Test05Init`, `TST_Test05Step`):
@@ -67,29 +67,63 @@ So the main loop keeps control: it pulses the watchdog on every pass (`MainPulse
 | 0x20 | `T_NUMBER` | Current test number |
 | 0x21 | `T_STEP` | Step of the test (test 1: table entry; SA: 0-15; tests 5 and 6: watchdog phase) |
 | 0x22 | `T_TICKS` | Main-loop passes until the next step; reloaded by each step (tests 5 and 6: windows left in the watchdog phase) |
-| 0x23 | `T_DATA` | SA: offset of the test header in the SA data page; test 5: digit A |
+| 0x23 | `T_DATA` | SA: offset of the test header in the SA data page |
 | 0x24 | `T_STATE` | State of `TestTask`: `T_TestState_MENU` (0), `T_TestState_RUN` (1), `T_TestState_STARVE` (2, run without watchdog pulses: tests 5 and 6) |
 | 0x25 | `T_MENU_TICKS` | Menu: passes left until the next decimal point goes out |
 | 0x26 | `T_MENU_POINTS` | Menu: decimal points still on (4 … 0) |
 | 0x27 | `T_TRIG_LOCK` | Trigger: passes left in the lock-out; 0 = ready |
-| 0x28 | `T_ERROR` | Test 0: result of the self-test (0 = pass, 1 = RAM, 2 = timer) |
-| 0x29-0x2B | `T06_DIGITS` | Test 6: digits A, B and C (defined in `Tests/Test_06.a48`) |
+| 0x28-0x2C | `T_STATUS00`-`T_STATUS04` | Status cells of the running test, see below |
+
+Only one test runs at a time, so the tests share the status cells. Each test gives them its own meaning and sets them in its Init:
+
+| Test | `T_STATUS00` | `T_STATUS01` | `T_STATUS02` | `T_STATUS03` | `T_STATUS04` |
+| - | - | - | - | - | - |
+| 0 | Result of the self-test (0 = pass, 1 = RAM, 2 = timer) | | | | |
+| 5 | Digit A | | | | |
+| 6 | Digit A | Digit B | Digit C | | |
+| 7 | Results of this round (`T07_F_…`) | The signals (**DA0**, **DLEN1**-**DLEN3**) that still match in this round (`T07_M_…`) | | | |
+| 8 | Digit A | Digit B | Digit C | State (`T08_S_…`): start, quiet, or event shown | |
+| 9 | D3404 Q1-Q8 that still match in this round | D3404 Q9-Q16 | D3401 Q1-Q8 | D3401 Q9-Q16 | Flags (`T09_F_…`) |
+| 10 | Part (0-3) | Next byte of part A | 1 = a key was down | | |
+
+All addresses are defined in `Constants.a48`; 0x2D-0x3F is free.
 
 What each test does is on its own page; the code behind it:
 
 | Test | Init | Step | In the code |
 | - | - | - | - |
-| 0 | `t00.0`, then the self-test: `T00RamTest` (returns the cell in R0 and the wrong bits in R1), then `T00TimerTest` (returns the rounds left in R3; round = 17 − R3, 0 = no overflow). On a fault the error code (`E1.cc.bb` or `E2.  nn`, result in `T_ERROR`) and no phase 2; otherwise `t00.1` and `SaInit` with `SaTest00` | `SaStep` (after an error, `T_ERROR` not 0: nothing) | `Tests/Test_00.a48`. CPU ports have no write strobe, so after every P1 write `SaWriteTarget` makes a dummy expander write with no expander selected: its **PROG** pulse is the analyser clock. For the same reason the display is written only in Init, before the first round marker: every display write is a **PROG** pulse too |
+| 0 | `t00.0`, then the self-test: `T00RamTest` (returns the cell in R0 and the wrong bits in R1), then `T00TimerTest` (returns the rounds left in R3; round = 17 − R3, 0 = no overflow). On a fault the error code (`E1.cc.bb` or `E2.  nn`, result in `T_STATUS00`) and no phase 2; otherwise `t00.1` and `SaInit` with `SaTest00` | `SaStep` (after an error, `T_STATUS00` not 0: nothing) | `Tests/Test_00.a48`. CPU ports have no write strobe, so after every P1 write `SaWriteTarget` makes a dummy expander write with no expander selected: its **PROG** pulse is the analyser clock. For the same reason the display is written only in Init, before the first round marker: every display write is a **PROG** pulse too |
 | 1 | Entry 0 of `Test01Table` | The next entry every 50 passes (0.5 s), wrapping after the last | `Tests/Test_01.a48`. One entry of 4 bytes per step: the digit (0-9, or blank), D201 P7:P6, D202 P5:P4 and D202 P7:P6. Each entry is the complete state of N2, so every step also switches off the lamp of the step before. The table is read with MOVP, which reads the page it is in, so the reader `Test01GetByte` sits right in front of it; the assembler moves both to the next page if they wouldn't fit, and stops if the table has the wrong length or crosses a page |
 | 2 | `SaInit` with `SaTest02` | `SaStep` | `Tests/Test_02.a48`; the table in `SignatureAnalysis/SAData.a48`: 7 targets |
 | 3 | Nothing (the display still shows `t03` from the menu) | Pulses **SRUP**, then scans all five columns of the key matrix on every pass (same D201 accesses every scan, for the signatures) and shows the first closed key behind the test number with the decimal point of H204 (`t03.214`; `T03Switch` gives its switch number, `T03ShowPoint` writes the point), or `t03` with no point | `Tests/Test_03.a48`; `T03Switch` is checked to be in the page of its `MOVP` |
 | 4 | `SaInit` with `SaTest04` | `SaStep` | `Tests/Test_04.a48`; the table in `SignatureAnalysis/SAData.a48`: 11 targets |
 | 5 | `WdInit` (watchdog phase 0), digit A empty | One window of about 100 ms: `T05Sync` (digit B: D7 pulse, then D6 and D7 again, each half a period later; up to three tries), `T05Watchdog` (digit A: one call of `WdPhase`, its events become the bars), then `TestShowBars`: 50 ms delay and `t05.ABC` with the horizontal bars of digits 4-6 | `Tests/Test_05.a48`. The wait loops read the port every 4 cycles, because the sync pulses are 16 µs wide. The trigger isn't lost during a window: T1 counts it in hardware |
-| 6 | `WdInit`, digits empty, **/INT0** an input, **ENI** low (latches armed) | `WdPhase`; at its time-out event: digit A. Otherwise **/INT0** low: digit C; **/INT** low (`JNI`) with status bit D5 = 1: digit B. Each check pulses **ENI** and checks that **/INT** and **/INT0** are high again. Then `TestShowBars` | `Tests/Test_06.a48`; the digits in RAM 0x29-0x2B |
+| 6 | `WdInit`, digits empty, **/INT0** an input, **ENI** low (latches armed) | `WdPhase`; at its time-out event: digit A. Otherwise **/INT0** low: digit C; **/INT** low (`JNI`) with status bit D5 = 1: digit B. Each check pulses **ENI** and checks that **/INT** and **/INT0** are high again. Then `TestShowBars` | `Tests/Test_06.a48`; the digits in `T_STATUS00`-`T_STATUS02` |
+| 7 | Results cleared, `SaInit` with `SaTest07` | If a step is due and there has been one before: `T07Check` reads 0x08, works out from `SaPat01` and `SaPat23` what **DA0** and **DLEN1**-**DLEN3** were in the last step, and drops the signals that don't match D7 from `T_STATUS01`; after step 15 `T07Show` shows `t07.ABC` with `TestShowBars` and clears the results. Then `SaStep`, and exactly 16 cycles (40 µs) after its last write the speed check: a second read of 0x08, compared with the byte just written | `Tests/Test_07.a48`; the table in `SignatureAnalysis/SAData.a48`: 2 targets, both MOVX writes, the data bit last. The reads give no **/WR** pulse and the display is written through **PROG**, so neither changes the signatures. The 16 cycles include the end of `SaStep`: count again after a change there |
+| 8 | Digits empty, the latch on N34 cleared, **ENI** low (latches armed) | Reads **DA1** (0x08) and **/INT0**. One of them low, and quiet before: 50 ms delay, `T08Interrupt` (digit B, with `T06IntLow` and `T06Clear` of test 6) and `T08Latch` (digits A and C). A key press only gets an **ENI** pulse. Then `TestShowBars` | `Tests/Test_08.a48`. `T08ReadAsFirmware` copies the **DLEN2** pulse and the reads of the original interrupt handler (0x000D, 0x0245, 0x0253) cycle for cycle: 10 cycles high, the first read 19 cycles later, then one every 22 cycles |
+| 9 | All outputs possible, step 15 due at once: the test sends one step before the first round, so that step 0 knows what the outputs were | If a step is due: **SRUP** pulse in step 0, `T09Word` with **DLEN2** and with **DLEN3**, a read of **DA1** after each (`T09ReadDA1`). `T09Match` then drops the outputs that should have fallen but didn't, or the other way round. After step 15 one more **DLEN2** word, and `T09Show` shows `t09.APP` with `TestShowBars` | `Tests/Test_09.a48`, with its own data `T09Words` and the pin table `T09Pins`. It doesn't use `SaStep`, only `SaPulseMark`. `T09Digit5` copies the 10⁵ logic of N34. The load pulse comes exactly 10 cycles after the device select goes off: count again after a change there |
+| 10 | Part A, `t10.A` | `T10Key` looks for a new key press; if there is one, the next part starts and `T10Start` shows it. Then, if a step is due, one word goes out with `T10Word`: in part A the next three bytes (0x55, then always 0x23 more; **SRUP** pulse at the first of the 10 words), in the other parts the fixed reading from `T10Readings`, every 50 passes | `Tests/Test_10.a48`. The device select goes off exactly 4 cycles (10 µs) after the last bit, so that bit is sent outside the loop |
 | 99 | Nothing | `TST_Test99Step` jumps into `FreeRun`, which returns only after a trigger | `Tests/Test_99.a48`, included after the SA data so the loop ends at 0x7FF. The trigger check jumps out to `FreeRunExit` (a RET just before the loop, in the same page), so the loop skips no byte: 64 addresses, 64 clocks |
-| Shared | | | `Tests/TestWatchdog.a48`: `WdInit` and `WdPhase`, the watchdog phases of tests 5 and 6, one call per window: pulsed for 10 windows, starved (`T_STATE` = `T_TestState_STARVE`, so `MainPulseWatchdog` skips the pulse) until status bit D5 = 0 (time-out) or 120 windows (12 s) have passed, then pulsed again for 5 windows. Returns an event (end of pulsed phase, fired, not fired, recovered). `Tests/TestBars.a48`: `BarSet` (one bar of a digit on or off) and `TestShowBars` |
+| Shared | | | `Tests/TestWatchdog.a48`: `WdInit` and `WdPhase`, the watchdog phases of tests 5 and 6, one call per window: pulsed for 10 windows, starved (`T_STATE` = `T_TestState_STARVE`, so `MainPulseWatchdog` skips the pulse) until status bit D5 = 0 (time-out) or 120 windows (12 s) have passed, then pulsed again for 5 windows. Returns an event (end of pulsed phase, fired, not fired, recovered). `Tests/TestBars.a48`: `BarSet` (one bar of a digit on or off) and `TestShowBars` (also used by tests 7 to 9) |
 
-`TestInit` and `TestStep` in `Tests/TestHelpers.a48` pick the `TST_TestnnInit` and `TST_TestnnStep` routines by test number; an unknown number goes to test 1. A new test also goes into `IsTestnumberValid` and `TestNextNumber`.
+`TestInit` and `TestStep` in `Tests/TestHelpers.a48` pick the `TST_TestnnInit` and `TST_TestnnStep` routines by test number; an unknown number goes to test 1. For tests 5 to 10 they call `TestInitHigh` and `TestStepHigh` in bank 1 (`Tests/TestDispatch.a48`), which make the choice there. A new test also goes into `IsTestnumberValid` and `TestNextNumber`.
+
+## Two ROM banks
+The testrom fills two 2716s. The CPU sees them as two banks of 2 KB, as in the original firmware:
+
+| Bank | Address | Socket | File | Contents |
+| - | - | - | - | - |
+| MB0 | 0x000-0x7FF | D1810 | `diag28_lo.bin` | Boot, main loop, menu, display and SA routines, SA data, tests 0-4 and 99 |
+| MB1 | 0x800-0xFFF | D1813 | `diag28_hi.bin` | Tests 5 to 10, `Tests/TestDispatch.a48`, `Tests/TestWatchdog.a48`, `Tests/TestBars.a48` |
+
+`JMP` and `CALL` hold an 11-bit address; the twelfth bit, A11, comes from the last `SEL MB0` or `SEL MB1`. A `RET` restores the full address, but not the bank selection. So every crossing is written out:
+
+| Crossing | Code | Where |
+| - | - | - |
+| Bank 0 calls bank 1 | `SEL MB1`, `CALL`, `SEL MB0` | `TestInit` and `TestStep`, for tests 5 to 10 |
+| Bank 1 calls bank 0 | `SEL MB0`, `CALL`, `SEL MB1` | The tests in bank 1, for the delay, display, watchdog-pulse and SA routines |
+
+Code in bank 0 always runs with MB0 selected and code in bank 1 with MB1. Conditional jumps stay in their page and `MOVP` reads its own page, so they need no `SEL`. The assembler doesn't check the bank: a forgotten `SEL` gives no error, but a jump into the wrong EPROM.
 
 ## The SA engine
 The SA tests share one engine in `SignatureAnalysis/SAHelpers.a48`. A test only passes its table from the SA data page; the [data format](SignatureAnalysis.md#data-format) and the [patterns](SignatureAnalysis.md#patterns) are on the Signature analysis page.
@@ -112,24 +146,48 @@ flowchart TD
 | - | - |
 | `SaInit` | Stores the offset of the test's table in `T_DATA`, sets `T_STEP` to 0 and makes the first step due at once |
 | `SaStep` | One step when due: the round marker in step 0, then every target once, then the next step and the step delay |
-| `SaWriteTarget` | Writes the pattern value of the current step to one target (an 8243 port or CPU port P1), masked and combined with the fixed value |
+| `SaWriteTarget` | Writes the pattern value of the current step to one target (an 8243 port, CPU port P1 or an I/O address with MOVX), masked and combined with the fixed value |
 | `SaPulseMark` | A short pulse on **SRUP** (P1.2), the round marker |
 | `SaGetByte` | Reads a byte from the SA data page with `MOVP`, which reads the page it is in; so it sits in the SA data page itself, next to the tables |
 
 ## Memory map
+### Bank 0: D1810
 | Address | Contents |
 | - | - |
 | 0x000 | Reset: `JMP Boot` |
 | 0x003 | External interrupt: `RETR` (interrupts are not used) |
 | 0x007 | Timer interrupt: `RETR` |
-| 0x008 … | Boot, main loop, splash screen, the watchdog phases (tests 5 and 6), test 1 |
-| 0x101 | `Test01GetByte` and `Test01Table` (moved to the next page start when they wouldn't fit), init routines |
+| 0x008 … | Boot, main loop, splash screen, test 1 |
+| 0x100 | `Test01GetByte` and `Test01Table` (moved to the next page start when they wouldn't fit), init routines |
 | 0x200 | 7-segment table, read with `MOVP` by `Lookup7SegmentCodeForDigit` right behind it (same page); display routines |
-| 0x244 … | SA routines, test helpers, tests 3, 6, 5 and 0, helper routines (`Delay10msecs`, `MainPulseWatchdog`, `PulseWatchdog`) |
-| 0x700 | SA data page: `SaGetByte`, the SA test tables, the patterns; then tests 2 and 4 and the bar routines (tests 5 and 6) |
+| 0x244 … | SA routines, test helpers, test 3, helper routines (`Delay10msecs`, `MainPulseWatchdog`, `PulseWatchdog`) |
+| 0x500 | Test 0 |
+| 0x700 | SA data page: `SaGetByte`, the SA test tables, the patterns; then tests 2 and 4 |
 | 0x7C0-0x7FF | Test 99: the free-run loop |
 
-Every test is one file and one block of code. Only three things sit at a fixed address: the 7-segment table (0x200), the SA data page (0x700) and the free-run loop (0x7C0). Everything else follows in the order of the includes in `Main.a48`, with no gaps. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 16 bytes, at 0x1FC-0x1FF, 0x6FD-0x6FF and 0x7B7-0x7BF. Digit A is the watchdog in tests 5 and 6.
+### Bank 1: D1813
+| Address | Contents |
+| - | - |
+| 0x800 | The watchdog phases (tests 5 and 6), the bar routines (tests 5 to 9) |
+| 0x885 | Test 6 |
+| 0x906 | Test 5 |
+| 0x9E1-0x9FF | Free |
+| 0xA00-0xAD5 | Test 7 |
+| 0xAD6-0xAFF | Free |
+| 0xB00-0xBCB | Test 8 |
+| 0xBCC-0xBFF | Free |
+| 0xC00-0xCD2 | Test 9: the test itself and its data |
+| 0xCD3-0xCFF | Free |
+| 0xD00-0xDB8 | Test 9: the display and the sending of a word |
+| 0xDB9-0xDFE | `TestInitHigh` and `TestStepHigh` |
+| 0xE00-0xECC | Test 10 |
+| 0xECD-0xFFF | Free |
+
+The listing shows the addresses of bank 1 without the 0x800, because the 8048 overlay of sbasm only knows 0x000-0x7FF.
+
+### Order and free space
+
+Every test is one file and one block of code, except test 9, which needs two pages. Nine things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00) and 10 (0xE00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 470 bytes in bank 0 (0x0A1-0x0FF, 0x1FB-0x1FF, 0x4BF-0x4FF, 0x5EC-0x6FF and 0x7A3-0x7BF) and 477 bytes in bank 1. Digit A is the watchdog in tests 5 and 6.
 
 ## Initialisation
 Boot calls four routines, in this order.
@@ -153,7 +211,14 @@ Each digit is a shift register on N2. `Update7SegmentDisplay` takes the six segm
 `Delay10msecs` waits 4000 cycles of 2.5 µs = 10 ms. One pass of the main loop takes that plus the time of the trigger check and of a step, so the watchdog (P1.5) is pulsed about every 10 ms (`MainPulseWatchdog`, which calls `PulseWatchdog`), as in the original main loop.
 
 ## Building
-The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task ("Assemble 8035 code") runs `sbasm.py` on the open file; assemble `Main.a48`. The result is `dIAG28.bin` (about 1.8 KB), to be programmed into a 2716 for the D1810 socket.
+The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task ("Assemble 8035 code") runs `sbasm.py` on the open file; assemble `Main.a48`. One run gives two files of exactly 2 KB, each for its own 2716:
+
+| File | Socket |
+| - | - |
+| `diag28_lo.bin` | D1810 |
+| `diag28_hi.bin` | D1813 |
+
+A second `.TF` line in `Main.a48`, followed by `.or $0000`, closes the first file and starts the second. The two files belong together: always program both from the same build.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
+dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**

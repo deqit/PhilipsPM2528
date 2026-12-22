@@ -27,5 +27,7 @@ An explanation of how the PM2528 works, board by board. If you're new to the met
 - See [BCD Output (Expansionboard N34)](N34/README.md "BCD Output (Expansionboard N34)")
 ### Risercard
 - See [PM2528 Risercard](Risercard/README.md "A Risercard for testing the Expansionboards")
+### Tools
+- See [Tools](Tools/README.md "The tools used for the reverse engineering")
 
 Back to the [main page](../README.md).

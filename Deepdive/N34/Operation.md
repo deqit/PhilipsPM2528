@@ -135,7 +135,10 @@ The interrupt handler (0x0003) sees **/INT0** low, pulses **DLEN2** (`N30Prepare
 - **mixed:** an IEC board event.
 
 > [!NOTE]
-> On N34 the **DLEN2** pulse is also the clear of D3405. If the clear arrives before the bits are read, the firmware sees all ones and starts only in T2; if not, all zeros and it starts in T1 and T2. The **DLEN2** pulse is very short and passes through the optocouplers of N30, so this depends on timing. Needs a measurement.
+> On N34 the **DLEN2** pulse is also the clear of D3405. If the clear arrives before the bits are read, the firmware sees all ones and starts only in T2; if not, all zeros and it starts in T1 and T2. The **DLEN2** pulse is very short and passes through the optocouplers of N30, so this depends on timing. Needs a measurement: [test 8](../dIAG28_Testrom/Test08.md) of the dIAG28 Testrom shows it in digit C.
+
+## Testing
+[Test 8](../dIAG28_Testrom/Test08.md) of the dIAG28 Testrom checks START DVM with a piece of wire: the latch, the interrupt, and what the firmware reads. [Test 9](../dIAG28_Testrom/Test09.md) checks the BCD outputs and **PRINT**: with a wire from START DVM to an output the display shows its pin number, and with a signature analyser the Philips signatures apply.
 
 ---
 N34 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

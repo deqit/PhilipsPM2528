@@ -1,5 +1,5 @@
 ;****************************************************************************************
-; Shared by tests 5 and 6: result digits of horizontal bars and their display.
+; Shared by the tests in bank 1: result digits of horizontal bars and their display.
 ;****************************************************************************************
 
 BAR_TOP         .EQ     %00000001       ; segment a
@@ -36,6 +36,12 @@ TestShowBars
         CLR        A
         CALL       Lookup7SegmentCodeForDigit
         MOV        R3,A
+                                                              ; falls into TestShowDigits
+;**********************
+; Show "t" and R3-R7 with the point after digit 3.
+; Destroys: A, R1, R2
+TestShowDigits
+        SEL        MB0
         MOV        R2,#SEG_T
         MOV        A,#%00001011                               ; point after "t0n" (P72)
         CALL       TestWritePoints

@@ -20,7 +20,7 @@
 ;
 ; The select goes off 10 us after the last bit, while its CLOCK pulse (15 us) is still high. The
 ; Philips test ROM did that too: the counter D3103 then stops at 23 (signatures of D3103 and D3101 pin 10).
-; T_STATUS00 = part (0-3), T_STATUS01 = next byte of part A, T_STATUS02 = 1: a key was down.
+; T_STATUS00 = part (0-3), T_STATUS01 = next byte of part A, T_STATUS03 = 1: a key was down.
 ;****************************************************************************************
 
 T10_DLEN1       .EQ     %00000000       ; 0x10: DLEN1 high
@@ -34,7 +34,7 @@ T10_REPEAT      .EQ     50              ; passes between two transfers of a fixe
 ;**********************
 ; Destroys: A, R0-R7
 TST_Test10Init
-        MOV        R0,#T_STATUS02
+        MOV        R0,#T_STATUS03
         MOV        @R0,#1                                     ; a key that is still down doesn't count
         MOV        R0,#T_STATUS00
         MOV        @R0,#0
@@ -53,17 +53,13 @@ T10Start
         ADD        A,#$0A                                     ; "A", "b", "C", "d"
         SEL        MB0                                        ; helpers in bank 0
         CALL       Lookup7SegmentCodeForDigit
+        SEL        MB1
         MOV        R5,A
-        MOV        R2,#SEG_T
         MOV        R3,#SEG_1
         MOV        R4,#SEG_0
         MOV        R6,#SEG_BLANK
         MOV        R7,#SEG_BLANK
-        MOV        A,#%00001011                               ; point after "t10" (P72)
-        CALL       TestWritePoints
-        CALL       Update7SegmentDisplay
-        SEL        MB1
-        RET
+        JMP        TestShowDigits                             ; returns to our caller
 
 ;**********************
 ; Destroys: A, C, R0-R7
@@ -189,7 +185,7 @@ T10Key
         JZ         .store
         MOV        A,#1
 .store
-        MOV        R0,#T_STATUS02
+        MOV        R0,#T_STATUS03
         XCH        A,@R0                                      ; A = the pass before
         CPL        A
         ANL        A,@R0

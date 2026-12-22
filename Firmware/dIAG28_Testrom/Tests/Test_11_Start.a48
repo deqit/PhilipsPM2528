@@ -1,0 +1,42 @@
+;****************************************************************************************
+; Test 11, first half of a step: the key, the two parts, and the start of a round. Placed in the gap
+; behind test 8; the rest of the test is in Tests/Test_11.a48.
+;****************************************************************************************
+
+T11_SA_ADDRESS  .EQ     22              ; part SA: always this address, as Philips
+
+;**********************
+; A key on the front panel switches between the self-test and the signatures (T_STATUS04 = 0, 1).
+; Destroys: A, C, R0-R7
+TST_Test11Step
+        CALL       T10Key                                     ; C = 1: a key went down
+        JNC        .noKey
+        MOV        R0,#T_STEP
+        MOV        @R0,#0
+        MOV        R0,#T_STATUS04
+        MOV        A,@R0
+        XRL        A,#1
+        MOV        @R0,A
+        JZ         .noKey                                     ; self-test: its first result comes after a round
+        MOV        R3,#SEG_1
+        MOV        R4,#SEG_1
+        MOV        R5,#SEG_BLANK
+        MOV        R6,#SEG_5
+        MOV        R7,#SEG_A
+        CALL       TestShowDigits                             ; "t11. SA"
+.noKey
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        JNZ        .check
+        MOV        R0,#T_STATUS04                             ; new round
+        MOV        A,@R0
+        JZ         .address                                   ; self-test: start at address 0
+        SEL        MB0
+        CALL       SaPulseMark                                ; START/STOP of the window
+        SEL        MB1
+        MOV        A,#T11_SA_ADDRESS
+.address
+        MOV        R0,#T_STATUS00
+        MOV        @R0,A
+.check
+        JMP        T11Check                                   ; returns to our caller

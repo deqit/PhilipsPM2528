@@ -1,6 +1,7 @@
 ;****************************************************************************************
 ; The tests in bank 1 by number, for TestInit and TestStep (Tests/TestHelpers.a48). Bank 0 is nearly
-; full, so the choice between them is made here. T_NUMBER is 5 ... 10.
+; full, so the choice between them is made here. T_NUMBER is 5 ... 11.
+; JMPP reads its table in its own page, and the JMPs it goes to must be in that page too.
 ;****************************************************************************************
 
 ;**********************
@@ -8,17 +9,10 @@
 TestInitHigh
         MOV        R0,#T_NUMBER
         MOV        A,@R0
-        XRL        A,#5
-        JZ         .t05
-        XRL        A,#5!6
-        JZ         .t06
-        XRL        A,#6!7
-        JZ         .t07
-        XRL        A,#7!8
-        JZ         .t08
-        XRL        A,#8!9
-        JZ         .t09
-        JMP        TST_Test10Init                             ; returns to our caller
+        ADD        A,#.table-5\256
+        JMPP       @A                                         ; the tests return to our caller
+.table
+        .db .t05\256,.t06\256,.t07\256,.t08\256,.t09\256,.t10\256,.t11\256
 .t05
         JMP        TST_Test05Init
 .t06
@@ -29,23 +23,20 @@ TestInitHigh
         JMP        TST_Test08Init
 .t09
         JMP        TST_Test09Init
+.t10
+        JMP        TST_Test10Init
+.t11
+        JMP        TST_Test11Init
 
 ;**********************
 ; Destroys: A, C, R0-R7
 TestStepHigh
         MOV        R0,#T_NUMBER
         MOV        A,@R0
-        XRL        A,#5
-        JZ         .t05
-        XRL        A,#5!6
-        JZ         .t06
-        XRL        A,#6!7
-        JZ         .t07
-        XRL        A,#7!8
-        JZ         .t08
-        XRL        A,#8!9
-        JZ         .t09
-        JMP        TST_Test10Step                             ; returns to our caller
+        ADD        A,#.table-5\256
+        JMPP       @A                                         ; the tests return to our caller
+.table
+        .db .t05\256,.t06\256,.t07\256,.t08\256,.t09\256,.t10\256,.t11\256
 .t05
         JMP        TST_Test05Step
 .t06
@@ -56,3 +47,13 @@ TestStepHigh
         JMP        TST_Test08Step
 .t09
         JMP        TST_Test09Step
+.t10
+        JMP        TST_Test10Step
+.t11
+        JMP        TST_Test11Step
+TestDispatchEnd
+TestPgStart     .EQ     TestInitHigh/$100
+TestPgEnd       .EQ     TestDispatchEnd-1/$100
+        .DO TestPgStart!=TestPgEnd
+        .ER F,TestDispatch crosses a page
+        .FI

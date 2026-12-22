@@ -79,9 +79,11 @@ MainLoop
         .in Tests/Test_07.a48
         .no $0300                                           ; page start: test 8, for the same reason
         .in Tests/Test_08.a48
+        .in Tests/Test_11_Start.a48                         ; fits in the gap before the next page
         .no $0400                                           ; page start: test 9, for the same reason
         .in Tests/Test_09.a48
         .in Tests/TestDispatch.a48
         .no $0600                                           ; page start: test 10, for the same reason
         .in Tests/Test_10.a48
+        .in Tests/Test_11.a48
         .no $0800,$00                                       ; fill the 2716

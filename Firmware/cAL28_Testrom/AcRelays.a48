@@ -1,6 +1,7 @@
 ;**********************
 ; The relays for VAC and VDC+AC, as the original firmware sets them: the V/Ohm socket to N24, K2501 off.
-; Input: R4, high nibble = D1703 P6, the range (K1403-K1406); R5 = AC_COUPLED or DC_COUPLED. Destroys: A, R2, R3
+; Also the function LED: V AC or V DC/AC.
+; Input: R4, high nibble = D1703 P6, the range (K1403-K1406); R5 = AC_COUPLED or DC_COUPLED. Destroys: A, R1-R3
 AC_COUPLED      .EQ     %1000           ; D1702 P5: K1402 off (VAC)
 DC_COUPLED      .EQ     %1100           ; D1702 P5: K1402 on (VDC+AC)
 
@@ -26,5 +27,10 @@ AcRelays
         MOVD       P6,A
         MOV        A,#%1100
         MOVD       P5,A                                       ; K1609 on: 0 socket to measuring zero; K2501 off
-        ANL        P2,#%00001111                              ; deselect all expanders
-        RET
+        MOV        A,R5
+        JB2        .dc
+        MOV        A,#LAMP_VAC
+        JMP        WriteFunction                              ; deselects all expanders, and returns to our caller
+.dc
+        MOV        A,#LAMP_VDCAC
+        JMP        WriteFunction                              ; the same

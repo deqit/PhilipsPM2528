@@ -2,13 +2,12 @@
 ; Internal RAM map (8035: 64 bytes, $00-$3F)
 ;   $00-$07  register bank 0, R0-R7 (R2-R7 also the digit registers of Update7SegmentDisplay)
 ;   $08-$17  stack
-;   $18-$1F  register bank 1 (free)
+;   $18-$1F  register bank 1 (free: 8 bytes)
 ;   $20-$25  menu and keys
 ;   $26-$2A  result of the last conversion
-;   $2B-$2F  data of the running test
-;   $30      ADC mode
-;   $31-$3C  data of the running test
-;   $3D-$3F  data of the running test
+;   $2B      ADC mode
+;   $2C-$3E  status cells of the running test (T_STATUS00-T_STATUS18)
+;   $3F      free
 ;****************************************************************************************
 
 ;**********************
@@ -19,29 +18,48 @@ K_RAW           .EQ     $22             ; keys: the previous scan (KEY_* mask)
 K_DOWN          .EQ     $23             ; keys: held down, debounced (KEY_* mask)
 K_HOLD          .EQ     $24             ; keys: passes left until the long press, 0 = done
 K_EVENT         .EQ     $25             ; keys: event of this pass, 0 = none (see KeyTask)
-A_MODE          .EQ     $30             ; ADC mode for all tests: ADC_NORMAL or ADC_HSM (key EXT)
+A_MODE          .EQ     $2B             ; ADC mode for all tests: ADC_NORMAL or ADC_HSM (key EXT)
 A_FLAGS         .EQ     $26             ; conversion: result flags, ADC_* (see AdcConvert)
 A_MS            .EQ     $27             ; conversion: duration in ms
 A_READ          .EQ     $28             ; conversion: counts, 3 bytes BCD ($28 = high)
 
-; Data of the running test: shared by all tests, because only one runs at a time. A test sets them in its Init.
-S_STEP          .EQ     $2B             ; step of the test, 1 = first
-S_PHASE         .EQ     $2C             ; phase within the step
-S_WAIT          .EQ     $2D             ; passes left before the next phase
-S_DIGITB        .EQ     $2E             ; result digit (N20: B), 7-segment code
-S_DIGITC        .EQ     $2F             ; result digit (N20: C), 7-segment code. Must follow S_DIGITB (T20ModeDigit)
-S_DIGITA        .EQ     $31             ; N20: result digit A, 7-segment code (same place as S_COUNT)
-S_SUMX          .EQ     $2E             ; N22, N23: third, highest byte of S_SUM (same place as S_DIGITB)
-S_COUNT         .EQ     $31             ; N21: conversions or pairs done for this result
-S_SUM           .EQ     $32             ; N21: 2 bytes: sum of the pairs (step 1: the highest)
-S_DEV           .EQ     $34             ; N21: 2 bytes: deviation of the last conversion
-S_LOW           .EQ     $36             ; N21: 2 bytes: step 1: the lowest
-S_FIRST         .EQ     $38             ; N21: 1 = no result yet since the start of the step
-S_DIGITS        .EQ     $39             ; N21: 3 bytes: the result, 7-segment codes
-S_SIGN          .EQ     $3C             ; N21: sign of the result, SIGN_*
-S_INPUT         .EQ     $3D             ; Pair.a48: the input to measure, ADC_IN_*
-S_SCALE         .EQ     $3E             ; Pair.a48: what to show, SCALE_*
-S_HALF          .EQ     $3F             ; N25: half of the ratio, 0 = first
+; Status cells: shared by all tests, because only one test runs at a time. Each test gives them its own meaning
+; and must set them in its Init. The code uses the names below, or names of the test itself (T20_*, T24_*, T25_*).
+;                                         N20       N21                    N22                 N23, N24, N25, N1 (Pair.a48)
+T_STATUS00      .EQ     $2C             ; step      step                   step                step
+T_STATUS01      .EQ     $2D             ; phase     phase                  phase               phase
+T_STATUS02      .EQ     $2E             ; wait      wait                   wait                wait
+T_STATUS03      .EQ     $2F             ; digit A   count                  count               count
+T_STATUS04      .EQ     $30             ; digit B   sum (step 1: highest)  sum                 sum
+T_STATUS05      .EQ     $31             ; digit C   sum                    sum                 sum
+T_STATUS06      .EQ     $32             ; -         -                      sum, high           sum, high
+T_STATUS07      .EQ     $33             ; -         deviation              deviation           deviation (N24 step 5: passes left)
+T_STATUS08      .EQ     $34             ; -         deviation              deviation           deviation
+T_STATUS09      .EQ     $35             ; -         step 1: lowest         step 3: first half  N25: first half (N24 step 5: digit)
+T_STATUS10      .EQ     $36             ; -         step 1: lowest         step 3: first half  N25: first half
+T_STATUS11      .EQ     $37             ; -         no result yet          no result yet       no result yet
+T_STATUS12      .EQ     $38             ; -         digit 1                digit 1             digit 1
+T_STATUS13      .EQ     $39             ; -         digit 2                digit 2             digit 2
+T_STATUS14      .EQ     $3A             ; -         digit 3                digit 3             digit 3
+T_STATUS15      .EQ     $3B             ; -         sign                   sign                sign
+T_STATUS16      .EQ     $3C             ; -         -                      -                   ADC input
+T_STATUS17      .EQ     $3D             ; -         -                      -                   scale
+T_STATUS18      .EQ     $3E             ; -         -                      -                   N25: half
+
+; Names of the cells that more than one test uses
+S_STEP          .EQ     T_STATUS00      ; step of the test, 1 = first
+S_PHASE         .EQ     T_STATUS01      ; phase within the step
+S_WAIT          .EQ     T_STATUS02      ; passes left before the next phase
+S_COUNT         .EQ     T_STATUS03      ; conversions or pairs done for this result
+S_SUM           .EQ     T_STATUS04      ; 2 bytes: sum of the pairs (N21 step 1: the highest)
+S_SUMX          .EQ     T_STATUS06      ; third, highest byte of S_SUM
+S_DEV           .EQ     T_STATUS07      ; 2 bytes: deviation of the last conversion, or measuring zero
+S_LOW           .EQ     T_STATUS09      ; 2 bytes: N21 step 1: the lowest; Ratio.a48: the first half
+S_FIRST         .EQ     T_STATUS11      ; 1 = no result yet since the start of the step
+S_DIGITS        .EQ     T_STATUS12      ; 3 bytes in a row: the result, 7-segment codes
+S_SIGN          .EQ     T_STATUS15      ; sign of the result, SIGN_*
+S_INPUT         .EQ     T_STATUS16      ; Pair.a48: the input to measure, ADC_IN_*
+S_SCALE         .EQ     T_STATUS17      ; Pair.a48: what to show, SCALE_*
 
 ;**********************
 ; What Pair.a48 shows (S_SCALE)
@@ -93,6 +111,14 @@ POINT_3         .EQ     %00001011       ; P72: only the point behind the third d
 
 ;**********************
 ; Sign lamp (WriteSign)
+; Function LED (low nibble, D202 P5) and unit lamp (high nibble, D202 P4) for WriteFunction. The menu switches them off.
+LAMP_VDC        .EQ     %11110000       ; V DC, no unit
+LAMP_VAC        .EQ     %11110001       ; V AC, no unit
+LAMP_VDCAC      .EQ     %11110010       ; V DC/AC, no unit
+LAMP_OHM2W      .EQ     %11110011       ; Ohm 2W, no unit
+LAMP_OHM2W_MV   .EQ     %10000011       ; Ohm 2W, and mV
+LAMP_ADC        .EQ     %11110101       ; A DC, no unit
+
 SIGN_OFF        .EQ     %0000
 SIGN_PLUS       .EQ     %0001
 SIGN_MINUS      .EQ     %0010

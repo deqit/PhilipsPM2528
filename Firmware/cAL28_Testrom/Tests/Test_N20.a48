@@ -24,9 +24,14 @@
 ;****************************************************************************************
 
 T20_STEPS       .EQ     2               ; number of steps
+
+; Result digits, 7-segment codes. T20_DIGITC must follow T20_DIGITB (T20ModeDigit).
+T20_DIGITA      .EQ     T_STATUS03
+T20_DIGITB      .EQ     T_STATUS04
+T20_DIGITC      .EQ     T_STATUS05
 T20_PHASES      .EQ     4               ; entries per step in T20Table
 
-; Bars in S_DIGITA, S_DIGITB and S_DIGITC: 7-segment codes, 0 = on
+; Bars in T20_DIGITA, T20_DIGITB and T20_DIGITC: 7-segment codes, 0 = on
 BAR_TOP         .EQ     %00000001       ; segment a
 BAR_MIDDLE      .EQ     %01000000       ; segment g
 BAR_BOTTOM      .EQ     %00001000       ; segment d
@@ -47,11 +52,11 @@ T20Start
         MOV        @R0,#ADC_NORMAL
         MOV        R0,#S_PHASE
         MOV        @R0,#0
-        MOV        R0,#S_DIGITA
+        MOV        R0,#T20_DIGITA
         MOV        @R0,#SEG_BLANK
-        MOV        R0,#S_DIGITB
+        MOV        R0,#T20_DIGITB
         MOV        @R0,#SEG_BLANK
-        MOV        R0,#S_DIGITC
+        MOV        R0,#T20_DIGITC
         MOV        @R0,#SEG_BLANK
         MOV        R0,#S_STEP
         MOV        A,@R0
@@ -147,7 +152,7 @@ T20Break
         IN         A,P1
         ANL        A,R5
         RRC        A                                          ; C = SAZ set it again
-        MOV        R0,#S_DIGITA
+        MOV        R0,#T20_DIGITA
         MOV        R1,#BAR_TOP
         CALL       T20Bar
         MOV        A,R4
@@ -170,7 +175,7 @@ T20AfterBreak
         MOV        A,@R0
         RRC        A
         RRC        A                                          ; C = ADC_READY
-        MOV        R0,#S_DIGITA
+        MOV        R0,#T20_DIGITA
         MOV        R1,#BAR_BOTTOM
         CALL       T20Bar
 .time
@@ -201,7 +206,7 @@ T20Normal
 T20ModeDigit
         MOV        R0,#A_MODE
         MOV        A,@R0
-        MOV        R0,#S_DIGITB
+        MOV        R0,#T20_DIGITB
         JZ         .digit
         INC        R0
 .digit
@@ -254,7 +259,7 @@ T20CountPage2
 .ends
         MOV        R0,#A_FLAGS
         MOV        A,@R0
-        MOV        R0,#S_DIGITA
+        MOV        R0,#T20_DIGITA
         CPL        A
         MOV        R2,A
         CPL        A
@@ -448,13 +453,13 @@ T20Show
         MOV        A,@R0
         CALL       Lookup7SegmentCodeForDigit
         MOV        R4,A
-        MOV        R0,#S_DIGITA
+        MOV        R0,#T20_DIGITA
         MOV        A,@R0
         MOV        R5,A
-        MOV        R0,#S_DIGITB
+        MOV        R0,#T20_DIGITB
         MOV        A,@R0
         MOV        R6,A
-        MOV        R0,#S_DIGITC
+        MOV        R0,#T20_DIGITC
         MOV        A,@R0
         MOV        R7,A
         JMP        ShowTest                                   ; returns to our caller

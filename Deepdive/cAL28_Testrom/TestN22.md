@@ -1,5 +1,5 @@
 # cAL28 Testrom · Test N22
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
 Test N22 checks and adjusts the [DC Amplifier](../N22/README.md): the chopper, the zero and the gain. Run [test N20](TestN20.md) and [test N21](TestN21.md) first, because this test measures with the ADC.
 
@@ -20,7 +20,7 @@ Use **cAL28-1**. All cards in, S1801A at 50 Hz. Let the meter warm up with the c
 > - Don't connect more than 2 V. The input is connected straight to N22, without the divider, and nothing switches to a higher range.
 
 ## What it does
-The relays are set as the original firmware does it for VDC 200 mV (gain ×10) and for VDC 2 V (gain ×1). They return to the start state when you go back to the menu.
+The relays are set as the original firmware does it for VDC 200 mV (gain ×10) and for VDC 2 V (gain ×1). The LED in the V DC key is on. They return to the start state when you go back to the menu.
 
 | Step | What it does | Trimmers | New result every |
 | - | - | - | - |
@@ -49,6 +49,12 @@ The value is the offset in **µV at the input**, with the sign lamp for + or -. 
 > [!NOTE]
 > With HSM, one clock pulse of the ADC is 5 µV at the input. If the ADC sees measuring zero as negative and the output of N22 as positive, or the other way round, its fixed error counts double: 10 µV per clock pulse. For the last few µV, use a DMM on TP2204 against TP2205: 50 µV there is 5 µV at the input.
 
+### I offset
+Step 2 can also be used to set the front-panel trimmer **R1207** (I offset), which cancels the input current of the DC amplifier. This isn't a step of its own:
+1. Note the value with the input shorted.
+2. Replace the short by a resistor of 10 MΩ, right on the sockets and shielded if possible.
+3. Turn R1207 until the value is the same as with the short. The difference is 10 µV per pA of input current.
+
 ### Step 3: gain
 | Display | Meaning |
 | - | - |
@@ -75,4 +81,4 @@ This step is a check: a fixed error of one clock pulse can already change the re
 > This table is worked out from the schematics.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Internals](Internals.md)
+cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)

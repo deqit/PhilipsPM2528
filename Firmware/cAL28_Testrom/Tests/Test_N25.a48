@@ -16,6 +16,7 @@
 T25_STEPS       .EQ     5               ; number of steps
 T25_SETTLE      .EQ     250             ; passes (2.5 s) to settle: N25 is slow
 T25_RANGE       .EQ     %11000000       ; AcRelays: 2 V range, K1403 and K1404
+T25_HALF        .EQ     T_STATUS18      ; step 5: half of the ratio, 0 = first
 
 ;**********************
 ; Start with step 1.
@@ -40,7 +41,7 @@ T25Start
         MOV        R5,A
         MOV        R4,#T25_RANGE
         CALL       AcRelays
-        MOV        R0,#S_HALF
+        MOV        R0,#T25_HALF
         MOV        @R0,#0
         MOV        R0,#S_INPUT
         MOV        @R0,#ADC_IN_RMS
@@ -89,7 +90,7 @@ T25Step
 ; Step 5: the 8 pairs of a half are done.
 ; Destroys: A, C, R0-R7
 T25Half
-        MOV        R0,#S_HALF
+        MOV        R0,#T25_HALF
         MOV        A,@R0
         JNZ        .second
         CALL       RatioFirst                                 ; R7:R6 = 10 000 per V
@@ -102,7 +103,7 @@ T25Half
         CALL       HighClear
         MOV        A,#1
         CALL       ResultBar
-        MOV        R0,#S_HALF
+        MOV        R0,#T25_HALF
         MOV        @R0,#1
         MOV        A,#%1000                                   ; K2501 on: divide by 10
         JMP        T25Divider                                 ; returns to our caller
@@ -125,7 +126,7 @@ T25Half
         CALL       HighDashes                                 ; falls through
 
 T25First                                                      ; start again with the first half
-        MOV        R0,#S_HALF
+        MOV        R0,#T25_HALF
         MOV        @R0,#0
         MOV        A,#%1100                                   ; K2501 off; falls through
 T25Divider                                                    ; A = D1703 P5

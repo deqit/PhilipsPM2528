@@ -137,5 +137,8 @@ X1003 connects the back-panel jacks, all on the outguard side: X8 (HI, pin 3) an
 
 ![N1 I/O backpanel](assets/N1_Section_IOBackpanel.png "N1 I/O backpanel")
 
+## Testing
+[Test N1](../cAL28_Testrom/TestN01.md) of the cAL28 Testrom checks the DC input divider and the current ranges. The AC trimmers on N1 are in [test N24](../cAL28_Testrom/TestN24.md).
+
 ---
 N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

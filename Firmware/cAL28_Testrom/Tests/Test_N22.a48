@@ -28,6 +28,8 @@ T22_X1          .EQ     %1011           ; D1701 P7: K2201 and K2202 on
 ; Start with step 1.
 ; Destroys: A, C, R0-R7
 T22Init
+        MOV        A,#LAMP_VDC
+        CALL       WriteFunction
         MOV        A,#1                                       ; falls through
 
 ;**********************

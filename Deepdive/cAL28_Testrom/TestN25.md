@@ -1,5 +1,5 @@
 # cAL28 Testrom · Test N25
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Internals](Internals.md)
 
 Test N25 checks and adjusts the [RMS Converter](../N25/README.md): its offsets, scale and balance, and the ÷10 output divider. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
 
@@ -23,7 +23,7 @@ The signal reaches N25 through N24. So put the reference DMM on **TP2505**, the 
 > Set the offset of N24 first ([test N24](TestN24.md), step 1), and the gains of N24 (steps 2 to 4 of that test) after N25.
 
 ## What it does
-The relays are set as the original firmware does it for the 2 V range of VAC. Step 3 uses VDC+AC, because VAC blocks DC. They return to the start state when you go back to the menu.
+The relays are set as the original firmware does it for the 2 V range of VAC. Step 3 uses VDC+AC, because VAC blocks DC. The LED in the V AC key is on, or the one in the V DC/AC key in step 3. They return to the start state when you go back to the menu.
 
 | Step | What it does | Trimmers | New result every |
 | - | - | - | - |
@@ -90,4 +90,4 @@ There's no trimmer for this: the divider is part of the thin-film network R2501.
 > This table is worked out from the schematics.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Internals](Internals.md)
+cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Internals](Internals.md)

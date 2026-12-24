@@ -1,5 +1,5 @@
 # cAL28 Testrom · Test N20
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
 Test N20 checks the [ADC Control](../N20/README.md): the logic that starts and ends a conversion, times the ramp-up and passes the clock pulses to the counter. N20 has no trimmers, so there's nothing to adjust: this test shows whether the ADC can be trusted before you go on with the other cards.
 
@@ -77,4 +77,4 @@ The middle bar of C in step 2 is coarse: its steps are 1 ms, or 2.5 % of the con
 > This table is worked out from the schematics. In the emulator nine faults were simulated, among them a dead **SAZ**, a missing **HSM**, leaking **XC20** pulses and a counter that doesn't stop; each showed up as described.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Internals](Internals.md)
+cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)

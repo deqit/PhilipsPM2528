@@ -1,5 +1,5 @@
 # cAL28 Testrom · Test N24
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
 Test N24 checks and adjusts the [AC Amplifier](../N24/README.md), together with its feedback networks on the [motherboard](../N1/MainSheet.md): the offset servo, the gain on three ranges and the crest factor detector. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
 
@@ -20,7 +20,7 @@ Use **cAL28-2**. All cards in, S1801A at 50 Hz. Let the meter warm up with the c
 The voltage doesn't have to be exact, but it has to be stable, within 10 % of the value in the table, and measured with the reference DMM on the sockets.
 
 ## What it does
-The relays are set as the original firmware does it for VAC. They return to the start state when you go back to the menu.
+The relays are set as the original firmware does it for VAC. The LED in the V AC key is on. They return to the start state when you go back to the menu.
 
 N24 has no connection of its own to the ADC. Its output goes to the ADC through the [RMS Converter](../N25/README.md) (N25), so steps 2 to 4 measure N24, its feedback network and N25 together.
 
@@ -82,4 +82,4 @@ The three digits are blank as long as the detector is quiet. When it trips, the 
 > This table is worked out from the schematics.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Internals](Internals.md)
+cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)

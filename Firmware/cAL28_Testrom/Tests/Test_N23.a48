@@ -57,9 +57,13 @@ T23Start
         XRL        A,#T23_STEPS
         MOV        R0,#S_SCALE
         MOV        @R0,#SCALE_MV
+        MOV        R4,#LAMP_OHM2W_MV
         JZ         .start
         MOV        @R0,#SCALE_1V
+        MOV        R4,#LAMP_OHM2W
 .start
+        MOV        A,R4
+        CALL       WriteFunction
         JMP        PairStart                                  ; returns to our caller
 
 T23Relays                                                     ; D1701 per step: P4 (high nibble) and P5, low = on

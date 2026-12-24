@@ -79,4 +79,6 @@ MENU_N1         .EQ     1               ; 1 = N1 in the menu, after TEST_LAST
         .DO *>$0700
         .ER F,Ratio.a48 runs past its page
         .FI
+        .no $0700                                             ; page start
+        .in Tests/Test_N01.a48
         .no $0800,$00                                         ; fill the 2716

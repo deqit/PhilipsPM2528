@@ -1,5 +1,5 @@
 ;****************************************************************************************
-; The keys of a test with steps, and its waiting time. Bank 1; must stay in one page (conditional jumps).
+; The keys of a test with steps, its waiting time, and its function LED. Bank 1; must stay in one page (conditional jumps).
 ;****************************************************************************************
 
 ;**********************
@@ -46,4 +46,18 @@ StepKeys
         JNZ        .step
         MOV        A,R7                                       ; before step 1: the last step
 .step
+        RET
+
+;**********************
+; The function LED and the unit lamp of N2: A = LAMP_*. D202 P5 = function, P4 = unit; codes 10-15 light nothing.
+; Destroys: A, R1
+WriteFunction
+        MOV        R1,A
+        MOV        A,#%01011111
+        OUTL       P2,A                                       ; select N2 / D202
+        MOV        A,R1
+        MOVD       P5,A
+        SWAP       A
+        MOVD       P4,A
+        ANL        P2,#%00001111                              ; deselect all expanders
         RET

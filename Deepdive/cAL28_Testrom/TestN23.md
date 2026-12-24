@@ -1,5 +1,5 @@
 # cAL28 Testrom · Test N23
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · **Test N23** · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Internals](Internals.md)
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · **Test N23** · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
 Test N23 checks and adjusts the [Current Source](../N23/README.md): the four currents for the resistance ranges, and the voltage on the MΩ ranges. Run the tests of [N20](TestN20.md), [N21](TestN21.md) and [N22](TestN22.md) first: this test measures with all three, and the current follows **+2VRef** of N21.
 
@@ -23,7 +23,7 @@ The resistor doesn't have to be exact, but it has to be stable, within 10 % of t
 > Never connect a voltage during this test.
 
 ## What it does
-The relays are set as the original firmware does it for the 2-wire resistance ranges, with N22 at gain ×1. They return to the start state when you go back to the menu. The ADC measures the voltage on the 0 socket, which is the voltage across the resistor: 1 V in steps 1 to 4.
+The relays are set as the original firmware does it for the 2-wire resistance ranges, with N22 at gain ×1. The LED in the Ω2W key is on. They return to the start state when you go back to the menu. The ADC measures the voltage on the 0 socket, which is the voltage across the resistor: 1 V in steps 1 to 4.
 
 The test only uses conversions with HSM, so the lamp in the EXT key is on. A result is the average of 8 conversions, each one compared with measuring zero. There's a new one about every 4 seconds.
 
@@ -33,7 +33,7 @@ The test only uses conversions with HSM, so the lamp in the EXT key is on. A res
 | AUTO, 1 s | Back to the menu |
 
 ## What to expect
-The display shows `23.A.` and three digits; A is the step. The first result is on its way when low bars appear: `_`, `__`, `___`.
+The display shows `23.A.` and three digits; A is the step. In step 5 the mV lamp is on, because the value is a voltage. The first result is on its way when low bars appear: `_`, `__`, `___`.
 
 ### Steps 1 to 4: the currents
 | Display | Meaning |
@@ -67,4 +67,4 @@ By calculation, 1 MΩ gives about 474 mV. This step is meant to check that calcu
 > This table is worked out from the schematics.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · **Test N23** · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Internals](Internals.md)
+cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · **Test N23** · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)

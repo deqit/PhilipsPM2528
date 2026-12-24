@@ -1,5 +1,5 @@
 # cAL28 Testrom · Internals
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · **Internals**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
 
 How the cAL28 Testrom works inside. The source is in the folder `Firmware/cAL28_Testrom` of this repository. How to use the testrom is in the [Manual](Manual.md).
 
@@ -9,7 +9,7 @@ cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` 
 | | cAL28-1 | cAL28-2 |
 | - | - | - |
 | Main file | `Main1.a48` | `Main2.a48` |
-| Tests | N20, N21, N22, N23 | N24, N25 (N1 is empty) |
+| Tests | N20, N21, N22, N23 | N24, N25, N1 |
 | Choice of the test | `Tests/Dispatch1.a48`, `Tests/Dispatch1_High.a48` | `Tests/Dispatch2.a48`, `Tests/Dispatch2_High.a48` |
 
 | Shared file | Contents |
@@ -21,7 +21,7 @@ cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` 
 | `Adc.a48`, `Arithmetic.a48` | Conversions, 16-bit arithmetic |
 | `ResultStart.a48`, `Result.a48` | Three digits and a sign on the display |
 | `Bridge.a48` | Calls from bank 1 to routines in bank 0 |
-| `StepKeys.a48` | UP and DOWN in a test with steps, and its waiting time |
+| `StepKeys.a48` | UP and DOWN in a test with steps, its waiting time, and its function LED |
 | `PairTask.a48`, `Pair.a48`, `PairMaths.a48` | Measuring in pairs: measuring zero, then the input |
 | `Ratio.a48` | The ratio of two voltages that should be 10 : 1, for tests N22 and N25 |
 
@@ -73,6 +73,8 @@ The shared routines for the display, the delays and the relays come from the dIA
 The press that starts a test can't become a long press: `MenuTask` clears the hold counter. So if you hold AUTO a little too long in the menu, you don't fall back into it.
 
 `KeyDeselect`, the end of every scan, also writes the lamp in the EXT key (D201 P71) from `A_MODE`, so the lamp always shows the real mode.
+
+`WriteFunction` writes the function LED (D202 P5) and the unit lamp (D202 P4) in one go, from a `LAMP_*` value in `Constants.a48`. A test calls it when a step starts; `InitIndicators` switches both off when the menu appears.
 
 ## Conversions
 `Adc.a48` is the basis for all tests that use the ADC.
@@ -136,13 +138,13 @@ Test N22 (`Tests/Test_N22.a48`) is in bank 1. It measures in pairs with HSM: mea
 
 `RatioDigit` works out one decimal digit at a time: it adds the remainder ten times and counts how often Q fits. `T22Gain` sets the relays and gives N22 one second to settle.
 
-Tests N23, N24 and N25 share their measuring routines. `PairTask` measures zero and then the input in `S_INPUT`, both with HSM, and `PairAdd` adds the difference without its sign. In HSM, 1 V is 20.000 clock pulses. `S_SCALE` sets what the result means, after 8 pairs:
+Tests N23, N24, N25 and N1 share their measuring routines. `PairTask` measures zero and then the input in `S_INPUT`, both with HSM, and `PairAdd` adds the difference without its sign. In HSM, 1 V is 20.000 clock pulses. `S_SCALE` sets what the result means, after 8 pairs:
 
 | `S_SCALE` | Used in | Per pair | Result |
 | - | - | - | - |
-| `SCALE_1V` | N23 steps 1 to 4, N24 steps 2 and 3, N25 steps 2 and 3 | The difference minus 20.000 | The sum / 16 in 0.01 % |
+| `SCALE_1V` | N23 steps 1 to 4, N24 steps 2 and 3, N25 steps 2 and 3, N1 (all but step 2) | The difference minus 20.000 | The sum / 16 in 0.01 % |
 | `SCALE_HALF` | N24 step 4 | 2 × the difference minus 20.000 | The sum / 16 in 0.01 % |
-| `SCALE_TENTH` | N25 step 4 | 10 × the difference minus 20.000 | The sum / 16 in 0.01 % |
+| `SCALE_TENTH` | N25 step 4, N1 step 2 | 10 × the difference minus 20.000 | The sum / 16 in 0.01 % |
 | `SCALE_MV` | N23 step 5 | The difference | The sum / 160 in mV |
 | `SCALE_SUM` | N25 step 5 | The difference | None: the test itself takes the sum |
 
@@ -150,7 +152,9 @@ Test N23 (`Tests/Test_N23.a48`) sets the relays from a table, one byte per step,
 
 Test N24 (`Tests/Test_N24.a48`) does the same for the AC ranges, and measures the output of N25 (Y3). It switches K2201 and K2202 off 10 ms before it closes K1609, because K1609 would short the output of N22 at gain ×1. Step 5 reads **/CFI** (D1703 P43) on every pass and clears the latch with **SAZ**.
 
-Test N25 (`Tests/Test_N25.a48`) works the same way. In step 5, `S_HALF` tells whether K2501 is open (0) or closed (1). After each half `T25Half` switches the relay, and after the second half `RatioShow` works out the ratio, as in step 3 of test N22.
+Test N25 (`Tests/Test_N25.a48`) works the same way. In step 5, `T25_HALF` tells whether K2501 is open (0) or closed (1). After each half `T25Half` switches the relay, and after the second half `RatioShow` works out the ratio, as in step 3 of test N22.
+
+Test N1 (`Tests/Test_N01.a48`) is mostly a table with the relay settings of its nine steps. K1609 ties the 0 socket to measuring zero, while K2201 and K2202 connect it to the output of N22: together they would short N22. So each step opens K1609 first and closes it last, with 10 ms in between.
 
 ## Memory
 ### Internal RAM
@@ -160,15 +164,27 @@ Test N25 (`Tests/Test_N25.a48`) works the same way. In step 5, `S_HALF` tells wh
 | 0x21 | `T_STATE` | State of `MenuTask` |
 | 0x22-0x25 | `K_RAW`, `K_DOWN`, `K_HOLD`, `K_EVENT` | Keys: last scan, debounced, passes until the long press, event |
 | 0x26-0x2A | `A_FLAGS`, `A_MS`, `A_READ` | Result of the last conversion |
-| 0x2B-0x2F | `S_STEP`, `S_PHASE`, `S_WAIT`, `S_DIGITB`, `S_DIGITC` | Data of the running test |
-| 0x30 | `A_MODE` | HSM on or off |
-| 0x2E | `S_SUMX` | Third byte of `S_SUM` in tests N22 to N24 (test N20 uses the address for `S_DIGITB`) |
-| 0x31 | `S_DIGITA` | First result digit of test N20 (test N21 uses the address for `S_COUNT`) |
-| 0x31-0x3C | `S_COUNT`, `S_SUM`, `S_DEV`, `S_LOW`, `S_FIRST`, `S_DIGITS`, `S_SIGN` | Data of tests N21 to N24: number done, sum (or highest), last deviation, lowest, no result yet, three digits and sign |
-| 0x3D-0x3E | `S_INPUT`, `S_SCALE` | Measuring in pairs: the input, and what the result means |
-| 0x3F | `S_HALF` | Test N25: half of the ratio |
+| 0x2B | `A_MODE` | HSM on or off |
+| 0x2C-0x3E | `T_STATUS00` to `T_STATUS18` | Status cells: the data of the running test |
+| 0x3F | - | Free |
 
-All addresses are defined in `Constants.a48`. All 64 bytes are in use, but the data of the tests (0x2B-0x2F and 0x31-0x3F) can be shared: only one test runs at a time.
+Register bank 1 (0x18-0x1F) isn't used either, so 9 bytes are free. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
+
+Only one test runs at a time, so all tests share the status cells, as in [dIAG28](../dIAG28_Testrom/Internals.md). Each test gives them its own meaning, and sets them when it starts:
+
+| Cell | Test N20 | Test N21 | Test N22 | Tests N23, N24, N25 and N1 |
+| - | - | - | - | - |
+| 00-02 | Step, phase, wait | Step, phase, wait | Step, phase, wait | Step, phase, wait |
+| 03 | Digit A | Number done | Number done | Number done |
+| 04-05 | Digits B and C | Sum (step 1: highest) | Sum | Sum |
+| 06 | - | - | Sum, third byte | Sum, third byte |
+| 07-08 | - | Last deviation | Measuring zero | Measuring zero (N24 step 5: time left for the mark) |
+| 09-10 | - | Step 1: lowest | Step 3: first half of the ratio | N25 step 5: first half of the ratio (N24 step 5: the digit) |
+| 11-15 | - | No result yet, three digits, sign | The same | The same |
+| 16-17 | - | - | - | ADC input, scale |
+| 18 | - | - | - | N25 step 5: which half |
+
+The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names that more than one test uses are in `Constants.a48`; the others, such as `T20_DIGITA` and `T25_HALF`, are in the file of the test.
 
 ### Program memory
 | Address | cAL28-1 | cAL28-2 |
@@ -188,7 +204,7 @@ All addresses are defined in `Constants.a48`. All 64 bytes are in use, but the d
 | 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays |
 | 0xD00 | Measuring in pairs: conversions; step keys | Test N25 |
 | 0xE00 | Test N23 | Ratio |
-| 0xF00 | Free | Free |
+| 0xF00 | Free | Test N1 |
 
 Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for [dIAG28](../dIAG28_Testrom/Internals.md#two-rom-banks).
 
@@ -203,4 +219,4 @@ The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task 
 The two files of a version belong together: always program both from the same build.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · **Internals**
+cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**

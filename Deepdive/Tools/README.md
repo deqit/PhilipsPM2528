@@ -47,7 +47,7 @@ A cross assembler by San Bergmans for many small processors, written in Python. 
 
 ### One ROM
 An open-source ROM replacement: a small board that sits in a ROM socket and behaves like the original chip. It saves erasing and programming EPROMs for every new version of the testrom. One board serves both ROMs of the PM2528, with a flying lead to the second socket: see the [Manual](../dIAG28/Manual.md#what-you-need).
-- In this repository: the configuration `Firmware/OneromSet.json` and `Firmware/FlashFirmware.bat`, which programs it
+- In this repository: the configuration `Firmware/OneromSet.json` and `Firmware/FlashFirmware.ps1`, which programs it and asks which firmware to start
 - Website: [One ROM](https://onerom.org/) · [command-line tool](https://onerom.org/cli) · [One ROM on GitHub](https://github.com/piersfinlayson/one-rom)
 
 ## Schematics and PCBs

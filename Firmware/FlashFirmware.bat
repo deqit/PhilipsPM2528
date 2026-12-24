@@ -1,1 +1,0 @@
-d:\tools\onerom firmware program --config-file OneRomSet.json -v

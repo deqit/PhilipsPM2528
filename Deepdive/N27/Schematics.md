@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N27 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N27 Schematics](assets/N27_Schematics.png "N27 Schematics")

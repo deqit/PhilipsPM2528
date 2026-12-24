@@ -1,6 +1,6 @@
 ; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
         .cr 8048
-        .TF dIAG28_lo.bin,BIN                                   ; bank 0: D1810, $000-$7FF (bank 1: see below)
+        .TF bin/diag28_lo.bin,BIN                                   ; bank 0: D1810, $000-$7FF (bank 1: see below)
 
         .or $0000
 
@@ -76,7 +76,7 @@ MainLoop
 ; - bank 1 calls bank 0:   SEL MB0, CALL, SEL MB1
 ; - conditional jumps and DJNZ stay in their page, MOVP reads its own page: no SEL needed.
 ; Code in bank 0 always runs with MB0 selected, code in bank 1 with MB1.
-        .TF dIAG28_hi.bin,BIN                               ; before .or: .or closes an open BIN file
+        .TF bin/diag28_hi.bin,BIN                               ; before .or: .or closes an open BIN file
         .or $0000
         .in Tests/TestWatchdog.a48
         .in Tests/TestBars.a48

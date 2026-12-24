@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N31 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N31 Schematics](assets/N31_Schematics.png "N31 Schematics")
@@ -27,9 +27,9 @@ The serial data goes into the [Receiver and digit adder](#receiver-and-digit-add
 
 The small violet values are the signatures of test 10 of the [dIAG28 Testrom](../dIAG28_Testrom/Test10.md). There are two sets:
 - In the receiver: [part A](../dIAG28_Testrom/Test10.md#part-a-the-receiver), with DIGIT SELECT in position C and 260 clocks per round on the rising edge of **/WR** (logic 1 = `C340`).
-- In the counters, the LOAD pulse and the PWM switch: [part B](../dIAG28_Testrom/Test10.md#part-b-the-counters), with DIGIT SELECT in position A and 2561 clocks of the board's own oscillator (logic 1 = `6009`). They're for a card with the Philips modification R3117/C3118, which isn't in my schematic.
+- In the counters, the LOAD pulse and the PWM switch: [part B](../dIAG28_Testrom/Test10.md#part-b-the-counters), with DIGIT SELECT in position A and 2561 clocks of the board's own oscillator (logic 1 = `6009`). They're for a card with the Philips modification R3117/C3118, which isn't in the KiCad schematic.
 
-They are the values Philips printed (one corrected: D3104 pin 2), but not measured on a real card with my testrom.
+They are the values Philips printed (one corrected: D3104 pin 2), but not measured on a real card with the dIAG28 Testrom.
 
 ### Receiver and digit adder
 The shift registers D3101/D3102 (HEF4094, in cascade) take in the serial data. The clock counter D3103 (HEF4040) counts the clock pulses, and D3110A (HEF4085) closes the clock gate D3113C early: after 16 clocks in positions F/G, after 20 in D/E. The registers then hold the last 16 bits that were sent. **DLEN1** low resets D3103 and strobes the outputs of both registers.

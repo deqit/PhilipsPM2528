@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N26 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N26 Schematics](assets/N26_Schematics.png "N26 Schematics")
@@ -32,7 +32,7 @@ The two rectified probe voltages are added through R2602 (1M), **Cal 2V** (R2603
 ### Integrator
 In Vhf, K2604B feeds the sum node through R2609 (10k) to N22's input (**DCAmpIn**, pin 10), and K2605B brings N22's output (**DCAmpOut**, pin 11) back through R2630 (2k26) to the control node (**xControl**, TP2602). C2607 (4.22 nF) from the control node to the sum node closes the loop, so N22 works as an integrator. V2607 (OA95) clamps the control node at about +0.3 V.
 
-R2631 (2k26) from the control node to zero is not on the Philips circuit diagram, but it is on both board layouts. Outside Vhf, when K2604 and K2605 are open, it holds the control node at 0 V so the carrier stays off; in Vhf it halves N22's output together with R2630. That function is my interpretation; I haven't checked it on a board.
+R2631 (2k26) from the control node to zero is not on the Philips circuit diagram, but it is on both board layouts. Outside Vhf, when K2604 and K2605 are open, it holds the control node at 0 V so the carrier stays off; in Vhf it halves N22's output together with R2630. That function is an interpretation, not confirmed by Philips documentation and not verified on a card.
 
 ![N26 Integrator](assets/N26_Section_Integrator.png "N26 Integrator")
 

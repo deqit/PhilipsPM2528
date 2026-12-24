@@ -110,7 +110,7 @@ The two select lines go from D3004 through D3005, B3003/B3004 and D3007 to three
 | Select lines shorted together | `=` `P188` | top `0000` | top `0000` | D3007 pins 2 and 3, D3004, D3005 |
 | Latches never clocked | One line only the bottom bar `3951`, the others only the top bar `0000`; or all three top, if the latches stand at 11 ||| D3002C, D3001C, A4 |
 
-Here `=` means the top and bottom bars without the middle one, and "top" only the top bar. For the short I assumed that the 0 wins, which is right for the collectors of B3003 and B3004.
+Here `=` means the top and bottom bars without the middle one, and "top" only the top bar. Assumption for the short: the 0 wins, which is right for the collectors of B3003 and B3004.
 
 ## Expected signatures
 Test 7 · 32 clocks per round · logic 1 = **3951**

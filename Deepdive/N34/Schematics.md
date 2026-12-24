@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N34 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N34 Schematics](assets/N34_Schematics.png "N34 Schematics")
@@ -21,7 +21,7 @@ The signals on the connectors are listed on the [overview page](README.md#connec
 ## Sections
 The [Cable connector](#cable-connector) brings the serial bus from N30. The [Serial to parallel](#serial-to-parallel) converters latch the two words; the [Digit 10⁵](#digit-10⁵) logic makes the top digit, and the [Output stage](#output-stage) puts everything on the socket. [PRINT](#print) signals new data to the outside, [START DVM](#start-dvm) lets the outside start a measurement.
 
-The small violet values are the signatures of test 9 of the [dIAG28 Testrom](../dIAG28_Testrom/Test09.md#expected-signatures): 693 clocks per round on the rising edge of **/WR**, no QUAL (logic 1 = `5CU2`). They are the values Philips printed, but not measured on a real card with my testrom. **DA1** is given without a link to pin 46. **PRINT** has no value, because its pulse falls between two clocks and the signature says nothing about it.
+The small violet values are the signatures of test 9 of the [dIAG28 Testrom](../dIAG28_Testrom/Test09.md#expected-signatures): 693 clocks per round on the rising edge of **/WR**, no QUAL (logic 1 = `5CU2`). They are the values Philips printed, but not measured on a real card with the dIAG28 Testrom. **DA1** is given without a link to pin 46. **PRINT** has no value, because its pulse falls between two clocks and the signature says nothing about it.
 
 ### Cable connector
 X3401 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (**DA0**, **CLOCK**, **DLEN2**, **DLEN3**), returns **DA1**, and passes **REM_Start** to the start optocoupler B1801. It also carries the outguard supply (+5VOG, GNDOG); the whole board runs on it.
@@ -51,7 +51,7 @@ The five resistor networks R3414-R3418 (7 × 8k2, common pin to Vc) pull up the 
 ![N34 Output stage](assets/N34_Section_OutputStage.png "N34 Output stage")
 
 > [!NOTE]
-> Fig. 7.46 draws one "8k2 to Vc" per group and doesn't say which network pin goes to which output, so the network pins on my schematic are a guess. Also, the drawing shows no pull-up on 10⁵ bits 2 and 8 (pins 12 and 37), although they are open-collector outputs. These will be checked on a real board.
+> Fig. 7.46 draws one "8k2 to Vc" per group and doesn't say which network pin goes to which output, so the network pins in the KiCad schematic are an assumption. Also, the drawing shows no pull-up on 10⁵ bits 2 and 8 (pins 12 and 37), although they are open-collector outputs. These will be checked on a real board.
 
 ### PRINT
 D3406 (HEF4528B) holds two monostables. The falling edge of **DLEN3** at the end of the transfer triggers D3406A (R3401 19k6, C3402 4n7: about 40 µs). Its falling output triggers D3406B (R3413 100k, C3403 22n: about 900 µs). D3403C inverts that into the negative **PRINT** pulse on pin 48.

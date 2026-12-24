@@ -1,0 +1,67 @@
+; cAL28 Testrom for the Philips PM2528: calibration of the analog cards N20-N25 and N1.
+; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
+        .cr 8048
+        .TF bin/cal28_lo.bin,BIN                              ; bank 0: D1810, $000-$7FF (bank 1: see below)
+
+        .or $0000
+
+        .in Constants.a48                                     ; RAM-map, other global constants
+
+;******************************************************************
+        .no $0000
+RESET
+        JMP        Boot
+
+        .no $0003
+EXTIRQ
+        RETR
+
+        .no $0007
+TIMIRQ
+        RETR
+
+;******************************************************************
+; Fresh start, here we go!
+Boot
+        CALL       InitPortP1
+        CALL       InitRelays
+        CALL       InitIndicators
+        CALL       InitKeys
+        ENT0       CLK                                        ; 2 MHz on T0: the ADC clock CP (S1801A at 50 Hz: 60 Hz isn't supported)
+
+        CALL       Splashscreen
+
+        MOV        R0,#T_NUMBER
+        MOV        @R0,#TEST_FIRST
+        CALL       MenuEnter
+MainLoop
+        CALL       PulseWatchdog
+        CALL       KeyTask                                    ; scan the keys: K_EVENT
+        CALL       MenuTask                                   ; the menu, or one step of the test
+        CALL       Delay10msecs
+        JMP        MainLoop
+
+;****************************************************************************************
+; Conditional jumps must stay in their page (256 bytes).
+; Fixed: $0200, the 7-segment table (DisplayRoutines).
+        .in Splashscreen.a48
+        .in InitRoutines.a48
+        .in HelperRoutines.a48
+        .no $0100                                             ; page start
+        .in Keyboard.a48
+        .in DisplayRoutines.a48                               ; 7-segment table at $0200
+        .in Menu.a48
+        .in Tests/TestDispatch.a48
+        .no $0300                                             ; page start
+        .in Adc.a48
+        .no $0400                                             ; page start
+        .in Tests/Test_N20.a48                                ; two pages, $0400 and $0500
+        .no $0800,$00                                         ; fill the 2716
+
+;****************************************************************************************
+; Bank 1: the second ROM, D1813, $800-$FFF, in its own file. Still empty.
+; The sbasm 8048 overlay only knows $000-$7FF, so the addresses start at $0000 again.
+; Calls between the banks: SEL MB1, CALL, SEL MB0 (and the other way round).
+        .TF bin/cal28_hi.bin,BIN                              ; before .or: .or closes an open BIN file
+        .or $0000
+        .no $0800,$00                                         ; fill the 2716

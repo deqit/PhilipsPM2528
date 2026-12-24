@@ -3,6 +3,9 @@
 
 Unlike modern instruments that rely on integrated chips, the PM2528 is built with a mixture of analog and logic-level circuits driven by an Intel 8035 microcontroller.
 
+> [!NOTE]
+> The reference unit is the PM2528 that was examined and measured for this documentation; a reference card is a card of that unit.
+
 ## Measurement Capabilities
 The PM2528 supports a broad range of measurements, including:
 - DC Voltage: 200 mV to 2000 V (max 1000 V continuous)
@@ -13,7 +16,7 @@ The PM2528 supports a broad range of measurements, including:
 - Resistance (2-wire): 200 Ω to 2000 MΩ
 - Resistance (4-wire): 200 Ω to 2000 kΩ
 - Temperature (via external PT100 sensor): –220 °C to +850 °C
-- Optional features (not present in my unit) included:
+- Optional features (not present in the reference unit):
 - Peak voltage capture
 - High-frequency AC voltage measurement
 

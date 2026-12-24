@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> The description below is based on the schematics, the Philips documentation, the firmware and scope traces of the real card.
+> The description below is based on the schematics, the Philips documentation, the firmware and scope traces of the reference card.
 
 This page describes in detail what N21 does during a measurement.
 

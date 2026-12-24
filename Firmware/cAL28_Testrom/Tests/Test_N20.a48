@@ -1,0 +1,438 @@
+;****************************************************************************************
+; Test N20, ADC control. Display: "20.", the step, a blank, and two digits with three bars each.
+; The two digits are B and C below. A bar is on when that check is good, so all three on = good. UP / DOWN: next / previous step.
+;
+; EXT: HSM on / off; the step starts again. Everything is checked in the chosen mode.
+;
+; Step 1, control and timing. ADC input at measuring zero, so ramp-down is over at once and the
+; duration of a conversion is the ramp-up time.
+;   digit B top      SAZ sets AZ (it breaks off a running conversion)
+;           middle   SRUP clears AZ
+;           bottom   the conversion ends by itself
+;   digit C top      ramp-up takes 100 ms (HSM: 20 ms)
+;           middle   no XC20 pulses from ramp-up, and RC restarted the counter for ramp-down
+;           bottom   ramp-up is still right when the counter starts at 10 000 or more. If SRUP
+;                    doesn't block the overflow pulse that RC then gives, it's 10 ms short
+; Step 2, counting. ADC input at +2VRef, which should give as many counts as the ramp-up.
+;   digit B top      200 000 counts (HSM: 40 000), +/- 2 %
+;           middle   the conversion takes twice the ramp-up time, +/- 2 % (HSM: +/- 1 ms)
+;           bottom   the counter stands still after the conversion
+;   digit C          POL: L or H (- = the conversion didn't end). The sign lamp shows it too: L = -, H = +
+;****************************************************************************************
+
+T20_STEPS       .EQ     2               ; number of steps
+T20_PHASES      .EQ     4               ; entries per step in T20Table
+
+; Bars in S_DIGITB and S_DIGITC: 7-segment codes, 0 = on
+BAR_TOP         .EQ     %00000001       ; segment a
+BAR_MIDDLE      .EQ     %01000000       ; segment g
+BAR_BOTTOM      .EQ     %00001000       ; segment d
+
+;**********************
+; Start with step 1.
+; Destroys: A, C, R0-R7
+T20Init
+        MOV        A,#1                                       ; falls through
+
+;**********************
+; Start step A: its input to the ADC, all bars off, and some auto-zero first.
+; Destroys: A, C, R0-R7
+T20Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        MOV        R0,#S_DIGITB
+        MOV        @R0,#SEG_BLANK
+        MOV        R0,#S_DIGITC
+        MOV        @R0,#SEG_BLANK
+        DEC        A
+        JZ         .zero
+        MOV        A,#ADC_IN_VREF
+        JMP        .input
+.zero
+        MOV        A,#ADC_IN_ZERO
+.input
+        CALL       AdcSelect
+        CALL       AdcSaz
+        MOV        A,#SIGN_OFF
+        CALL       WriteSign
+        CALL       T20Wait
+        JMP        T20Show                                    ; returns to our caller
+
+;**********************
+; Every pass: the UP and DOWN keys, the auto-zero time, then one phase of the step.
+; Destroys: A, C, R0-R7
+T20Step
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JB4        .keys                                      ; long press: no meaning here
+        JB5        .hsm
+        JB1        .up
+        JB2        .down
+.keys
+        MOV        R0,#K_RAW                                  ; no conversions while a key is down
+        MOV        A,@R0
+        MOV        R0,#K_DOWN
+        ORL        A,@R0
+        JNZ        .done
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        JZ         .phase
+        DEC        A
+        MOV        @R0,A
+.done
+        RET
+
+.hsm
+        CALL       AdcToggleHsm
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JMP        T20Start                                   ; returns to our caller
+.up
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        INC        A
+        MOV        R1,A
+        XRL        A,#T20_STEPS+1
+        JZ         T20Init                                    ; after the last step: step 1
+        MOV        A,R1
+        JMP        T20Start                                   ; returns to our caller
+.down
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JNZ        T20Start
+        MOV        A,#T20_STEPS                               ; before step 1: the last step
+        JMP        T20Start                                   ; returns to our caller
+
+.phase
+        MOV        R0,#S_STEP                                 ; entry = (step - 1) * T20_PHASES + phase
+        MOV        A,@R0
+        DEC        A
+        RL         A
+        RL         A
+        MOV        R0,#S_PHASE
+        ADD        A,@R0
+        ADD        A,#T20Table\256
+        JMPP       @A
+T20AfterJmpp                                                  ; JMPP reads this page: table and targets in it
+T20Table
+        .db        T20Break\256, T20AfterBreak\256, T20Normal\256, 0
+        .db        T20Count\256, T20Still\256
+
+;**********************
+; Step 1, phase 0: start a conversion and break it off with SAZ after 6.6 ms, so the counter
+; stops between 10 000 and 20 000 (13 200).
+T20Break
+        CALL       AdcSrup
+        IN         A,P1
+        CPL        A
+        ANL        A,#%00000001
+        MOV        R4,A                                       ; 1 = SRUP cleared AZ
+        MOV        R3,#13
+.outer
+        MOV        R2,#100
+.inner
+        DJNZ       R2,.inner
+        DJNZ       R3,.outer
+        IN         A,P1
+        CPL        A
+        ANL        A,R4
+        MOV        R5,A                                       ; 1 = and AZ is still low
+        CALL       AdcSaz
+        IN         A,P1
+        ANL        A,R5
+        RRC        A                                          ; C = SAZ set it again
+        MOV        R0,#S_DIGITB
+        MOV        R1,#BAR_TOP
+        CALL       T20Bar
+        MOV        A,R4
+        RRC        A
+        MOV        R1,#BAR_MIDDLE
+        CALL       T20Bar
+        JMP        T20Next                                    ; returns to our caller
+
+;**********************
+; Step 1, phase 1: a conversion, with the counter still at 10 000 or more.
+T20AfterBreak
+        MOV        R1,#4
+        MOVX       A,@R1
+        ANL        A,#%00000001
+        MOV        R6,A                                       ; 1 = the counter was at 10 000 or more
+        CALL       T20Convert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        RRC        A
+        RRC        A                                          ; C = ADC_READY
+        MOV        R0,#S_DIGITB
+        MOV        R1,#BAR_BOTTOM
+        CALL       T20Bar
+        CALL       T20RampTime
+        MOV        A,R6
+        JNZ        .bar
+        CLR        C
+.bar
+        MOV        R1,#BAR_BOTTOM
+        JMP        T20Bar3                                    ; returns to our caller
+
+;**********************
+; Step 1, phase 2: a conversion after a short one, so the counter starts near 0.
+T20Normal
+        CALL       T20Convert
+        CALL       T20RampTime
+        MOV        R0,#S_DIGITC
+        MOV        R1,#BAR_TOP
+        CALL       T20Bar
+        CALL       T20NoCarry
+        MOV        R1,#BAR_MIDDLE
+        MOV        R0,#S_DIGITC
+        CALL       T20Bar
+        JMP        T20LastPhase                               ; returns to our caller
+
+; Step 2, in the next page.
+T20Count
+        JMP        T20CountPage2
+T20Still
+        JMP        T20StillPage2
+
+T20PgTable      .EQ     T20AfterJmpp-1/256
+T20PgEnd        .EQ     *-1/256
+        .DO T20PgTable!=T20PgEnd
+        .ER F,T20Table and its targets must be in the page of the JMPP
+        .FI
+
+        .no $0500                                             ; page start: conditional jumps must not cross a page
+;**********************
+; Step 2, phase 0: the reference as input. Also shows POL, as a letter and as the sign.
+T20CountPage2
+        CALL       T20Convert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        MOV        R2,#SEG_DASH
+        MOV        R3,#SIGN_OFF
+        CPL        A
+        JB1        .pol                                       ; not ready
+        MOV        R2,#SEG_H
+        MOV        R3,#SIGN_PLUS
+        CPL        A
+        JB2        .pol
+        MOV        R2,#SEG_L
+        MOV        R3,#SIGN_MINUS
+.pol
+        MOV        R0,#S_DIGITC
+        MOV        A,R2
+        MOV        @R0,A
+        MOV        A,R3
+        CALL       WriteSign
+        CALL       T20IsHsm
+        JC         .hsm
+        MOV        R2,#$20                                    ; 196 000 ... 203 999
+        MOV        R3,#$60
+        MOV        R4,#$40
+        MOV        R5,#196                                    ; 196 ... 204 ms
+        MOV        R6,#9
+        JMP        .check
+.hsm
+        MOV        R2,#$04                                    ; 39 200 ... 40 799
+        MOV        R3,#$92
+        MOV        R4,#$08
+        MOV        R5,#39                                     ; 39 ... 41 ms
+        MOV        R6,#3
+.check
+        CALL       T20CountIn
+        MOV        R0,#S_DIGITB
+        MOV        R1,#BAR_TOP
+        CALL       T20Bar
+        MOV        A,R5
+        MOV        R2,A
+        MOV        A,R6
+        MOV        R3,A
+        CALL       T20TimeIn
+        MOV        R0,#S_DIGITB
+        MOV        R1,#BAR_MIDDLE
+        CALL       T20Bar
+        JMP        T20Next                                    ; returns to our caller
+
+;**********************
+; Step 2, phase 1: is the counter still where the conversion left it, 200 ms ago?
+T20StillPage2
+        MOV        R0,#A_READ+1
+        MOV        R1,#4
+        CALL       AdcCounterPair
+        XRL        A,@R0
+        MOV        R3,A
+        INC        R0
+        CALL       AdcCounterPair
+        XRL        A,@R0
+        ORL        A,R3                                       ; 0 = the same
+        CLR        C
+        JNZ        .moved
+        CPL        C
+.moved
+        MOV        R0,#S_DIGITB
+        MOV        R1,#BAR_BOTTOM
+        CALL       T20Bar                                     ; falls through
+
+;**********************
+; End of the last phase of a step: show the bars, phase 0 again, auto-zero.
+; Destroys: A, C, R0-R7
+T20LastPhase
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        CALL       T20Wait
+        JMP        T20Show                                    ; returns to our caller
+
+;**********************
+; A conversion. When a key breaks it off, this doesn't return to the phase but
+; to the caller of T20Step: the step goes on at phase 0 when the key is released.
+; Destroys: A, C, R0-R5
+T20Convert
+        CALL       AdcConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .key
+        RET
+.key
+        MOV        A,PSW                                      ; drop our return address: SP - 1
+        DEC        A
+        MOV        PSW,A
+        MOV        R0,#S_PHASE                                ; phase 1 needs the counter of phase 0
+        MOV        @R0,#0                                     ; falls through
+
+;**********************
+; Auto-zero before the next conversion. Destroys: R0
+T20Wait
+        MOV        R0,#S_WAIT
+        MOV        @R0,#ADC_AZ_TICKS
+        RET
+
+;**********************
+; Output: C = 1: HSM is on. Destroys: A, R0
+T20IsHsm
+        MOV        R0,#A_MODE
+        MOV        A,@R0
+        ADD        A,#$FF
+        RET
+
+;**********************
+; Is the duration that of the ramp-up alone: 97-104 ms, or 18-22 ms with HSM?
+; Output: C = 1: yes. Destroys: A, R0, R2, R3
+T20RampTime
+        MOV        R2,#97
+        MOV        R3,#8
+        CALL       T20IsHsm
+        JNC        T20TimeIn
+        MOV        R2,#18
+        MOV        R3,#5                                      ; falls through
+
+;**********************
+; Output: C = 1: the conversion ended by itself, in R2 ... R2+R3-1 ms. Destroys: A, R0
+T20TimeIn
+        CLR        C
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        CPL        A
+        JB1        T20Return                                  ; not ready
+        MOV        R0,#A_MS
+        MOV        A,R2
+        CPL        A
+        INC        A
+        ADD        A,@R0                                      ; ms - R2
+        CPL        A
+        ADD        A,R3                                       ; C = 1 when ms - R2 < R3
+T20Return
+        RET
+
+;**********************
+; Output: C = 1: the conversion ended by itself, with R2-1:R3:00 <= counts < R2:R4:00 (BCD).
+; Destroys: A, R0, R1
+T20CountIn
+        CLR        C
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        CPL        A
+        JB1        T20Return                                  ; not ready
+        MOV        R0,#A_READ
+        MOV        R1,#A_READ+1
+        MOV        A,@R0
+        XRL        A,R2
+        JZ         .upper
+        MOV        A,@R0                                      ; BCD + 1
+        ADD        A,#1
+        DA         A
+        XRL        A,R2
+        CLR        C
+        JNZ        T20Return
+        MOV        A,R3                                       ; the lower half: C = 1 when byte 2 >= R3
+        CPL        A
+        INC        A
+        ADD        A,@R1
+        RET
+.upper
+        MOV        A,@R1                                      ; the upper half: C = 1 when byte 2 < R4
+        CPL        A
+        ADD        A,R4
+        RET
+
+;**********************
+; Output: C = 1: the conversion ended by itself, with less than 10 000 counts. Destroys: A, R0
+T20NoCarry
+        CLR        C
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        CPL        A
+        JB1        T20Return                                  ; not ready
+        MOV        R0,#A_READ
+        MOV        A,@R0
+        JNZ        T20Return
+        CPL        C
+        RET
+
+;**********************
+; Bar R1 of digit C, then the next phase.
+T20Bar3
+        MOV        R0,#S_DIGITC
+        CALL       T20Bar                                     ; falls through
+
+;**********************
+; End of a phase: show the bars, next phase, auto-zero.
+; Destroys: A, C, R0-R7
+T20Next
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        INC        A
+        MOV        @R0,A
+        CALL       T20Wait                                    ; falls through
+
+;**********************
+; Show the step and the two digits with bars.
+; Destroys: A, C, R0-R7
+T20Show
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R4,A
+        MOV        R5,#SEG_BLANK
+        MOV        R0,#S_DIGITB
+        MOV        A,@R0
+        MOV        R6,A
+        MOV        R0,#S_DIGITC
+        MOV        A,@R0
+        MOV        R7,A
+        JMP        ShowTest                                   ; returns to our caller
+
+;**********************
+; Bar R1 (BAR_*) of digit R0 (S_DIGIT*): on when C = 1, off when C = 0.
+; Destroys: A
+T20Bar
+        MOV        A,R1
+        JC         .on
+        ORL        A,@R0
+        MOV        @R0,A
+        RET
+.on
+        CPL        A
+        ANL        A,@R0
+        MOV        @R0,A
+        RET

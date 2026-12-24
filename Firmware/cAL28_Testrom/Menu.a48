@@ -1,0 +1,136 @@
+;****************************************************************************************
+; The main menu: one test per card. Shows "cAL.n20" and waits.
+;   UP / DOWN   next / previous card: N20 ... N25, N1, and round again
+;   AUTO        start the test: "20." and four digits for the test (ShowTest)
+; In a test:
+;   AUTO long   back to the main menu, same test
+;   EXT         HSM on / off, for the tests that use the ADC; the lamp in the key shows it
+;****************************************************************************************
+
+;**********************
+; Once per main-loop pass, after KeyTask: handle the key event, or run one step of the test.
+; Destroys: A, C, R0-R7
+MenuTask
+        MOV        R0,#T_STATE
+        MOV        A,@R0
+        JNZ        .run
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JB4        .done                                      ; long press: no meaning in the menu
+        JB3        .start                                     ; AUTO
+        JB1        .up
+        JB2        .down
+.done
+        RET
+
+.up                                                           ; N20 ... N25, N1, N20
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#TEST_LAST
+        JZ         .n1
+        MOV        A,@R0
+        XRL        A,#TEST_N1
+        JZ         .first
+        INC        @R0
+        JMP        MenuShow                                   ; returns to our caller
+.first
+        MOV        @R0,#TEST_FIRST
+        JMP        MenuShow                                   ; returns to our caller
+
+.down                                                         ; the other way round
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#TEST_FIRST
+        JZ         .n1
+        MOV        A,@R0
+        XRL        A,#TEST_N1
+        JZ         .last
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        JMP        MenuShow                                   ; returns to our caller
+.last
+        MOV        @R0,#TEST_LAST
+        JMP        MenuShow                                   ; returns to our caller
+.n1
+        MOV        @R0,#TEST_N1
+        JMP        MenuShow                                   ; returns to our caller
+
+.start
+        MOV        R0,#T_STATE
+        MOV        @R0,#TS_RUN
+        MOV        R0,#K_HOLD
+        MOV        @R0,#0                                     ; this press can't become a long press
+        MOV        R4,#SEG_BLANK
+        MOV        R5,#SEG_BLANK
+        MOV        R6,#SEG_BLANK
+        MOV        R7,#SEG_BLANK
+        CALL       ShowTest
+        JMP        TestInit                                   ; returns to our caller
+
+.run
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        XRL        A,#KEY_AUTO+KEY_LONG
+        JZ         MenuEnter
+        JMP        TestStep                                   ; returns to our caller
+
+;**********************
+; Enter the main menu: relays and indicators back to the start state, the card on the display.
+; Destroys: A, R0-R7
+MenuEnter
+        CALL       InitPortP1
+        CALL       InitRelays
+        CALL       InitIndicators
+        MOV        R0,#A_MODE
+        MOV        @R0,#0                                     ; HSM off (ADC_NORMAL)
+        MOV        R0,#T_STATE
+        MOV        @R0,#TS_MENU                               ; falls through
+
+;**********************
+; Show the menu: "cAL.n20".
+; Destroys: A, C, R0-R7
+MenuShow
+        CALL       CardDigits
+        MOV        A,R2
+        MOV        R6,A                                       ; tens
+        MOV        A,R3
+        MOV        R7,A                                       ; ones
+        MOV        R2,#SEG_C
+        MOV        R3,#SEG_A
+        MOV        R4,#SEG_L
+        MOV        R5,#SEG_N
+        CALL       Update7SegmentDisplay
+        MOV        A,#POINT_3
+        JMP        WritePoints                                ; returns to our caller
+
+;**********************
+; Show the running test: "20." and four digits of feedback for the user.
+; Input: R4, R5, R6, R7 = 7-segment codes of the feedback digits, left to right (SEG_BLANK = empty)
+; Destroys: A, C, R0-R3
+ShowTest
+        CALL       CardDigits
+        CALL       Update7SegmentDisplay
+        MOV        A,#POINT_2
+        JMP        WritePoints                                ; returns to our caller
+
+;**********************
+; The card number (T_NUMBER, 0-99) as two 7-segment codes.
+; Output: R2 = tens, R3 = ones. Destroys: A, C, R0, R1
+CardDigits
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        MOV        R1,#0                                      ; R1 = tens
+.tens
+        ADD        A,#$100-10                                 ; C = 1 when A >= 10
+        JNC        .ones
+        INC        R1
+        JMP        .tens
+.ones
+        ADD        A,#10                                      ; undo the last subtraction: A = ones
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R3,A
+        MOV        A,R1
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R2,A
+        RET

@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N1 › [Overview](README.md) · **Main sheet** · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I redrew the schematics in KiCad, using the Philips documentation and the real card as a reference, checked against the firmware, a few logic-analyser captures and beeping out the board. You'll find the KiCad files in other parts of this repo.
+> The schematics were redrawn in KiCad, based on the Philips documentation and the reference card, and checked against the firmware, a few logic-analyser captures and continuity measurements on the board. You'll find the KiCad files in other parts of this repo.
 
 ## Sheets
 The motherboard is drawn on four sheets:
@@ -108,7 +108,7 @@ The feedback networks set the gain, so every range gives 2 V full scale at N24's
 | 200 V | K1403, K1406 | ×0.01 |
 | 2000 V | K1403, K1406, plus K2501 on N25 | ×0.01 |
 
-The small trimmer capacitors flatten the frequency response. On my board, a few of them have one leg lifted (noted on the schematic).
+The small trimmer capacitors flatten the frequency response. On the reference unit, a few of them have one leg lifted (noted on the schematic).
 
 ![N1 AC Gain](assets/N1_Section_ACGain.png "N1 AC Gain")
 

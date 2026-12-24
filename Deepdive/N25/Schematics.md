@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N25 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation and the reference card. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N25 Schematics](assets/N25_Schematics.png "N25 Schematics")
@@ -48,7 +48,7 @@ A2503 (LM308) integrates the collector current of V2505B. Its feedback is 22k6 (
 | FAST (open) | 7.5 ms | about 200-300 Hz |
 | SLOW (closed) | 82 ms | about 15-30 Hz |
 
-SLOW is the factory setting ("norm" on my board); see the [Operation](Operation.md#averaging) page.
+SLOW is the factory setting (marked "norm" on the card); see the [Operation](Operation.md#averaging) page.
 
 ![N25 Averaging](assets/N25_Section_Averaging.png "N25 Averaging")
 
@@ -58,7 +58,7 @@ A2504 (LM308) holds the collector of V2504B at zero. The current through the [Sc
 ![N25 Feedback](assets/N25_Section_Feedback.png "N25 Feedback")
 
 ### Scale
-The second half of R2501 (OM529). The scale chain runs from A2503's output (pin 12) through 20k5 (12-4), 2k03 (4-5), 1k03 (5-6), 526 Ω (6-7), 264 Ω (7-8) and **Cal 1** (R2517, 330 Ω) to A2504's virtual ground. The jumpers D, C, B and A (JP2504-JP2501) short the 2k03, 1k03, 526 Ω and 264 Ω steps: a binary coarse trim. On my board A and D are closed, B and C open, and R2517 is at 183 Ω, which gives **OUT** = 0.994 × **IN** in the ideal model.
+The second half of R2501 (OM529). The scale chain runs from A2503's output (pin 12) through 20k5 (12-4), 2k03 (4-5), 1k03 (5-6), 526 Ω (6-7), 264 Ω (7-8) and **Cal 1** (R2517, 330 Ω) to A2504's virtual ground. The jumpers D, C, B and A (JP2504-JP2501) short the 2k03, 1k03, 526 Ω and 264 Ω steps: a binary coarse trim. On the reference card A and D are closed, B and C open, and R2517 is at 183 Ω, which gives **OUT** = 0.994 × **IN** in the ideal model.
 
 The same network holds the averaging feedback resistor (22k6, pins 13-12) and the output divider: 2k61 (12-11) and 9k09 (11-10) to **OUT** (pin 10), then 1k3 (10-9) and the K2501 contact to zero. With K2501 closed the output is divided by exactly 10.
 

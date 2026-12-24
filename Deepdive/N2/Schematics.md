@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N2 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation and the reference card. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N2 Schematics](assets/N2_Schematics.png "N2 Schematics")

@@ -80,8 +80,8 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 18-25 | 🟧 **Logic ground** |  | Outguard zero |  |
 
 > [!NOTE]
-> The Philips parts list has no number for the flat cable connector; I call it X3202. The IEC bus socket is X3201, as in the list.
-> One Philips page shows this line (STDO there) on X1901 pin 7 instead of 8; the N32 drawing and my motherboard sheet use pin 8.
+> The Philips parts list has no number for the flat cable connector; it is called X3202 here. The IEC bus socket is X3201, as in the list.
+> One Philips page shows this line (STDO there) on X1901 pin 7 instead of 8; the N32 drawing and the KiCad schematic of the motherboard use pin 8.
 
 ## Back panel switches
 One 7-way DIP switch at the back (S3201) sets the bus address (switches 1-5: A5-A1, 0 to 31), talk-only (switch 6, TON: the meter sends its readings without a controller) and SRQ off (switch 7: blocks service requests). The HEF4738V reads them all the time, so a change takes effect at once. The firmware can't read them.

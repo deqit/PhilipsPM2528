@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · **Analog** · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> I redrew the schematics in KiCad, using the Philips documentation and the real card as a reference, checked against the firmware, a few logic-analyser captures and beeping out the board. You'll find the KiCad files in other parts of this repo.
+> The schematics were redrawn in KiCad, based on the Philips documentation and the reference card, and checked against the firmware, a few logic-analyser captures and continuity measurements on the board. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N1 Schematics Analog](assets/N1_Schematics_Analog.png "N1 Schematics - Analog")
@@ -77,7 +77,7 @@ D1101 (HEF4051) selects the signal that goes to the ADC (N21, **ADC_IN**). D1705
 ![N1 ADC Mux](assets/N1_Section_ADCMux.png "N1 ADC input multiplexer")
 
 > [!NOTE]
-> The DC current function (ADC) uses the filtered and unfiltered inputs the other way round from VDC. That might be deliberate or a firmware bug; I still need to check it on the instrument.
+> The DC current function (ADC) uses the filtered and unfiltered inputs the other way round from VDC. That might be deliberate or a firmware bug. To be verified on the instrument.
 
 ---
 N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · **Analog** · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

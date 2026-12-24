@@ -13,7 +13,7 @@ Test 10 checks the analog output [N31](../N31/README.md), like the Philips test 
 | `t10.C` | The reading 000000 | Voltmeter |
 | `t10.d` | The reading 239999, the largest one without overload | Voltmeter |
 
-Start with the voltmeter in parts b, C and d: if the voltages are right in all positions of DIGIT SELECT, nearly the whole card works. The signatures are the ones Philips printed in its signature-analysis manual: as in [test 9](Test09.md#the-philips-data) I could work back the data of the original test ROM (see [The Philips data](#the-philips-data)).
+Start with the voltmeter in parts b, C and d: if the voltages are right in all positions of DIGIT SELECT, nearly the whole card works. The signatures are the ones Philips printed in its signature-analysis manual: as in [test 9](Test09.md#the-philips-data) the data of the original test ROM was derived from them (see [The Philips data](#the-philips-data)).
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -149,7 +149,7 @@ Set DIGIT SELECT to position **A** and press a key until the display shows `t10.
 
 The oscillator runs at about 850 kHz and **LOAD** is a pulse of about 1 µs, so sample at 20 MHz or more. If your analyser can't use one signal for START and STOP with different edges, use the falling edge for both.
 
-**First check.** DATA on +5 V must give `6009 (2561 clocks)`. The counter D3104 counts to 2560. The extra clock comes from R3117 and C3118: they delay the reset of D3104, so it misses one clock (the **Cal** trimmer takes care of that small difference in the output voltage). These two parts are a modification by Philips. They aren't in my schematic, and a card without the modification doesn't have them. If you get 2560 clocks, the table below doesn't apply.
+**First check.** DATA on +5 V must give `6009 (2561 clocks)`. The counter D3104 counts to 2560. The extra clock comes from R3117 and C3118: they delay the reset of D3104, so it misses one clock (the **Cal** trimmer takes care of that small difference in the output voltage). These two parts are a modification by Philips. They aren't in the KiCad schematic, and a card without the modification doesn't have them. If you get 2560 clocks, the table below doesn't apply.
 
 ### Expected signatures
 Test 10 part B · DIGIT SELECT in position A · 2561 clocks per period · logic 1 = **6009**
@@ -191,11 +191,11 @@ Test 10 part B · DIGIT SELECT in position A · 2561 clocks per period · logic 
 The inputs of the counters are constant, because the reading doesn't change: 1734 in BCD. A 1 reads `6009`, a 0 `0000`.
 
 ## The Philips data
-The logic-1 signature `C340` fits a round of 260 clocks: 10 words of 26 writes (select, 24 bits, select off). For every output of the shift registers only one set of values gives the printed signature. Together they show the rule: the first byte is 0x55, and every next byte is 0x23 more. That also explains the lines I didn't use to find it: **DA0**, the serial link between the registers, the clock counter, the adder and the switch decoder.
+The logic-1 signature `C340` fits a round of 260 clocks: 10 words of 26 writes (select, 24 bits, select off). For every output of the shift registers only one set of values gives the printed signature. Together they show the rule: the first byte is 0x55, and every next byte is 0x23 more. That also explains the lines that weren't used to find it: **DA0**, the serial link between the registers, the clock counter, the adder and the switch decoder.
 
 The clock counter gave one more detail. Its signatures only fit when the last **CLOCK** pulse is still high at the last write, so the Philips test ROM switched the device select off very soon after the last bit. The testrom does the same.
 
-For part B the printed values at the counter inputs give the number 1734. Two printed values remain that I can't reproduce. For D3104 pin 2 Philips gives `FHAF`, but I calculate `FAHF`, so that's probably a printing error. The other one is `2HUH` for the gated **CLOCK**, which depends on the optocouplers.
+For part B the printed values at the counter inputs give the number 1734. Two printed values can't be reproduced. For D3104 pin 2 Philips gives `FHAF`, but the calculated value is `FAHF`, so that's probably a printing error. The other one is `2HUH` for the gated **CLOCK**, which depends on the optocouplers.
 
 ---
 dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · **Test 10** · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 11** · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
 > [!NOTE]
-> I don't have the N30 and N32 cards, so test 11 has never run on real hardware. It's based on the schematics and the data sheets, and was only checked in an emulator with my own model of the cards, including the HEF4738V.
+> I don't have the N30 and N32 cards, so test 11 has never run on real hardware. It's based on the schematics and the data sheets, and was only checked in an emulator with a model of the cards, including the HEF4738V.
 
 Test 11 checks the IEC bus interface [N32](../N32/README.md), like the Philips test 11. You need no controller: the card sends commands to itself, the CPU reads back what arrives, and the display shows the result. The test also finds the bus address that is set on the switches. A second part has [signatures](#part-sa-signatures) for almost every signal on the card.
 
@@ -34,7 +34,7 @@ Within two seconds the display changes to `t11.APP`, and every round updates it:
 | A | `≡` (three bars): all 15 checks are good. Otherwise the number of the first check that went wrong, from `1` to `9` and `A` to `F` |
 | PP | The address on the switches, `00` to `30`. Two dashes: not found |
 
-A good card with address 22 shows `t11.≡22`. Turn a switch and the number follows in the next round. If the address isn't the one you set, look at the switch, R3212 and D3210. If it's the mirror image (A1 on gives `16`, A5 on gives `01`), the switches are wired as in my schematic, see [the note below](#the-address-switches-with-an-analyser).
+A good card with address 22 shows `t11.≡22`. Turn a switch and the number follows in the next round. If the address isn't the one you set, look at the switch, R3212 and D3210. If it's the mirror image (A1 on gives `16`, A5 on gives `01`), the switches are wired as in the KiCad schematic, see [the note below](#the-address-switches-with-an-analyser).
 
 ## The checks
 A round stops at the first wrong check, because the later ones depend on it. So solve the lowest number first.
@@ -82,7 +82,7 @@ Neither part checks:
 ## Part SA: signatures
 Press any key on the front panel while the test runs: the display shows `t11. SA`. The same words now go out in a fixed series, always for address 22, and the test no longer stops at a wrong answer. Now you can follow the signals over the whole card. Press a key again to go back to the self-test; the trigger button goes back to the menu, as always.
 
-Use this part when the self-test shows `1`, or when you know which function fails and want to find the pin. These are my own signatures; they have nothing to do with those in the Philips manual.
+Use this part when the self-test shows `1`, or when you know which function fails and want to find the pin. These are dIAG28 signatures; they have nothing to do with those in the Philips manual.
 
 **Setup.** As for the self-test, and also:
 - Set the switches to address 22: A5, A3 and A2 on, all others off, **SRQ off** too. With another address the signals of the HEF4738V are different.
@@ -187,7 +187,7 @@ Oclr, Otrg and /ODAV give only very short pulses here, too short for this CLOCK.
 After each word the test loads the status register with **DLEN2**, and the CLOCK pulses of the next word shift it out. So **DA1** at the end of the chain sees everything: if it's good, nearly the whole card is good.
 
 ### How sure are these values?
-They're all calculated. The first two tables follow from simple logic. The others also depend on how I read the data sheet of the HEF4738V. Its oscillator isn't in step with the CPU, but all signals are at rest again before the next CLOCK: in the emulator every value stayed the same with an oscillator from 0.7 to 2 MHz, and with optocoupler delays from 3 to 50 µs. Only **DLEN3** changes when the optocouplers need 50 µs. If you measure other values on a card that works, I'd like to know.
+They're all calculated. The first two tables follow from simple logic. The others also depend on the interpretation of the data sheet of the HEF4738V. Its oscillator isn't in step with the CPU, but all signals are at rest again before the next CLOCK: in the emulator every value stayed the same with an oscillator from 0.7 to 2 MHz, and with optocoupler delays from 3 to 50 µs. Only **DLEN3** changes when the optocouplers need 50 µs. If a working card gives other values, please report them on the [GitHub page of this project](https://github.com/deqit/PhilipsPM2528).
 
 ## The address switches with an analyser
 The address loop of the HEF4738V runs all the time on its own oscillator, so Philips gives signatures for it that don't depend on the test ROM. The self-test keeps **rsv** low, so they're stable while it runs. Not in part SA: there **rsv** goes on and off all the time.
@@ -216,13 +216,13 @@ The oscillator runs at about 1.4 MHz, so sample at 20 MHz or more. DATA on +5 V 
 | A5 | `0804` |
 | A5, A3 and A2 (address 22) | `0C03` |
 
-I calculated these from the order in the data sheet of the HEF4738V (A5 first), and all eight are the same as the values Philips printed.
+These were calculated from the order in the data sheet of the HEF4738V (A5 first), and all eight are the same as the values Philips printed.
 
 > [!NOTE]
-> My schematic of N32 has the switches the other way round: A1 first. With that order A1 would give `0804` and A5 `0091`, and address 22 `069P`. So the order in the schematic is probably wrong. To be checked on a real board.
+> The KiCad schematic of N32 has the switches the other way round: A1 first. With that order A1 would give `0804` and A5 `0091`, and address 22 `069P`. So the order in the schematic is probably wrong. To be checked on a real board.
 
 ## The Philips test
-The original test 11 used signature analysis, with the **AZ** line of the CPU as the clock. For tests [9](Test09.md#the-philips-data) and [10](Test10.md#the-philips-data) I could work back the data from the printed signatures. Here that only worked partly: a round has 208 clocks, and the test also was its own controller, with a data byte, a talker handshake and a serial poll. But for the exact bytes there are too many possibilities, so the printed signatures of the Philips manual don't apply to this test. Part SA has its own data and its own signatures.
+The original test 11 used signature analysis, with the **AZ** line of the CPU as the clock. For tests [9](Test09.md#the-philips-data) and [10](Test10.md#the-philips-data) the data could be derived from the printed signatures. Here that only worked partly: a round has 208 clocks, and the test also was its own controller, with a data byte, a talker handshake and a serial poll. But for the exact bytes there are too many possibilities, so the printed signatures of the Philips manual don't apply to this test. Part SA has its own data and its own signatures.
 
 ---
 dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 11** · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

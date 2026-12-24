@@ -3,11 +3,28 @@ An explanation of how the PM2528 works, board by board. If you're new to the met
 
 ### Overview
 - See [PM2528 Overview](Overview/README.md "A very broad overview")
-### Motherboard, display and firmware
+### Motherboard and display
 - See [Motherboard (N1)](N1/README.md "Motherboard (N1)")
 - See [Display Unit (N2)](N2/README.md "Display Unit (N2)")
+### Firmware
 - See [Firmware: memory, I/O and ports](Firmware/README.md "Firmware: memory, I/O and ports")
-- See [dIAG28 Testrom: our own test firmware](dIAG28_Testrom/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
+- See [dIAG28 Testrom: test firmware](dIAG28_Testrom/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
+- See [cAL28 Testrom: calibration firmware](cAL28_Testrom/README.md "cAL28 Testrom: calibration firmware for the analog boards")
+
+There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. One [One ROM](Tools/README.md#one-rom) can hold all three.
+
+| | [Philips](Firmware/README.md) | [dIAG28](dIAG28_Testrom/README.md) | [cAL28](cAL28_Testrom/README.md) |
+| - | - | - | - |
+| Purpose | Normal use: the meter as Philips made it | Find a fault in the digital part | Check and adjust the analog part |
+| Works on | The whole meter | CPU, display, keys, relay drivers, interrupts, option cards | N20 to N25, and N1 |
+| Card N20 | In | Taken out | In |
+| Operated with | The front keys, or the IEC bus | A trigger button on **XC20** | The front keys |
+| You need | - | For most tests a signature analyser | For test N20 nothing; the adjustments will need a reference meter and a stable source |
+| Images in `Firmware` | `Philips` | `dIAG28_Testrom/bin` | `cAL28_Testrom/bin` |
+| Tests | - | 0 to 12, and 99 | N20 |
+
+For a repair, start with dIAG28: cAL28 only works when the digital part is good. For the adjustments, go on with cAL28.
+
 ### ADC
 - See [ADC Overview](ADC/README.md "The ADC in more detail")
 - See [ADC Control (Expansionboard N20)](N20/README.md "ADC Control (Expansionboard N20)")

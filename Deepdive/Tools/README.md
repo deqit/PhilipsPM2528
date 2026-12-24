@@ -1,7 +1,7 @@
 # Tools
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; **Tools**
 
-These are the tools I use, or have used, to reverse engineer the PM2528: what each one is, what I used it for, and where to find it. It's not a list of recommendations, just what's on my bench and on my PC.
+This page lists the tools used for this project: what each one is, what it was used for, and where to find it. It's not a list of recommendations.
 
 ## Overview
 | Job | Tools |
@@ -15,11 +15,11 @@ These are the tools I use, or have used, to reverse engineer the PM2528: what ea
 
 ## On the bench
 ### XGecu T48
-A universal USB programmer for EPROMs, flash memory and microcontrollers, with the Windows program Xgpro. I use it for the two 2716 EPROMs of the PM2528: the dumps of 2514.5 and 2515.6 are in `Firmware/Philips`.
+A universal USB programmer for EPROMs, flash memory and microcontrollers, with the Windows program Xgpro. It was used to read the two 2716 EPROMs of the PM2528: the dumps of 2514.5 and 2515.6 are in `Firmware/Philips`.
 - Website: [XGecu programmers](http://www.xgecu.com/EN/TL866_main.html)
 
 ### DSLogic Plus and DSView
-The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView is its open-source program, with protocol decoders from the sigrok project. I use it to watch the CPU bus and the ports, for example during start-up, and as a signature analyser for the testrom. For that I adapted the Signature decoder to the PM2528: see [Logic analyser (DSView)](../dIAG28_Testrom/SignatureAnalysis.md#logic-analyser-dsview).
+The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView is its open-source program, with protocol decoders from the sigrok project. It is used to watch the CPU bus and the ports, for example during start-up, and as a signature analyser for the dIAG28 Testrom. For that, the Signature decoder was adapted to the PM2528: see [Logic analyser (DSView)](../dIAG28_Testrom/SignatureAnalysis.md#logic-analyser-dsview).
 - In this repository: captures in `Data/SignalCaptures`, the decoder and its configuration in `Firmware/dIAG28_Testrom/DSView`
 - Website: [DSLogic Plus](https://www.dreamsourcelab.com/shop/logic-analyzer/dslogic-plus/) · [DSView on GitHub](https://github.com/DreamSourceLab/DSView) · [sigrok decoders](https://sigrok.org/wiki/Libsigrokdecode)
 
@@ -29,7 +29,7 @@ A mixed-signal oscilloscope: analog and digital channels on one screen. That's j
 - Website: [Siglent SDS2000X Plus](https://www.siglenteu.com/digital-oscilloscopes/sds2000xp/)
 
 ### Risercard
-My own riser card. It lifts an expansion board out of the meter and brings all 19 signals to test pins, with a jumper in every line. See the [Risercard](../Risercard/README.md) page.
+A riser card developed for this project. It lifts an expansion board out of the meter and brings all 19 signals to test pins, with a jumper in every line. See the [Risercard](../Risercard/README.md) page.
 
 ## Firmware
 ### Ghidra
@@ -38,11 +38,11 @@ A free, open-source reverse-engineering suite from the NSA. It turns the EPROM d
 - Website: [Ghidra on GitHub](https://github.com/NationalSecurityAgency/ghidra)
 
 ### Visual Studio Code
-A free code editor from Microsoft. I use it to develop the assembler code of my test firmware, the [dIAG28 Testrom](../dIAG28_Testrom/README.md); a build task in `Firmware/dIAG28_Testrom/.vscode` starts the assembler.
+A free code editor from Microsoft. It is used to develop the assembler code of the [dIAG28 Testrom](../dIAG28_Testrom/README.md) and the [cAL28 Testrom](../cAL28_Testrom/README.md); a build task in the `.vscode` folder of each testrom starts the assembler.
 - Website: [Visual Studio Code](https://code.visualstudio.com/)
 
 ### SB-Assembler
-A cross assembler by San Bergmans for many small processors, written in Python. I use version 3 with its 8048 overlay to build the testrom: see [Building](../dIAG28_Testrom/Internals.md#building).
+A cross assembler by San Bergmans for many small processors, written in Python. Version 3 with its 8048 overlay builds both testroms: see [Building](../dIAG28_Testrom/Internals.md#building).
 - Website: [SB-Assembler](https://www.sbprojects.net/sbasm/)
 
 ### One ROM
@@ -52,13 +52,13 @@ An open-source ROM replacement: a small board that sits in a ROM socket and beha
 
 ## Schematics and PCBs
 ### KiCad
-A free, open-source program for schematics and PCB layouts. I redrew every board in it, made the symbols, footprints and 3D models for the Philips parts, and designed the riser card. The schematic images, PCB images and 3D views on the Deepdive pages come from KiCad too.
+A free, open-source program for schematics and PCB layouts. Every board was redrawn in it, the symbols, footprints and 3D models for the Philips parts were made in it, and the riser card was designed in it. The schematic images, PCB images and 3D views on the Deepdive pages come from KiCad too.
 - In this repository: the boards in `Schematics`, the libraries in `Schematics/_KiCad`
 - Website: [KiCad](https://www.kicad.org/)
 
 ## Assistance
 ### Claude Code
-An AI assistant from Anthropic that works in the terminal, directly on the files of a project. I used it as an assistant for various tasks.
+An AI assistant from Anthropic that works in the terminal, directly on the files of a project. It was used as an assistant for various tasks.
 - Website: [Claude Code](https://claude.com/claude-code)
 
 ---

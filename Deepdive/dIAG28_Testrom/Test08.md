@@ -42,7 +42,7 @@ The display shows `t08.` with three blank digits. Touch pin 46 briefly to pin 50
 | `1` | All bits 1: its own pulse had cleared the latch | Only in T2, as for the rear EXT START BNC |
 | `-` | A mix, or the latch wasn't set | A mix counts as an event from the IEC board |
 
-A good card shows `t08.≡≡` and then `0` or `1`. I expect a `1`, because the IEC board N32 needs the same short pulse to get through. If you have this card, I'd like to know what you see.
+A good card shows `t08.≡≡` and then `0` or `1`. A `1` is expected, because the IEC board N32 needs the same short pulse to get through. Results from a working card are welcome on the [GitHub page of this project](https://github.com/deqit/PhilipsPM2528).
 
 | Symptom | Look at |
 | - | - |

@@ -1,0 +1,29 @@
+;****************************************************************************************
+; Hooks for the tests, one test per card. So far only N20: the others just show their card.
+; T_NUMBER holds the card number (20 = N20), K_EVENT the key event of this pass (AUTO long never
+; gets here). For feedback: put four 7-segment codes in R4-R7 and call ShowTest.
+;****************************************************************************************
+
+;**********************
+; Called once, when a test starts.
+; Destroys: A, C, R0-R7
+TestInit
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#20
+        JNZ        .none
+        JMP        T20Init                                    ; returns to our caller
+.none
+        RET
+
+;**********************
+; Called on every main-loop pass (about 10 ms) while a test runs.
+; Destroys: A, C, R0-R7
+TestStep
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#20
+        JNZ        .none
+        JMP        T20Step                                    ; returns to our caller
+.none
+        RET

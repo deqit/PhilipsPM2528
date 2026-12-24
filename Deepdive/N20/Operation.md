@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> The description below is based on the schematics, the Philips documentation, the firmware and scope traces of the real card.
+> The description below is based on the schematics, the Philips documentation, the firmware and scope traces of the reference card.
 
 This page describes in detail how N20 conducts a measurement.
 
@@ -111,6 +111,9 @@ The CPU now has everything it needs to calculate the input voltage:
 - Reference voltage = 2000 mV
 
 > Vin = (Tdown / Tup) × Vref = (135.100 / 200.000) × 2000 mV = 1351 mV
+
+## Testing
+[Test N20](../cAL28_Testrom/TestN20.md) of the cAL28 Testrom checks this card with its own conversions: the control signals, the ramp-up time and the counting, and shows the result on the display.
 
 ---
 N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

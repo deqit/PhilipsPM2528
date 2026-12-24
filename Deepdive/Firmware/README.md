@@ -5,7 +5,7 @@ These pages describe the firmware of the PM2528: the overall program flow on thi
 
 The hardware itself is described on the [Motherboard (N1)](../N1/README.md) and [Display Unit (N2)](../N2/README.md) pages.
 
-For testing the hardware there's also our own test firmware, the [dIAG28 Testrom](../dIAG28_Testrom/README.md): it replaces the two Philips EPROMs and offers a display test and signature-analysis tests, chosen with a menu.
+For testing the hardware there's also separate test firmware, the [dIAG28 Testrom](../dIAG28_Testrom/README.md): it replaces the two Philips EPROMs and offers a display test and signature-analysis tests, chosen with a menu. Its companion, the [cAL28 Testrom](../cAL28_Testrom/README.md), is for checking and adjusting the analog cards.
 
 ## The CPU
 | Item | Value |
@@ -25,7 +25,7 @@ For testing the hardware there's also our own test firmware, the [dIAG28 Testrom
 | 0x000-0x7FF | D1810 | 2514.5 | CodeLo (bank MB0) |
 | 0x800-0xFFF | D1813 | 2515.6 | CodeHi (bank MB1) |
 
-P23 acts as address line A11 and selects the EPROM. My EPROMs are the final .5/.6 release.
+P23 acts as address line A11 and selects the EPROM. The EPROMs of the reference unit are the final .5/.6 release.
 
 Some fixed addresses:
 

@@ -6,7 +6,7 @@
 
 Test 9 checks the outputs of the BCD output [N34](../N34/README.md), like the Philips test 9. It does two things at the same time: signature analysis of the card, and a pin finder that needs only a piece of wire. The pin finder shows on the display which output of the BCD socket you touched. Start with that one: it covers all the switching outputs without an analyser.
 
-The signatures are the ones Philips printed in its signature-analysis manual. The original test ROM is lost, but for this test I could work back its data from the printed signatures (see [The Philips data](#the-philips-data)). So you can use this page and the Philips drawing side by side.
+The signatures are the ones Philips printed in its signature-analysis manual. The original test ROM is lost, but for this test its data was derived from the printed signatures (see [The Philips data](#the-philips-data)). So you can use this page and the Philips drawing side by side.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -155,9 +155,9 @@ A line stuck at 0 reads `0000`, a line stuck at 1 reads `5CU2`.
 The signatures of **DLEN2**, **DLEN3** and the PRINT delay depend on speed: the load pulse comes 25 µs after the device select goes off. With slower optocouplers on N30 **DLEN2** reads `5F73`, **DLEN3** `C463` and pin 6 of D3406 `0000`, while the outputs still have the right signatures.
 
 ## The Philips data
-The Philips manual gives the setup and the signatures of its test 9, but not the data. The logic-1 signature `5CU2` fits a round of 693 clocks: 33 words of 21 writes. For every output I then looked for the values in the 16 steps that give the printed signature. They turned out to be simple: the first eight outputs of each chip carry `00011110` and its seven shifts, the other eight `11010010` and its shifts, and the pattern repeats after 8 steps.
+The Philips manual gives the setup and the signatures of its test 9, but not the data. The logic-1 signature `5CU2` fits a round of 693 clocks: 33 words of 21 writes. For every output, the values in the 16 steps that give the printed signature were then determined. They turned out to be simple: the first eight outputs of each chip carry `00011110` and its seven shifts, the other eight `11010010` and its shifts, and the pattern repeats after 8 steps.
 
-With this data all the signatures in the Philips drawing come out, also the ones I didn't use to find it: the gates of the 10⁵ logic, **DA0**, **DLEN2** and **DLEN3**, the PRINT delay, and **DA1** with **PRINT** linked to START DVM.
+With this data all the signatures in the Philips drawing come out, also the ones that weren't used to find it: the gates of the 10⁵ logic, **DA0**, **DLEN2** and **DLEN3**, the PRINT delay, and **DA1** with **PRINT** linked to START DVM.
 
 ---
 dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · **Test 9** · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

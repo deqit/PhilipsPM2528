@@ -2,13 +2,13 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N32 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N32 Schematics](assets/N32_Schematics.png "N32 Schematics")
 
 ## Local signals
-The signals on the connectors are listed on the [overview page](README.md#connectors). These are the local ones. A dash means the net has no label on my sheet. N32 has no test points.
+The signals on the connectors are listed on the [overview page](README.md#connectors). These are the local ones. A dash means the net has no label in the KiCad schematic. N32 has no test points.
 
 | Function | Netname | Description | Testpoint |
 | - | - | - | - |
@@ -114,7 +114,7 @@ D3208 (SAA1060) takes the 18-bit **DLEN3** word from the CPU. Q1-Q8 carry the ou
 ![N32 Serial to parallel](assets/N32_Section_SerialToParallel.png "N32 Serial to parallel")
 
 > [!NOTE]
-> D3208 pin 13 (Q8, **xrtl**) drives DIO8. DIO8 has no receiver, so N32 can send 8-bit characters but receives only 7 bits. The drawing numbers the DI1-DI7 pins of the HEF4738V the other way round; my sheet follows the data sheets. To be checked on a real board.
+> D3208 pin 13 (Q8, **xrtl**) drives DIO8. DIO8 has no receiver, so N32 can send 8-bit characters but receives only 7 bits. The drawing numbers the DI1-DI7 pins of the HEF4738V the other way round; the KiCad schematic follows the data sheets. To be checked on a real board.
 
 ### Bus transceivers
 Four MC3441 quad transceivers (D3201-D3204) connect the logic to the IEC socket X3201. They invert and have the bus terminations built in.

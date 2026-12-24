@@ -1,0 +1,154 @@
+;****************************************************************************************
+; Conversions with the ADC: N20, N21 and the counter D1806 on N1. Used by all card tests.
+; P1: AZ (bit 0, in), SAZ (bit 1), SRUP (bit 2), HSM (bit 3), POL (bit 4, in).
+; Give the ADC at least ADC_AZ_TICKS passes of auto-zero between two conversions.
+;****************************************************************************************
+
+ADC_AZ_TICKS    .EQ     20              ; auto-zero between conversions: main-loop passes (10 ms)
+ADC_MAX_MS      .EQ     255             ; no AZ within this time: overload (full scale takes 220 ms)
+
+; ADC input (AdcSelect): D1702 P6, bits 3-1 = multiplexer D1101, bit 0 = /ES_Enable (1 = off)
+ADC_IN_ZERO     .EQ     %0001           ; Y0: ADC TEST (TP1014), at measuring zero through R1104
+ADC_IN_VREF     .EQ     %0111           ; Y5: +2VRef
+
+; Mode (A_MODE); ADC_HSM is also the bit of HSM in P1
+ADC_NORMAL      .EQ     %00000000       ; ramp-up of 200 000 clocks
+ADC_HSM         .EQ     %00001000       ; ramp-up of 40 000 clocks
+
+; Result flags (A_FLAGS)
+ADC_STARTED     .EQ     %00000001       ; SRUP cleared AZ
+ADC_READY       .EQ     %00000010       ; AZ came back: the conversion ended by itself
+ADC_POL         .EQ     %00000100       ; POL at the end (only with ADC_READY)
+ADC_KEY         .EQ     %00001000       ; broken off, because a key was pressed: no result
+
+;**********************
+; Connect input A (ADC_IN_*) to the ADC.
+; Destroys: A, R1
+AdcSelect
+        MOV        R1,A
+        MOV        A,#%11011111
+        OUTL       P2,A                                       ; select D1702
+        MOV        A,R1
+        MOVD       P6,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET
+
+;**********************
+; Start a conversion: SRUP pulse of 5 us, as the original firmware.
+AdcSrup
+        ORL        P1,#%00000100
+        ANL        P1,#%11111011
+        RET
+
+;**********************
+; Back to auto-zero, and HSM off. Also breaks off a running conversion.
+AdcSaz
+        ORL        P1,#%00000010
+        ANL        P1,#%11110101
+        RET
+
+;**********************
+; Key EXT: HSM on / off. The key scan updates the lamp.
+; Destroys: A, R0
+AdcToggleHsm
+        MOV        R0,#A_MODE
+        MOV        A,@R0
+        XRL        A,#ADC_HSM
+        MOV        @R0,A
+        RET
+
+;**********************
+; One conversion, in the mode of A_MODE.
+; Watches the keys (columns P60 and P43): a key breaks it off, so they stay responsive.
+; Output: A_FLAGS; A_MS = duration in ms (SRUP until AZ); A_READ = counts of the ramp-down,
+; six BCD digits, high byte first (only valid with ADC_READY).
+; Destroys: A, C, R0-R5
+AdcConvert
+        CALL       KeySelect                                  ; the key rows can be read all the time
+        MOV        R3,#0                                      ; R3 = ms
+        MOV        R4,#ADC_MAX_MS
+        MOV        R0,#A_MODE
+        MOV        A,@R0
+        JZ         .start
+        ORL        P1,#%00001000                              ; HSM
+.start
+        MOV        R5,#0                                      ; R5 = flags
+        CLR        A
+        MOV        T,A
+        CALL       AdcSrup
+        STRT       CNT                                        ; count the XC20 pulses on T1
+        IN         A,P1
+        JB0        .stop                                      ; AZ still high: not started
+        MOV        R5,#ADC_STARTED
+.ms                                                           ; one round = 400 cycles = 1 ms
+        MOVD       A,P5
+        CPL        A
+        ANL        A,#%00001111
+        JNZ        .key
+        MOV        R2,#64
+.poll
+        IN         A,P1
+        JB0        .ready
+        DJNZ       R2,.poll
+        INC        R3
+        NOP
+        NOP
+        NOP
+        NOP
+        DJNZ       R4,.ms
+        JMP        .stop                                      ; no AZ: overload
+.key
+        MOV        R5,#ADC_KEY
+        JMP        .stop
+.ready
+        MOV        R5,#ADC_STARTED+ADC_READY
+        JB4        .positive
+        JMP        .stop
+.positive
+        MOV        R5,#ADC_STARTED+ADC_READY+ADC_POL
+.stop
+        STOP       TCNT
+        CALL       AdcSaz
+        CALL       KeyDeselect
+        MOV        R0,#A_FLAGS
+        MOV        A,R5
+        MOV        @R0,A
+        MOV        R0,#A_MS
+        MOV        A,R3
+        MOV        @R0,A
+        MOV        A,T                                        ; overflows, each 20 000 counts
+        ADD        A,#0
+        DA         A                                          ; BCD (up to 15)
+        MOV        R2,A
+        ADD        A,R2
+        DA         A                                          ; x 2 = steps of 10 000
+        MOV        R2,A
+        MOV        R1,#4                                      ; counter digit 5: 0 or 1
+        MOVX       A,@R1
+        ANL        A,#%00000011
+        ADD        A,R2
+        DA         A
+        MOV        R0,#A_READ
+        MOV        @R0,A
+        INC        R0
+        CALL       AdcCounterPair                             ; digits 4 and 3
+        MOV        @R0,A
+        INC        R0
+        CALL       AdcCounterPair                             ; digits 2 and 1
+        MOV        @R0,A
+        RET
+
+;**********************
+; Read two digits of the counter D1806: addresses R1-1 (high) and R1-2 (low).
+; Output: A = the digits (BCD), R1 = R1-2. Destroys: R2
+AdcCounterPair
+        DEC        R1
+        MOVX       A,@R1
+        ANL        A,#%00001111
+        SWAP       A
+        MOV        R2,A
+        DEC        R1
+        MOVX       A,@R1
+        ANL        A,#%00001111
+        ORL        A,R2
+        RET

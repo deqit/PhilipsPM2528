@@ -6,7 +6,7 @@ Signature analysis (SA) checks digital circuits with a known bit stream: the fir
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
-Philips had a test ROM for this, but it can't be found, and a printed signature alone doesn't tell which data was sent. The testrom therefore uses its own scheme, designed so the signatures follow from the patterns alone and can all be computed in advance. Only for tests 9 and 10 could I work back the original data: they give the Philips signatures (see [test 9](Test09.md#the-philips-data) and [test 10](Test10.md#the-philips-data)).
+Philips had a test ROM for this, but it can't be found, and a printed signature alone doesn't tell which data was sent. The testrom therefore uses its own scheme, designed so the signatures follow from the patterns alone and can all be computed in advance. Only for tests 9 and 10 could the original data be derived: they give the Philips signatures (see [test 9](Test09.md#the-philips-data) and [test 10](Test10.md#the-philips-data)).
 
 ## Signature analysis in the PM2528
 A signature analyser needs four signals: START and STOP mark the measuring window, CLOCK tells it when to sample DATA, and an optional QUAL lets it count only the clocks that belong to the device under test. The PM2528 has what this needs:
@@ -32,7 +32,7 @@ Five tests use another CLOCK, all without QUAL: tests 7, 9, 10 and 11 clock on *
 How the firmware runs the tests is on the [Internals](Internals.md#the-sa-engine) page.
 
 ## Logic analyser (DSView)
-A DreamSourceLab logic analyser works as well as a dedicated analyser, with our modified signature decoder **SA PM2528** in `Firmware/dIAG28_Testrom/DSView/sa_pm2528`. The standard decoder has no QUAL input, and it only looks at START and STOP on clock edges, so it misses the short **SRUP** pulse. The modified one adds an optional QUAL channel (active level selectable, low by default) and latches the START/STOP edges. STOP is optional too: connect **SRUP** to START only, and it's used for both. It's called **SA PM2528** in DSView, so it sits next to the original Signature decoder. To install it, copy the folder `sa_pm2528` into DSView's `decoders` folder and restart DSView.
+A DreamSourceLab logic analyser works as well as a dedicated analyser, with the modified signature decoder **SA PM2528** in `Firmware/dIAG28_Testrom/DSView/sa_pm2528`. The standard decoder has no QUAL input, and it only looks at START and STOP on clock edges, so it misses the short **SRUP** pulse. The modified one adds an optional QUAL channel (active level selectable, low by default) and latches the START/STOP edges. STOP is optional too: connect **SRUP** to START only, and it's used for both. It's called **SA PM2528** in DSView, so it sits next to the original Signature decoder. To install it, copy the folder `sa_pm2528` into DSView's `decoders` folder and restart DSView.
 
 With START and STOP on the same signal, a dedicated analyser such as the HP 5004A closes the window on one **SRUP** edge and opens a new one on the next: you get a signature every second round. The **SA PM2528** decoder closes the window and opens the next one on the same edge, so it gives a signature every round.
 

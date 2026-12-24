@@ -67,7 +67,7 @@ flowchart LR
 | 19 | 🟧 **Supply zero** |  | ▽2 via ▽4 (relay) | Mainboard |  |
 
 > [!NOTE]
-> The edge connector is called K1 in my schematic, X2601 on the mainboard.
+> The edge connector is called K1 in the KiCad schematic, X2601 on the mainboard.
 
 ---
 N26 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

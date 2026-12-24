@@ -68,7 +68,7 @@ flowchart LR
 | 19 | 🟦 **A3** | I | CPU address bit 3 | CPU |  |
 
 > [!NOTE]
-> The Philips drawing shows **DA0** and **DA1** both on pin 2; I haven't traced that on the board yet.
+> The Philips drawing shows **DA0** and **DA1** both on pin 2; this is still to be verified on a card.
 
 _N30 has no relays or analog switches._
 

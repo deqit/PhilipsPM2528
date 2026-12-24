@@ -1,7 +1,7 @@
 # Risercard
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
 
-Testing the expansion boards isn't exactly convenient. They're packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. The fix was straightforward: I built a simple riser card.
+Testing the expansion boards isn't exactly convenient. They're packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. A simple riser card was developed to solve this.
 
 ## Functions
 - Designed for the expansion boards N20 ... N27 (see [Which slots](#which-slots)).

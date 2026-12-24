@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation and the real card as a reference. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation and the reference card. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N21 Schematics](assets/N21_Schematics.png "N21 Schematics")
@@ -52,7 +52,7 @@ The threshold (+ input, pin 2) is a small summing node, held at measuring zero b
 - **R2104 "DBZ (fine)"** (680k, as a variable resistor in series with R2103, 64k9) adds a fraction of the buffer signal **xBuffer**: 442 Ω / (64k9 + 0…680k), about 0.68 % down to 0.06 %. During ramp-down the buffer carries the reference (±2 V), so the threshold moves by about 1.2 to 13.6 mV and reverses with the reference polarity. The trip point, and with it the moment the counter stops, moves by the same amount for positive and negative inputs.
 
 > [!NOTE]
-> "DBZ" is printed on the Philips drawing without explanation. My interpretation: the threshold shift makes the comparator trip a little late for both polarities, which makes up for the ~9 clock pulses that N20 doesn't count at the start of ramp-down (see [N20 Operation](../N20/Operation.md#100ms-the-fixed-time-ramp-up-phase-is-finished-starting-the-ramp-down-phase)). That is about one display count. It still has to be measured (capture of TP2107 and TP2109 at the end of ramp-down).
+> "DBZ" is printed on the Philips drawing without explanation. Interpretation, not confirmed by Philips documentation: the threshold shift makes the comparator trip a little late for both polarities, which makes up for the ~9 clock pulses that N20 doesn't count at the start of ramp-down (see [N20 Operation](../N20/Operation.md#100ms-the-fixed-time-ramp-up-phase-is-finished-starting-the-ramp-down-phase)). That is about one display count. It still has to be measured (capture of TP2107 and TP2109 at the end of ramp-down).
 
 ![N21 Comparator](assets/N21_Section_Comparator.png "N21 Comparator")
 
@@ -70,7 +70,7 @@ Makes **+2VRef** (TP2101, also on pin 7 for N23) and **x-2VRef** (TP2102) for th
 - The network divides -Vz down to **x-2VRef**: R2 (15k400) against the chain R3…R7, R2120 and **CAL-** (R2121, 100 Ω).
 - A2105 (LM208) holds the centre node of the network (pin 4) at 0 V by driving **+2VRef** through V2106. **+2VRef** is the mirror of **x-2VRef**: R1 (15k377) plus R8 and **CAL+** (R2118, 33 Ω) against R2.
 - So **-2VRef** depends only on Vz and the chain, and **+2VRef** follows it. Calibrate **-2VRef** first, then **+2VRef**.
-- Jumpers A, B and C short R7 (650 Ω), R6 (1k3) and R5 (2k6) of the chain, D shorts R8 (21.5 Ω). Together with R2120 (AFR: selected during production) they bring a zener of 6.2 to 6.8 V within reach of **CAL-** and **CAL+**. On my card A and B are open, C and D closed, and R2120 is 590 Ω: the factory measured Vz at about 6.50 V.
+- Jumpers A, B and C short R7 (650 Ω), R6 (1k3) and R5 (2k6) of the chain, D shorts R8 (21.5 Ω). Together with R2120 (AFR: selected during production) they bring a zener of 6.2 to 6.8 V within reach of **CAL-** and **CAL+**. On the reference card A and B are open, C and D closed, and R2120 is 590 Ω: the factory measured Vz at about 6.50 V.
 
 The reference sets the gain of the whole meter: a positive input ramps down with **+2VRef**, a negative one with **-2VRef**.
 

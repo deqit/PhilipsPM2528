@@ -228,7 +228,7 @@ Each digit is a shift register on N2. `Update7SegmentDisplay` takes the six segm
 `Delay10msecs` waits 4000 cycles of 2.5 µs = 10 ms. One pass of the main loop takes that plus the time of the trigger check and of a step, so the watchdog (P1.5) is pulsed about every 10 ms (`MainPulseWatchdog`, which calls `PulseWatchdog`), as in the original main loop.
 
 ## Building
-The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task ("Assemble 8035 code") runs `sbasm.py` on the open file; assemble `Main.a48`. One run gives two files of exactly 2 KB, each for its own 2716:
+The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task ("Assemble 8035 code") runs `sbasm.py` on the open file; assemble `Main.a48`. One run gives two files of exactly 2 KB in the folder `bin`, each for its own 2716:
 
 | File | Socket |
 | - | - |

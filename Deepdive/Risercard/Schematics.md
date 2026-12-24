@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; Risercard › [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
 
 > [!NOTE]
-> This is my own design, drawn in KiCad. You'll find the KiCad files in other parts of this repo.
+> This card is not a Philips design: it was designed in KiCad for this project. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![Risercard Schematics](assets/Risercard_Schematics.png "Risercard Schematics")

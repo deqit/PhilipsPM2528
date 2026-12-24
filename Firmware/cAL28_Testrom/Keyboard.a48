@@ -1,0 +1,129 @@
+;****************************************************************************************
+; The keys OFFSET, UP, DOWN and AUTO (keyboard column P60 of N2 / D201, rows P50-P53) and EXT
+; (column P43, row P51). The function keys, MAN, INT and HR aren't used.
+; The scan also refreshes the EXT lamp, which is lit in HSM.
+;****************************************************************************************
+
+;**********************
+; No key down, no event.
+; Destroys: A, R0
+InitKeys
+        CLR        A
+        MOV        R0,#K_RAW
+        MOV        @R0,A
+        MOV        R0,#K_DOWN
+        MOV        @R0,A
+        MOV        R0,#K_HOLD
+        MOV        @R0,A
+        MOV        R0,#K_EVENT
+        MOV        @R0,A
+        RET
+
+;**********************
+; Once per main-loop pass: scan and debounce the keys, and set K_EVENT for this pass:
+; - 0:              nothing happened
+; - KEY_x:          key x was just pressed
+; - KEY_x+KEY_LONG: key x has been held for KEY_LONG_TICKS passes (once per press)
+; A scan counts when it equals the one before.
+; Destroys: A, R0, R2, R3
+KeyTask
+        CALL       KeyScan
+        MOV        R2,A                                       ; R2 = keys now
+        MOV        R0,#K_EVENT
+        MOV        @R0,#0
+        MOV        R0,#K_RAW
+        XCH        A,@R0
+        XRL        A,R2
+        JNZ        .done                                      ; differs from the previous scan: bounce
+        MOV        R0,#K_DOWN
+        MOV        A,@R0
+        XRL        A,R2
+        JZ         .same
+        ANL        A,R2                                       ; changed and down now: the new keys
+        MOV        R3,A
+        MOV        A,R2
+        MOV        @R0,A
+        MOV        R0,#K_HOLD
+        MOV        @R0,#KEY_LONG_TICKS
+        MOV        A,R3
+.event
+        MOV        R0,#K_EVENT
+        MOV        @R0,A
+.done
+        RET
+.same
+        MOV        A,R2
+        JZ         .done                                      ; no key down
+        MOV        R0,#K_HOLD
+        MOV        A,@R0
+        JZ         .done                                      ; long press already reported
+        DEC        A
+        MOV        @R0,A
+        JNZ        .done
+        MOV        A,R2
+        ORL        A,#KEY_LONG
+        JMP        .event
+
+;**********************
+; Read the keys. Leaves all columns low, as InitIndicators does.
+; Output: A = KEY_* mask, 1 = down. Destroys: R2
+KeyScan
+        CALL       KeySelect
+        MOV        A,#%00001111
+        MOVD       P4,A                                       ; only column P60 low: OFFSET, UP, DOWN, AUTO
+        CALL       KeyRows
+        MOV        R2,A
+        MOV        A,#%00001011
+        MOVD       P6,A                                       ; column P60 high
+        MOV        A,#%00000111
+        MOVD       P4,A                                       ; column P43 low: MAN, EXT, INT, HR
+        CALL       KeyRows
+        ANL        A,#%00000010
+        SWAP       A                                          ; row P51 -> KEY_EXT
+        ORL        A,R2
+        MOV        R2,A
+        CALL       KeyDeselect
+        MOV        A,R2
+        RET
+
+;**********************
+; Read the rows of the selected column. Output: A bits 0-3, 1 = closed.
+KeyRows
+        NOP                                                   ; the rows go high through 10k-48k: give
+        NOP                                                   ; them 10 us
+        NOP
+        NOP
+        MOVD       A,P5
+        CPL        A
+        ANL        A,#%00001111
+        RET
+
+;**********************
+; Select N2 / D201 with columns P60 and P43 low: a 0 on P5 then means one of those eight keys.
+; Destroys: A
+KeySelect
+        MOV        A,#%01001111
+        OUTL       P2,A
+        MOV        A,#%00000111
+        MOVD       P4,A
+        MOV        A,#%00001010
+        MOVD       P6,A                                       ; P60 low, lamps as InitIndicators
+        RET
+
+;**********************
+; Back to all columns low (D201 selected), refresh the EXT lamp, and deselect all expanders.
+; The lamp is P71, 0 = on: lit in HSM. The other lamps on P7 (AUTO, MAN, INT) stay off.
+; Destroys: A, R0
+KeyDeselect
+        MOV        A,#%00001011
+        MOVD       P6,A
+        CLR        A
+        MOVD       P4,A
+        MOV        R0,#A_MODE
+        MOV        A,@R0                                      ; ADC_HSM = bit 3
+        RR         A
+        RR         A                                          ; bit 3 -> bit 1
+        CPL        A
+        MOVD       P7,A                                       ; bits 0-3 only
+        ANL        P2,#%00001111
+        RET

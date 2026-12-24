@@ -1,0 +1,75 @@
+;****************************************************************************************
+; Internal RAM map (8035: 64 bytes, $00-$3F)
+;   $00-$07  register bank 0, R0-R7 (R2-R7 also the digit registers of Update7SegmentDisplay)
+;   $08-$17  stack
+;   $18-$1F  register bank 1 (free)
+;   $20-$25  menu and keys
+;   $26-$2A  result of the last conversion
+;   $2B-$2F  data of the running test
+;   $30      ADC mode
+;   $31-$3F  free
+;****************************************************************************************
+
+;**********************
+; Memory-locations
+T_NUMBER        .EQ     $20             ; current test = card number, decimal (20 = N20)
+T_STATE         .EQ     $21             ; state of the main loop, TS_*
+K_RAW           .EQ     $22             ; keys: the previous scan (KEY_* mask)
+K_DOWN          .EQ     $23             ; keys: held down, debounced (KEY_* mask)
+K_HOLD          .EQ     $24             ; keys: passes left until the long press, 0 = done
+K_EVENT         .EQ     $25             ; keys: event of this pass, 0 = none (see KeyTask)
+A_MODE          .EQ     $30             ; ADC mode for all tests: ADC_NORMAL or ADC_HSM (key EXT)
+A_FLAGS         .EQ     $26             ; conversion: result flags, ADC_* (see AdcConvert)
+A_MS            .EQ     $27             ; conversion: duration in ms
+A_READ          .EQ     $28             ; conversion: counts, 3 bytes BCD ($28 = high)
+
+; Data of the running test: shared by all tests, because only one runs at a time. A test sets them in its Init.
+S_STEP          .EQ     $2B             ; step of the test, 1 = first
+S_PHASE         .EQ     $2C             ; phase within the step
+S_WAIT          .EQ     $2D             ; passes left before the next phase
+S_DIGITB        .EQ     $2E             ; result digit (N20: B), 7-segment code
+S_DIGITC        .EQ     $2F             ; result digit (N20: C), 7-segment code
+
+;**********************
+; States (T_STATE)
+TS_MENU         .EQ     0               ; main menu: waits for a key, no time-out
+TS_RUN          .EQ     1               ; a test runs
+
+;**********************
+; Global Settings
+TEST_FIRST      .EQ     20              ; first card in the menu: N20
+TEST_LAST       .EQ     25              ; last expansion card in the menu: N25 (at most 99)
+TEST_N1         .EQ     1               ; the motherboard N1, after TEST_LAST: its AC trimmers come last
+KEY_LONG_TICKS  .EQ     100             ; long press: main-loop passes (about 10 ms each) = 1 second
+
+;**********************
+; Keys. Bits 0-3 are the rows of keyboard column P60 on N2 / D201.
+KEY_OFFSET      .EQ     %00000001       ; row P50
+KEY_UP          .EQ     %00000010       ; row P51
+KEY_DOWN        .EQ     %00000100       ; row P52
+KEY_AUTO        .EQ     %00001000       ; row P53
+KEY_LONG        .EQ     %00010000       ; added to the key in K_EVENT: long press
+KEY_EXT         .EQ     %00100000       ; column P43, row P51: HSM on / off
+
+;**********************
+; 7-segment codes (bit 0 = segment a ... bit 6 = g, 0 = on)
+SEG_BLANK       .EQ     %01111111
+SEG_C           .EQ     %00100111       ; c: d, e, g
+SEG_A           .EQ     %00001000       ; A: a, b, c, e, f, g
+SEG_L           .EQ     %01000111       ; L: d, e, f
+SEG_N           .EQ     %00101011       ; n: c, e, g
+SEG_2           .EQ     %00100100       ; 2: a, b, d, e, g
+SEG_H           .EQ     %00001001       ; H: b, c, e, f, g
+SEG_DASH        .EQ     %00111111       ; -: g
+SEG_8           .EQ     %00000000       ; 8: all segments
+
+;**********************
+; Decimal points (WritePoints), 0 = on
+POINT_2         .EQ     %00001101       ; P71: only the point behind the second digit (test)
+POINT_3         .EQ     %00001011       ; P72: only the point behind the third digit (menu)
+
+;**********************
+; Sign lamp (WriteSign)
+SIGN_OFF        .EQ     %0000
+SIGN_PLUS       .EQ     %0001
+SIGN_MINUS      .EQ     %0010

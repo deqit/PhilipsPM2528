@@ -1,10 +1,7 @@
 # dIAG28 Testrom · Test 6
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · **Test 6** · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
-> [!NOTE]
-> Work in progress: test 6 is new and hasn't been verified on a meter yet.
-
-Test 6 checks the interrupt controller, like the Philips test 6. Philips shows `int 1`, `int 2` and `int 3` one after the other; our test 6 watches all three interrupt sources at the same time and shows each result as a digit of bars, as [test 5](Test05.md) does. It uses no signature analysis, so you need no analyser.
+Test 6 checks the interrupt controller, like the Philips test 6. Philips shows `int 1`, `int 2` and `int 3` one after the other; test 6 of dIAG28 watches all three interrupt sources at the same time and shows each result as a digit of bars, as [test 5](Test05.md) does. It uses no signature analysis, so you need no analyser.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).

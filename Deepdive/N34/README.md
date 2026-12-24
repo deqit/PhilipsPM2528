@@ -82,8 +82,8 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 
 > [!NOTE]
 > The owner's manual shows pin 49 as the only supply input; pin 23 is not connected.
-> One Philips page shows this line (STDO there) on X1901 pin 7 instead of 8; the N34 drawing and my motherboard sheet use pin 8. I still have to beep it.
-> The Philips parts list calls the BCD socket X3401. On the component layout and on my schematic it's X3402, and X3401 is the flat cable connector.
+> One Philips page shows this line (STDO there) on X1901 pin 7 instead of 8; the N34 drawing and the KiCad schematic of the motherboard use pin 8. The connection is still to be verified with a continuity measurement.
+> The Philips parts list calls the BCD socket X3401. On the component layout and in the KiCad schematic it's X3402, and X3401 is the flat cable connector.
 
 _N34 has no relays or analog switches._
 

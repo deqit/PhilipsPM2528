@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N30 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md)
 
 > [!NOTE]
-> I redrew the schematic in KiCad, using the Philips documentation as a reference. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N30 Schematics](assets/N30_Schematics.png "N30 Schematics")
@@ -40,7 +40,7 @@ The violet signatures on the outguard side need the [link between pins 12 and 8]
 ![N30 Isolation](assets/N30_Section_Isolation.png "N30 Isolation")
 
 ### Read buffer and strap
-During a read at 0x08 (/EO2 from D3002D), D3005B puts **xDA1** on D7 and the option strap on D6. The strap X3010 connects R3019 (56k2) either to LGND2 (X3011, D6 = 1) or to -5 V (X3012, D6 = 0, which makes the firmware force fast conversion). One link has to be fitted; which one my card had is unknown.
+During a read at 0x08 (/EO2 from D3002D), D3005B puts **xDA1** on D7 and the option strap on D6. The strap X3010 connects R3019 (56k2) either to LGND2 (X3011, D6 = 1) or to -5 V (X3012, D6 = 0, which makes the firmware force fast conversion). One link has to be fitted; the original position is unknown.
 
 ![N30 Read buffer and strap](assets/N30_Section_ReadBuffer.png "N30 Read buffer and strap")
 

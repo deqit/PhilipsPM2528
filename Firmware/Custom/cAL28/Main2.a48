@@ -66,8 +66,9 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .in PairTask.a48
         .in StepKeys.a48
         .in OffsetKey.a48
+        .in Tests/Test_N25_Part.a48
         .DO *>$0400
-        .ER F,OffsetKey.a48 runs past its page
+        .ER F,Test_N25_Part.a48 runs past its page
         .FI
         .no $0400                                             ; page start
         .in Tests/Test_N24.a48
@@ -77,6 +78,7 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .FI
         .no $0500                                             ; page start
         .in Tests/Test_N25.a48
+        .in Tests/Test_N25_Step6.a48
         .DO *>$0600
         .ER F,Test N25 runs past its page
         .FI

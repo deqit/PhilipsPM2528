@@ -9,11 +9,12 @@
 ; Step 4, small signal: 0.1 V rms, the same (V OFF 1, V OFF 2).
 ; Step 5, divider: 1 V rms (0.52-1.3 V), 8 pairs with K2501 off and 8 with K2501 on. Shows how far the ratio is from
 ;         10, in 0.01 %. "---": no usable input; with -: K2501 doesn't divide.
+; Step 6, response time: 1 V rms, see Tests/Test_N25_Step6.a48.
 ;
 ; Measures with Pair.a48. Must stay in one page (conditional jumps, table).
 ;****************************************************************************************
 
-T25_STEPS       .EQ     5               ; number of steps
+T25_STEPS       .EQ     6               ; number of steps
 T25_SETTLE      .EQ     250             ; passes (2.5 s) to settle: N25 is slow
 T25_RANGE       .EQ     %11000000       ; AcRelays: 2 V range, K1403 and K1404
 T25_HALF        .EQ     T_STATUS18      ; step 5: half of the ratio, 0 = first
@@ -50,7 +51,11 @@ T25Start
         DEC        A
         JZ         .still
         CALL       PairStart
-        JMP        T25Settle                                  ; returns to our caller
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#6
+        JNZ        T25Settle                                  ; returns to our caller
+        JMP        T25Off                                     ; the same
 .still
         MOV        R0,#A_MODE
         MOV        @R0,#ADC_NORMAL
@@ -62,6 +67,7 @@ T25Table                                                      ; per step: coupli
         .DB        %11000000+SCALE_1V                         ; DC_COUPLED
         .DB        %10000000+SCALE_TENTH
         .DB        %10000000+SCALE_SUM
+        .DB        %10000000+SCALE_SUM                        ; step 6 doesn't use the scale
 
 ;**********************
 ; Every pass: the keys, the waiting time, then one conversion.
@@ -75,7 +81,9 @@ T25Step
         MOV        A,@R0
         DEC        A
         JZ         .done                                      ; step 1: nothing
-        XRL        A,#T25_STEPS-1
+        XRL        A,#6-1
+        JZ         T25Response                                ; returns to our caller
+        XRL        A,#1                                       ; step 5: (6-1) XOR (5-1) = 1
         JNZ        .pair
         MOV        R0,#S_COUNT
         MOV        A,@R0

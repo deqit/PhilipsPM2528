@@ -1,7 +1,7 @@
 # cAL28 Testrom · Test N25
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Internals](Internals.md)
 
-Test N25 checks and adjusts the [RMS Converter](../N25/README.md): its offsets, scale and balance, and the ÷10 output divider. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
+Test N25 checks and adjusts the [RMS Converter](../N25/README.md): its offsets, scale and balance, the ÷10 output divider, and how fast it responds. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
 
 > [!NOTE]
 > Work in progress: test N25 is new and hasn't been verified on a meter yet.
@@ -16,6 +16,7 @@ Use **cAL28-2**. All cards in, S1801A at 50 Hz, the switch S2501 on N25 in its n
 | 3: balance | +1 V DC, then the same voltage with the wires swapped | DC source, reference DMM |
 | 4: small signal | 0.1 V rms, 1 kHz sine | Function generator, reference DMM (true rms) |
 | 5: divider | 1 V rms, 1 kHz sine. Anything from 0.55 to 1.25 V will do | Function generator |
+| 6: response time | The same as step 5 | Function generator |
 
 The signal reaches N25 through N24. So put the reference DMM on **TP2505**, the input of N25, against **TP2506** (0V), and not on the sockets: that keeps the gain of N24 out of the measurement. The voltage has to be stable and within 10 % of the value in the table.
 
@@ -32,8 +33,9 @@ The relays are set as the original firmware does it for the 2 V range of VAC. St
 | 3: balance | The same, with DC | R2510 (**Cal 2**) | 4 s |
 | 4: small signal | The same, compared with 0.1 V | R2504, R2514 | 4 s |
 | 5: divider | Measures the output with K2501 open and closed, and works out the ratio | - | About 13 s; the relay clicks twice |
+| 6: response time | Switches the signal off and on with K1401, and measures how far the output is after 50 ms | - | About 2 s; the relay clicks twice |
 
-Steps 2 to 5 only use conversions with HSM, so the lamp in the EXT key is on. Each conversion is compared with measuring zero, and a result is the average of 8 (step 5: 8 for each position of the relay).
+Steps 2 to 6 only use conversions with HSM, so the lamp in the EXT key is on. In steps 2 to 5, each conversion is compared with measuring zero, and a result is the average of 8 (step 5: 8 for each position of the relay).
 
 | Key | What it does |
 | - | - |
@@ -77,6 +79,21 @@ One low bar means that the first half is done.
 
 There's no trimmer for this: the divider is part of the thin-film network R2501.
 
+### Step 6: response time
+K1401 disconnects the V/Ω socket from N24 for a second, and connects it again. A conversion of 20 ms starts 50 ms later, and another one a second after that, when N25 has settled. The display shows the first as a part of the second. One low bar means that the first conversion is done.
+
+| Display | Meaning |
+| - | - |
+| About `0.52` | S2501 at SLOW, and the capacitors are good. 10 % more capacitance gives `0.47`, 10 % less `0.57` |
+| About `0.61` | C2506 has lost half of its value |
+| `0.68` to `0.76` | C2506, C2515 or C2516 is open, or a contact of S2501 |
+| `1.00` | S2501 at FAST: the output has settled already |
+| `---` | The input voltage is too low or too high, or there was no usable conversion |
+
+These values are calculated with an ideal converter ([Averaging](../N25/Operation.md#averaging)) and a relay that closes at once. Each millisecond that K1401 needs takes off about 0.01. The step tells that something is wrong with the filter, but not which capacitor it is.
+
+There's no trimmer for this either.
+
 ## When something is wrong
 | Symptom | Look at |
 | - | - |
@@ -85,6 +102,9 @@ There's no trimmer for this: the divider is part of the thin-film network R2501.
 | Step 3: one polarity is far too low | The rectifier: A2501, V2501 to V2503, V2508, V2509 |
 | Steps 2 and 3 are off by the same amount | **Cal 1**, and the ADC ([test N21](TestN21.md)) |
 | Step 5: `---` with -, or no click | Relay K2501, or **/DIV10** |
+| Step 6: `1.00` | Switch S2501 is at FAST |
+| Step 6: 0.6 or more, but not `1.00` | Switch S2501 (both contacts), then C2506, C2515 and C2516 |
+| Step 6: `1.00` with S2501 at SLOW | Relay K1401 stays closed, or both contacts of S2501 are open |
 
 > [!NOTE]
 > This table is worked out from the schematics.

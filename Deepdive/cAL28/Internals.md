@@ -166,6 +166,8 @@ Test N24 (`Tests/Test_N24.a48`) does the same for the AC ranges, and measures th
 
 Test N25 (`Tests/Test_N25.a48`) works the same way. In step 5, `T25_HALF` tells whether K2501 is open (0) or closed (1). After each half `T25Half` switches the relay, and after the second half `RatioShow` works out the ratio, as in step 3 of test N22.
 
+Step 6 (`Tests/Test_N25_Step6.a48`) doesn't measure in pairs. `T25Off` opens K1401 for a second; `T25Response` closes it, waits 50 ms (`T25_DELAY`) and does the first conversion. The second one follows after another second. `T25Part` (`Tests/Test_N25_Part.a48`) divides the two with `RatioDigit`.
+
 Test N1 (`Tests/Test_N01.a48`) is mostly a table with the relay settings of its ten steps (`T01Relays`). K1609 ties the 0 socket to measuring zero, while K2201 and K2202 connect it to the output of N22: together they would short N22. So each step opens K1609 first and closes it last, with 10 ms in between.
 
 Step 3 of test N1 (`Tests/Test_N01_Step3.a48`) has its own measuring routine, because 30 mV is only 600 clock pulses in HSM. It takes 8 conversions without HSM of the zero of N22 (line `T01_ZERO` of the table) and 8 of the range; `T01_HALF` tells which half it is. The difference minus 24.000 is the deviation, and × 5 / 12 makes that 0.01 %.
@@ -193,7 +195,7 @@ Only one test runs at a time, so all tests share the status cells, as in the [dI
 | 04-05 | Digits B and C | Sum (step 1: highest) | Sum | Sum |
 | 06 | - | - | Sum, third byte | Sum, third byte |
 | 07-08 | - | Last deviation | Measuring zero | Measuring zero (N24 step 6: time left for the mark) |
-| 09-10 | - | Step 1: lowest | Step 3: first half of the ratio | The last sum, or the stored one; N25 step 5: first half of the ratio (N24 step 6: the digit) |
+| 09-10 | - | Step 1: lowest | Step 3: first half of the ratio | The last sum, or the stored one; N25 step 5: first half of the ratio; N25 step 6: first conversion (N24 step 6: the digit) |
 | 11-15 | - | No result yet, three digits, sign | The same | The same |
 | 16-17 | - | - | - | ADC input, scale |
 | 18 | - | - | - | N25 step 5 and N1 step 3: which half |
@@ -214,7 +216,7 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | 0x800 | Bank 1: choice of the test, calls to bank 0, test N22 | Bank 1: choice of the test, calls to bank 0, ratio |
 | 0x900 | Test N22 | Reading and arithmetic |
 | 0xA00 | Test N22, ratio | Measuring in pairs: sum and result |
-| 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys; the key OFFSET |
+| 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys; the key OFFSET; result of step 6 of test N25 |
 | 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays |
 | 0xD00 | Measuring in pairs: conversions; step keys | Test N25 |
 | 0xE00 | Test N23, step 5 of test N21 | Step 3 of test N1 |

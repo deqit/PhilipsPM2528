@@ -1,0 +1,68 @@
+;****************************************************************************************
+; Test N25, step 6: response time, with 1 V rms (0.5-1.3 V). K1401 switches the signal of the V/Ohm socket off for 1 s, and
+; on again. One conversion (HSM: 20 ms) starts T25_DELAY later, another one after 1 s, when N25 has settled. Shows the
+; first as a part of the second: about 0.52 with S2501 at SLOW, 1.00 at FAST.
+; Data: S_PHASE: 0 = the signal is off, 1 = on, and the first conversion is done; S_LOW = the first conversion.
+; Bank 1, in the page of Test_N25.a48; T25Part is in Test_N25_Part.a48.
+;****************************************************************************************
+
+T25_DELAY       .EQ     5               ; x 10 ms
+
+;**********************
+; One conversion, when StepKeys says it's time.
+; Destroys: A, C, R0-R7
+T25Response
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JNZ        .convert
+        INC        A                                          ; K1401 on
+        CALL       T25K1401
+        MOV        R7,#T25_DELAY
+.delay
+        CALL       HighDelay
+        DJNZ       R7,.delay
+.convert
+        CALL       HighConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        T25Off                                     ; broken off by a key: again
+        CALL       PairReading
+        JNC        .fail
+        CALL       ResultSign                                 ; without its sign
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JNZ        .settled
+        INC        @R0
+        MOV        R0,#S_LOW
+        CALL       HighStore
+        MOV        A,#1
+        CALL       ResultBar
+        JMP        ResultSettle                               ; returns to our caller
+.settled
+        CALL       T25Part
+        JMP        T25Off                                     ; returns to our caller
+.fail
+        CALL       HighFail                                   ; falls through
+
+;**********************
+; Start with the signal off, for 1 s.
+; Destroys: A, R0, R1
+T25Off
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        MOV        A,#ADC_IN_RMS
+        CALL       HighSelect
+        CLR        A                                          ; K1401 off
+        CALL       T25K1401
+        JMP        ResultSettle                               ; returns to our caller
+
+;**********************
+; D1702 P4 = A: 1 = K1401 on, the V/Ohm socket to N24; 0 = off. Destroys: A, R1
+T25K1401
+        MOV        R1,A
+        MOV        A,#%11011111
+        OUTL       P2,A                                       ; select D1702
+        MOV        A,R1
+        MOVD       P4,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET

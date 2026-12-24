@@ -1,0 +1,51 @@
+;****************************************************************************************
+; Test N25, step 6: the result. Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; Show S_LOW / R7:R6 as 0.00 to 1.00 (S_LOW higher: 1.00 too). R7:R6 below 0.5 V, or 1.3 V or more: "---".
+; Destroys: A, C, R0-R7
+T25Part
+        MOV        A,R7
+        ADD        A,#$100-$27
+        JNC        .fail
+        MOV        A,R7
+        ADD        A,#$100-$66
+        JC         .fail
+        MOV        R0,#S_SUM
+        CALL       HighStore
+        MOV        R0,#S_LOW
+        CALL       HighLoad
+        CALL       RatioBelow
+        MOV        A,#100
+        JNC        .show
+        CALL       RatioDigit
+        MOV        R2,A                                       ; x 10
+        RL         A
+        RL         A
+        ADD        A,R2
+        RL         A
+        MOV        R0,#S_SUMX
+        MOV        @R0,A
+        CALL       RatioDigit
+        MOV        R0,#S_SUMX
+        ADD        A,@R0
+        MOV        @R0,A
+        CALL       RatioDigit
+        ADD        A,#$100-5                                  ; to round
+        MOV        R0,#S_SUMX
+        CLR        A
+        ADDC       A,@R0
+.show
+        MOV        R6,A
+        MOV        R7,#0
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_OFF
+        SEL        MB0
+        CALL       ResultDigits
+        MOV        A,#POINT_RATIO
+        CALL       WritePoints
+        SEL        MB1
+        RET
+.fail
+        JMP        HighFail                                   ; returns to our caller

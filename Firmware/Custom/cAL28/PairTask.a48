@@ -4,6 +4,8 @@
 PairStart
         MOV        R0,#A_MODE
         MOV        @R0,#ADC_HSM
+        MOV        R0,#S_RELATIVE
+        MOV        @R0,#0
         CALL       HighRestart                                ; no digits, no sign, nothing measured; falls through
 PairSettle
         MOV        R0,#S_PHASE

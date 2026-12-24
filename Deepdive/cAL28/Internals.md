@@ -35,7 +35,7 @@ The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom share
 | `Segments.a48` | The 7-segment codes (`SEG_*`) |
 | `Splashscreen.a48`, `SplashText.a48` | The splash screen and its text. The name of the testrom comes from `SPLASH_1` to `SPLASH_6`: the first five are in `Constants.a48`, the last one is in the main file |
 
-`MainsSync.a48` is only used by test N21, so it's only in cAL28-1. `AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2.
+`MainsSync.a48` is only used by test N21, so it's only in cAL28-1. `AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2, like `OffsetKey.a48`, the key OFFSET of test N24.
 
 ## Program flow
 ```mermaid
@@ -82,7 +82,7 @@ The routines in `_common` are described on the [Internals](../dIAG28/Internals.m
 
 The press that starts a test can't become a long press: `MenuTask` clears the hold counter. So if you hold AUTO a little too long in the menu, you don't fall back into it.
 
-`KeyDeselect`, the end of every scan, also writes the lamp in the EXT key (D201 P71) from `A_MODE`, so the lamp always shows the real mode.
+`KeyDeselect`, the end of every scan, also writes the lamp in the EXT key (D201 P71) from `A_MODE`, so the lamp always shows the real mode. The scan only changes P60 of port P6 (`ANLD`, `ORLD`), so the lamp in the OFFSET key (P61) stays as `OffsetKey` set it.
 
 `WriteFunction` writes the function LED (D202 P5) and the unit lamp (D202 P4) in one go, from a `LAMP_*` value in `Constants.a48`. A test calls it when a step starts; `InitIndicators` switches both off when the menu appears.
 
@@ -178,9 +178,9 @@ Test N1 (`Tests/Test_N01.a48`) is mostly a table with the relay settings of its 
 | 0x26-0x2A | `A_FLAGS`, `A_MS`, `A_READ` | Result of the last conversion |
 | 0x2B | `A_MODE` | HSM on or off |
 | 0x2C-0x3E | `T_STATUS00` to `T_STATUS18` | Status cells: the data of the running test |
-| 0x3F | - | Free |
+| 0x3F | `S_RELATIVE` | Measuring in pairs: show the deviation from a stored result |
 
-Register bank 1 (0x18-0x1F) is only used by the splash screen, so the tests have 9 free bytes. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
+Register bank 1 (0x18-0x1F) is only used by the splash screen, so the tests have 8 free bytes. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
 
 Only one test runs at a time, so all tests share the status cells, as in the [dIAG28 Testrom](../dIAG28/Internals.md). Each test gives them its own meaning, and sets them when it starts:
 
@@ -191,7 +191,7 @@ Only one test runs at a time, so all tests share the status cells, as in the [dI
 | 04-05 | Digits B and C | Sum (step 1: highest) | Sum | Sum |
 | 06 | - | - | Sum, third byte | Sum, third byte |
 | 07-08 | - | Last deviation | Measuring zero | Measuring zero (N24 step 5: time left for the mark) |
-| 09-10 | - | Step 1: lowest | Step 3: first half of the ratio | N25 step 5: first half of the ratio (N24 step 5: the digit) |
+| 09-10 | - | Step 1: lowest | Step 3: first half of the ratio | The last sum, or the stored one; N25 step 5: first half of the ratio (N24 step 5: the digit) |
 | 11-15 | - | No result yet, three digits, sign | The same | The same |
 | 16-17 | - | - | - | ADC input, scale |
 | 18 | - | - | - | N25 step 5: which half |
@@ -212,7 +212,7 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | 0x800 | Bank 1: choice of the test, calls to bank 0, test N22 | Bank 1: choice of the test, calls to bank 0 |
 | 0x900 | Test N22 | Reading and arithmetic |
 | 0xA00 | Test N22, ratio | Measuring in pairs: sum and result |
-| 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys |
+| 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys; the key OFFSET |
 | 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays |
 | 0xD00 | Measuring in pairs: conversions; step keys | Test N25 |
 | 0xE00 | Test N23, step 5 of test N21 | Ratio |

@@ -22,7 +22,7 @@ The testrom can't calibrate the meter by itself: the PM2528 stores no calibratio
 | `cAL.n21` | [ADC Analog](../N21/README.md) | [Noise, fixed error, references and auto-zero](TestN21.md) | cAL28-1 |
 | `cAL.n22` | [DC Amplifier](../N22/README.md) | [Chopper, zero and gain](TestN22.md) | cAL28-1 |
 | `cAL.n23` | [Current Source](../N23/README.md) | [Currents and MΩ ranges](TestN23.md) | cAL28-1 |
-| `cAL.n24` | [AC Amplifier](../N24/README.md) | [Offset, gain and crest factor](TestN24.md) | cAL28-2 |
+| `cAL.n24` | [AC Amplifier](../N24/README.md) | [Offset, gain, frequency response and crest factor](TestN24.md) | cAL28-2 |
 | `cAL.n25` | [RMS Converter](../N25/README.md) | [Offsets, scale, balance and divider](TestN25.md) | cAL28-2 |
 | `cAL.n01` | [Motherboard](../N1/README.md) | [DC input divider and current ranges](TestN01.md) | cAL28-2 |
 
@@ -36,7 +36,7 @@ The AC trimmers on N1 are part of test N24. The options N26 and N27 aren't in th
 | [Test N21](TestN21.md) | The ADC Analog: noise, fixed error, setting the two references, single conversions, and the recovery of auto-zero |
 | [Test N22](TestN22.md) | The DC Amplifier: hold still for the scope, zero and gain |
 | [Test N23](TestN23.md) | The Current Source: the four currents, and the voltage on the MΩ ranges |
-| [Test N24](TestN24.md) | The AC Amplifier: hold still for the scope, the gain on three ranges, and the crest factor detector |
+| [Test N24](TestN24.md) | The AC Amplifier: hold still for the scope, the gain and the frequency response on three ranges, and the crest factor detector |
 | [Test N25](TestN25.md) | The RMS Converter: hold still for the DMM, scale, balance, a small signal, and the output divider |
 | [Test N1](TestN01.md) | The motherboard: the DC input divider and the current ranges |
 | [Internals](Internals.md) | How the firmware works: program flow, keys, conversions, memory map and building |

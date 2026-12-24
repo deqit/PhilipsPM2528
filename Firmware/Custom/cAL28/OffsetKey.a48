@@ -1,0 +1,53 @@
+;****************************************************************************************
+; The key OFFSET, for a test that measures with Pair.a48: show the deviation from a stored result. Only in cAL28-2.
+; Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; OFFSET was pressed. Off: take the last result as the reference, show 000 and switch the lamp on. On: back to the
+; normal reading, and measure again. Without a result on the display ("---", or nothing yet) it does nothing.
+; Destroys: A, C, R0-R7
+OffsetKey
+        MOV        R0,#S_RELATIVE
+        MOV        A,@R0
+        JNZ        .off
+        MOV        R0,#S_FIRST
+        MOV        A,@R0
+        JNZ        .done
+        MOV        R0,#S_DIGITS
+        MOV        A,@R0
+        XRL        A,#SEG_DASH
+        JZ         .done
+        MOV        R0,#S_RELATIVE                             ; S_LOW already has the sum of the last result
+        MOV        @R0,#1
+        MOV        R7,#%00001101                              ; P61 = 0: on
+        CALL       OffsetLamp
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_OFF
+        CLR        A
+        MOV        R6,A
+        MOV        R7,A
+        SEL        MB0
+        CALL       ResultDigits                               ; 000, and nothing measured yet
+        SEL        MB1
+        JMP        PairSettle                                 ; returns to our caller
+.off
+        CALL       OffsetLampOff
+        JMP        PairStart                                  ; returns to our caller
+.done
+        RET
+
+;**********************
+; The lamp in the key: D201 P61. The other bits of P6 keep their value, and the key scan leaves P61 alone.
+; Destroys: A, R7
+OffsetLampOff
+        MOV        R7,#%00001111                              ; no bit low
+OffsetLamp                                                    ; R7: P61 = 0: on
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        MOV        A,#%00000010
+        ORLD       P6,A                                       ; off
+        MOV        A,R7
+        ANLD       P6,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET

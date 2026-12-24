@@ -73,8 +73,8 @@ KeyScan
         MOVD       P4,A                                       ; only column P60 low: OFFSET, UP, DOWN, AUTO
         CALL       KeyRows
         MOV        R2,A
-        MOV        A,#%00001011
-        MOVD       P6,A                                       ; column P60 high
+        MOV        A,#%00000001
+        ORLD       P6,A                                       ; column P60 high
         MOV        A,#%00000111
         MOVD       P4,A                                       ; column P43 low: MAN, EXT, INT, HR
         CALL       KeyRows
@@ -107,17 +107,17 @@ KeySelect
         OUTL       P2,A
         MOV        A,#%00000111
         MOVD       P4,A
-        MOV        A,#%00001010
-        MOVD       P6,A                                       ; P60 low, lamps as InitIndicators
+        MOV        A,#%00001110
+        ANLD       P6,A                                       ; P60 low; the lamps on P6 (OFFSET, HR, REMOTE) stay as they are
         RET
 
 ;**********************
-; Back to all columns low (D201 selected), refresh the EXT lamp, and deselect all expanders.
+; Back to all columns but P60 low (D201 selected), refresh the EXT lamp, and deselect all expanders.
 ; The lamp is P71, 0 = on: lit in HSM. The other lamps on P7 (AUTO, MAN, INT) stay off.
 ; Destroys: A, R0
 KeyDeselect
-        MOV        A,#%00001011
-        MOVD       P6,A
+        MOV        A,#%00000001
+        ORLD       P6,A                                       ; P60 high, the lamps stay as they are
         CLR        A
         MOVD       P4,A
         MOV        R0,#A_MODE

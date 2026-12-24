@@ -126,6 +126,15 @@ PairAdd
         MOV        A,@R0
         JB1        .voltage
 
+        MOV        R0,#S_RELATIVE
+        MOV        A,@R0
+        MOV        R0,#S_LOW
+        JNZ        .relative
+        CALL       HighStore                                  ; for the key OFFSET
+        JMP        .sign
+.relative
+        CALL       HighSubtract                               ; the deviation from the stored sum
+.sign
         CALL       ResultSign
         MOV        A,R6                                       ; (sum + 8) / 16 = 0.01 %
         ADD        A,#8

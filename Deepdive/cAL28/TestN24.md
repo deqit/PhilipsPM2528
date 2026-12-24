@@ -39,6 +39,7 @@ There's no step for the 200 V range (R1419): it needs a dangerously high voltage
 | Key | What it does |
 | - | - |
 | UP, DOWN | Next or previous step |
+| OFFSET | Steps 2 to 4: show the deviation from the last result, for the [frequency response](#frequency-response). The lamp in the key is on. Again: back to the normal reading |
 | AUTO, 1 s | Back to the menu |
 
 ## What to expect
@@ -63,7 +64,34 @@ Adjust the trimmer until the display shows the deviation of your own voltage. Wi
 > - The scale of N25 (R2517, **Cal 1**) is part of every result, so set that first, with [test N25](TestN25.md). If all three ranges are off by the same amount, look at N25 and the references of N21, not at these trimmers.
 > - In step 4 the result is twice as coarse, because N25 only gets 0.5 V.
 
-At another frequency, the same steps show how flat a range is.
+### Frequency response
+Steps 2 to 4 also show how flat a range is:
+
+1. Set the generator to 1 kHz, and wait for a result.
+2. Press **OFFSET**. The result becomes the reference: the display goes to `000` and the lamp in the key lights.
+3. Change the frequency, but not the voltage. The display now shows the deviation from the reference in 0.01 %, with + or -. Wait for the second result after a change: the first one can still contain readings of the old frequency.
+4. Press OFFSET again, or go to another step, for the normal reading.
+
+Each range has its own trimmer capacitor on N1:
+
+| Step | Range | Trimmer capacitor |
+| - | - | - |
+| 2 | 200 mV | C1406 |
+| 3 | 2 V | C1412 |
+| 4 | 20 V | C1418 |
+
+More capacitance gives more feedback, so less gain at high frequencies. Adjust with a square wave of about 1 kHz and a scope on TP2407: flat tops without overshoot or rounded corners. Then check the result with these steps.
+
+The owner's manual (section 2.1.2) gives these limits for the error of the reading:
+
+| Frequency | 200 mV and 2 V range | 20 V range |
+| - | - | - |
+| 30 Hz to 20 kHz | 0.2 % of the reading + 0.07 % of the range | 0.1 % + 0.05 % |
+| 20 to 100 kHz | 0.4 % + 0.07 % | 0.3 % + 0.05 % |
+
+> [!NOTE]
+> - The output of the generator can change with the frequency as well. Check it with the reference DMM, as far as that one is accurate at that frequency.
+> - N25 is part of every result. If all three ranges drop by the same amount at high frequencies, look at N25 or the generator, not at the capacitors.
 
 ### Step 5: crest factor
 The three digits are blank as long as the detector is quiet. When it trips, the last digit shows the crest factor mark of the original firmware: a small `c` in the upper half of the digit (see [Display Unit](../N2/Operation.md#codes)). The mark stays for half a second after the last peak. By calculation, the detector trips at a peak of about 9 V on the output of N24, which on the 2 V range is also about 9 V on the input.
@@ -72,6 +100,7 @@ The three digits are blank as long as the detector is quiet. When it trips, the 
 | Symptom | Look at |
 | - | - |
 | Steps 2 to 4: `---` with -, whatever the input | Relay K1401 on the mainboard, the [AC amplifier input](../N1/MainSheet.md#ac-amplifier-input), N24, N25 |
+| One range is not flat, the others are | Its trimmer capacitor, see [Frequency response](#frequency-response) |
 | Only step 2 is good | Relay K1403: without it, N24 always has a gain of 10 |
 | Step 3 or step 4 is far too high | Relay K1404 (step 3) or K1405 (step 4) |
 | All three are off by the same amount | N25 (**Cal 1**), and the ADC ([test N21](TestN21.md)) |

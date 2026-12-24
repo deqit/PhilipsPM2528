@@ -7,6 +7,8 @@
 ; Step 2, 200 mV range: 0.1 V rms. Shows the deviation in 0.01 %, with its sign (R1410 on N1).
 ; Step 3, 2 V range: 1 V rms, the same (R1413).
 ; Step 4, 20 V range: 5 V rms, the same (R1416).
+; Steps 2 to 4, key OFFSET: the last result becomes the reference (lamp on), and the display shows the deviation from
+;         it: for the frequency response. OFFSET again: back to the normal reading.
 ; Step 5, crest factor, 2 V range: an upper c on the last digit, as in the original firmware, as long as the
 ;         detector of N24 trips (and 0.5 s after), else blank.
 ;
@@ -33,6 +35,9 @@ T24Init
 T24Start
         MOV        R0,#S_STEP
         MOV        @R0,A
+        CALL       OffsetLampOff
+        MOV        R0,#S_STEP
+        MOV        A,@R0
         ADD        A,#T24Table-1
         MOVP       A,@A
         MOV        R4,A
@@ -82,6 +87,14 @@ T24Measures
 ; Every pass: the keys, then a conversion or the crest factor detector.
 ; Destroys: A, C, R0-R7
 T24Step
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        XRL        A,#KEY_OFFSET
+        JNZ        .steps                                     ; a long press has no meaning
+        CALL       T24Measures
+        JZ         .steps
+        JMP        OffsetKey                                  ; returns to our caller
+.steps
         MOV        R7,#T24_STEPS
         CALL       StepKeys
         JNZ        T24Start                                   ; returns to our caller

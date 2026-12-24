@@ -7,7 +7,7 @@
 ;   $26-$2A  result of the last conversion
 ;   $2B      ADC mode
 ;   $2C-$3E  status cells of the running test (T_STATUS00-T_STATUS18)
-;   $3F      free
+;   $3F      deviation from a stored reading (Pair.a48)
 ;****************************************************************************************
 
 ;**********************
@@ -54,11 +54,12 @@ S_COUNT         .EQ     T_STATUS03      ; conversions or pairs done for this res
 S_SUM           .EQ     T_STATUS04      ; 2 bytes: sum of the pairs (N21 step 1: the highest)
 S_SUMX          .EQ     T_STATUS06      ; third, highest byte of S_SUM
 S_DEV           .EQ     T_STATUS07      ; 2 bytes: deviation of the last conversion, or measuring zero
-S_LOW           .EQ     T_STATUS09      ; 2 bytes: N21 step 1: the lowest; Ratio.a48: the first half
+S_LOW           .EQ     T_STATUS09      ; 2 bytes: N21 step 1: the lowest; Ratio.a48: the first half; Pair.a48: the last sum, or the stored one
 S_FIRST         .EQ     T_STATUS11      ; 1 = no result yet since the start of the step
 S_DIGITS        .EQ     T_STATUS12      ; 3 bytes in a row: the result, 7-segment codes
 S_SIGN          .EQ     T_STATUS15      ; sign of the result, SIGN_*
 S_INPUT         .EQ     T_STATUS16      ; Pair.a48: the input to measure, ADC_IN_*
+S_RELATIVE      .EQ     $3F             ; Pair.a48: 1 = show the deviation from the sum in S_LOW (key OFFSET, test N24)
 S_SCALE         .EQ     T_STATUS17      ; Pair.a48: what to show, SCALE_*
 
 ;**********************

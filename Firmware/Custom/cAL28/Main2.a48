@@ -61,8 +61,9 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .no $0300                                             ; page start
         .in PairTask.a48
         .in StepKeys.a48
+        .in OffsetKey.a48
         .DO *>$0400
-        .ER F,StepKeys.a48 runs past its page
+        .ER F,OffsetKey.a48 runs past its page
         .FI
         .no $0400                                             ; page start
         .in Tests/Test_N24.a48

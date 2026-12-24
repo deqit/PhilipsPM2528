@@ -5,30 +5,32 @@
 ; UP / DOWN: next / previous step.
 ;
 ; Steps 1, 2: VDC 20 V (R1202) and 200 V (R1203), both with 10 V.
-; Steps 3-5:  20 mA, 200 mA, 2000 mA with half of full scale. The shunt R1604 gives 0.1 V, N22 x10.
-; Steps 6-9:  2000 uA, 200 uA, 20 uA, 2 uA with half of full scale. R1608-R1614 are the feedback of N22.
-; Shows the deviation in 0.01 %, with its sign. Every step gives 1 V, only step 2 gives 0.1 V.
+; Step 3:     VDC 2000 V (R1204) with 30 V, see Tests/Test_N01_Step3.a48.
+; Steps 4-6:  20 mA, 200 mA, 2000 mA with half of full scale. The shunt R1604 gives 0.1 V, N22 x10.
+; Steps 7-10: 2000 uA, 200 uA, 20 uA, 2 uA with half of full scale. R1608-R1614 are the feedback of N22.
+; Shows the deviation in 0.01 %, with its sign. Every step gives 1 V, only step 2 gives 0.1 V and step 3 30 mV.
+; The display shows step 10 as A.
 ;
 ; Measures with Pair.a48. Must stay in one page (table).
 ;****************************************************************************************
 
-T01_STEPS       .EQ     9               ; number of steps
+T01_STEPS       .EQ     10              ; number of steps
+T01_ZERO        .EQ     11              ; line of T01Relays: the zero of N22
 T01_SETTLE      .EQ     250             ; passes (2.5 s) to settle
 
 ;**********************
 ; Start with step 1.
 ; Destroys: A, C, R0-R7
 T01Init
-        MOV        A,#1                                       ; falls through
+        MOV        A,#1
+        JMP        T01Start                                   ; returns to our caller
 
 ;**********************
-; Start step A. K1609 never closes together with K2201 and K2202: that would short N22. So it opens first,
-; closes last, and the relays get 10 ms in between.
-; Destroys: A, C, R0-R7
-T01Start
-        MOV        R0,#S_STEP
-        MOV        @R0,A
-        MOV        R4,A                                       ; 3 bytes per step
+; The relays of line A of T01Relays: a step, or T01_ZERO. K1609 never closes together with K2201 and K2202: that
+; would short N22. So it opens first, closes last, and the relays get 10 ms in between.
+; Destroys: A, C, R1-R5
+T01Switch
+        MOV        R4,A                                       ; 3 bytes per line
         ADD        A,R4
         ADD        A,R4
         ADD        A,#T01Relays-3
@@ -60,30 +62,7 @@ T01Start
         MOVD       P7,A                                       ; K1202-K1204, K1303
         ANL        P2,#%00001111                              ; deselect all expanders
         CALL       HighDelay
-        MOV        A,R5
-        CALL       T01K1609
-        MOV        R0,#S_INPUT
-        MOV        @R0,#ADC_IN_DCOUT
-        MOV        R0,#S_STEP
-        MOV        A,@R0
-        XRL        A,#2
-        MOV        R0,#S_SCALE
-        MOV        @R0,#SCALE_TENTH
-        JZ         .start
-        MOV        @R0,#SCALE_1V
-.start
-        MOV        R0,#S_STEP
-        MOV        A,@R0
-        ADD        A,#$100-3
-        MOV        A,#LAMP_VDC                                ; steps 1 and 2
-        JNC        .lamp
-        MOV        A,#LAMP_ADC
-.lamp
-        CALL       WriteFunction
-        CALL       PairStart
-        MOV        R0,#S_WAIT
-        MOV        @R0,#T01_SETTLE
-        RET
+        MOV        A,R5                                       ; falls through
 
 ;**********************
 ; D1703 P5 = A (low nibble), and 10 ms for the relays.
@@ -97,9 +76,46 @@ T01K1609
         ANL        P2,#%00001111                              ; deselect all expanders
         JMP        HighDelay                                  ; returns to our caller
 
+;**********************
+; Start step A.
+; Destroys: A, C, R0-R7
+T01Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        CALL       T01Switch
+        MOV        R0,#S_INPUT
+        MOV        @R0,#ADC_IN_DCOUT
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#2
+        MOV        R0,#S_SCALE
+        MOV        @R0,#SCALE_TENTH
+        JZ         .start
+        MOV        @R0,#SCALE_1V
+.start
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        ADD        A,#$100-4
+        MOV        A,#LAMP_VDC                                ; steps 1 to 3
+        JNC        .lamp
+        MOV        A,#LAMP_ADC
+.lamp
+        CALL       WriteFunction
+        CALL       PairStart
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JNZ        .settle
+        CALL       T01HighStart
+.settle
+        MOV        R0,#S_WAIT
+        MOV        @R0,#T01_SETTLE
+        RET
+
 T01Relays       ; D1701 P6 and P7, D1702 P4 and P5, D1703 P7 and P5; first one in the high nibble
         .DB        %11111011,%00001000,%10111110              ; 20 V:    K2201, K2202, K1202
         .DB        %11111011,%00001000,%11011110              ; 200 V:   K2201, K2202, K1203
+        .DB        %11111011,%00001000,%11101110              ; 2000 V:  K2201, K2202, K1204
         .DB        %11111111,%10000000,%01111110              ; 20 mA:   K1603, K1604, K1303
         .DB        %11111111,%00100000,%01111110              ; 200 mA:  K1602, K1604, K1303
         .DB        %11111111,%00000001,%01111110              ; 2000 mA: K1601, K1604, K1303
@@ -107,6 +123,12 @@ T01Relays       ; D1701 P6 and P7, D1702 P4 and P5, D1703 P7 and P5; first one i
         .DB        %11011101,%00001000,%11111100              ; 200 uA:  K1607, K1605, K1609
         .DB        %01111101,%00001000,%11111100              ; 20 uA:   K1608, K1605, K1609
         .DB        %11101101,%00001000,%11111100              ; 2 uA:    K1610, K1605, K1609
+        .DB        %11111011,%00000000,%11111110              ; zero:    K2201, K2202, K1604 (step 3)
+
+T01RelaysEnd
+        .DO T01RelaysEnd-T01Relays!=33
+        .ER F,T01Relays must have 11 lines of 3 bytes
+        .FI
 
 ;**********************
 ; Every pass: the keys, the waiting time, then one conversion.
@@ -116,6 +138,12 @@ T01Step
         CALL       StepKeys
         JNZ        T01Start                                   ; returns to our caller
         JNC        .done
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JZ         .high
         JMP        PairTask                                   ; returns to our caller
+.high
+        JMP        T01High                                    ; returns to our caller
 .done
         RET

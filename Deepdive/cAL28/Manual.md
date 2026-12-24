@@ -19,7 +19,7 @@ How to use the cAL28 Testrom: preparing the meter and working the menu. How the 
   | dIAG28 Testrom | ● |  |
   | cAL28-1 |  | ● |
   | cAL28-2 | ● | ● |
-- Test N20 needs nothing else. To set the references in test N21 you need a reference DMM (6½ digits), and for test N22 a scope and a stable voltage of about 0.15 V. Test N23 needs resistors of 100 Ω, 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ, and tests N24 and N25 a function generator, a scope and a true rms DMM. Test N25 also needs a stable DC voltage of 1 V, and test N1 needs 10 V DC and currents from 1 µA to 1 A.
+- Test N20 needs nothing else. To set the references in test N21 you need a reference DMM (6½ digits), and for test N22 a scope and a stable voltage of about 0.15 V. Test N23 needs resistors of 100 Ω, 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ, and tests N24 and N25 a function generator, a scope and a true rms DMM. Test N25 also needs a stable DC voltage of 1 V, and test N1 needs 10 V and 30 V DC, and currents from 1 µA to 1 A.
 
 ## Preparing the meter
 1. Switch the meter off and pull the mains plug.

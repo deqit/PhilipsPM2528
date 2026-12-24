@@ -48,6 +48,10 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .or $0000
         .in Tests/Dispatch2_High.a48
         .in Bridge.a48
+        .in Ratio.a48
+        .DO *>$0100
+        .ER F,Ratio.a48 runs past its page
+        .FI
         .no $0100                                             ; page start
         .in PairMaths.a48
         .DO *>$0200
@@ -77,9 +81,9 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .ER F,Test N25 runs past its page
         .FI
         .no $0600                                             ; page start
-        .in Ratio.a48
+        .in Tests/Test_N01_Step3.a48
         .DO *>$0700
-        .ER F,Ratio.a48 runs past its page
+        .ER F,Test_N01_Step3.a48 runs past its page
         .FI
         .no $0700                                             ; page start
         .in Tests/Test_N01.a48

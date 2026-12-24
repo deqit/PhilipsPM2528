@@ -1,0 +1,158 @@
+;****************************************************************************************
+; Test N1, step 3: the VDC 2000 V range with 30 V. Only 30 mV is left after the divider, so this step doesn't use Pair.a48:
+; - conversions without HSM: one clock pulse is 10 uV, 0.03 %
+; - the zero of N22 is measured too. K1604 connects its input to the shunt R1604. K1601-K1603 are open, so nothing
+;   flows there, whatever is connected to the A socket.
+; One result: 8 conversions of the zero, then 8 in the range. Shows how far the difference is from 30 mV, in 0.01 %.
+; First result: one low bar per 4 conversions. "---" without a sign: the zero is not usable; with +: the range is too
+; high or overloads (also when K1204 is open: then the input of N22 floats).
+; Data: S_COUNT, S_SUM = this half; S_DEV = the sum of the zero; T01_HALF.
+; Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+T01_HALF        .EQ     T_STATUS18      ; 0 = zero of N22, 1 = the range
+
+;**********************
+; Start, after PairStart: conversions without HSM, the input is always DC_OUT.
+; Destroys: A, C, R0-R5
+T01HighStart
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
+        MOV        A,#ADC_IN_DCOUT
+        CALL       HighSelect                                 ; falls through
+T01HighZero                                                   ; first half
+        MOV        R0,#T01_HALF
+        MOV        @R0,#0
+        MOV        A,#T01_ZERO
+T01HighSwitch                                                 ; A = line of T01Relays
+        CALL       T01Switch
+        JMP        ResultSettle                               ; returns to our caller
+
+;**********************
+; One conversion, when StepKeys says it's time.
+; Destroys: A, C, R0-R7
+T01High
+        CALL       HighConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .wait                                      ; broken off by a key: again
+        CALL       PairReading
+        JNC        .far                                       ; overload
+        MOV        R0,#T01_HALF
+        MOV        A,@R0
+        MOV        R5,#$100-2                                 ; zero: within +/- 512 (5 mV)
+        JZ         .range
+        MOV        R5,#$100-14                                ; the range: within +/- 3584 (36 V), so the sum fits
+.range
+        MOV        A,R5
+        SEL        MB0
+        CALL       WordRange
+        SEL        MB1
+        JC         .far
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_COUNT
+        INC        @R0
+        MOV        A,@R0
+        JB3        .half
+        ANL        A,#%00000011
+        JNZ        .wait
+        MOV        R0,#T01_HALF                               ; 4 done: quarter 1 or 3
+        MOV        A,@R0
+        RL         A
+        INC        A
+        JMP        ResultBar                                  ; returns to our caller
+.wait
+        JMP        HighWait                                   ; returns to our caller
+
+.far                                                          ; range: "---" with +; zero: "---" without a sign
+        MOV        R0,#T01_HALF
+        MOV        A,@R0
+        JZ         .fail
+        MOV        A,#SIGN_PLUS
+        CALL       HighDashes
+        JMP        T01HighZero                                ; returns to our caller
+.fail
+        CALL       HighFail
+        JMP        T01HighZero                                ; returns to our caller
+
+.half
+        MOV        R0,#S_SUM
+        CALL       HighLoad
+        MOV        R0,#T01_HALF
+        MOV        A,@R0
+        JNZ        T01HighResult
+        INC        @R0
+        MOV        R0,#S_DEV
+        CALL       HighStore
+        CALL       HighClear
+        MOV        A,#2
+        CALL       ResultBar
+        MOV        A,#3
+        JMP        T01HighSwitch                              ; returns to our caller
+
+;**********************
+; Both halves are done, R7:R6 = the sum of the range: the result, and start again.
+; Destroys: A, C, R0-R7
+T01HighResult
+        MOV        R0,#S_DEV
+        CALL       HighSubtract
+        CALL       ResultSign                                 ; the polarity of the input doesn't matter
+        MOV        A,R6                                       ; - 24 000 = 8 x 30 mV
+        ADD        A,#$40
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#$A2
+        MOV        R7,A
+        MOV        A,#$100-10                                 ; within +/- 2560 = 10.7 %
+        SEL        MB0
+        CALL       WordRange
+        SEL        MB1
+        JNC        .digits
+        SEL        MB0
+        CALL       ResultOver                                 ; "---" with its sign
+        SEL        MB1
+        JMP        T01HighZero                                ; returns to our caller
+.digits
+        CALL       ResultSign
+        MOV        A,R6                                       ; x 5 / 12 = 0.01 %, rounded
+        MOV        R2,A
+        MOV        A,R7
+        MOV        R3,A
+        MOV        A,#6
+        CALL       HighTimes5
+        MOV        R2,#0                                      ; R3:R2 = the quotient
+        MOV        R3,#0
+.divide
+        MOV        A,R6
+        ADD        A,#$100-12
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#$FF
+        MOV        R7,A
+        JNC        .divided
+        INC        R2
+        MOV        A,R2
+        JNZ        .divide
+        INC        R3
+        JMP        .divide
+.divided
+        MOV        A,R2
+        MOV        R6,A
+        MOV        A,R3
+        MOV        R7,A
+        ORL        A,R2
+        JNZ        .show
+        MOV        R0,#S_SIGN                                 ; 000: no sign
+        MOV        @R0,#SIGN_OFF
+.show
+        SEL        MB0
+        CALL       ResultDigits
+        SEL        MB1
+        JMP        T01HighZero                                ; returns to our caller

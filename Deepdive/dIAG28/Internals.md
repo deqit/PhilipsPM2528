@@ -40,7 +40,7 @@ stateDiagram-v2
 
 The decimal points are D202 P70-P73 (0 = on), the points of the digits in R2-R5 of `Update7SegmentDisplay`; `TestShowPoints` lights points 1 … n, `WritePoints` writes any pattern (test 0 uses it for `t00.0` and its error codes, `TestShowBars` for the point of `t05.` to `t11.`). Test 3 uses its own copy, `T03ShowPoint`. Point 4 (P73) goes out first, point 1 (P70) last.
 
-Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`_common/Splashscreen.a48`): it runs the text `HELLO PHILIPS 2528 dIAG28` in from the right, one character per 0.2 s, and leaves `dIAG28` on the display for 2 s, pulsing the watchdog. The text is in `_common/SplashText.a48`, which test 99 uses too; the name comes from `SPLASH_1` to `SPLASH_6` in `Constants.a48`. It's not a test and not a state.
+Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`_common/Splashscreen.a48`): it runs the text `PHILIPS 2528 dIAG28` in from the right, one character per 0.2 s, and leaves `dIAG28` on the display for 2 s, pulsing the watchdog. The text is in `_common/SplashText.a48`, which test 99 uses too; the name comes from `SPLASH_1` to `SPLASH_6` in `Constants.a48`. It's not a test and not a state.
 
 > [!NOTE]
 > `MOV A,#1` in Boot selects the test the menu starts with (test 1). `IsTestnumberValid` accepts 0-12 and 99; any other number becomes test 1.
@@ -171,8 +171,8 @@ flowchart TD
 | 0x500 | Test 0 |
 | 0x5EC-0x5FC | Test 99: the figure eight |
 | 0x5FD-0x5FF | Free |
-| 0x600-0x6F8 | Test 99: the scenes and their tables; the text of the splash screen |
-| 0x6F9-0x6FF | Free |
+| 0x600-0x6F2 | Test 99: the scenes and their tables; the text of the splash screen |
+| 0x6F3-0x6FF | Free |
 | 0x700 | SA data page: `SaGetByte`, the SA test tables, the patterns; then tests 2 and 4 |
 | 0x7A3-0x7B8 | Test 99: the LEDs of the big bang |
 | 0x7B9-0x7BF | Free |
@@ -206,7 +206,7 @@ The listing shows the addresses of bank 1 without the 0x800, because the 8048 ov
 
 ### Order and free space
 
-Every test is one file and one block of code, except test 9, which needs two pages, and test 11, which is spread over three gaps and has a second file for one of them; test 99 is spread over eight places and has seven files. Eleven things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), test 99 (0x600), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00), 10 (0xE00) and 11 (0xF00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 33 bytes in bank 0 (0x0F7-0x0FF, 0x1FB-0x1FF, 0x4FE-0x4FF, 0x5FD-0x5FF, 0x6F9-0x6FF and 0x7B9-0x7BF) and 122 bytes in bank 1, in seven pieces of at most 45 bytes. Digit A is the watchdog in tests 5 and 6.
+Every test is one file and one block of code, except test 9, which needs two pages, and test 11, which is spread over three gaps and has a second file for one of them; test 99 is spread over eight places and has seven files. Eleven things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), test 99 (0x600), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00), 10 (0xE00) and 11 (0xF00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 39 bytes in bank 0 (0x0F7-0x0FF, 0x1FB-0x1FF, 0x4FE-0x4FF, 0x5FD-0x5FF, 0x6F3-0x6FF and 0x7B9-0x7BF) and 122 bytes in bank 1, in seven pieces of at most 45 bytes. Digit A is the watchdog in tests 5 and 6.
 
 ## Initialisation
 Boot calls four routines, in this order.

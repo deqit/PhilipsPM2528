@@ -1,5 +1,5 @@
 ;****************************************************************************************
-; The text of the splash screen: "HELLO PHILIPS 2528" and the name of the testrom. Test 99 of dIAG28 shows it as well.
+; The text of the splash screen: "PHILIPS 2528" and the name of the testrom. Test 99 of dIAG28 shows it as well.
 ; Each testrom defines its own name: SPLASH_1 ... SPLASH_6 (SEG_*). Must stay in one page (MOVP).
 ; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
 ;****************************************************************************************
@@ -13,7 +13,6 @@ SplashChar
 
 SplashText
         .db SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK
-        .db SEG_H,SEG_E,SEG_L,SEG_L,SEG_0,SEG_BLANK
         .db SEG_P,SEG_H,SEG_I,SEG_L,SEG_I,SEG_P,SEG_5,SEG_BLANK
         .db SEG_2,SEG_5,SEG_2,SEG_8,SEG_BLANK
 SplashName

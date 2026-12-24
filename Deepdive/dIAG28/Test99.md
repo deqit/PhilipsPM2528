@@ -1,7 +1,7 @@
 # dIAG28 Testrom · Test 99
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · **Test 99** · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
-Test 99 is a demo of the 7-segment display and the LEDs in the buttons: a show of about 29 seconds that repeats until you press the trigger button. It isn't a Philips test and it's mostly for fun. But it does use every segment of all six digits and all four decimal points, and the LEDs of all 16 buttons that have one, so a segment or LED that doesn't light stands out right away. [Test 1](Test01.md) is the real display test.
+Test 99 is a demo of the 7-segment display and the LEDs in the buttons: a show of about 28 seconds that repeats until you press the trigger button. It isn't a Philips test and it's mostly for fun. But it does use every segment of all six digits and all four decimal points, and the LEDs of all 16 buttons that have one, so a segment or LED that doesn't light stands out right away. [Test 1](Test01.md) is the real display test.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -9,7 +9,7 @@ Test 99 is a demo of the 7-segment display and the LEDs in the buttons: a show o
 ## The show
 | Scene | What you see | Time |
 | - | - | - |
-| 1. Text | `HELLO PHILIPS 2528 dIAG28` runs from right to left, as on the splash screen. "PM" is missing, because 7 segments can't make an M | 5 s |
+| 1. Text | `PHILIPS 2528 dIAG28` runs from right to left, as on the splash screen. "PM" is missing, because 7 segments can't make an M | 4 s |
 | 2. Snake | Four lit segments run around the outside of the display, two rounds clockwise and two back | 4 s |
 | 3. Wave | The horizontal bars go up and down as a wave through the digits | 4 s |
 | 4. Slot machine | All digits spin, then stop one by one from left to right, until `dIAG28` is left | 5 s |

@@ -34,7 +34,7 @@ The same idea as on N22, but much slower:
 - On the mainboard, **CFI** sets the latch D1801 (cleared by SAZ), and the CPU reads it as /CFI.
 
 ## Testing
-[Test N24](../cAL28_Testrom/TestN24.md) of the cAL28 Testrom holds the card still for adjustments with a scope, and checks the gain on three ranges and the crest factor indicator.
+[Test N24](../cAL28/TestN24.md) of the cAL28 Testrom holds the card still for adjustments with a scope, and checks the gain on three ranges and the crest factor indicator.
 
 ---
 N24 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

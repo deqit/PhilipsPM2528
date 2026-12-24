@@ -1,7 +1,7 @@
 # cAL28 Testrom · Internals
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
 
-How the cAL28 Testrom works inside. The source is in the folder `Firmware/CustomFirmware/cAL28_Testrom` of this repository. How to use the testrom is in the [Manual](Manual.md).
+How the cAL28 Testrom works inside. The source is in the folder `Firmware/Custom/cAL28` of this repository. How to use the testrom is in the [Manual](Manual.md).
 
 ## Two versions
 cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` only say which cards are in the menu and which files go where; everything outside the folder `Tests` is shared. So after a change in a shared file, build both.
@@ -25,7 +25,7 @@ cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` 
 | `PairTask.a48`, `Pair.a48`, `PairMaths.a48` | Measuring in pairs: measuring zero, then the input |
 | `Ratio.a48` | The ratio of two voltages that should be 10 : 1, for tests N22 and N25 |
 
-The folder `Firmware/CustomFirmware/_common` holds the code that cAL28 shares with [dIAG28](../dIAG28_Testrom/README.md):
+The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom shares with the [dIAG28 Testrom](../dIAG28/README.md):
 
 | File | Contents |
 | - | - |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | `TS_MENU` (0) | `cAL.` and the card | Waits for a key event. `MenuEnter` first puts the ports, the relays and the lamps back in the start state |
 | `TS_RUN` (1) | The card number and four digits of the test | Calls `TestStep` on every pass |
 
-The shared routines for the display, the delays and the relays come from the dIAG28 Testrom; they are described on its [Internals](../dIAG28_Testrom/Internals.md) page. They are copies: a change in one testrom doesn't change the other.
+The routines in `_common` are described on the [Internals](../dIAG28/Internals.md) page of the dIAG28 Testrom.
 
 ## Keys
 `KeyScan` reads two columns of the [keyboard](../N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
@@ -179,7 +179,7 @@ Test N1 (`Tests/Test_N01.a48`) is mostly a table with the relay settings of its 
 
 Register bank 1 (0x18-0x1F) isn't used either, so 9 bytes are free. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
 
-Only one test runs at a time, so all tests share the status cells, as in [dIAG28](../dIAG28_Testrom/Internals.md). Each test gives them its own meaning, and sets them when it starts:
+Only one test runs at a time, so all tests share the status cells, as in the [dIAG28 Testrom](../dIAG28/Internals.md). Each test gives them its own meaning, and sets them when it starts:
 
 | Cell | Test N20 | Test N21 | Test N22 | Tests N23, N24, N25 and N1 |
 | - | - | - | - | - |
@@ -215,17 +215,17 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | 0xE00 | Test N23 | Ratio |
 | 0xF00 | Free | Test N1 |
 
-Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for [dIAG28](../dIAG28_Testrom/Internals.md#two-rom-banks).
+Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for the [dIAG28 Testrom](../dIAG28/Internals.md#two-rom-banks).
 
 ## Building
-The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware` in VS Code: the default build task ("Assemble all") builds both versions and dIAG28, and there is a separate task for each one. Each one gives two files of exactly 2 KB, next to the source:
+The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware/Custom` in VS Code: the default build task ("Assemble all") builds both versions and the dIAG28 Testrom, and there is a separate task for each one. Each one gives two files of exactly 2 KB, next to the source:
 
 | Source | Socket D1810 | Socket D1813 |
 | - | - | - |
 | `Main1.a48` | `cal28-1_lo.bin` | `cal28-1_hi.bin` |
 | `Main2.a48` | `cal28-2_lo.bin` | `cal28-2_hi.bin` |
 
-The two files of a version belong together: always program both from the same build. After a change in `Firmware/CustomFirmware/_common`, build dIAG28 again as well.
+The two files of a version belong together: always program both from the same build. After a change in `Firmware/Custom/_common`, build the dIAG28 Testrom again as well.
 
 ---
 cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**

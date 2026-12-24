@@ -4,19 +4,19 @@
 How to use the cAL28 Testrom: preparing the meter and working the menu. How the firmware works inside is on the [Internals](Internals.md) page.
 
 ## What you need
-- Two 2716 EPROMs (2 KB each) for cAL28-1 or for cAL28-2, programmed with the files from `Firmware/CustomFirmware/cAL28_Testrom` (see [Building](Internals.md#building)). Always use two files with the same number:
+- Two 2716 EPROMs (2 KB each) for cAL28-1 or for cAL28-2, programmed with the files from `Firmware/Custom/cAL28` (see [Building](Internals.md#building)). Always use two files with the same number:
 
   | Socket | Replaces | cAL28-1: N20 to N23 | cAL28-2: N24, N25 and N1 |
   | - | - | - | - |
   | D1810 | 2514.5 | `cal28-1_lo.bin` | `cal28-2_lo.bin` |
   | D1813 | 2515.6 | `cal28-1_hi.bin` | `cal28-2_hi.bin` |
 
-  Or a single [One ROM](../Tools/README.md#one-rom) that serves both files, wired as for the [dIAG28 Testrom](../dIAG28_Testrom/Manual.md#what-you-need). `Firmware/OneromSet.json` holds all four firmwares. The image select jumpers of the One ROM choose one of them:
+  Or a single [One ROM](../Tools/README.md#one-rom) that serves both files, wired as for the [dIAG28 Testrom](../dIAG28/Manual.md#what-you-need). `Firmware/OneromSet.json` holds all four firmwares. The image select jumpers of the One ROM choose one of them:
 
   | Firmware | SEL_A | SEL_B |
   | - | :-: | :-: |
   | Philips |  |  |
-  | dIAG28 | ● |  |
+  | dIAG28 Testrom | ● |  |
   | cAL28-1 |  | ● |
   | cAL28-2 | ● | ● |
 - Test N20 needs nothing else. To set the references in test N21 you need a reference DMM (6½ digits), and for test N22 a scope and a stable voltage of about 0.15 V. Test N23 needs resistors of 100 Ω, 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ, and tests N24 and N25 a function generator, a scope and a true rms DMM. Test N25 also needs a stable DC voltage of 1 V, and test N1 needs 10 V DC and currents from 1 µA to 1 A.
@@ -24,7 +24,7 @@ How to use the cAL28 Testrom: preparing the meter and working the menu. How the 
 ## Preparing the meter
 1. Switch the meter off and pull the mains plug.
 2. Take both Philips EPROMs out of their sockets on the motherboard, 2514.5 from **D1810** and 2515.6 from **D1813**, and put the `lo` file in D1810 and the `hi` file in D1813. With a One ROM, only D1810 is filled.
-3. Leave all cards in, N20 too. If you used dIAG28 before: remove its trigger button and put N20 back.
+3. Leave all cards in, N20 too. If you used the dIAG28 Testrom before: remove its trigger button and put N20 back.
 4. Set the mains frequency switch S1801A to **50 Hz**. The testrom doesn't support the 60 Hz position: all times are for the 2 MHz clock.
 5. Take everything off the input sockets.
 6. Switch on.
@@ -54,7 +54,7 @@ Every time the menu appears, the relays and lamps return to their start state (V
 
 The LED in a function key shows which function the relays are set for, and so what to connect: V DC, V AC, V DC/AC, Ω2W or A DC. Tests N20 and N21 only measure inside the meter, so there all function LEDs are off. The unit lamps stay off as well, except mV in step 5 of test N23.
 
-Many results are bars, as in dIAG28: a digit uses only its three horizontal segments, and each bar is one check. All three lit (≡) means good. A test that measures a polarity also uses the + and - signs on the display. The tests from N21 on show values: three digits, with the sign lamp for + or -.
+Many results are bars, as in the dIAG28 Testrom: a digit uses only its three horizontal segments, and each bar is one check. All three lit (≡) means good. A test that measures a polarity also uses the + and - signs on the display. The tests from N21 on show values: three digits, with the sign lamp for + or -.
 
 ## Troubleshooting
 | Symptom | Check |
@@ -62,7 +62,7 @@ Many results are bars, as in dIAG28: a digit uses only its three horizontal segm
 | Nothing on the display | The `lo` file in D1810 (notch, pins), the clock and **/RESET** |
 | The meter stops or restarts when you start a test | The `hi` file in D1813: is it from the same version and the same build as the `lo` file? |
 | A card isn't in the menu | It's in the other version, see [The tests](README.md#the-tests) |
-| The menu doesn't react to the keys | The keys OFFSET, UP, DOWN and AUTO share one column of the keyboard: check them with [test 3](../dIAG28_Testrom/Test03.md) of dIAG28 |
+| The menu doesn't react to the keys | The keys OFFSET, UP, DOWN and AUTO share one column of the keyboard: check them with [test 3](../dIAG28/Test03.md) of the dIAG28 Testrom |
 
 ---
 cAL28 Testrom › [Overview](README.md) · **Manual** · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)

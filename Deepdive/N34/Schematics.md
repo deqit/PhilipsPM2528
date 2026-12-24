@@ -21,7 +21,7 @@ The signals on the connectors are listed on the [overview page](README.md#connec
 ## Sections
 The [Cable connector](#cable-connector) brings the serial bus from N30. The [Serial to parallel](#serial-to-parallel) converters latch the two words; the [Digit 10⁵](#digit-10⁵) logic makes the top digit, and the [Output stage](#output-stage) puts everything on the socket. [PRINT](#print) signals new data to the outside, [START DVM](#start-dvm) lets the outside start a measurement.
 
-The small violet values are the signatures of test 9 of the [dIAG28 Testrom](../dIAG28_Testrom/Test09.md#expected-signatures): 693 clocks per round on the rising edge of **/WR**, no QUAL (logic 1 = `5CU2`). They are the values Philips printed, but not measured on a real card with the dIAG28 Testrom. **DA1** is given without a link to pin 46. **PRINT** has no value, because its pulse falls between two clocks and the signature says nothing about it.
+The small violet values are the signatures of test 9 of the [dIAG28 Testrom](../dIAG28/Test09.md#expected-signatures): 693 clocks per round on the rising edge of **/WR**, no QUAL (logic 1 = `5CU2`). They are the values Philips printed, but not measured on a real card with the dIAG28 Testrom. **DA1** is given without a link to pin 46. **PRINT** has no value, because its pulse falls between two clocks and the signature says nothing about it.
 
 ### Cable connector
 X3401 is the flat cable to X1901 on the motherboard. It brings the serial bus from N30 (**DA0**, **CLOCK**, **DLEN2**, **DLEN3**), returns **DA1**, and passes **REM_Start** to the start optocoupler B1801. It also carries the outguard supply (+5VOG, GNDOG); the whole board runs on it.

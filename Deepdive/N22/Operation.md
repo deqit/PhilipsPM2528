@@ -49,7 +49,7 @@ The relay states for every function and range are on the [Switching](Switching.m
 > The divider on the card alone gives only 8.5. With the 9.98 kΩ of R1201 in parallel the gain is 10, and R2232 trims it from 9.97 to 10.03. So the gain is only right with the card in the meter and K1303 closed, as on VDC 200 mV.
 
 ## Testing
-[Test N22](../cAL28_Testrom/TestN22.md) of the cAL28 Testrom holds the card still for adjustments with a scope, and measures its zero and its gain.
+[Test N22](../cAL28/TestN22.md) of the cAL28 Testrom holds the card still for adjustments with a scope, and measures its zero and its gain.
 
 ---
 N22 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

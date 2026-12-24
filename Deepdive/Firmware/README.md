@@ -5,7 +5,7 @@ These pages describe the firmware of the PM2528: the overall program flow on thi
 
 The hardware itself is described on the [Motherboard (N1)](../N1/README.md) and [Display Unit (N2)](../N2/README.md) pages.
 
-For testing the hardware there's also separate test firmware, the [dIAG28 Testrom](../dIAG28_Testrom/README.md): it replaces the two Philips EPROMs and offers a display test and signature-analysis tests, chosen with a menu. Its companion, the [cAL28 Testrom](../cAL28_Testrom/README.md), is for checking and adjusting the analog cards.
+For testing the hardware there's also separate test firmware, the [dIAG28 Testrom](../dIAG28/README.md): it replaces the two Philips EPROMs and offers a display test and signature-analysis tests, chosen with a menu. Its companion, the [cAL28 Testrom](../cAL28/README.md), is for checking and adjusting the analog cards.
 
 ## The CPU
 | Item | Value |

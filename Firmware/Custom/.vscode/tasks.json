@@ -1,7 +1,7 @@
 {
     // See https://go.microsoft.com/fwlink/?LinkId=733558
     // for the documentation about the tasks.json format
-    // Open the folder Firmware in VS Code: the paths start there.
+    // Open the folder Firmware/Custom in VS Code: the paths start there.
     "version": "2.0.0",
     "tasks": [
         {
@@ -26,7 +26,7 @@
                 "Main.a48"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/CustomFirmware/dIAG28_Testrom"
+                "cwd": "${workspaceFolder}/dIAG28"
             },
             "group": "build",
             "presentation": {
@@ -43,7 +43,7 @@
                 "Main1.a48"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/CustomFirmware/cAL28_Testrom"
+                "cwd": "${workspaceFolder}/cAL28"
             },
             "group": "build",
             "presentation": {
@@ -60,7 +60,7 @@
                 "Main2.a48"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/CustomFirmware/cAL28_Testrom"
+                "cwd": "${workspaceFolder}/cAL28"
             },
             "group": "build",
             "presentation": {

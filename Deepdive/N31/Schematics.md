@@ -25,9 +25,9 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 ## Sections
 The serial data goes into the [Receiver and digit adder](#receiver-and-digit-adder) and on to the [BCD down counters](#bcd-down-counters), which turn the selected digits into a pulse width. The [PWM switch + filter](#pwm-switch--filter) makes a DC voltage of it, and the [Output buffer](#output-buffer) drives the **HI**/**LO** jacks. The [Digit selector](#digit-selector), the [Oscillator](#oscillator), the [LOAD pulse](#load-pulse) and the [Charge pump](#charge-pump) support this.
 
-The small violet values are the signatures of test 10 of the [dIAG28 Testrom](../dIAG28_Testrom/Test10.md). There are two sets:
-- In the receiver: [part A](../dIAG28_Testrom/Test10.md#part-a-the-receiver), with DIGIT SELECT in position C and 260 clocks per round on the rising edge of **/WR** (logic 1 = `C340`).
-- In the counters, the LOAD pulse and the PWM switch: [part B](../dIAG28_Testrom/Test10.md#part-b-the-counters), with DIGIT SELECT in position A and 2561 clocks of the board's own oscillator (logic 1 = `6009`). They're for a card with the Philips modification R3117/C3118, which isn't in the KiCad schematic.
+The small violet values are the signatures of test 10 of the [dIAG28 Testrom](../dIAG28/Test10.md). There are two sets:
+- In the receiver: [part A](../dIAG28/Test10.md#part-a-the-receiver), with DIGIT SELECT in position C and 260 clocks per round on the rising edge of **/WR** (logic 1 = `C340`).
+- In the counters, the LOAD pulse and the PWM switch: [part B](../dIAG28/Test10.md#part-b-the-counters), with DIGIT SELECT in position A and 2561 clocks of the board's own oscillator (logic 1 = `6009`). They're for a card with the Philips modification R3117/C3118, which isn't in the KiCad schematic.
 
 They are the values Philips printed (one corrected: D3104 pin 2), but not measured on a real card with the dIAG28 Testrom.
 

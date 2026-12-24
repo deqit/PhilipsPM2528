@@ -1,11 +1,11 @@
 # cAL28 Testrom
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › **Overview** · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
-The cAL28 Testrom is calibration firmware for the PM2528, developed for this project as the companion of the [dIAG28 Testrom](../dIAG28_Testrom/README.md). It takes the place of the two original EPROMs, 2514.5 in socket D1810 and 2515.6 in D1813, and helps to check and adjust the analog side of the instrument: the expansion boards N20 to N25 and the motherboard N1. It is a new program, not a modified copy of the original firmware.
+The cAL28 Testrom is calibration firmware for the PM2528, developed for this project as the companion of the [dIAG28 Testrom](../dIAG28/README.md). It takes the place of the two original EPROMs, 2514.5 in socket D1810 and 2515.6 in D1813, and helps to check and adjust the analog side of the instrument: the expansion boards N20 to N25 and the motherboard N1. It is a new program, not a modified copy of the original firmware.
 
 The tests don't fit in one pair of EPROMs, so there are two versions: **cAL28-1** for N20 to N23, and **cAL28-2** for N24, N25 and N1. They look and work the same; only the cards in the menu differ. Each test page says which one to use.
 
-cAL28 relies on the digital part: the CPU, the display, the keys and the relay drivers must work. If you're not sure of that, run dIAG28 first. The [Deepdive index](../README.md#firmware) compares cAL28 with dIAG28 and the original firmware.
+The cAL28 Testrom relies on the digital part: the CPU, the display, the keys and the relay drivers must work. If you're not sure of that, run the dIAG28 Testrom first. The [Deepdive index](../README.md#firmware) compares the cAL28 Testrom with the dIAG28 Testrom and the original firmware.
 
 ## The idea
 - **One test per card.** The menu shows the card: `cAL.n20` for N20, and so on. While a test runs, the display shows the card number, the step and the result, with a decimal point between them: `20.1.` and three digits.

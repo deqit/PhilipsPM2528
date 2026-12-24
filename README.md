@@ -15,8 +15,8 @@ In this repository you'll find:
 - PCB layouts (KiCad), with 3D views
 - KiCad libraries: symbols, footprints and 3D models for the Philips-specific parts
 - Schematic/PCB of a risercard, for testing the expansionboards
-- My own test firmware ([dIAG28 Testrom](Deepdive/dIAG28_Testrom/README.md)), for testing the boards with a signature analyser
-- My own calibration firmware ([cAL28 Testrom](Deepdive/cAL28_Testrom/README.md)), for checking and adjusting the analog boards; it has tests for N20 to N25 and the motherboard N1
+- My own test firmware ([dIAG28 Testrom](Deepdive/dIAG28/README.md)), for testing the boards with a signature analyser
+- My own calibration firmware ([cAL28 Testrom](Deepdive/cAL28/README.md)), for checking and adjusting the analog boards; it has tests for N20 to N25 and the motherboard N1
 - Logic analyzer captures (DSView) and scope screenshots
 - Data sheets of the components and photos of the boards
 - [Deepdive](Deepdive/README.md): an explanation of how everything works, board by board
@@ -32,7 +32,7 @@ Everything you find here is work-in-progress. It might be incomplete, and some p
 Everything I made myself is free to use: copy it, change it, build on it and enjoy it as much as you like. I'd appreciate a reference to the [GitHub page of this project](https://github.com/deqit/PhilipsPM2528); if you copy my work, please put a link to it next to the copy.
 
 - **Documentation, Deepdive pages, images, captures, schematics and PCB layouts:** [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), full text in [LICENSE](LICENSE). You may share and adapt them for any purpose, also commercially, as long as you give credit (© Dethmer, DEQIT), link to this project and say if you made changes.
-- **Code (the dIAG28 Testrom in `Firmware/CustomFirmware/dIAG28_Testrom`, the cAL28 Testrom in `Firmware/CustomFirmware/cAL28_Testrom`, and their shared code in `Firmware/CustomFirmware/_common`):** [MIT License](https://opensource.org/licenses/MIT), see [Firmware/CustomFirmware/dIAG28_Testrom/LICENSE](Firmware/CustomFirmware/dIAG28_Testrom/LICENSE) and [Firmware/CustomFirmware/cAL28_Testrom/LICENSE](Firmware/CustomFirmware/cAL28_Testrom/LICENSE).
+- **Code (the dIAG28 Testrom in `Firmware/Custom/dIAG28`, the cAL28 Testrom in `Firmware/Custom/cAL28`, and their shared code in `Firmware/Custom/_common`):** [MIT License](https://opensource.org/licenses/MIT), see [Firmware/Custom/dIAG28/LICENSE](Firmware/Custom/dIAG28/LICENSE) and [Firmware/Custom/cAL28/LICENSE](Firmware/Custom/cAL28/LICENSE).
 - **DSView decoder SA PM2528 (`Data/DSView/Decoders/sa_pm2528`):** [GNU General Public License, version 2 or later (GPL-2.0-or-later)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), as stated in the header of `pd.py`. It's based on the libsigrokdecode 'Signature' decoder (© 2019 Shirow Miura), so it keeps that decoder's license.
 
 This covers my own work only. The third-party material listed under [Legal notice](#legal-notice) keeps its own copyright. The Ghidra project holds the Philips firmware: my annotations are covered by CC BY 4.0, the firmware itself isn't.

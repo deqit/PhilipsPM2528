@@ -1,7 +1,7 @@
 # dIAG28 Testrom · Test 5
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · **Test 5** · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
 
-Test 5 checks the mains sync, the watchdog and the ADC TEST switch, like the Philips test 5 (synchronous mains/ADC start circuit). Philips shows the three checks one after the other; test 5 of dIAG28 runs them at the same time and shows each result as a digit of bars. It uses no signature analysis, so you need no analyser.
+Test 5 checks the mains sync, the watchdog and the ADC TEST switch, like the Philips test 5 (synchronous mains/ADC start circuit). Philips shows the three checks one after the other; test 5 of the dIAG28 Testrom runs them at the same time and shows each result as a digit of bars. It uses no signature analysis, so you need no analyser.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).

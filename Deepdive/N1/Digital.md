@@ -20,7 +20,7 @@ The signals to the other sheets are the hierarchical labels in the "Sheet interf
 | **Interrupt** | /INT, /INT0, ENI, /WDTO | Interrupt to the CPU, interrupt source flag, its reset, watchdog time-out | TP1012 (/INT) |
 | **Reset** | /RESET | Power-on reset of the CPU (C1805, V1803) | TP1001 (/RESET) |
 | **CFI** | SCFI, /CFI | Crest-factor overload from N24, latched; read by the CPU through D1703 | |
-| **ADC control** (interface) | SRUP | Start Ramp-Up, from the CPU to N20; also the round marker of the [dIAG28 Testrom](../dIAG28_Testrom/SignatureAnalysis.md) | TP1004 (SRUP) |
+| **ADC control** (interface) | SRUP | Start Ramp-Up, from the CPU to N20; also the round marker of the [dIAG28 Testrom](../dIAG28/SignatureAnalysis.md) | TP1004 (SRUP) |
 | | XC20 | Counter-overflow pulse from N20 to T1 of the CPU; the trigger-button line of the testrom | TP1013 (XC20) |
 | | N20_CP | ADC clock to N20, selected by S1801A (see [CP selection](#cp-selection)) | TP1002 (CP) |
 | **Expanders** (interface) | PROG | Strobe of the 8243 expanders | TP1005 (PROG) |
@@ -36,14 +36,14 @@ The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-
 - **Port 2:** P20-P23 are the expander bus and the high address bits, P24-P27 the device select.
 - **T0** outputs the 2 MHz clock (6 MHz / 3) for the ADC, **T1** counts the overflow pulses (**XC20**) of the ADC counter.
 - D1808B inverts ALE for the address latch (**/ALE**; ALE itself is on test pin TP1008). R1810 (12k1 to ▽2) pulls its LS-TTL output up to a proper CMOS high level, as R1811, R1812 and R1814 do on the other D1808 outputs. (R1810 is not on Fig 7.5; its place follows from the component layout and is still to be checked on the board.)
-- The small violet values on the Port 1 lines are the signatures of test 0 of the [dIAG28 Testrom](../dIAG28_Testrom/Test00.md#expected-signatures), measured at the CPU pins: 16 clocks per round on **PROG**, no QUAL (logic 1 = `UP73`).
+- The small violet values on the Port 1 lines are the signatures of test 0 of the [dIAG28 Testrom](../dIAG28/Test00.md#expected-signatures), measured at the CPU pins: 16 clocks per round on **PROG**, no QUAL (logic 1 = `UP73`).
 
 ![N1 CPU](assets/N1_Section_CPU.png "N1 CPU (P8035)")
 
 ### Address latch and program memory (2 x 2716)
 - **D1804 / D1805 (HEF40175):** the address latch. These are edge-triggered flip-flops, clocked through D1808B by the inverted ALE: on the falling edge of ALE they take the low address byte (A0-A7) from the data bus and hold it for the rest of the cycle. So A0-A7 change just after ALE falls, about 100 ns later, not while ALE is high as with a transparent latch.
 - **D1810 / D1813 (2716):** the firmware, 2 × 2 KB. D1810 holds 2514.5 (0x000-0x7FF), D1813 holds 2515.6 (0x800-0xFFF). P20-P22 are address lines A8-A10; P23 acts as A11 and selects one of the two, through **x/D1810OE** / **x/D1813OE** from the [Memory read decoding](#memory-read-decoding).
-- The small violet values on the address pins of D1810 are the signatures of test 12, the free run, of the [dIAG28 Testrom](../dIAG28_Testrom/Test12.md#expected-signatures): 64 clocks per round on **ALE**, no QUAL (logic 1 = `A70F`). The addresses are the same on D1813.
+- The small violet values on the address pins of D1810 are the signatures of test 12, the free run, of the [dIAG28 Testrom](../dIAG28/Test12.md#expected-signatures): 64 clocks per round on **ALE**, no QUAL (logic 1 = `A70F`). The addresses are the same on D1813.
 
 ![N1 Address latch and program memory](assets/N1_Section_AddressMemory.png "N1 Address latch and program memory")
 

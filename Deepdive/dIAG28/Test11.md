@@ -82,7 +82,7 @@ Neither part checks:
 ## Part SA: signatures
 Press any key on the front panel while the test runs: the display shows `t11. SA`. The same words now go out in a fixed series, always for address 22, and the test no longer stops at a wrong answer. Now you can follow the signals over the whole card. Press a key again to go back to the self-test; the trigger button goes back to the menu, as always.
 
-Use this part when the self-test shows `1`, or when you know which function fails and want to find the pin. These are dIAG28 signatures; they have nothing to do with those in the Philips manual.
+Use this part when the self-test shows `1`, or when you know which function fails and want to find the pin. These are signatures of the dIAG28 Testrom; they have nothing to do with those in the Philips manual.
 
 **Setup.** As for the self-test, and also:
 - Set the switches to address 22: A5, A3 and A2 on, all others off, **SRQ off** too. With another address the signals of the HEF4738V are different.

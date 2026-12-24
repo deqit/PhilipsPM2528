@@ -37,7 +37,7 @@ A2301 and V2301 form a Howland current source. A2301 holds the voltage across th
 > The voltages are calculated with an ideal op-amp. In the MΩ ranges the output is a 0.09 V source behind 0.9 MΩ or 9 MΩ, not a current source, so the full-scale voltage is far below 2 V and not linear. The firmware has no Ω linearisation, so something outside N23 must make up for this. Still open: measure the output with 1 MΩ and 10 MΩ on the 2000 kΩ and 20 MΩ ranges.
 
 ## Testing
-[Test N23](../cAL28_Testrom/TestN23.md) of the cAL28 Testrom compares each current with a known resistor, and measures the voltage on the 2000 kΩ range.
+[Test N23](../cAL28/TestN23.md) of the cAL28 Testrom compares each current with a known resistor, and measures the voltage on the 2000 kΩ range.
 
 ---
 N23 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

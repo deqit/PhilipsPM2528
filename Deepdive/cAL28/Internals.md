@@ -156,13 +156,13 @@ Tests N23, N24, N25 and N1 share their measuring routines. `PairTask` measures z
 | - | - | - | - |
 | `SCALE_1V` | N23 steps 1 to 4, N24 steps 2 and 3, N25 steps 2 and 3, N1 (all but step 2) | The difference minus 20.000 | The sum / 16 in 0.01 % |
 | `SCALE_HALF` | N24 step 4 | 2 × the difference minus 20.000 | The sum / 16 in 0.01 % |
-| `SCALE_TENTH` | N25 step 4, N1 step 2 | 10 × the difference minus 20.000 | The sum / 16 in 0.01 % |
+| `SCALE_TENTH` | N24 step 5, N25 step 4, N1 step 2 | 10 × the difference minus 20.000 | The sum / 16 in 0.01 % |
 | `SCALE_MV` | N23 step 5 | The difference | The sum / 160 in mV |
 | `SCALE_SUM` | N25 step 5 | The difference | None: the test itself takes the sum |
 
 Test N23 (`Tests/Test_N23.a48`) sets the relays from a table, one byte per step, and measures the 0 socket (Y1).
 
-Test N24 (`Tests/Test_N24.a48`) does the same for the AC ranges, and measures the output of N25 (Y3). It switches K2201 and K2202 off 10 ms before it closes K1609, because K1609 would short the output of N22 at gain ×1. Step 5 reads **/CFI** (D1703 P43) on every pass and clears the latch with **SAZ**.
+Test N24 (`Tests/Test_N24.a48`) does the same for the AC ranges, and measures the output of N25 (Y3). It switches K2201 and K2202 off 10 ms before it closes K1609, because K1609 would short the output of N22 at gain ×1. Step 6 reads **/CFI** (D1703 P43) on every pass and clears the latch with **SAZ**.
 
 Test N25 (`Tests/Test_N25.a48`) works the same way. In step 5, `T25_HALF` tells whether K2501 is open (0) or closed (1). After each half `T25Half` switches the relay, and after the second half `RatioShow` works out the ratio, as in step 3 of test N22.
 
@@ -190,8 +190,8 @@ Only one test runs at a time, so all tests share the status cells, as in the [dI
 | 03 | Digit A | Number done | Number done | Number done |
 | 04-05 | Digits B and C | Sum (step 1: highest) | Sum | Sum |
 | 06 | - | - | Sum, third byte | Sum, third byte |
-| 07-08 | - | Last deviation | Measuring zero | Measuring zero (N24 step 5: time left for the mark) |
-| 09-10 | - | Step 1: lowest | Step 3: first half of the ratio | The last sum, or the stored one; N25 step 5: first half of the ratio (N24 step 5: the digit) |
+| 07-08 | - | Last deviation | Measuring zero | Measuring zero (N24 step 6: time left for the mark) |
+| 09-10 | - | Step 1: lowest | Step 3: first half of the ratio | The last sum, or the stored one; N25 step 5: first half of the ratio (N24 step 6: the digit) |
 | 11-15 | - | No result yet, three digits, sign | The same | The same |
 | 16-17 | - | - | - | ADC input, scale |
 | 18 | - | - | - | N25 step 5: which half |

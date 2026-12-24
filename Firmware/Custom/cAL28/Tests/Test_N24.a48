@@ -7,19 +7,20 @@
 ; Step 2, 200 mV range: 0.1 V rms. Shows the deviation in 0.01 %, with its sign (R1410 on N1).
 ; Step 3, 2 V range: 1 V rms, the same (R1413).
 ; Step 4, 20 V range: 5 V rms, the same (R1416).
-; Steps 2 to 4, key OFFSET: the last result becomes the reference (lamp on), and the display shows the deviation from
+; Steps 2 to 5, key OFFSET: the last result becomes the reference (lamp on), and the display shows the deviation from
 ;         it: for the frequency response. OFFSET again: back to the normal reading.
-; Step 5, crest factor, 2 V range: an upper c on the last digit, as in the original firmware, as long as the
+; Step 5, 200 V range: 10 V rms, the same (R1419). N25 only gets 0.1 V: one clock pulse is 0.05 %.
+; Step 6, crest factor, 2 V range: an upper c on the last digit, as in the original firmware, as long as the
 ;         detector of N24 trips (and 0.5 s after), else blank.
 ;
-; Steps 2 to 4 measure with Pair.a48. Must stay in one page (conditional jumps, table).
+; Steps 2 to 5 measure with Pair.a48. Must stay in one page (conditional jumps, table).
 ;****************************************************************************************
 
-T24_STEPS       .EQ     5               ; number of steps
+T24_STEPS       .EQ     6               ; number of steps
 T24_SETTLE      .EQ     250             ; passes (2.5 s) to settle: N25 is slow
 T24_HOLD        .EQ     50              ; passes (0.5 s) that the mark stays on the display
 
-; Data of step 5
+; Data of step 6
 T24_SHOWN       .EQ     S_LOW           ; the last digit on the display, $FF = nothing yet
 T24_LEFT        .EQ     S_DEV           ; passes left for the mark
 
@@ -55,7 +56,7 @@ T24Start
         MOV        R0,#S_WAIT
         MOV        @R0,#T24_SETTLE
         RET
-.still                                                        ; steps 1 and 5
+.still                                                        ; steps 1 and 6
         MOV        R0,#A_MODE
         MOV        @R0,#ADC_NORMAL
         MOV        R0,#T24_SHOWN
@@ -69,10 +70,11 @@ T24Table                                                      ; per step: D1703 
         .DB        %11110000+SCALE_1V                         ; 200 mV: none
         .DB        %11000000+SCALE_1V                         ; 2 V:    K1403, K1404
         .DB        %10100000+SCALE_HALF                       ; 20 V:   K1403, K1405
+        .DB        %01100000+SCALE_TENTH                      ; 200 V:  K1403, K1406
         .DB        %11000000+SCALE_1V                         ; 2 V:    K1403, K1404
 
 ;**********************
-; Output: A = 0: step 1 or 5, without conversions. Destroys: R0
+; Output: A = 0: step 1 or 6, without conversions. Destroys: R0
 T24Measures
         MOV        R0,#S_STEP
         MOV        A,@R0

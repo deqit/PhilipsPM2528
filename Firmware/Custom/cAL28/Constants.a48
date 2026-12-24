@@ -33,9 +33,9 @@ T_STATUS03      .EQ     $2F             ; digit A   count                  count
 T_STATUS04      .EQ     $30             ; digit B   sum (step 1: highest)  sum                 sum
 T_STATUS05      .EQ     $31             ; digit C   sum                    sum                 sum
 T_STATUS06      .EQ     $32             ; -         -                      sum, high           sum, high
-T_STATUS07      .EQ     $33             ; -         deviation              deviation           deviation (N24 step 5: passes left)
+T_STATUS07      .EQ     $33             ; -         deviation              deviation           deviation (N24 step 6: passes left)
 T_STATUS08      .EQ     $34             ; -         deviation              deviation           deviation
-T_STATUS09      .EQ     $35             ; -         step 1: lowest         step 3: first half  N25: first half (N24 step 5: digit)
+T_STATUS09      .EQ     $35             ; -         step 1: lowest         step 3: first half  N25: first half (N24 step 6: digit)
 T_STATUS10      .EQ     $36             ; -         step 1: lowest         step 3: first half  N25: first half
 T_STATUS11      .EQ     $37             ; -         no result yet          no result yet       no result yet
 T_STATUS12      .EQ     $38             ; -         digit 1                digit 1             digit 1

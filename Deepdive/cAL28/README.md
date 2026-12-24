@@ -36,7 +36,7 @@ The AC trimmers on N1 are part of test N24. The options N26 and N27 aren't in th
 | [Test N21](TestN21.md) | The ADC Analog: noise, fixed error, setting the two references, single conversions, and the recovery of auto-zero |
 | [Test N22](TestN22.md) | The DC Amplifier: hold still for the scope, zero and gain |
 | [Test N23](TestN23.md) | The Current Source: the four currents, and the voltage on the MΩ ranges |
-| [Test N24](TestN24.md) | The AC Amplifier: hold still for the scope, the gain and the frequency response on three ranges, and the crest factor detector |
+| [Test N24](TestN24.md) | The AC Amplifier: hold still for the scope, the gain and the frequency response on four ranges, and the crest factor detector |
 | [Test N25](TestN25.md) | The RMS Converter: hold still for the DMM, scale, balance, a small signal, and the output divider |
 | [Test N1](TestN01.md) | The motherboard: the DC input divider and the current ranges |
 | [Internals](Internals.md) | How the firmware works: program flow, keys, conversions, memory map and building |

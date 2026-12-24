@@ -20,7 +20,7 @@ Use **cAL28-2**. All cards in, S1801A at 50 Hz, the switch S2501 on N25 in its n
 The signal reaches N25 through N24. So put the reference DMM on **TP2505**, the input of N25, against **TP2506** (0V), and not on the sockets: that keeps the gain of N24 out of the measurement. The voltage has to be stable and within 10 % of the value in the table.
 
 > [!NOTE]
-> Set the offset of N24 first ([test N24](TestN24.md), step 1), and the gains of N24 (steps 2 to 4 of that test) after N25.
+> Set the offset of N24 first ([test N24](TestN24.md), step 1), and the gains of N24 (steps 2 to 5 of that test) after N25.
 
 ## What it does
 The relays are set as the original firmware does it for the 2 V range of VAC. Step 3 uses VDC+AC, because VAC blocks DC. The LED in the V AC key is on, or the one in the V DC/AC key in step 3. They return to the start state when you go back to the menu.

@@ -1,0 +1,11 @@
+;****************************************************************************************
+; The watchdog.
+; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
+;****************************************************************************************
+
+;**********************
+; Pulse the watchdog, as the original MainLoop does (0x09dc).
+PulseWatchdog
+        ORL        P1,#%00100000
+        ANL        P1,#%11011111
+        RET

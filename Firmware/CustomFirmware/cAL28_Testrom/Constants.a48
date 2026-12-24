@@ -90,17 +90,8 @@ KEY_LONG        .EQ     %00010000       ; added to the key in K_EVENT: long pres
 KEY_EXT         .EQ     %00100000       ; column P43, row P51: HSM on / off
 
 ;**********************
-; 7-segment codes (bit 0 = segment a ... bit 6 = g, 0 = on)
-SEG_BLANK       .EQ     %01111111
-SEG_C           .EQ     %00100111       ; c: d, e, g
-SEG_A           .EQ     %00001000       ; A: a, b, c, e, f, g
-SEG_L           .EQ     %01000111       ; L: d, e, f
-SEG_N           .EQ     %00101011       ; n: c, e, g
-SEG_2           .EQ     %00100100       ; 2: a, b, d, e, g
-SEG_DASH        .EQ     %00111111       ; -: g
-SEG_LOW         .EQ     %01110111       ; _: d
-SEG_CFI         .EQ     %00011110       ; upper c: a, f, g; the crest factor mark of the original firmware
-SEG_8           .EQ     %00000000       ; 8: all segments
+; 7-segment codes SEG_*
+        .in ../_common/Segments.a48
 
 ;**********************
 ; Decimal points (WritePoints), 0 = on

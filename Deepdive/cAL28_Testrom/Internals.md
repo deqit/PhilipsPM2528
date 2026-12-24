@@ -1,7 +1,7 @@
 # cAL28 Testrom · Internals
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
 
-How the cAL28 Testrom works inside. The source is in the folder `Firmware/cAL28_Testrom` of this repository. How to use the testrom is in the [Manual](Manual.md).
+How the cAL28 Testrom works inside. The source is in the folder `Firmware/CustomFirmware/cAL28_Testrom` of this repository. How to use the testrom is in the [Manual](Manual.md).
 
 ## Two versions
 cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` only say which cards are in the menu and which files go where; everything outside the folder `Tests` is shared. So after a change in a shared file, build both.
@@ -17,13 +17,22 @@ cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` 
 | `Start.a48` | Vectors, start and main loop |
 | `Splashscreen.a48`, `Menu.a48`, `Keyboard.a48` | Splash screen, menu and keys |
 | `Constants.a48` | RAM map and constants |
-| `InitRoutines.a48`, `HelperRoutines.a48`, `DisplayRoutines.a48` | Relays and lamps, delays, 7-segment display |
+| `HelperRoutines.a48` | Sign lamp; includes the delay, the watchdog pulse and the decimal points from `_common` |
 | `Adc.a48`, `Arithmetic.a48` | Conversions, 16-bit arithmetic |
 | `ResultStart.a48`, `Result.a48` | Three digits and a sign on the display |
 | `Bridge.a48` | Calls from bank 1 to routines in bank 0 |
 | `StepKeys.a48` | UP and DOWN in a test with steps, its waiting time, and its function LED |
 | `PairTask.a48`, `Pair.a48`, `PairMaths.a48` | Measuring in pairs: measuring zero, then the input |
 | `Ratio.a48` | The ratio of two voltages that should be 10 : 1, for tests N22 and N25 |
+
+The folder `Firmware/CustomFirmware/_common` holds the code that cAL28 shares with [dIAG28](../dIAG28_Testrom/README.md):
+
+| File | Contents |
+| - | - |
+| `Init.a48` | Start state of port P1, the relays and the lamps |
+| `Display.a48` | The 7-segment table and the six digits |
+| `Delay.a48`, `Watchdog.a48`, `Points.a48` | 10 ms delay, watchdog pulse, decimal points |
+| `Segments.a48` | The 7-segment codes (`SEG_*`) |
 
 `MainsSync.a48` is only used by test N21, so it's only in cAL28-1. `AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2.
 
@@ -209,14 +218,14 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for [dIAG28](../dIAG28_Testrom/Internals.md#two-rom-banks).
 
 ## Building
-The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task ("Assemble cAL28-1 and cAL28-2") builds both versions. Each one gives two files of exactly 2 KB in the folder `bin`:
+The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware` in VS Code: the default build task ("Assemble all") builds both versions and dIAG28, and there is a separate task for each one. Each one gives two files of exactly 2 KB, next to the source:
 
 | Source | Socket D1810 | Socket D1813 |
 | - | - | - |
 | `Main1.a48` | `cal28-1_lo.bin` | `cal28-1_hi.bin` |
 | `Main2.a48` | `cal28-2_lo.bin` | `cal28-2_hi.bin` |
 
-The two files of a version belong together: always program both from the same build.
+The two files of a version belong together: always program both from the same build. After a change in `Firmware/CustomFirmware/_common`, build dIAG28 again as well.
 
 ---
 cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**

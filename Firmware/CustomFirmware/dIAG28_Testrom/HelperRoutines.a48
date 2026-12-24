@@ -1,0 +1,30 @@
+        .in ../_common/Delay.a48
+
+;**********************
+; The main loop's watchdog pulse: none while test 5 starves the watchdog (T_TestState_STARVE).
+; Destroys: A, R0
+MainPulseWatchdog
+        MOV        R0,#T_STATE
+        MOV        A,@R0
+        XRL        A,#T_TestState_STARVE
+        JNZ        PulseWatchdog
+        RET
+
+        .in ../_common/Watchdog.a48
+
+;**********************
+; Show A (0-4) decimal points: D202 P7, active low, P70 = point 1 ... P73 = point 4.
+; Points 1..A on, the others off: P7 = ($0F shifted left A times) AND $0F.
+; Destroys: A, R1
+TestShowPoints
+        MOV        R1,A
+        INC        R1                                         ; DJNZ below: A shifts
+        MOV        A,#%00001111
+        JMP        .next
+.shift
+        RL         A
+.next
+        DJNZ       R1,.shift
+        ANL        A,#%00001111                               ; falls through to WritePoints: keep Points.a48 right behind this
+
+        .in ../_common/Points.a48

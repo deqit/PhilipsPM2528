@@ -1,0 +1,15 @@
+        .in ../_common/Delay.a48
+        .in ../_common/Watchdog.a48
+        .in ../_common/Points.a48
+
+;**********************
+; Sign lamp: A = SIGN_OFF, SIGN_PLUS or SIGN_MINUS. D202 P6, 1 = on; the Vpeak marks (P62, P63) go off.
+; Destroys: A, R1
+WriteSign
+        MOV        R1,A
+        MOV        A,#%01011111
+        OUTL       P2,A                                       ; select N2 / D202
+        MOV        A,R1
+        MOVD       P6,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET

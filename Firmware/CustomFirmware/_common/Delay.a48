@@ -1,0 +1,16 @@
+;****************************************************************************************
+; Waiting.
+; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
+;****************************************************************************************
+
+;**********************
+; Wait 10 ms: 10 x (2 + 198 x 2 + 2) cycles = 4000 cycles of 2.5 us.
+; Destroys: R2, R3
+Delay10msecs
+        MOV        R3,#$0A
+.delay_outer
+        MOV        R2,#$C6
+.delay_inner
+        DJNZ       R2,.delay_inner
+        DJNZ       R3,.delay_outer
+        RET

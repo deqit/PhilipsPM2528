@@ -1,0 +1,12 @@
+        .in ../_common/Init.a48
+
+;****************************************************************************************
+; Trigger (XC20 on T1): counter cleared and started, no lock-out.
+; Destroys: A, R0
+InitTrigger
+        CLR        A
+        MOV        T,A
+        STRT       CNT                                            ; count falling edges on T1
+        MOV        R0,#T_TRIG_LOCK
+        MOV        @R0,#0
+        RET

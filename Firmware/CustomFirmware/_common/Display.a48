@@ -1,4 +1,9 @@
 ;****************************************************************************************
+; The six digits. The 7-segment table must be at $0200.
+; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
+;****************************************************************************************
+
+;****************************************************************************************
 ; The 7-segment table lives at the start of the page. Lookup7SegmentCodeForDigit reads it.
 ; which reads its own page: the routine must stay in the same page.
         .DO *>$0200

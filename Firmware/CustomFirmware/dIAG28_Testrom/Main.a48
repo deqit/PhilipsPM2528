@@ -1,6 +1,6 @@
 ; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
         .cr 8048
-        .TF bin/diag28_lo.bin,BIN                                   ; bank 0: D1810, $000-$7FF (bank 1: see below)
+        .TF diag28_lo.bin,BIN                                       ; bank 0: D1810, $000-$7FF (bank 1: see below)
 
         .or $0000
 
@@ -53,7 +53,7 @@ MainLoop
         .in Tests/Test_99_Next.a48                          ; fits in the same gap
         .in Tests/Test_01.a48                               
         .in InitRoutines.a48
-        .in DisplayRoutines.a48                             ; 7-segment table at $0200
+        .in ../_common/Display.a48                           ; 7-segment table at $0200
         .in SignatureAnalysis/SAHelpers.a48
         .in Tests/TestHelpers.a48
         .in Tests/Test_03.a48
@@ -76,7 +76,7 @@ MainLoop
 ; - bank 1 calls bank 0:   SEL MB0, CALL, SEL MB1
 ; - conditional jumps and DJNZ stay in their page, MOVP reads its own page: no SEL needed.
 ; Code in bank 0 always runs with MB0 selected, code in bank 1 with MB1.
-        .TF bin/diag28_hi.bin,BIN                               ; before .or: .or closes an open BIN file
+        .TF diag28_hi.bin,BIN                                   ; before .or: .or closes an open BIN file
         .or $0000
         .in Tests/TestWatchdog.a48
         .in Tests/TestBars.a48

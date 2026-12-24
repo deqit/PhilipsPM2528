@@ -20,7 +20,7 @@ A universal USB programmer for EPROMs, flash memory and microcontrollers, with t
 
 ### DSLogic Plus and DSView
 The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView is its open-source program, with protocol decoders from the sigrok project. It is used to watch the CPU bus and the ports, for example during start-up, and as a signature analyser for the dIAG28 Testrom. For that, the Signature decoder was adapted to the PM2528: see [Logic analyser (DSView)](../dIAG28_Testrom/SignatureAnalysis.md#logic-analyser-dsview).
-- In this repository: captures in `Data/SignalCaptures`, the decoder and its configuration in `Firmware/dIAG28_Testrom/DSView`
+- In this repository: captures, configurations and the decoder in `Data/DSView`
 - Website: [DSLogic Plus](https://www.dreamsourcelab.com/shop/logic-analyzer/dslogic-plus/) · [DSView on GitHub](https://github.com/DreamSourceLab/DSView) · [sigrok decoders](https://sigrok.org/wiki/Libsigrokdecode)
 
 ### Siglent SDS2000X Plus
@@ -38,7 +38,7 @@ A free, open-source reverse-engineering suite from the NSA. It turns the EPROM d
 - Website: [Ghidra on GitHub](https://github.com/NationalSecurityAgency/ghidra)
 
 ### Visual Studio Code
-A free code editor from Microsoft. It is used to develop the assembler code of the [dIAG28 Testrom](../dIAG28_Testrom/README.md) and the [cAL28 Testrom](../cAL28_Testrom/README.md); a build task in the `.vscode` folder of each testrom starts the assembler.
+A free code editor from Microsoft. It is used to develop the assembler code of the [dIAG28 Testrom](../dIAG28_Testrom/README.md) and the [cAL28 Testrom](../cAL28_Testrom/README.md); the build tasks in `Firmware/.vscode` start the assembler.
 - Website: [Visual Studio Code](https://code.visualstudio.com/)
 
 ### SB-Assembler

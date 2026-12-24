@@ -44,7 +44,7 @@ TestShowDigits
         SEL        MB0
         MOV        R2,#SEG_T
         MOV        A,#%00001011                               ; point after "t0n" (P72)
-        CALL       TestWritePoints
+        CALL       WritePoints
         CALL       Update7SegmentDisplay
         SEL        MB1
         RET

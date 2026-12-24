@@ -117,7 +117,7 @@ T00ShowPhase
 ; Write the decimal points (A, active low), then the digits R2-R7.
 ; Destroys: A, R1
 T00Show
-        CALL       TestWritePoints
+        CALL       WritePoints
         JMP        Update7SegmentDisplay                      ; returns to our caller
 
 ;**********************
@@ -222,4 +222,3 @@ T00TimerTest
 .bad
         MOV        A,#2
         RET
-

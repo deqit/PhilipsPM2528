@@ -1,7 +1,7 @@
 # dIAG28 Testrom · Internals
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
 
-How the dIAG28 Testrom works inside. The source is in the folder `Firmware/dIAG28_Testrom` of this repository. How to use the testrom is in the [Manual](Manual.md); the signature-analysis scheme, the patterns and the data format are on the [Signature analysis](SignatureAnalysis.md) page.
+How the dIAG28 Testrom works inside. The source is in the folder `Firmware/CustomFirmware/dIAG28_Testrom` of this repository. The code it shares with the [cAL28 Testrom](../cAL28_Testrom/README.md) is in `Firmware/CustomFirmware/_common`: the start state of the relays and lamps, the 7-segment display, the decimal points, the 10 ms delay and the watchdog pulse. How to use the testrom is in the [Manual](Manual.md); the signature-analysis scheme, the patterns and the data format are on the [Signature analysis](SignatureAnalysis.md) page.
 
 ## Program flow
 ```mermaid
@@ -38,7 +38,7 @@ stateDiagram-v2
 | `T_TestState_RUN` (1) | The test's own | The test's Step on every pass (through `TestStep`). A trigger enters the menu again, with the same test; after test 0 `TestTask` sets `T_NUMBER` to 1 first, so the menu goes on with test 1 |
 | `T_TestState_STARVE` (2) | The test's own | As `T_TestState_RUN`, but `MainPulseWatchdog` skips the watchdog pulse. Only `WdPhase` (tests 5 and 6) sets and clears it, for the starved phase of the watchdog check. A trigger enters the menu, as in `T_TestState_RUN` |
 
-The decimal points are D202 P70-P73 (0 = on), the points of the digits in R2-R5 of `Update7SegmentDisplay`; `TestShowPoints` lights points 1 … n, `TestWritePoints` writes any pattern (test 0 uses it for `t00.0` and its error codes, `TestShowBars` for the point of `t05.` to `t11.`). Test 3 uses its own copy, `T03ShowPoint`. Point 4 (P73) goes out first, point 1 (P70) last.
+The decimal points are D202 P70-P73 (0 = on), the points of the digits in R2-R5 of `Update7SegmentDisplay`; `TestShowPoints` lights points 1 … n, `WritePoints` writes any pattern (test 0 uses it for `t00.0` and its error codes, `TestShowBars` for the point of `t05.` to `t11.`). Test 3 uses its own copy, `T03ShowPoint`. Point 4 (P73) goes out first, point 1 (P70) last.
 
 Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `dIAG28` for 2 s, pulsing the watchdog. It's not a test and not a state.
 
@@ -228,14 +228,14 @@ Each digit is a shift register on N2. `Update7SegmentDisplay` takes the six segm
 `Delay10msecs` waits 4000 cycles of 2.5 µs = 10 ms. One pass of the main loop takes that plus the time of the trigger check and of a step, so the watchdog (P1.5) is pulsed about every 10 ms (`MainPulseWatchdog`, which calls `PulseWatchdog`), as in the original main loop.
 
 ## Building
-The code is written for sbasm 3 (`.cr 8048`). In VS Code the default build task ("Assemble 8035 code") runs `sbasm.py` on the open file; assemble `Main.a48`. One run gives two files of exactly 2 KB in the folder `bin`, each for its own 2716:
+The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware` in VS Code: the task "Assemble dIAG28" runs `sbasm.py` on `Main.a48`, and the default build task ("Assemble all") builds both versions of cAL28 as well. One run gives two files of exactly 2 KB, next to `Main.a48`, each for its own 2716:
 
 | File | Socket |
 | - | - |
 | `diag28_lo.bin` | D1810 |
 | `diag28_hi.bin` | D1813 |
 
-A second `.TF` line in `Main.a48`, followed by `.or $0000`, closes the first file and starts the second. The two files belong together: always program both from the same build.
+A second `.TF` line in `Main.a48`, followed by `.or $0000`, closes the first file and starts the second. The two files belong together: always program both from the same build. After a change in `Firmware/CustomFirmware/_common`, build both versions of cAL28 again as well.
 
 ---
 dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**

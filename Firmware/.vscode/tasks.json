@@ -1,11 +1,13 @@
 {
     // See https://go.microsoft.com/fwlink/?LinkId=733558
     // for the documentation about the tasks.json format
+    // Open the folder Firmware in VS Code: the paths start there.
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Assemble cAL28-1 and cAL28-2",
+            "label": "Assemble all",
             "dependsOn": [
+                "Assemble dIAG28",
                 "Assemble cAL28-1",
                 "Assemble cAL28-2"
             ],
@@ -17,6 +19,23 @@
             "problemMatcher": []
         },
         {
+            "label": "Assemble dIAG28",
+            "type": "shell",
+            "command": "d:\\tools\\sbasm30312b\\sbasm.py",
+            "args": [
+                "Main.a48"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/CustomFirmware/dIAG28_Testrom"
+            },
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Assemble cAL28-1",
             "type": "shell",
             "command": "d:\\tools\\sbasm30312b\\sbasm.py",
@@ -24,7 +43,7 @@
                 "Main1.a48"
             ],
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}/CustomFirmware/cAL28_Testrom"
             },
             "group": "build",
             "presentation": {
@@ -41,7 +60,7 @@
                 "Main2.a48"
             ],
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}/CustomFirmware/cAL28_Testrom"
             },
             "group": "build",
             "presentation": {

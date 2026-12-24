@@ -4,7 +4,7 @@
 How to use the cAL28 Testrom: preparing the meter and working the menu. How the firmware works inside is on the [Internals](Internals.md) page.
 
 ## What you need
-- Two 2716 EPROMs (2 KB each) for cAL28-1 or for cAL28-2, programmed with the files from `Firmware/cAL28_Testrom/bin` (see [Building](Internals.md#building)). Always use two files with the same number:
+- Two 2716 EPROMs (2 KB each) for cAL28-1 or for cAL28-2, programmed with the files from `Firmware/CustomFirmware/cAL28_Testrom` (see [Building](Internals.md#building)). Always use two files with the same number:
 
   | Socket | Replaces | cAL28-1: N20 to N23 | cAL28-2: N24, N25 and N1 |
   | - | - | - | - |

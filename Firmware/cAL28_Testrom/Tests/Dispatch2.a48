@@ -1,0 +1,23 @@
+;****************************************************************************************
+; cAL28-2: hooks for the tests, one test per card. They are all in bank 1 (Tests/Dispatch2_High.a48).
+; T_NUMBER holds the card number (24 = N24), K_EVENT the key event of this pass (AUTO long never
+; gets here). For feedback: put four 7-segment codes in R4-R7 and call ShowTest.
+;****************************************************************************************
+
+;**********************
+; Called once, when a test starts.
+; Destroys: A, C, R0-R7
+TestInit
+        SEL        MB1
+        CALL       TestInitHigh
+        SEL        MB0
+        RET
+
+;**********************
+; Called on every main-loop pass (about 10 ms) while a test runs.
+; Destroys: A, C, R0-R7
+TestStep
+        SEL        MB1
+        CALL       TestStepHigh
+        SEL        MB0
+        RET

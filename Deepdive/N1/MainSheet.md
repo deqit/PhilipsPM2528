@@ -65,7 +65,7 @@ X1004 takes the logic winding TR1D: its ends TR1.13 (pin 4) and TR1.15 (pin 5) g
 
 ### V/Ω input and divider
 - **V/Ω input:** the high-voltage input. Relay K1401 sends it to the AC amplifier, K1201 (through R1205) straight to N22 HI and K1302 connects the current source N23 to it.
-- **Divider R1201 (OM503):** a thick-film divider network. K1202-K1204 pick the tap for the DC ranges; R1202-R1204 are the trimmers. K1303 ties the foot of the divider to measuring zero.
+- **Divider R1201 (OM503):** a thick-film divider network. K1202-K1204 pick the tap for the DC ranges; R1202-R1204 are the trimmers. K1303 ties pin 13 to measuring zero. The last resistor (9.98 kΩ, pins 13 and 14) is then part of the feedback of N22, which needs it for its gain of 10 (see [N22 Operation](../N22/Operation.md#gain)).
 
 ![N1 V/Ω input and divider](assets/N1_Section_InputDivider.png "N1 V/Ω input and divider")
 

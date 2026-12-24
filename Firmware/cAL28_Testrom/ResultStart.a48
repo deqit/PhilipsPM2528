@@ -1,0 +1,15 @@
+;**********************
+; Start the step again: no digits, no sign, and some auto-zero first.
+; Destroys: A, C, R0-R7
+ResultRestart
+        CALL       ResultClear
+        MOV        R0,#S_FIRST
+        MOV        @R0,#1
+        MOV        A,#SEG_BLANK
+        CALL       ResultFill
+        MOV        A,#ADC_IN_VREF
+        CALL       AdcSelect
+        CALL       AdcSaz
+        CLR        A                                          ; SIGN_OFF
+        CALL       WriteSign
+        JMP        ResultWaitShow                             ; returns to our caller

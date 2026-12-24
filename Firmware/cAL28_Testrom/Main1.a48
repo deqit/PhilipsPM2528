@@ -1,0 +1,81 @@
+; cAL28-1 Testrom for the Philips PM2528: calibration of the analog cards. This ROM: N20 to N23; the other: Main2.a48.
+; Start, menu, display, keys and ADC are shared with the other ROM: a change there needs a new build of both.
+; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
+        .cr 8048
+        .TF bin/cal28-1_lo.bin,BIN                            ; bank 0: D1810, $000-$7FF (bank 1: see below)
+
+        .or $0000
+
+ROM_NUMBER      .EQ     1               ; on the splash screen
+TEST_FIRST      .EQ     20              ; first card in the menu
+TEST_LAST       .EQ     23              ; last expansion card in the menu
+MENU_N1         .EQ     0               ; 1 = N1 in the menu, after TEST_LAST
+
+        .in Constants.a48                                     ; RAM-map, other global constants
+        .in Start.a48                                         ; vectors, start and main loop
+
+;****************************************************************************************
+; Conditional jumps must stay in their page (256 bytes).
+; Fixed: $0200, the 7-segment table (DisplayRoutines).
+        .in InitRoutines.a48
+        .in HelperRoutines.a48
+        .in Arithmetic.a48
+        .in Tests/Test_N21_Step4.a48
+        .no $0100                                             ; page start
+        .in Keyboard.a48
+        .in Tests/Dispatch1.a48
+        .in MainsSync.a48
+        .in Splashscreen.a48
+        .in DisplayRoutines.a48                               ; 7-segment table at $0200
+        .in Menu.a48
+        .no $0300                                             ; page start
+        .in Adc.a48
+        .in ResultStart.a48
+        .no $0400                                             ; page start
+        .in Tests/Test_N20.a48                                ; two pages, $0400 and $0500
+        .no $0600                                             ; page start
+        .in Tests/Test_N21.a48                                ; two pages, $0600 and $0700
+        .in Result.a48                                        ; must follow Test_N21
+        .DO *>$0800
+        .ER F,Result.a48 runs past its page
+        .FI
+        .no $0800,$00                                         ; fill the 2716
+
+;****************************************************************************************
+; Bank 1: the second ROM, D1813, $800-$FFF, in its own file. The sbasm 8048 overlay only knows
+; $000-$7FF, so the addresses start at $0000 again: the listing shows $000 for $800.
+; JMP and CALL go to the bank of the last SEL MBx, and sbasm doesn't check that:
+; - bank 0 calls bank 1:   SEL MB1, CALL, SEL MB0 (RET restores the address, not the MB setting)
+; - bank 1 calls bank 0:   SEL MB0, CALL, SEL MB1
+; Code in bank 0 always runs with MB0 selected, code in bank 1 with MB1.
+        .TF bin/cal28-1_hi.bin,BIN                            ; before .or: .or closes an open BIN file
+        .or $0000
+        .in Tests/Dispatch1_High.a48
+        .in Bridge.a48
+        .in Tests/Test_N22.a48                                ; three pages, $0000-$02FF
+        .in Ratio.a48
+        .DO *>$0300
+        .ER F,Ratio.a48 runs past its page
+        .FI
+        .no $0300                                             ; page start
+        .in PairMaths.a48
+        .DO *>$0400
+        .ER F,PairMaths.a48 runs past its page
+        .FI
+        .no $0400                                             ; page start
+        .in Pair.a48
+        .DO *>$0500
+        .ER F,Pair.a48 runs past its page
+        .FI
+        .no $0500                                             ; page start
+        .in PairTask.a48
+        .in StepKeys.a48
+        .DO *>$0600
+        .ER F,StepKeys.a48 runs past its page
+        .FI
+        .no $0600                                             ; page start
+        .in Tests/Test_N23.a48
+        .DO *>$0700
+        .ER F,Test N23 runs past its page
+        .FI
+        .no $0800,$00                                         ; fill the 2716

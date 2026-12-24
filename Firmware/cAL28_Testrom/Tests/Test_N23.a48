@@ -1,0 +1,82 @@
+;****************************************************************************************
+; Test N23, current source. Display: "23.", the step and its point, and three digits. In bank 1.
+; The relays are set as the original firmware does for the 2-wire resistance ranges. A resistor goes on the
+; V/Ohm and 0 sockets; N22 (x1) drives the 0 socket, and the ADC measures that socket.
+; UP / DOWN: next / previous step.
+;
+; Steps 1 to 4: 100 Ohm at 10 mA, 1 kOhm at 1 mA, 10 kOhm at 100 uA, 100 kOhm at 10 uA. Each gives 1 V = 20 000
+;         clock pulses in HSM. Shows the deviation from the nominal value in 0.01 %, with its sign.
+; Step 5: the 2000 kOhm range, 1 MOhm. Shows the voltage in mV, without its polarity.
+;
+; Only HSM, so the EXT lamp is on. Each result is the average of 8 pairs: measuring zero, then the 0 socket.
+; First result: one low bar per 2 pairs. "---": no usable conversion, or (with sign) out of range.
+;
+; Measures with Pair.a48.
+;****************************************************************************************
+
+T23_STEPS       .EQ     5               ; number of steps
+
+;**********************
+; Start with step 1.
+; Destroys: A, C, R0-R7
+T23Init
+        MOV        A,#1                                       ; falls through
+
+;**********************
+; Start step A: the relays, nothing measured, and time to settle.
+; Destroys: A, C, R0-R7
+T23Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        ADD        A,#T23Relays-1
+        MOVP       A,@A
+        MOV        R2,A
+        MOV        A,#%11001111
+        OUTL       P2,A                                       ; select D1701
+        MOV        A,R2
+        MOVD       P5,A                                       ; K2301, K2302, K2307
+        SWAP       A
+        MOVD       P4,A                                       ; K2303-K2306
+        MOV        A,#%1010
+        MOVD       P7,A                                       ; K2201, K2202 (x1), K1304 and K1305 on
+        MOV        A,#%11101111
+        OUTL       P2,A                                       ; select D1703
+        MOV        A,#%0111
+        MOVD       P7,A                                       ; K1204 off, K1303 on
+        MOV        A,#%11011111
+        OUTL       P2,A                                       ; select D1702
+        MOV        A,#%0100
+        MOVD       P4,A                                       ; K1302 on: N23 to the V/Ohm socket
+        MOV        A,#%1010
+        MOVD       P5,A                                       ; K1201 on
+        ANL        P2,#%00001111                              ; deselect all expanders
+        MOV        R0,#S_INPUT
+        MOV        @R0,#ADC_IN_LO
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#T23_STEPS
+        MOV        R0,#S_SCALE
+        MOV        @R0,#SCALE_MV
+        JZ         .start
+        MOV        @R0,#SCALE_1V
+.start
+        JMP        PairStart                                  ; returns to our caller
+
+T23Relays                                                     ; D1701 per step: P4 (high nibble) and P5, low = on
+        .DB        %11011011                                  ; 200 Ohm:   K2305, K2301
+        .DB        %11011101                                  ; 2000 Ohm:  K2305, K2302
+        .DB        %01011111                                  ; 20 kOhm:   K2305, K2303
+        .DB        %10011111                                  ; 200 kOhm:  K2305, K2304
+        .DB        %11101100                                  ; 2000 kOhm: K2306, K2302, K2307
+
+;**********************
+; Every pass: the keys, the waiting time, then one conversion.
+; Destroys: A, C, R0-R7
+T23Step
+        MOV        R7,#T23_STEPS
+        CALL       StepKeys
+        JNZ        T23Start                                   ; returns to our caller
+        JNC        .done
+        JMP        PairTask                                   ; returns to our caller
+.done
+        RET

@@ -1,0 +1,30 @@
+;**********************
+; The relays for VAC and VDC+AC, as the original firmware sets them: the V/Ohm socket to N24, K2501 off.
+; Input: R4, high nibble = D1703 P6, the range (K1403-K1406); R5 = AC_COUPLED or DC_COUPLED. Destroys: A, R2, R3
+AC_COUPLED      .EQ     %1000           ; D1702 P5: K1402 off (VAC)
+DC_COUPLED      .EQ     %1100           ; D1702 P5: K1402 on (VDC+AC)
+
+AcRelays
+        MOV        A,#%11001111
+        OUTL       P2,A                                       ; select D1701
+        MOV        A,#%1111
+        MOVD       P7,A                                       ; K2201 and K2202 off, before K1609: that would short N22
+        ANL        P2,#%00001111                              ; deselect all expanders
+        CALL       HighDelay
+        MOV        A,#%11011111
+        OUTL       P2,A                                       ; select D1702
+        MOV        A,#%0001
+        MOVD       P4,A                                       ; K1401 on: the V/Ohm socket to N24
+        MOV        A,R5
+        MOVD       P5,A
+        MOV        A,#%11101111
+        OUTL       P2,A                                       ; select D1703
+        MOV        A,#%1111
+        MOVD       P7,A                                       ; K1202-K1204 and K1303 off
+        MOV        A,R4
+        SWAP       A
+        MOVD       P6,A
+        MOV        A,#%1100
+        MOVD       P5,A                                       ; K1609 on: 0 socket to measuring zero; K2501 off
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET

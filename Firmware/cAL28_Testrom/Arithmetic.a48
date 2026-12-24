@@ -1,0 +1,65 @@
+;****************************************************************************************
+; 16-bit arithmetic for the tests. Numbers are signed, in R7:R6 (high, low); in RAM the low byte comes first.
+;****************************************************************************************
+
+;**********************
+; R7:R6 = R7:R6 - @R0. Destroys: A, C, R0
+WordSubtract
+        MOV        A,R6
+        CPL        A
+        ADD        A,@R0
+        CPL        A
+        MOV        R6,A
+        INC        R0
+        MOV        A,R7
+        CPL        A
+        ADDC       A,@R0
+        CPL        A
+        MOV        R7,A
+        RET
+
+;**********************
+; R7:R6 = -R7:R6. Destroys: A, C
+WordNegate
+        MOV        A,R6
+        CPL        A
+        ADD        A,#1
+        MOV        R6,A
+        MOV        A,R7
+        CPL        A
+        ADDC       A,#0
+        MOV        R7,A
+        RET
+
+;**********************
+; Output: C = 1: R7:R6 is outside +/- 256 * n. Input: A = $100 - n. Destroys: A, R2
+WordRange
+        MOV        R2,A
+        MOV        A,R7
+        JB7        .minus
+        ADD        A,R2
+        RET
+.minus
+        CPL        A
+        ADD        A,R2
+        RET
+
+;**********************
+; @R0 = R7:R6. Destroys: A, R0
+WordStore
+        MOV        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,R7
+        MOV        @R0,A
+        RET
+
+;**********************
+; R7:R6 = @R0. Destroys: A, R0
+WordLoad
+        MOV        A,@R0
+        MOV        R6,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R7,A
+        RET

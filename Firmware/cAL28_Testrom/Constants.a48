@@ -7,7 +7,8 @@
 ;   $26-$2A  result of the last conversion
 ;   $2B-$2F  data of the running test
 ;   $30      ADC mode
-;   $31-$3F  free
+;   $31-$3C  data of the running test
+;   $3D-$3F  data of the running test
 ;****************************************************************************************
 
 ;**********************
@@ -28,7 +29,28 @@ S_STEP          .EQ     $2B             ; step of the test, 1 = first
 S_PHASE         .EQ     $2C             ; phase within the step
 S_WAIT          .EQ     $2D             ; passes left before the next phase
 S_DIGITB        .EQ     $2E             ; result digit (N20: B), 7-segment code
-S_DIGITC        .EQ     $2F             ; result digit (N20: C), 7-segment code
+S_DIGITC        .EQ     $2F             ; result digit (N20: C), 7-segment code. Must follow S_DIGITB (T20ModeDigit)
+S_DIGITA        .EQ     $31             ; N20: result digit A, 7-segment code (same place as S_COUNT)
+S_SUMX          .EQ     $2E             ; N22, N23: third, highest byte of S_SUM (same place as S_DIGITB)
+S_COUNT         .EQ     $31             ; N21: conversions or pairs done for this result
+S_SUM           .EQ     $32             ; N21: 2 bytes: sum of the pairs (step 1: the highest)
+S_DEV           .EQ     $34             ; N21: 2 bytes: deviation of the last conversion
+S_LOW           .EQ     $36             ; N21: 2 bytes: step 1: the lowest
+S_FIRST         .EQ     $38             ; N21: 1 = no result yet since the start of the step
+S_DIGITS        .EQ     $39             ; N21: 3 bytes: the result, 7-segment codes
+S_SIGN          .EQ     $3C             ; N21: sign of the result, SIGN_*
+S_INPUT         .EQ     $3D             ; Pair.a48: the input to measure, ADC_IN_*
+S_SCALE         .EQ     $3E             ; Pair.a48: what to show, SCALE_*
+S_HALF          .EQ     $3F             ; N25: half of the ratio, 0 = first
+
+;**********************
+; What Pair.a48 shows (S_SCALE)
+SCALE_1V        .EQ     0               ; deviation from 1 V
+SCALE_HALF      .EQ     1               ; deviation from 0.5 V
+SCALE_MV        .EQ     2               ; the voltage in mV
+SCALE_TENTH     .EQ     4               ; deviation from 0.1 V
+SCALE_SUM       .EQ     8               ; only the sum, for a ratio
+SETTLE_TICKS    .EQ     100             ; passes (1 s) to settle, after relays or a new step
 
 ;**********************
 ; States (T_STATE)
@@ -37,9 +59,7 @@ TS_RUN          .EQ     1               ; a test runs
 
 ;**********************
 ; Global Settings
-TEST_FIRST      .EQ     20              ; first card in the menu: N20
-TEST_LAST       .EQ     25              ; last expansion card in the menu: N25 (at most 99)
-TEST_N1         .EQ     1               ; the motherboard N1, after TEST_LAST: its AC trimmers come last
+TEST_N1         .EQ     1               ; the motherboard N1: after TEST_LAST, if MENU_N1 = 1 (Main1.a48, Main2.a48)
 KEY_LONG_TICKS  .EQ     100             ; long press: main-loop passes (about 10 ms each) = 1 second
 
 ;**********************
@@ -59,13 +79,16 @@ SEG_A           .EQ     %00001000       ; A: a, b, c, e, f, g
 SEG_L           .EQ     %01000111       ; L: d, e, f
 SEG_N           .EQ     %00101011       ; n: c, e, g
 SEG_2           .EQ     %00100100       ; 2: a, b, d, e, g
-SEG_H           .EQ     %00001001       ; H: b, c, e, f, g
 SEG_DASH        .EQ     %00111111       ; -: g
+SEG_LOW         .EQ     %01110111       ; _: d
+SEG_CFI         .EQ     %00011110       ; upper c: a, f, g; the crest factor mark of the original firmware
 SEG_8           .EQ     %00000000       ; 8: all segments
 
 ;**********************
 ; Decimal points (WritePoints), 0 = on
 POINT_2         .EQ     %00001101       ; P71: only the point behind the second digit (test)
+POINT_2_3       .EQ     %00001001       ; P71 and P72: behind the card and behind the step (test)
+POINT_RATIO     .EQ     %00000001       ; P71, P72 and P73: also behind the first result digit (test N22)
 POINT_3         .EQ     %00001011       ; P72: only the point behind the third digit (menu)
 
 ;**********************

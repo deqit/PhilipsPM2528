@@ -11,7 +11,7 @@ An explanation of how the PM2528 works, board by board. If you're new to the met
 - See [dIAG28 Testrom: test firmware](dIAG28_Testrom/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
 - See [cAL28 Testrom: calibration firmware](cAL28_Testrom/README.md "cAL28 Testrom: calibration firmware for the analog boards")
 
-There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. One [One ROM](Tools/README.md#one-rom) can hold all three.
+There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. cAL28 comes in two versions, because its tests don't fit in one pair. One [One ROM](Tools/README.md#one-rom) can hold them all.
 
 | | [Philips](Firmware/README.md) | [dIAG28](dIAG28_Testrom/README.md) | [cAL28](cAL28_Testrom/README.md) |
 | - | - | - | - |
@@ -19,9 +19,9 @@ There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for 
 | Works on | The whole meter | CPU, display, keys, relay drivers, interrupts, option cards | N20 to N25, and N1 |
 | Card N20 | In | Taken out | In |
 | Operated with | The front keys, or the IEC bus | A trigger button on **XC20** | The front keys |
-| You need | - | For most tests a signature analyser | For test N20 nothing; the adjustments will need a reference meter and a stable source |
+| You need | - | For most tests a signature analyser | For test N20 nothing; a reference meter for N21; a scope and a stable voltage for N22; five resistors for N23; a function generator, a scope and a true rms meter for N24 and N25 |
 | Images in `Firmware` | `Philips` | `dIAG28_Testrom/bin` | `cAL28_Testrom/bin` |
-| Tests | - | 0 to 12, and 99 | N20 |
+| Tests | - | 0 to 12, and 99 | cAL28-1: N20 to N23; cAL28-2: N24 and N25 |
 
 For a repair, start with dIAG28: cAL28 only works when the digital part is good. For the adjustments, go on with cAL28.
 

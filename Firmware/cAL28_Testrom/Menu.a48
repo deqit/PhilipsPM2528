@@ -1,6 +1,6 @@
 ;****************************************************************************************
 ; The main menu: one test per card. Shows "cAL.n20" and waits.
-;   UP / DOWN   next / previous card: N20 ... N25, N1, and round again
+;   UP / DOWN   next / previous card of this ROM, round and round
 ;   AUTO        start the test: "20." and four digits for the test (ShowTest)
 ; In a test:
 ;   AUTO long   back to the main menu, same test
@@ -23,13 +23,15 @@ MenuTask
 .done
         RET
 
-.up                                                           ; N20 ... N25, N1, N20
+.up                                                           ; TEST_FIRST ... TEST_LAST, N1 if it's there, TEST_FIRST
         MOV        R0,#T_NUMBER
         MOV        A,@R0
         XRL        A,#TEST_LAST
+        .DO MENU_N1
         JZ         .n1
         MOV        A,@R0
         XRL        A,#TEST_N1
+        .FI
         JZ         .first
         INC        @R0
         JMP        MenuShow                                   ; returns to our caller
@@ -41,9 +43,11 @@ MenuTask
         MOV        R0,#T_NUMBER
         MOV        A,@R0
         XRL        A,#TEST_FIRST
+        .DO MENU_N1
         JZ         .n1
         MOV        A,@R0
         XRL        A,#TEST_N1
+        .FI
         JZ         .last
         MOV        A,@R0
         DEC        A
@@ -52,9 +56,11 @@ MenuTask
 .last
         MOV        @R0,#TEST_LAST
         JMP        MenuShow                                   ; returns to our caller
+        .DO MENU_N1
 .n1
         MOV        @R0,#TEST_N1
         JMP        MenuShow                                   ; returns to our caller
+        .FI
 
 .start
         MOV        R0,#T_STATE
@@ -106,11 +112,18 @@ MenuShow
 
 ;**********************
 ; Show the running test: "20." and four digits of feedback for the user.
+; R4 is the step of the test, with a point behind it: "20.1." and three digits.
 ; Input: R4, R5, R6, R7 = 7-segment codes of the feedback digits, left to right (SEG_BLANK = empty)
 ; Destroys: A, C, R0-R3
 ShowTest
         CALL       CardDigits
         CALL       Update7SegmentDisplay
+        MOV        A,R4
+        XRL        A,#SEG_BLANK
+        JZ         .nostep
+        MOV        A,#POINT_2_3
+        JMP        WritePoints                                ; returns to our caller
+.nostep
         MOV        A,#POINT_2
         JMP        WritePoints                                ; returns to our caller
 

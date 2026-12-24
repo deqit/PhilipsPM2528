@@ -1,0 +1,87 @@
+;****************************************************************************************
+; The ratio of two voltages that should be 10 : 1. Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; The first half of a ratio, 8 pairs, is done: R7:R6 = S_LOW = S_SUMX:S_SUM / 16, rounded.
+; Destroys: A, C, R0, R4, R5
+RatioFirst
+        MOV        R0,#S_SUMX
+        MOV        A,@R0
+        MOV        R5,A
+        MOV        R0,#S_SUM
+        CALL       HighLoad
+        MOV        A,R6                                       ; to round
+        ADD        A,#8
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#0
+        MOV        R7,A
+        MOV        A,R5
+        ADDC       A,#0
+        MOV        R5,A
+        MOV        R4,#4
+        CALL       WordShift24
+        MOV        R0,#S_LOW
+        CALL       HighStore
+        RET
+
+;**********************
+; The second half, 8 pairs with a voltage about 10 x lower, is done as well: show how far the ratio is from 10.
+; P = S_LOW = the first sum / 16, Q = 10 x the second sum / 16 (must be below 32768).
+; |P - Q| / Q is the deviation, in 0.01 %. 10 % or more too low: the ratio itself. Too high: "---" with +.
+; Destroys: A, C, R0-R7
+RatioShow
+        MOV        R0,#S_SUM
+        CALL       HighLoad
+        MOV        R4,#1                                      ; Q = sum / 2 + sum / 8
+        CALL       WordShift
+        MOV        R0,#S_SUM
+        CALL       HighStore
+        MOV        R4,#2
+        CALL       WordShift
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_LOW
+        CALL       HighLoad
+        MOV        R0,#S_SUM
+        CALL       HighSubtract
+        CALL       ResultSign
+        CALL       RatioBelow
+        JNC        .far
+        CALL       RatioDigit
+        JNZ        .far                                       ; 10 % or more
+        CALL       RatioDigits
+        MOV        R0,#S_SUMX                                 ; 000: no sign
+        MOV        A,@R0
+        JNZ        .sign
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_OFF
+.sign
+        JMP        HighFinish                                 ; returns to our caller
+
+.far
+        MOV        R0,#S_SIGN
+        MOV        A,@R0
+        JB0        .high
+        MOV        @R0,#SIGN_OFF                              ; P / Q = ratio / 10
+        MOV        R0,#S_LOW
+        CALL       HighLoad
+        CALL       RatioDigits
+        CALL       HighFinish
+        MOV        A,#POINT_RATIO
+        SEL        MB0
+        CALL       WritePoints
+        SEL        MB1
+        RET
+.high                                                         ; a ratio of 11 or more: "---" with +
+        SEL        MB0
+        CALL       ResultDashes
+        SEL        MB1
+        RET

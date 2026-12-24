@@ -1,0 +1,53 @@
+;****************************************************************************************
+; Start a conversion on a mains edge, as the original firmware does (stepMainsSync). Otherwise hum gives
+; each conversion a different error. The status port D1814 (MOVX $20) pulses low on D7 and, half a
+; period later, on D6. A pulse lasts 16 us, so the port must be read at least every 15 us (6 cycles).
+;****************************************************************************************
+
+;**********************
+; For Test N21: T20Convert, but on a mains edge. Step 1 always uses D7. Steps 2 and 3 use D7 and D6 in turn,
+; pair by pair, so the error by hum averages out (both have an even number of pairs).
+; Use it exactly as T20Convert: a key returns to the caller of T21Step. Destroys: A, C, R0-R5
+T21Convert
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .edge                                      ; step 1: A = 0
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+.edge
+        CALL       MainsSync
+        JMP        T20Convert                                 ; returns to our caller
+
+;**********************
+; Wait for the mains pulse on D7 (bit 0 of A = 0) or D6 (1). Without pulses it gives up after 26 ms.
+; Destroys: A, R0, R3, R4
+MainsSync
+        MOV        R0,#$20
+        MOV        R3,#0
+        MOV        R4,#4                                      ; 4 x 256 passes of 10 cycles (25 us)
+        JB0        .d6
+.d7
+        MOVX       A,@R0
+        JB7        .d7b
+        RET
+.d7b
+        MOVX       A,@R0
+        JB7        .d7c
+        RET
+.d7c
+        DJNZ       R3,.d7
+        DJNZ       R4,.d7
+        RET
+.d6
+        MOVX       A,@R0
+        JB6        .d6b
+        RET
+.d6b
+        MOVX       A,@R0
+        JB6        .d6c
+        RET
+.d6c
+        DJNZ       R3,.d6
+        DJNZ       R4,.d6
+        RET

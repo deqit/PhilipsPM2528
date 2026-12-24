@@ -1,0 +1,207 @@
+;****************************************************************************************
+; Reading, arithmetic and result for tests that measure in pairs. Shared by the tests in bank 1.
+; Must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; The last conversion as a signed number: + = a positive input of the meter (POL = 1).
+; Output: C = 1: R7:R6 = the count with its sign, up to 32 000. C = 0: no usable conversion.
+; Destroys: A, R0-R5
+PairReading
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        CPL        A
+        JB1        .bad                                       ; not ready
+        MOV        R0,#A_READ
+        MOV        A,@R0
+        ADD        A,#$100-$04
+        JC         .bad                                       ; 40 000 or more
+        MOV        A,@R0
+        XRL        A,#$03
+        JNZ        .fits
+        INC        R0
+        MOV        A,@R0
+        ADD        A,#$100-$20
+        JC         .bad                                       ; 32 000 or more
+.fits
+        MOV        R7,#0
+        MOV        R6,#0
+        MOV        R0,#A_READ
+        MOV        R1,#3
+.byte
+        MOV        A,@R0
+        SWAP       A
+        CALL       .digit
+        MOV        A,@R0
+        CALL       .digit
+        INC        R0
+        DJNZ       R1,.byte
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB2        .good
+        CALL       HighNegate
+.good
+        CLR        C
+        CPL        C
+        RET
+.bad
+        CLR        C
+        RET
+.digit                                                        ; R7:R6 = R7:R6 * 10 + the low digit of A
+        ANL        A,#%00001111
+        MOV        R4,A
+        MOV        A,R6
+        ADD        A,R6
+        MOV        R2,A
+        MOV        A,R7
+        ADDC       A,R7
+        MOV        R3,A
+        MOV        A,R4
+        JMP        HighTimes5                                 ; returns to our caller
+
+;**********************
+; S_SIGN = the sign of R7:R6, and R7:R6 without its sign. Destroys: A, C, R0
+ResultSign
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_PLUS
+        MOV        A,R7
+        CPL        A
+        JB7        .done
+        MOV        @R0,#SIGN_MINUS
+        JMP        HighNegate                                 ; returns to our caller
+.done
+        RET
+
+;**********************
+; R7:R6 / 2^R4, without sign. WordShift24: R5:R7:R6. Destroys: A, C, R4 (WordShift: R5 too)
+WordShift
+        MOV        R5,#0
+WordShift24
+        CLR        C
+        MOV        A,R5
+        RRC        A
+        MOV        R5,A
+        MOV        A,R7
+        RRC        A
+        MOV        R7,A
+        MOV        A,R6
+        RRC        A
+        MOV        R6,A
+        DJNZ       R4,WordShift24
+        RET
+
+;**********************
+; Output: C = 1: R7:R6 < S_SUM. Destroys: A, R0
+RatioBelow
+        MOV        R0,#S_SUM
+        MOV        A,R6
+        CPL        A
+        ADD        A,@R0
+        INC        R0
+        MOV        A,R7
+        CPL        A
+        ADDC       A,@R0                                      ; C = 1: a borrow
+        RET
+
+;**********************
+; The next decimal digit of R7:R6 / S_SUM (R7:R6 < S_SUM < 32768): adds R7:R6 ten times and counts how
+; often S_SUM fits. Output: A = the digit, R7:R6 = the remainder. Destroys: C, R0-R5
+RatioDigit
+        MOV        R2,#0                                      ; R3:R2 = what is left
+        MOV        R3,#0
+        MOV        R4,#0                                      ; the digit
+        MOV        R5,#10
+.add
+        MOV        A,R2
+        ADD        A,R6
+        MOV        R2,A
+        MOV        A,R3
+        ADDC       A,R7
+        MOV        R3,A
+        MOV        R0,#S_SUM
+        MOV        A,R2
+        CPL        A
+        ADD        A,@R0
+        CPL        A
+        MOV        R1,A
+        INC        R0
+        MOV        A,R3
+        CPL        A
+        ADDC       A,@R0
+        CPL        A
+        JC         .next                                      ; doesn't fit
+        MOV        R3,A
+        MOV        A,R1
+        MOV        R2,A
+        INC        R4
+.next
+        DJNZ       R5,.add
+        MOV        A,R2
+        MOV        R6,A
+        MOV        A,R3
+        MOV        R7,A
+        MOV        A,R4
+        RET
+
+;**********************
+; S_DIGITS = the next three decimal digits of R7:R6 / S_SUM. Output: S_SUMX = 0: they are 000.
+; Destroys: A, C, R0-R7
+RatioDigits
+        MOV        R0,#S_SUMX
+        MOV        @R0,#0
+        CALL       .digit
+        MOV        R0,#S_DIGITS
+        MOV        @R0,A
+        CALL       .digit
+        MOV        R0,#S_DIGITS+1
+        MOV        @R0,A
+        CALL       .digit
+        MOV        R0,#S_DIGITS+2
+        MOV        @R0,A
+        RET
+.digit
+        CALL       RatioDigit
+        MOV        R0,#S_SUMX
+        MOV        R1,A
+        ORL        A,@R0
+        MOV        @R0,A
+        MOV        A,R1
+        SEL        MB0
+        CALL       Lookup7SegmentCodeForDigit
+        SEL        MB1
+        RET
+
+;**********************
+; Show S_DIGITS with the sign of S_SIGN, nothing measured yet for the next one. Destroys: A, C, R0-R7
+HighFinish
+        MOV        R0,#S_SIGN
+        MOV        A,@R0
+        SEL        MB0
+        CALL       ResultFinish
+        SEL        MB1
+        RET
+
+;**********************
+; A quarters are done: show a bar if there is no result yet. Then auto-zero.
+; Destroys: A, C, R0-R7
+ResultBar
+        MOV        R2,A
+        MOV        R0,#S_FIRST
+        MOV        A,@R0
+        JZ         HighWait
+        MOV        A,R2
+        ADD        A,#S_DIGITS-1
+        MOV        R0,A
+        MOV        @R0,#SEG_LOW
+        JMP        HighWaitShow                               ; returns to our caller
+
+;**********************
+; Auto-zero before the next conversion / time for the relays and the amplifiers to settle. Destroys: R0
+HighWait
+        MOV        R0,#S_WAIT
+        MOV        @R0,#ADC_AZ_TICKS
+        RET
+ResultSettle
+        MOV        R0,#S_WAIT
+        MOV        @R0,#SETTLE_TICKS
+        RET

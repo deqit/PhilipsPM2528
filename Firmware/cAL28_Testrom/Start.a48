@@ -1,0 +1,33 @@
+;******************************************************************
+        .no $0000
+RESET
+        JMP        Boot
+
+        .no $0003
+EXTIRQ
+        RETR
+
+        .no $0007
+TIMIRQ
+        RETR
+
+;******************************************************************
+; Fresh start, here we go!
+Boot
+        CALL       InitPortP1
+        CALL       InitRelays
+        CALL       InitIndicators
+        CALL       InitKeys
+        ENT0       CLK                                        ; 2 MHz on T0: the ADC clock CP (S1801A at 50 Hz: 60 Hz isn't supported)
+
+        CALL       Splashscreen
+
+        MOV        R0,#T_NUMBER
+        MOV        @R0,#TEST_FIRST
+        CALL       MenuEnter
+MainLoop
+        CALL       PulseWatchdog
+        CALL       KeyTask                                    ; scan the keys: K_EVENT
+        CALL       MenuTask                                   ; the menu, or one step of the test
+        CALL       Delay10msecs
+        JMP        MainLoop

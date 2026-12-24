@@ -1,0 +1,74 @@
+;****************************************************************************************
+; Bank 1: calls to routines of bank 0. Input, output and registers: see the routine itself.
+;****************************************************************************************
+
+HighConvert
+        SEL        MB0
+        CALL       AdcConvert
+        SEL        MB1
+        RET
+HighSelect
+        SEL        MB0
+        CALL       AdcSelect
+        SEL        MB1
+        RET
+HighSubtract
+        SEL        MB0
+        CALL       WordSubtract
+        SEL        MB1
+        RET
+HighNegate
+        SEL        MB0
+        CALL       WordNegate
+        SEL        MB1
+        RET
+HighStore
+        SEL        MB0
+        CALL       WordStore
+        SEL        MB1
+        RET
+HighLoad
+        SEL        MB0
+        CALL       WordLoad
+        SEL        MB1
+        RET
+HighTimes5
+        SEL        MB0
+        CALL       WordTimes5
+        SEL        MB1
+        RET
+HighRestart
+        SEL        MB0
+        CALL       ResultRestart
+        SEL        MB1
+        RET
+HighWaitShow
+        SEL        MB0
+        CALL       ResultWaitShow
+        SEL        MB1
+        RET
+HighSaz
+        SEL        MB0
+        CALL       AdcSaz
+        SEL        MB1
+        RET
+HighDelay
+        SEL        MB0
+        CALL       Delay10msecs
+        SEL        MB1
+        RET
+HighClear
+        SEL        MB0
+        CALL       ResultClear
+        SEL        MB1
+        RET
+HighFail
+        SEL        MB0
+        CALL       ResultFail
+        SEL        MB1
+        RET
+HighDashes
+        SEL        MB0
+        CALL       ResultDashes
+        SEL        MB1
+        RET

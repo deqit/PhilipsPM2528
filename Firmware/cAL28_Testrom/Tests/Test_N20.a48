@@ -1,29 +1,32 @@
 ;****************************************************************************************
-; Test N20, ADC control. Display: "20.", the step, a blank, and two digits with three bars each.
-; The two digits are B and C below. A bar is on when that check is good, so all three on = good. UP / DOWN: next / previous step.
-;
-; EXT: HSM on / off; the step starts again. Everything is checked in the chosen mode.
+; Test N20, ADC control. Display: "20.", the step and its point, and three digits A, B and C.
+; Each digit has three bars. A bar is on when that check is good, so all three on = good.
+; UP / DOWN: next / previous step. Both steps switch HSM themselves: one round without, one with.
 ;
 ; Step 1, control and timing. ADC input at measuring zero, so ramp-down is over at once and the
 ; duration of a conversion is the ramp-up time.
-;   digit B top      SAZ sets AZ (it breaks off a running conversion)
+;   digit A top      SAZ sets AZ (it breaks off a running conversion)
 ;           middle   SRUP clears AZ
-;           bottom   the conversion ends by itself
-;   digit C top      ramp-up takes 100 ms (HSM: 20 ms)
+;           bottom   the conversion ends by itself (without HSM)
+;   digit B: without HSM, digit C: with HSM
+;           top      ramp-up takes 100 ms (HSM: 20 ms)
 ;           middle   no XC20 pulses from ramp-up, and RC restarted the counter for ramp-down
 ;           bottom   ramp-up is still right when the counter starts at 10 000 or more. If SRUP
 ;                    doesn't block the overflow pulse that RC then gives, it's 10 ms short
 ; Step 2, counting. ADC input at +2VRef, which should give as many counts as the ramp-up.
-;   digit B top      200 000 counts (HSM: 40 000), +/- 2 %
+;   digit A top      the conversion ends by itself, without HSM
+;           middle   the same, with HSM
+;           bottom   POL is right: 0, a negative input. The sign lamp shows what POL is: 0 = -, 1 = +
+;   digit B: without HSM, digit C: with HSM
+;           top      200 000 counts (HSM: 40 000), +/- 2 %
 ;           middle   the conversion takes twice the ramp-up time, +/- 2 % (HSM: +/- 1 ms)
 ;           bottom   the counter stands still after the conversion
-;   digit C          POL: L or H (- = the conversion didn't end). The sign lamp shows it too: L = -, H = +
 ;****************************************************************************************
 
 T20_STEPS       .EQ     2               ; number of steps
 T20_PHASES      .EQ     4               ; entries per step in T20Table
 
-; Bars in S_DIGITB and S_DIGITC: 7-segment codes, 0 = on
+; Bars in S_DIGITA, S_DIGITB and S_DIGITC: 7-segment codes, 0 = on
 BAR_TOP         .EQ     %00000001       ; segment a
 BAR_MIDDLE      .EQ     %01000000       ; segment g
 BAR_BOTTOM      .EQ     %00001000       ; segment d
@@ -35,17 +38,23 @@ T20Init
         MOV        A,#1                                       ; falls through
 
 ;**********************
-; Start step A: its input to the ADC, all bars off, and some auto-zero first.
+; Start step A, with HSM off: its input to the ADC, all bars off, and some auto-zero first.
 ; Destroys: A, C, R0-R7
 T20Start
         MOV        R0,#S_STEP
         MOV        @R0,A
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
         MOV        R0,#S_PHASE
         MOV        @R0,#0
+        MOV        R0,#S_DIGITA
+        MOV        @R0,#SEG_BLANK
         MOV        R0,#S_DIGITB
         MOV        @R0,#SEG_BLANK
         MOV        R0,#S_DIGITC
         MOV        @R0,#SEG_BLANK
+        MOV        R0,#S_STEP
+        MOV        A,@R0
         DEC        A
         JZ         .zero
         MOV        A,#ADC_IN_VREF
@@ -57,7 +66,7 @@ T20Start
         CALL       AdcSaz
         MOV        A,#SIGN_OFF
         CALL       WriteSign
-        CALL       T20Wait
+        CALL       AdcWait
         JMP        T20Show                                    ; returns to our caller
 
 ;**********************
@@ -67,7 +76,6 @@ T20Step
         MOV        R0,#K_EVENT
         MOV        A,@R0
         JB4        .keys                                      ; long press: no meaning here
-        JB5        .hsm
         JB1        .up
         JB2        .down
 .keys
@@ -84,11 +92,6 @@ T20Step
 .done
         RET
 
-.hsm
-        CALL       AdcToggleHsm
-        MOV        R0,#S_STEP
-        MOV        A,@R0
-        JMP        T20Start                                   ; returns to our caller
 .up
         MOV        R0,#S_STEP
         MOV        A,@R0
@@ -144,7 +147,7 @@ T20Break
         IN         A,P1
         ANL        A,R5
         RRC        A                                          ; C = SAZ set it again
-        MOV        R0,#S_DIGITB
+        MOV        R0,#S_DIGITA
         MOV        R1,#BAR_TOP
         CALL       T20Bar
         MOV        A,R4
@@ -161,13 +164,16 @@ T20AfterBreak
         ANL        A,#%00000001
         MOV        R6,A                                       ; 1 = the counter was at 10 000 or more
         CALL       T20Convert
+        CALL       T20IsHsm
+        JC         .time                                      ; digit A is about the normal mode
         MOV        R0,#A_FLAGS
         MOV        A,@R0
         RRC        A
         RRC        A                                          ; C = ADC_READY
-        MOV        R0,#S_DIGITB
+        MOV        R0,#S_DIGITA
         MOV        R1,#BAR_BOTTOM
         CALL       T20Bar
+.time
         CALL       T20RampTime
         MOV        A,R6
         JNZ        .bar
@@ -181,14 +187,48 @@ T20AfterBreak
 T20Normal
         CALL       T20Convert
         CALL       T20RampTime
-        MOV        R0,#S_DIGITC
+        CALL       T20ModeDigit
         MOV        R1,#BAR_TOP
         CALL       T20Bar
         CALL       T20NoCarry
+        CALL       T20ModeDigit
         MOV        R1,#BAR_MIDDLE
-        MOV        R0,#S_DIGITC
         CALL       T20Bar
         JMP        T20LastPhase                               ; returns to our caller
+
+;**********************
+; Output: R0 = the digit for the mode of A_MODE: B without HSM, C with HSM. Destroys: A (keeps C)
+T20ModeDigit
+        MOV        R0,#A_MODE
+        MOV        A,@R0
+        MOV        R0,#S_DIGITB
+        JZ         .digit
+        INC        R0
+.digit
+        RET
+
+;**********************
+; Output: C = 1: HSM is on. Destroys: A, R0
+T20IsHsm
+        MOV        R0,#A_MODE
+        MOV        A,@R0
+        ADD        A,#$FF
+        RET
+
+;**********************
+; Bar R1 (BAR_*) of digit R0 (S_DIGIT*): on when C = 1, off when C = 0.
+; Destroys: A
+T20Bar
+        MOV        A,R1
+        JC         .on
+        ORL        A,@R0
+        MOV        @R0,A
+        RET
+.on
+        CPL        A
+        ANL        A,@R0
+        MOV        @R0,A
+        RET
 
 ; Step 2, in the next page.
 T20Count
@@ -204,25 +244,33 @@ T20PgEnd        .EQ     *-1/256
 
         .no $0500                                             ; page start: conditional jumps must not cross a page
 ;**********************
-; Step 2, phase 0: the reference as input. Also shows POL, as a letter and as the sign.
+; Step 2, phase 0: the reference as input. Also checks POL, and shows it as the sign.
 T20CountPage2
         CALL       T20Convert
+        MOV        R1,#BAR_TOP
+        CALL       T20IsHsm
+        JNC        .ends
+        MOV        R1,#BAR_MIDDLE
+.ends
         MOV        R0,#A_FLAGS
         MOV        A,@R0
-        MOV        R2,#SEG_DASH
-        MOV        R3,#SIGN_OFF
+        MOV        R0,#S_DIGITA
         CPL        A
-        JB1        .pol                                       ; not ready
-        MOV        R2,#SEG_H
-        MOV        R3,#SIGN_PLUS
+        MOV        R2,A
         CPL        A
-        JB2        .pol
-        MOV        R2,#SEG_L
-        MOV        R3,#SIGN_MINUS
-.pol
-        MOV        R0,#S_DIGITC
+        RRC        A
+        RRC        A                                          ; C = ADC_READY
+        CALL       T20Bar
         MOV        A,R2
-        MOV        @R0,A
+        MOV        R3,#SIGN_OFF
+        JB1        .pol                                       ; not ready, C = 0
+        MOV        R3,#SIGN_MINUS
+        JB2        .pol                                       ; POL = 0, C = 1
+        MOV        R3,#SIGN_PLUS
+        CLR        C
+.pol
+        MOV        R1,#BAR_BOTTOM
+        CALL       T20Bar
         MOV        A,R3
         CALL       WriteSign
         CALL       T20IsHsm
@@ -241,7 +289,7 @@ T20CountPage2
         MOV        R6,#3
 .check
         CALL       T20CountIn
-        MOV        R0,#S_DIGITB
+        CALL       T20ModeDigit
         MOV        R1,#BAR_TOP
         CALL       T20Bar
         MOV        A,R5
@@ -249,7 +297,7 @@ T20CountPage2
         MOV        A,R6
         MOV        R3,A
         CALL       T20TimeIn
-        MOV        R0,#S_DIGITB
+        CALL       T20ModeDigit
         MOV        R1,#BAR_MIDDLE
         CALL       T20Bar
         JMP        T20Next                                    ; returns to our caller
@@ -270,17 +318,18 @@ T20StillPage2
         JNZ        .moved
         CPL        C
 .moved
-        MOV        R0,#S_DIGITB
+        CALL       T20ModeDigit
         MOV        R1,#BAR_BOTTOM
         CALL       T20Bar                                     ; falls through
 
 ;**********************
-; End of the last phase of a step: show the bars, phase 0 again, auto-zero.
+; End of the last phase of a step: show the bars, phase 0 again in the other mode, auto-zero.
 ; Destroys: A, C, R0-R7
 T20LastPhase
+        CALL       AdcToggleHsm
         MOV        R0,#S_PHASE
         MOV        @R0,#0
-        CALL       T20Wait
+        CALL       AdcWait
         JMP        T20Show                                    ; returns to our caller
 
 ;**********************
@@ -298,22 +347,8 @@ T20Convert
         DEC        A
         MOV        PSW,A
         MOV        R0,#S_PHASE                                ; phase 1 needs the counter of phase 0
-        MOV        @R0,#0                                     ; falls through
-
-;**********************
-; Auto-zero before the next conversion. Destroys: R0
-T20Wait
-        MOV        R0,#S_WAIT
-        MOV        @R0,#ADC_AZ_TICKS
-        RET
-
-;**********************
-; Output: C = 1: HSM is on. Destroys: A, R0
-T20IsHsm
-        MOV        R0,#A_MODE
-        MOV        A,@R0
-        ADD        A,#$FF
-        RET
+        MOV        @R0,#0
+        JMP        AdcWait                                    ; returns to our caller
 
 ;**********************
 ; Is the duration that of the ramp-up alone: 97-104 ms, or 18-22 ms with HSM?
@@ -390,9 +425,9 @@ T20NoCarry
         RET
 
 ;**********************
-; Bar R1 of digit C, then the next phase.
+; Step 1: bar R1 of digit B or C, then the next phase.
 T20Bar3
-        MOV        R0,#S_DIGITC
+        CALL       T20ModeDigit
         CALL       T20Bar                                     ; falls through
 
 ;**********************
@@ -403,17 +438,19 @@ T20Next
         MOV        A,@R0
         INC        A
         MOV        @R0,A
-        CALL       T20Wait                                    ; falls through
+        CALL       AdcWait                                    ; falls through
 
 ;**********************
-; Show the step and the two digits with bars.
+; Show the step and the three digits.
 ; Destroys: A, C, R0-R7
 T20Show
         MOV        R0,#S_STEP
         MOV        A,@R0
         CALL       Lookup7SegmentCodeForDigit
         MOV        R4,A
-        MOV        R5,#SEG_BLANK
+        MOV        R0,#S_DIGITA
+        MOV        A,@R0
+        MOV        R5,A
         MOV        R0,#S_DIGITB
         MOV        A,@R0
         MOV        R6,A
@@ -421,18 +458,3 @@ T20Show
         MOV        A,@R0
         MOV        R7,A
         JMP        ShowTest                                   ; returns to our caller
-
-;**********************
-; Bar R1 (BAR_*) of digit R0 (S_DIGIT*): on when C = 1, off when C = 0.
-; Destroys: A
-T20Bar
-        MOV        A,R1
-        JC         .on
-        ORL        A,@R0
-        MOV        @R0,A
-        RET
-.on
-        CPL        A
-        ANL        A,@R0
-        MOV        @R0,A
-        RET

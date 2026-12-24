@@ -1,0 +1,34 @@
+;****************************************************************************************
+; cAL28-1: the tests in bank 1, called by TestInit and TestStep (Tests/Dispatch1.a48) with SEL MB1.
+; N22 and N23.
+;****************************************************************************************
+
+;**********************
+; Destroys: A, C, R0-R7
+TestInitHigh
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#22
+        JNZ        .n23
+        JMP        T22Init                                    ; returns to our caller
+.n23
+        XRL        A,#%00000001                               ; 23? (A was the number XOR 22)
+        JNZ        .none
+        JMP        T23Init                                    ; returns to our caller
+.none
+        RET
+
+;**********************
+; Destroys: A, C, R0-R7
+TestStepHigh
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#22
+        JNZ        .n23
+        JMP        T22Step                                    ; returns to our caller
+.n23
+        XRL        A,#%00000001                               ; 23? (A was the number XOR 22)
+        JNZ        .none
+        JMP        T23Step                                    ; returns to our caller
+.none
+        RET

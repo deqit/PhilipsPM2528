@@ -1,0 +1,172 @@
+;****************************************************************************************
+; Measure in pairs, with HSM: measuring zero, then the input S_INPUT. The difference counts, without its polarity.
+; A result is the average of 8 pairs. First result: one low bar per 2 pairs.
+; S_SCALE  SCALE_1V, SCALE_HALF: the deviation from 1 V or 0.5 V (20 000 or 10 000 clock pulses), in 0.01 %
+;          SCALE_TENTH: the deviation from 0.1 V, in 0.01 %
+;          SCALE_MV: the voltage in mV
+;          SCALE_SUM: no result, no bars. The test takes over when S_COUNT = PAIRS: the sum is in S_SUMX:S_SUM
+; "---": no usable conversion, or (with sign) out of range: 10 % or more, or 1000 mV or more.
+; Bank 1. PairAdd must stay in one page, and so must PairTask (conditional jumps).
+;****************************************************************************************
+
+PAIRS           .EQ     8               ; pairs per average
+
+;**********************
+; The conversion of the input: its difference with measuring zero, into the sum. Input: R7:R6 = the reading.
+; Destroys: A, C, R0-R7
+PairAdd
+        MOV        R0,#S_DEV
+        CALL       HighSubtract
+        MOV        R0,#S_PHASE                                ; next: measuring zero
+        MOV        @R0,#0
+        MOV        A,#ADC_IN_ZERO
+        CALL       HighSelect
+        MOV        A,R7                                       ; without its polarity
+        CPL        A
+        JB7        .positive
+        CALL       HighNegate
+.positive
+        MOV        R0,#S_SCALE
+        MOV        A,@R0
+        JB1        .add                                       ; SCALE_MV: the voltage itself
+        JB3        .add                                       ; SCALE_SUM: the same
+        JB2        .tenth
+        JB0        .half
+.minus
+        MOV        A,R6                                       ; - 20 000
+        ADD        A,#$E0
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#$B1
+        MOV        R7,A
+        SEL        MB0
+        MOV        A,#$100-8                                  ; 2048 = 10.24 %: the sum fits in 16 bits
+        CALL       WordRange
+        SEL        MB1
+        JNC        .add
+        SEL        MB0
+        JMP        ResultOver                                 ; "---" with its sign; returns to our caller
+
+.tenth                                                        ; SCALE_TENTH: x 10 first
+        MOV        A,R7
+        ADD        A,#$100-$0C                                ; 3072 or more: x 10 doesn't fit
+        JC         .far
+        MOV        A,R6
+        ADD        A,R6
+        MOV        R2,A
+        MOV        A,R7
+        ADDC       A,R7
+        MOV        R3,A
+        CLR        A
+        CALL       HighTimes5
+        JMP        .minus
+.half                                                         ; SCALE_HALF: x 2 first
+        MOV        A,R7
+        ADD        A,#$100-$40
+        JC         .far
+        MOV        A,R6
+        ADD        A,R6
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,R7
+        MOV        R7,A
+        JMP        .minus
+.far
+        MOV        R7,#$7F                                    ; +
+        SEL        MB0
+        JMP        ResultOver                                 ; "---" with +; returns to our caller
+
+.add                                                          ; S_SUMX:S_SUM (S_SUMX: only right with SCALE_MV)
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        INC        @R0
+        MOV        R0,#S_SUMX
+        JNZ        .more
+        MOV        @R0,A                                      ; the first pair
+.more
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_SUMX
+        MOV        A,@R0
+        ADDC       A,#0
+        MOV        @R0,A
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        XRL        A,#PAIRS
+        JZ         .full
+        MOV        R0,#S_SCALE
+        MOV        A,@R0
+        JB3        .nobar
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        JB0        .nobar
+        RR         A                                          ; quarters done
+        JMP        ResultBar                                  ; returns to our caller
+.nobar
+        JMP        HighWait                                   ; returns to our caller
+
+;**********************
+; All 8 pairs are done: the result.
+.full
+        MOV        R0,#S_SCALE
+        MOV        A,@R0
+        JB3        .nobar                                     ; SCALE_SUM: the test does the rest
+        MOV        R0,#S_SUMX
+        MOV        A,@R0
+        MOV        R5,A
+        MOV        R0,#S_SUM
+        CALL       HighLoad
+        MOV        R0,#S_SCALE
+        MOV        A,@R0
+        JB1        .voltage
+
+        CALL       ResultSign
+        MOV        A,R6                                       ; (sum + 8) / 16 = 0.01 %
+        ADD        A,#8
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#0
+        MOV        R7,A
+        MOV        R4,#4
+        CALL       WordShift
+        MOV        A,R6
+        ORL        A,R7
+        JNZ        .show
+        MOV        R0,#S_SIGN                                 ; 000: no sign
+        MOV        @R0,#SIGN_OFF
+.show
+        SEL        MB0
+        JMP        ResultDigits                               ; returns to our caller
+
+.voltage
+        MOV        A,R6                                       ; (sum + 80) / 32 = 5 per mV
+        ADD        A,#80
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#0
+        MOV        R7,A
+        MOV        A,R5
+        ADDC       A,#0
+        MOV        R5,A
+        MOV        R4,#5
+        CALL       WordShift24
+        MOV        R0,#S_SUM                                  ; / 5000: the three decimals are the mV
+        MOV        @R0,#$88
+        INC        R0
+        MOV        @R0,#$13
+        CALL       RatioBelow
+        JNC        .over
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_OFF
+        CALL       RatioDigits
+        JMP        HighFinish                                 ; returns to our caller
+.over                                                         ; 1000 mV or more: "---" with +
+        MOV        A,#SIGN_PLUS
+        SEL        MB0
+        JMP        ResultDashes                               ; returns to our caller

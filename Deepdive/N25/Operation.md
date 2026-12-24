@@ -38,5 +38,8 @@ SLOW is the factory setting (marked "norm" on the card), and the only one that m
 ### Output
 A2503's output goes through 2k61 + 9k09 to **OUT**, then through 1k3 and K2501 to zero. With K2501 closed that divides by exactly 10. The firmware closes K2501 in the 2000 V range (VAC and VDC+AC) and in the Vpeak functions. V2514 (BAV45) clamps **OUT** at about +3.6 V to protect the ADC input.
 
+## Testing
+[Test N25](../cAL28_Testrom/TestN25.md) of the cAL28 Testrom holds the card still for adjustments, checks the scale, the balance and a small signal, and measures the ÷10 of the output divider.
+
 ---
 N25 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

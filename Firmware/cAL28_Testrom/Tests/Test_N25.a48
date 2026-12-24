@@ -1,0 +1,141 @@
+;****************************************************************************************
+; Test N25, RMS converter. Display: "25.", the step and its point, and three digits. In bank 1.
+; The relays are set as the original firmware does for VAC 2 V, and for VDC+AC 2 V in step 3.
+; UP / DOWN: next / previous step.
+;
+; Step 1, hold still: no conversions, no relays. For the DMM: V OFF 1, V OFF 2.
+; Step 2, scale: 1 V rms. Shows the deviation in 0.01 %, with its sign (CAL 1).
+; Step 3, balance: +1 V DC and -1 V DC, the same (CAL 2: both polarities equal).
+; Step 4, small signal: 0.1 V rms, the same (V OFF 1, V OFF 2).
+; Step 5, divider: 1 V rms (0.52-1.3 V), 8 pairs with K2501 off and 8 with K2501 on. Shows how far the ratio is from
+;         10, in 0.01 %. "---": no usable input; with -: K2501 doesn't divide.
+;
+; Measures with Pair.a48. Must stay in one page (conditional jumps, table).
+;****************************************************************************************
+
+T25_STEPS       .EQ     5               ; number of steps
+T25_SETTLE      .EQ     250             ; passes (2.5 s) to settle: N25 is slow
+T25_RANGE       .EQ     %11000000       ; AcRelays: 2 V range, K1403 and K1404
+
+;**********************
+; Start with step 1.
+; Destroys: A, C, R0-R7
+T25Init
+        MOV        A,#1                                       ; falls through
+
+;**********************
+; Start step A.
+; Destroys: A, C, R0-R7
+T25Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        ADD        A,#T25Table-1
+        MOVP       A,@A
+        MOV        R5,A
+        MOV        R0,#S_SCALE
+        ANL        A,#%00001111
+        MOV        @R0,A
+        MOV        A,R5
+        SWAP       A
+        MOV        R5,A
+        MOV        R4,#T25_RANGE
+        CALL       AcRelays
+        MOV        R0,#S_HALF
+        MOV        @R0,#0
+        MOV        R0,#S_INPUT
+        MOV        @R0,#ADC_IN_RMS
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .still
+        CALL       PairStart
+        JMP        T25Settle                                  ; returns to our caller
+.still
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
+        JMP        HighRestart                                ; returns to our caller
+
+T25Table                                                      ; per step: coupling (high nibble) and S_SCALE
+        .DB        %10000000+SCALE_1V
+        .DB        %10000000+SCALE_1V
+        .DB        %11000000+SCALE_1V                         ; DC_COUPLED
+        .DB        %10000000+SCALE_TENTH
+        .DB        %10000000+SCALE_SUM
+
+;**********************
+; Every pass: the keys, the waiting time, then one conversion.
+; Destroys: A, C, R0-R7
+T25Step
+        MOV        R7,#T25_STEPS
+        CALL       StepKeys
+        JNZ        T25Start                                   ; returns to our caller
+        JNC        .done
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .done                                      ; step 1: nothing
+        XRL        A,#T25_STEPS-1
+        JNZ        .pair
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        XRL        A,#PAIRS
+        JZ         T25Half                                    ; returns to our caller
+.pair
+        JMP        PairTask                                   ; returns to our caller
+.done
+        RET
+
+;**********************
+; Step 5: the 8 pairs of a half are done.
+; Destroys: A, C, R0-R7
+T25Half
+        MOV        R0,#S_HALF
+        MOV        A,@R0
+        JNZ        .second
+        CALL       RatioFirst                                 ; R7:R6 = 10 000 per V
+        MOV        A,R7
+        ADD        A,#$100-$14
+        JNC        .noinput                                   ; below 0.52 V
+        MOV        A,R7
+        ADD        A,#$100-$33
+        JC         .noinput                                   ; 1.3 V or more
+        CALL       HighClear
+        MOV        A,#1
+        CALL       ResultBar
+        MOV        R0,#S_HALF
+        MOV        @R0,#1
+        MOV        A,#%1000                                   ; K2501 on: divide by 10
+        JMP        T25Divider                                 ; returns to our caller
+.noinput
+        CALL       HighFail
+        JMP        T25First                                   ; returns to our caller
+
+.second
+        MOV        R0,#S_SUMX
+        MOV        A,@R0
+        JNZ        .nodivider
+        MOV        R0,#S_SUM+1
+        MOV        A,@R0
+        ADD        A,#$100-$C8
+        JC         .nodivider                                 ; 0.32 V or more: too much for RatioShow
+        CALL       RatioShow
+        JMP        T25First                                   ; returns to our caller
+.nodivider
+        MOV        A,#SIGN_MINUS
+        CALL       HighDashes                                 ; falls through
+
+T25First                                                      ; start again with the first half
+        MOV        R0,#S_HALF
+        MOV        @R0,#0
+        MOV        A,#%1100                                   ; K2501 off; falls through
+T25Divider                                                    ; A = D1703 P5
+        MOV        R1,A
+        MOV        A,#%11101111
+        OUTL       P2,A                                       ; select D1703
+        MOV        A,R1
+        MOVD       P5,A
+        ANL        P2,#%00001111                              ; deselect all expanders; falls through
+T25Settle
+        MOV        R0,#S_WAIT
+        MOV        @R0,#T25_SETTLE
+        RET

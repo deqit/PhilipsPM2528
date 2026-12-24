@@ -1,6 +1,6 @@
 ;****************************************************************************************
-; Splash screen: "cAL28" for 2 s. The decimal points stay off, as InitIndicators left them.
-; Pulses the watchdog every 10 ms while it waits.
+; Splash screen: "cAL281" or "cAL282" for 2 s; the last digit is the number of this ROM (ROM_NUMBER).
+; The decimal points stay off, as InitIndicators left them. Pulses the watchdog every 10 ms while it waits.
 ; Destroys: A, R1-R7
 ;****************************************************************************************
 
@@ -12,7 +12,9 @@ Splashscreen
         MOV        R4,#SEG_L
         MOV        R5,#SEG_2
         MOV        R6,#SEG_8
-        MOV        R7,#SEG_BLANK
+        MOV        A,#ROM_NUMBER
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A
         CALL       Update7SegmentDisplay
         MOV        R4,#SPLASH_TICKS
 .wait

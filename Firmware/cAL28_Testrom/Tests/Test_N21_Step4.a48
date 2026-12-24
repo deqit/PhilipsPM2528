@@ -1,0 +1,47 @@
+;****************************************************************************************
+; Test N21, step 4: every conversion by itself. Shows how far its count is from 200 000 (HSM: 40 000), in
+; units of 10 clock pulses: 100 uV, one count of the 2 V range (HSM: 500 uV). See Tests/Test_N21.a48.
+;****************************************************************************************
+
+;**********************
+; One conversion: the deviation / 10 (cut off, not rounded) and its sign.
+; Destroys: A, C, R0-R7
+T21Single
+        CALL       T21Convert
+        CALL       AdcDeviation
+        JC         .usable
+        JMP        ResultFail                                 ; returns to our caller
+.usable
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_PLUS
+        MOV        A,R7
+        CPL        A
+        JB7        .positive
+        MOV        @R0,#SIGN_MINUS
+        CALL       WordNegate
+.positive
+        MOV        R2,#0                                      ; R7:R6 / 10, R2 = the remainder
+        MOV        R3,#16
+.bit
+        MOV        A,R6
+        ADD        A,R6
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,R7
+        MOV        R7,A
+        MOV        A,R2
+        ADDC       A,R2
+        MOV        R2,A
+        ADD        A,#$100-10
+        JNC        .next
+        MOV        R2,A
+        INC        R6
+.next
+        DJNZ       R3,.bit
+        MOV        A,R6
+        ORL        A,R7
+        JNZ        .show
+        MOV        R0,#S_SIGN                                 ; 000: no sign
+        MOV        @R0,#SIGN_OFF
+.show
+        JMP        ResultDigits                               ; returns to our caller

@@ -9,8 +9,8 @@ InitPortP1
 ; Initialisation of all relays, (Philips-firmware, see taskReconfigure)
 ; Destroys: A
 InitRelays
-        ANL        P2,#%00001111                                  ; Deselect all IO-expanders
-        ORL        P2,#%11000000                                  ; Select D1701
+        ANL        P2,#%00001111                              ; Deselect all IO-expanders
+        ORL        P2,#%11000000                              ; Select D1701
         MOV        A,#$0F
         MOVD       P4,A
         MOVD       P5,A
@@ -18,7 +18,7 @@ InitRelays
         MOV        A,#$0B
         MOVD       P7,A
         MOV        A,#%11011111
-        OUTL       P2,A                                           ; Select D1702
+        OUTL       P2,A                                       ; Select D1702
         MOV        A,#$00
         MOVD       P4,A
         MOV        A,#$08
@@ -28,14 +28,14 @@ InitRelays
         MOV        A,#$0F
         MOVD       P7,A
         MOV        A,#%11101111
-        OUTL       P2,A                                           ; Select D1703
+        OUTL       P2,A                                       ; Select D1703
         MOV        A,#$0E
         MOVD       P5,A
         MOV        A,#$0F
         MOVD       P6,A
         MOV        A,#$0E
         MOVD       P7,A
-        ANL        P2,#%00001111                                  ; Deselect all IO-expanders (D170x, N2)
+        ANL        P2,#%00001111                              ; Deselect all IO-expanders (D170x, N2)
         RET
 
 ;****************************************************************************************
@@ -44,19 +44,19 @@ InitRelays
 
 InitIndicators
         MOV        A,#%01001111
-        OUTL       P2,A                                           ; Select N2 / D201
+        OUTL       P2,A                                       ; Select N2 / D201
         MOV        A,#$00
         MOVD       P4,A
         MOV        A,#%00001011
         MOVD       P6,A
         MOV        A,#$0F
         MOVD       P7,A
-        ORL        P2,#%00010000                                  ; D201 -> D202
+        ORL        P2,#%00010000                              ; D201 -> D202
         MOVD       P4,A
         MOVD       P5,A
         CLR        A
         MOVD       P6,A
         MOV        A,#$0F
         MOVD       P7,A
-        ANL        P2,#%00001111                                  ; Deselect all IO-expanders (D170x, N2)
+        ANL        P2,#%00001111                              ; Deselect all IO-expanders (D170x, N2)
         RET

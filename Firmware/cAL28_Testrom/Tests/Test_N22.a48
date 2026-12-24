@@ -1,0 +1,302 @@
+;****************************************************************************************
+; Test N22, DC amplifier. Display: "22.", the step and its point, and three digits. In bank 1.
+; The relays are set as the original firmware does for VDC 200 mV (gain x10) and 2 V (x1).
+; UP / DOWN: next / previous step.
+;
+; Step 1, hold still: gain x10, no conversions, no relays. For the scope: F CHOP, SPIKE, I OFFSET.
+; Step 2, zero: gain x10, input shorted. The output of N22 minus measuring zero, average of 8 pairs, in uV
+;         at the input: 1 clock pulse in HSM = 50 uV at the output = 5 uV at the input (R2217 V OFF).
+; Step 3, gain: the same input (50-150 mV) at x10 and at x1, 8 pairs each. Shows how far the ratio is from
+;         10, in 0.01 %, with its sign. From 10 % on it shows the ratio itself, with a point: "8.52".
+;
+; Steps 2 and 3 only use HSM, so the EXT lamp is on. Each conversion of N22 follows one of measuring zero, and
+; the difference counts: a fixed error of the ADC drops out, if both have the same polarity (if not, it counts double).
+; First result: one low bar per quarter of the work. "---": no usable conversion or input.
+;
+; A JMP to a routine in bank 0 needs SEL MB0 first; it returns to TestInit / TestStep, which select bank 0 themselves.
+;****************************************************************************************
+
+T22_STEPS       .EQ     3               ; number of steps
+T22_PAIRS       .EQ     8               ; pairs per average
+
+T22_X10         .EQ     %1111           ; D1701 P7: K2201 and K2202 (P72) off
+T22_X1          .EQ     %1011           ; D1701 P7: K2201 and K2202 on
+
+; S_PHASE: bit 0: 0 = measuring zero, 1 = N22. Bit 1: 0 = gain x10, 1 = gain x1
+
+;**********************
+; Start with step 1.
+; Destroys: A, C, R0-R7
+T22Init
+        MOV        A,#1                                       ; falls through
+
+;**********************
+; Start step A.
+; Destroys: A, C, R0-R7
+T22Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
+        DEC        A
+        JZ         .mode
+        MOV        @R0,#ADC_HSM
+.mode
+        SEL        MB0
+        CALL       ResultRestart                              ; no digits, no sign, nothing measured
+        SEL        MB1                                        ; falls through
+
+;**********************
+; N22 at gain x10 / the gain of A (T22_X10 or T22_X1), with the V input: K1201 and K1303 on.
+; Also measuring zero to the ADC, and time to settle. Destroys: A, R0, R1
+T22Gain10
+        MOV        A,#T22_X10
+T22Gain
+        MOV        R1,A
+        MOV        A,#%11001111
+        OUTL       P2,A                                       ; select D1701
+        MOV        A,R1
+        MOVD       P7,A
+        MOV        A,#%11101111
+        OUTL       P2,A                                       ; select D1703
+        MOV        A,#%0111
+        MOVD       P7,A                                       ; K1204 off, K1303 on
+        MOV        A,#%11011111
+        OUTL       P2,A                                       ; select D1702
+        MOV        A,#%1010
+        MOVD       P5,A                                       ; K1201 on
+        ANL        P2,#%00001111                              ; deselect all expanders
+        MOV        A,#ADC_IN_ZERO
+        CALL       HighSelect
+        JMP        ResultSettle                               ; returns to our caller
+
+;**********************
+; Every pass: the keys, the auto-zero time, then one conversion.
+; Destroys: A, C, R0-R7
+T22Step
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JB4        .keys                                      ; long press: no meaning here
+        JB1        .up
+        JB2        .down
+.keys
+        MOV        R0,#K_RAW                                  ; no conversions while a key is down
+        MOV        A,@R0
+        MOV        R0,#K_DOWN
+        ORL        A,@R0
+        JNZ        .done
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        JZ         .convert
+        DEC        A
+        MOV        @R0,A
+.done
+        RET
+.up
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#T22_STEPS
+        JZ         T22Init                                    ; after the last step: step 1
+        MOV        A,@R0
+        INC        A
+        JMP        T22Start                                   ; returns to our caller
+.down
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JNZ        T22Start
+        MOV        A,#T22_STEPS                               ; before step 1: the last step
+        JMP        T22Start                                   ; returns to our caller
+
+.convert
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .done                                      ; step 1: nothing
+        CALL       HighConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .key
+        CALL       PairReading
+        JNC        T22Fail
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB0        .n22
+        INC        @R0                                        ; measuring zero: S_DEV
+        MOV        R0,#S_DEV
+        CALL       HighStore
+        MOV        A,#ADC_IN_DCOUT
+        JMP        .select
+.n22
+        JMP        T22Pair                                    ; returns to our caller
+.key                                                          ; broken off by a key: this pair again
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        ANL        A,#%00000010
+        MOV        @R0,A
+        MOV        A,#ADC_IN_ZERO
+.select
+        CALL       HighSelect
+        JMP        HighWait                                   ; returns to our caller
+
+;**********************
+; No usable conversion or input: "---", and start again at gain x10. Destroys: A, C, R0-R7
+T22Fail
+        SEL        MB0
+        CALL       ResultFail
+        SEL        MB1
+        JMP        T22Gain10                                  ; returns to our caller
+
+        .DO *>$0100
+        .ER F,Test N22: the first part runs past its page
+        .FI
+        .no $0100                                             ; page start: conditional jumps must not cross a page
+;**********************
+; The conversion of N22: its difference with measuring zero, into the sum. Input: R7:R6 = the reading.
+; Destroys: A, C, R0-R7
+T22Pair
+        MOV        R0,#S_DEV
+        CALL       HighSubtract
+        MOV        R0,#S_PHASE                                ; next: measuring zero
+        MOV        A,@R0
+        ANL        A,#%00000010
+        MOV        @R0,A
+        MOV        A,#ADC_IN_ZERO
+        CALL       HighSelect
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB0        .gain
+        SEL        MB0
+        MOV        A,#$100-3                                  ; step 2: 5 x the sum must fit
+        CALL       WordRange
+        SEL        MB1
+        JNC        .add
+        SEL        MB0
+        JMP        ResultOver                                 ; "---" with its sign; returns to our caller
+
+.gain
+        MOV        A,R7                                       ; step 3: without the sign
+        CPL        A
+        JB7        .positive
+        CALL       HighNegate
+.positive
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB1        .x1
+        MOV        A,R7
+        ADD        A,#$100-$20                                ; x10: 8192 or more (0.4 V)
+        JNC        .fail
+        JMP        .add
+.x1
+        MOV        A,R7
+        JZ         .fail
+        ADD        A,#$100-$10                                ; x1: 256 ... 4095
+        JNC        .add
+.fail
+        JMP        T22Fail                                    ; returns to our caller
+
+.add                                                          ; S_SUMX:S_SUM, 24 bits
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        INC        @R0
+        MOV        R0,#S_SUMX
+        JNZ        .more
+        MOV        @R0,A                                      ; the first pair
+.more
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_SUMX
+        MOV        A,@R0
+        ADDC       A,#0
+        MOV        @R0,A
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        XRL        A,#T22_PAIRS
+        JNZ        .notfull
+        JMP        T22Full                                    ; returns to our caller
+.notfull
+        MOV        A,@R0                                      ; how far are we, in quarters?
+        MOV        R2,A
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB0        .eighths
+        MOV        A,R2                                       ; step 2: 2 pairs per quarter
+        JB0        T22NoBar
+        JMP        .half
+.eighths
+        MOV        R0,#S_PHASE                                ; step 3: 4 pairs per quarter, x10 and x1
+        MOV        A,@R0
+        RL         A
+        RL         A                                          ; 8 when x10 is done
+        ADD        A,R2
+        MOV        R2,A
+        ANL        A,#%00000011
+        JNZ        T22NoBar
+        MOV        A,R2
+        RR         A
+.half
+        RR         A
+        JMP        ResultBar                                  ; returns to our caller
+T22NoBar
+        JMP        HighWait                                   ; returns to our caller
+
+        .DO *>$0200
+        .ER F,Test N22: the second part runs past its page
+        .FI
+        .no $0200                                             ; page start: conditional jumps must not cross a page
+;**********************
+; All pairs of an average are done. Step 2: the result.
+; Destroys: A, C, R0-R7
+T22Full
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB0        .gain
+        MOV        R0,#S_SUM
+        CALL       HighLoad
+        CALL       ResultSign
+        MOV        A,R6                                       ; sum * 5 / 8 = uV
+        MOV        R2,A
+        MOV        A,R7
+        MOV        R3,A
+        MOV        A,#4                                       ; to round
+        CALL       HighTimes5
+        MOV        R4,#3
+        CALL       WordShift
+        MOV        A,R6
+        ORL        A,R7
+        JNZ        .show
+        MOV        R0,#S_SIGN                                 ; 000: no sign
+        MOV        @R0,#SIGN_OFF
+.show
+        SEL        MB0
+        JMP        ResultDigits                               ; returns to our caller
+
+.gain
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB1        T22Ratio
+
+;**********************
+; Step 3, x10 is done: S_LOW = sum / 16. Then the same at x1.
+        CALL       RatioFirst
+        SEL        MB0
+        CALL       ResultClear
+        SEL        MB1
+        MOV        R0,#S_PHASE
+        MOV        @R0,#%00000010
+        MOV        A,#2
+        CALL       ResultBar
+        MOV        A,#T22_X1
+        JMP        T22Gain                                    ; returns to our caller
+
+;**********************
+; Step 3, x1 is done as well: the result, and back to gain x10.
+T22Ratio
+        CALL       RatioShow
+        JMP        T22Gain10                                  ; returns to our caller

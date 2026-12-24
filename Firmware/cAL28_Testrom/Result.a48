@@ -1,0 +1,126 @@
+;****************************************************************************************
+; The result of a test on the display: the step, three digits and a sign. Shared by all tests but N20. Bank 0.
+; Data: S_DIGITS, S_SIGN, S_FIRST; ResultClear also clears S_PHASE, S_COUNT and S_SUM for the next result.
+; Must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; Show R7:R6 (not negative) as three digits with the sign of S_SIGN, and start the next result. 1000 or more: "---".
+ResultDigits
+        MOV        R4,#0
+.hundreds
+        MOV        A,R6
+        ADD        A,#$9C                                     ; - 100
+        MOV        R2,A
+        MOV        A,R7
+        ADDC       A,#$FF
+        JNC        .tens
+        MOV        R7,A
+        MOV        A,R2
+        MOV        R6,A
+        INC        R4
+        MOV        A,R4
+        XRL        A,#10
+        JNZ        .hundreds
+        MOV        R0,#S_SIGN                                 ; 1000 or more
+        MOV        A,@R0
+        JMP        ResultDashes                               ; returns to our caller
+.tens
+        MOV        R3,#0
+        MOV        A,R6
+.ten
+        ADD        A,#$100-10
+        JNC        .ones
+        INC        R3
+        JMP        .ten
+.ones
+        ADD        A,#10
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R0,#S_DIGITS+2
+        MOV        @R0,A
+        DEC        R0
+        MOV        A,R3
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        @R0,A
+        DEC        R0
+        MOV        A,R4
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        @R0,A
+        MOV        R0,#S_SIGN
+        MOV        A,@R0
+        JMP        ResultFinish
+
+;**********************
+; "---" with sign A (SIGN_*), and start the next result.
+ResultDashes
+        MOV        R2,A
+        MOV        A,#SEG_DASH
+        CALL       ResultFill
+        MOV        A,R2                                       ; falls through
+ResultFinish
+        CALL       WriteSign
+        MOV        R0,#S_FIRST
+        MOV        @R0,#0
+        CALL       ResultClear                                ; falls through
+
+;**********************
+; Auto-zero before the next conversion, and show the step and the three digits.
+; Destroys: A, C, R0-R7
+ResultWaitShow
+        CALL       AdcWait
+        MOV        R0,#S_DIGITS
+        MOV        A,@R0
+        MOV        R5,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R6,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R7,A
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R4,A
+        JMP        ShowTest                                   ; returns to our caller
+
+;**********************
+; All three digits = 7-segment code A. Destroys: R0
+ResultFill
+        MOV        R0,#S_DIGITS
+        MOV        @R0,A
+        INC        R0
+        MOV        @R0,A
+        INC        R0
+        MOV        @R0,A
+        RET
+
+;**********************
+; Nothing measured yet: count, sum and phase 0. Destroys: A, R0
+ResultClear
+        CLR        A
+        MOV        R0,#S_PHASE
+        MOV        @R0,A
+        MOV        R0,#S_COUNT
+        MOV        @R0,A
+        MOV        R0,#S_SUM
+        MOV        @R0,A
+        INC        R0
+        MOV        @R0,A
+        RET
+
+;**********************
+; No usable conversion: "---" without a sign.
+ResultFail
+        CLR        A                                          ; SIGN_OFF
+        JMP        ResultDashes                               ; returns to our caller
+
+;**********************
+; R7:R6 is out of range: "---" with its sign.
+ResultOver
+        MOV        A,R7
+        JB7        .minus
+        MOV        A,#SIGN_PLUS
+        JMP        ResultDashes                               ; returns to our caller
+.minus
+        MOV        A,#SIGN_MINUS
+        JMP        ResultDashes                               ; returns to our caller

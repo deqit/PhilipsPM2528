@@ -2,7 +2,7 @@
     "$schema": "https://images.onerom.org/configs/schema.json",
     "version": 1,
     "name": "Philips PM2528",
-    "description": "Firmware for the Philips PM2528, Original + dIAG28 + cAL28",
+    "description": "Firmware for the Philips PM2528, Original + dIAG28 + cAL28-1 + cAL28-2",
     "boot_logging" : true,
     "categories": [
         "firmware"
@@ -53,16 +53,33 @@
         },
         {
             "type": "multi",
-            "description": "cAL28 Testrom",
+            "description": "cAL28-1 Testrom (N20 to N23)",
             "roms": [
                 {
-                    "description": "cAL28 lo (D1810)",
-                    "file": "cAL28_Testrom\\bin\\cal28_lo.bin",
+                    "description": "cAL28-1 lo (D1810)",
+                    "file": "cAL28_Testrom\\bin\\cal28-1_lo.bin",
                     "type": "2716"
                 },
                 {
-                    "description": "cAL28 hi (D1813)",
-                    "file": "cAL28_Testrom\\bin\\cal28_hi.bin",
+                    "description": "cAL28-1 hi (D1813)",
+                    "file": "cAL28_Testrom\\bin\\cal28-1_hi.bin",
+                    "type": "2716",
+                    "oe":"ignore"
+                }
+            ]
+        },
+        {
+            "type": "multi",
+            "description": "cAL28-2 Testrom (N24, N25 and N1)",
+            "roms": [
+                {
+                    "description": "cAL28-2 lo (D1810)",
+                    "file": "cAL28_Testrom\\bin\\cal28-2_lo.bin",
+                    "type": "2716"
+                },
+                {
+                    "description": "cAL28-2 hi (D1813)",
+                    "file": "cAL28_Testrom\\bin\\cal28-2_hi.bin",
                     "type": "2716",
                     "oe":"ignore"
                 }

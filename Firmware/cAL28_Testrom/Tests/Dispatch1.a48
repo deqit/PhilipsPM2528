@@ -1,5 +1,5 @@
 ;****************************************************************************************
-; Hooks for the tests, one test per card. So far only N20: the others just show their card.
+; cAL28-1: hooks for the tests, one test per card. N20 and N21 are here, the others in bank 1 (Tests/Dispatch1_High.a48).
 ; T_NUMBER holds the card number (20 = N20), K_EVENT the key event of this pass (AUTO long never
 ; gets here). For feedback: put four 7-segment codes in R4-R7 and call ShowTest.
 ;****************************************************************************************
@@ -11,9 +11,16 @@ TestInit
         MOV        R0,#T_NUMBER
         MOV        A,@R0
         XRL        A,#20
+        JZ         .n20
+        XRL        A,#1                                       ; 20 xor 21
         JNZ        .none
+        JMP        T21Init                                    ; returns to our caller
+.n20
         JMP        T20Init                                    ; returns to our caller
 .none
+        SEL        MB1
+        CALL       TestInitHigh                               ; the tests in bank 1
+        SEL        MB0
         RET
 
 ;**********************
@@ -23,7 +30,14 @@ TestStep
         MOV        R0,#T_NUMBER
         MOV        A,@R0
         XRL        A,#20
+        JZ         .n20
+        XRL        A,#1                                       ; 20 xor 21
         JNZ        .none
+        JMP        T21Step                                    ; returns to our caller
+.n20
         JMP        T20Step                                    ; returns to our caller
 .none
+        SEL        MB1
+        CALL       TestStepHigh                               ; the tests in bank 1
+        SEL        MB0
         RET

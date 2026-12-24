@@ -15,8 +15,8 @@ In this repository you'll find:
 - PCB layouts (KiCad), with 3D views
 - KiCad libraries: symbols, footprints and 3D models for the Philips-specific parts
 - Schematic/PCB of a risercard, for testing the expansionboards
-- My own test firmware (dIAG28 Testrom), for testing the boards with a signature analyser
-- My own calibration firmware (cAL28 Testrom), for checking and adjusting the analog boards; so far it has a test for N20
+- My own test firmware ([dIAG28 Testrom](Deepdive/dIAG28_Testrom/README.md)), for testing the boards with a signature analyser
+- My own calibration firmware ([cAL28 Testrom](Deepdive/cAL28_Testrom/README.md)), for checking and adjusting the analog boards; so far it has tests for N20 to N25
 - Logic analyzer captures (DSView) and scope screenshots
 - Data sheets of the components and photos of the boards
 - [Deepdive](Deepdive/README.md): an explanation of how everything works, board by board

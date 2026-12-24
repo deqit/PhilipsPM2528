@@ -1,0 +1,49 @@
+;****************************************************************************************
+; The keys of a test with steps, and its waiting time. Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; Every pass. UP / DOWN: next / previous step, round and round.
+; Input: R7 = number of steps. Output: A = 0: nothing pressed, and C = 1 when S_WAIT is over and no key is
+; down: time for a conversion. A > 0: start step A. Destroys: R0
+StepKeys
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JB4        .keys                                      ; long press: no meaning here
+        JB1        .up
+        JB2        .down
+.keys
+        MOV        R0,#K_RAW                                  ; no conversions while a key is down
+        MOV        A,@R0
+        MOV        R0,#K_DOWN
+        ORL        A,@R0
+        JNZ        .nothing
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        CLR        C
+        CPL        C
+        JZ         .ready
+        DEC        A
+        MOV        @R0,A
+.nothing
+        CLR        C
+        CLR        A
+.ready
+        RET
+.up
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,R7
+        JZ         .first                                     ; after the last step: step 1
+        MOV        A,@R0
+.first
+        INC        A
+        RET
+.down
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JNZ        .step
+        MOV        A,R7                                       ; before step 1: the last step
+.step
+        RET

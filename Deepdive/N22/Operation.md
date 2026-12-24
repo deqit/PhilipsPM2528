@@ -31,6 +31,7 @@ N22 is a chopper-stabilised amplifier: a fast DC-coupled path does the work, and
 
 ### Gain
 - The output goes back through the divider R2233 (14k7) + R2232 (**Gain ×10** trim) to **LO**, then R2234 (1k96) to zero.
+- On the mainboard, relay K1303 puts another 9.98 kΩ in parallel with R2234: the last resistor of the input divider R1201 (pins 13 and 14).
 - The relays K2201 and K2202 short this divider: closed = ×1, open = ×10. **/GAIN_X1** drives them.
 
 | Function | Ranges | Gain |
@@ -45,7 +46,10 @@ N22 is a chopper-stabilised amplifier: a fast DC-coupled path does the work, and
 The relay states for every function and range are on the [Switching](Switching.md) page.
 
 > [!NOTE]
-> The divider on the card gives 8.52, not 10 (measured 2026-11-21). The missing factor of about 1.17 comes from outside the card, or "×10" is not the literal gain. A powered measurement (100.0 mV on the 200 mV range, TP2204) is still to do.
+> The divider on the card alone gives only 8.5. With the 9.98 kΩ of R1201 in parallel the gain is 10, and R2232 trims it from 9.97 to 10.03. So the gain is only right with the card in the meter and K1303 closed, as on VDC 200 mV.
+
+## Testing
+[Test N22](../cAL28_Testrom/TestN22.md) of the cAL28 Testrom holds the card still for adjustments with a scope, and measures its zero and its gain.
 
 ---
 N22 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

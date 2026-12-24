@@ -4,16 +4,46 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Assemble 8035 code",
-            "type": "shell",
-            "command": "d:\\tools\\sbasm30312b\\sbasm.py",
-            "args": [
-                "${file}"
+            "label": "Assemble cAL28-1 and cAL28-2",
+            "dependsOn": [
+                "Assemble cAL28-1",
+                "Assemble cAL28-2"
             ],
+            "dependsOrder": "sequence",
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
+            "problemMatcher": []
+        },
+        {
+            "label": "Assemble cAL28-1",
+            "type": "shell",
+            "command": "d:\\tools\\sbasm30312b\\sbasm.py",
+            "args": [
+                "Main1.a48"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Assemble cAL28-2",
+            "type": "shell",
+            "command": "d:\\tools\\sbasm30312b\\sbasm.py",
+            "args": [
+                "Main2.a48"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
             "presentation": {
                 "reveal": "always",
                 "panel": "shared"

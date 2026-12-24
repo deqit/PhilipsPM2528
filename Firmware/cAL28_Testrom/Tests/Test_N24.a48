@@ -1,0 +1,125 @@
+;****************************************************************************************
+; Test N24, AC amplifier. Display: "24.", the step and its point, and three digits. In bank 1.
+; The relays are set as the original firmware does for VAC. The ADC only sees N24 through N25, the RMS converter.
+; UP / DOWN: next / previous step.
+;
+; Step 1, hold still: 2 V range, no conversions, no relays. For the scope and DMM: SPIKE, V OFF, I OFF.
+; Step 2, 200 mV range: 0.1 V rms. Shows the deviation in 0.01 %, with its sign (R1410 on N1).
+; Step 3, 2 V range: 1 V rms, the same (R1413).
+; Step 4, 20 V range: 5 V rms, the same (R1416).
+; Step 5, crest factor, 2 V range: an upper c on the last digit, as in the original firmware, as long as the
+;         detector of N24 trips (and 0.5 s after), else blank.
+;
+; Steps 2 to 4 measure with Pair.a48. Must stay in one page (conditional jumps, table).
+;****************************************************************************************
+
+T24_STEPS       .EQ     5               ; number of steps
+T24_SETTLE      .EQ     250             ; passes (2.5 s) to settle: N25 is slow
+T24_HOLD        .EQ     50              ; passes (0.5 s) that the mark stays on the display
+
+; Data of step 5
+T24_SHOWN       .EQ     S_LOW           ; the last digit on the display, $FF = nothing yet
+T24_LEFT        .EQ     S_DEV           ; passes left for the mark
+
+;**********************
+; Start with step 1.
+; Destroys: A, C, R0-R7
+T24Init
+        MOV        A,#1                                       ; falls through
+
+;**********************
+; Start step A.
+; Destroys: A, C, R0-R7
+T24Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        ADD        A,#T24Table-1
+        MOVP       A,@A
+        MOV        R4,A
+        MOV        R5,#AC_COUPLED
+        CALL       AcRelays
+        MOV        R0,#S_SCALE
+        MOV        A,R4
+        ANL        A,#%00001111
+        MOV        @R0,A
+        MOV        R0,#S_INPUT
+        MOV        @R0,#ADC_IN_RMS
+        CALL       T24Measures
+        JZ         .still
+        CALL       PairStart
+        MOV        R0,#S_WAIT
+        MOV        @R0,#T24_SETTLE
+        RET
+.still                                                        ; steps 1 and 5
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
+        MOV        R0,#T24_SHOWN
+        MOV        @R0,#$FF
+        MOV        R0,#T24_LEFT
+        MOV        @R0,#0
+        JMP        HighRestart                                ; returns to our caller
+
+T24Table                                                      ; per step: D1703 P6 (high nibble) and S_SCALE
+        .DB        %11000000+SCALE_1V                         ; 2 V:    K1403, K1404
+        .DB        %11110000+SCALE_1V                         ; 200 mV: none
+        .DB        %11000000+SCALE_1V                         ; 2 V:    K1403, K1404
+        .DB        %10100000+SCALE_HALF                       ; 20 V:   K1403, K1405
+        .DB        %11000000+SCALE_1V                         ; 2 V:    K1403, K1404
+
+;**********************
+; Output: A = 0: step 1 or 5, without conversions. Destroys: R0
+T24Measures
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#1
+        JZ         .done
+        MOV        A,@R0
+        XRL        A,#T24_STEPS
+.done
+        RET
+
+;**********************
+; Every pass: the keys, then a conversion or the crest factor detector.
+; Destroys: A, C, R0-R7
+T24Step
+        MOV        R7,#T24_STEPS
+        CALL       StepKeys
+        JNZ        T24Start                                   ; returns to our caller
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#T24_STEPS
+        JZ         .crest
+        JNC        .done
+        CALL       T24Measures
+        JZ         .done                                      ; step 1: nothing
+        JMP        PairTask                                   ; returns to our caller
+.done
+        RET
+
+.crest                                                        ; /CFI = D1703 P43: 0 = tripped since the last SAZ
+        MOV        A,#%11101111
+        OUTL       P2,A                                       ; select D1703
+        MOVD       A,P4
+        ANL        P2,#%00001111                              ; deselect all expanders
+        MOV        R0,#T24_LEFT
+        JB3        .quiet
+        MOV        @R0,#T24_HOLD
+        CALL       HighSaz                                    ; clears the latch
+        MOV        R0,#T24_LEFT
+.quiet
+        MOV        R2,#SEG_BLANK
+        MOV        A,@R0
+        JZ         .show
+        DEC        A
+        MOV        @R0,A
+        MOV        R2,#SEG_CFI
+.show
+        MOV        R0,#T24_SHOWN                              ; only when it changes
+        MOV        A,R2
+        XRL        A,@R0
+        JZ         .done
+        MOV        A,R2
+        MOV        @R0,A
+        MOV        R0,#S_DIGITS+2
+        MOV        @R0,A
+        JMP        HighWaitShow                               ; returns to our caller

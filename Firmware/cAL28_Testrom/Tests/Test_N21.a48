@@ -1,0 +1,295 @@
+;****************************************************************************************
+; Test N21, ADC analog. Display: "21.", the step and its point, and a value of three digits. The sign lamp shows + or -.
+; The unit is one clock pulse (CP, 0.5 us): 10 uV, or 5 ppm of the 2 V range. UP / DOWN: next / previous step.
+; The ADC input is always +2VRef. That's a negative input for the ADC, so -2VRef does the ramp-down.
+;
+; Step 1, noise: the difference between the highest and the lowest of 16 conversions.
+;         EXT: HSM on / off; the step starts again.
+; Steps 2 and 3 convert in pairs, one without and one with HSM. With r = +2VRef / -2VRef (absolute)
+; and e = an error that is the same in every conversion:
+;         c1 = 200 000 r + e    c2 = 40 000 r + e    d1 = c1 - 200 000    d2 = c2 - 40 000
+; Step 2, fixed error (R2115, R2104): e = (5 d2 - d1) / 4, average of 16 pairs.
+; Step 3, references (R2118): 200 000 (r - 1) = (d1 - d2) * 5 / 4, average of 4 pairs. + = +2VRef is too high.
+;
+; Step 4, single conversions: the deviation of each one, in units of 10 CP (Tests/Test_N21_Step4.a48).
+;         EXT: HSM on / off. OFFSET held: no conversions, so the display holds and auto-zero lasts longer.
+;
+; First result: one low bar per quarter of the work. "---": no usable conversion, or with a sign:
+; the value is too high (+) or too low (-) to show.
+;
+; Every conversion starts on a mains edge (MainsSync). Uses T20Convert of Test N20.
+;****************************************************************************************
+
+T21_STEPS       .EQ     4               ; number of steps
+
+;**********************
+; Start with step 1.
+; Destroys: A, C, R0-R7
+T21Init
+        MOV        A,#1                                       ; falls through
+
+;**********************
+; Start step A, with HSM off.
+; Destroys: A, C, R0-R7
+T21Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
+        JMP        ResultRestart                              ; returns to our caller
+
+;**********************
+; Every pass: the keys, the auto-zero time, then one conversion.
+; Destroys: A, C, R0-R7
+T21Step
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JB4        .keys                                      ; long press: no meaning here
+        JB5        .hsm
+        JB1        .up
+        JB2        .down
+.keys
+        MOV        R0,#K_RAW                                  ; no conversions while a key is down
+        MOV        A,@R0
+        MOV        R0,#K_DOWN
+        ORL        A,@R0
+        JNZ        .done
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        JZ         .convert
+        DEC        A
+        MOV        @R0,A
+.done
+        RET
+
+.hsm
+        MOV        R0,#S_STEP                                 ; not in steps 2 and 3 (bit 1): they use both modes
+        MOV        A,@R0
+        JB1        .keys
+        CALL       AdcToggleHsm
+        JMP        ResultRestart                              ; returns to our caller
+.up
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#T21_STEPS
+        JZ         T21Init                                    ; after the last step: step 1
+        MOV        A,@R0
+        INC        A
+        JMP        T21Start                                   ; returns to our caller
+.down
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JNZ        T21Start
+        MOV        A,#T21_STEPS                               ; before step 1: the last step
+        JMP        T21Start                                   ; returns to our caller
+
+.single
+        JMP        T21Single                                  ; returns to our caller
+.convert
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB2        .single                                    ; step 4
+        DEC        A
+        JZ         T21Noise
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JNZ        T21Second
+
+;**********************
+; Steps 2 and 3, phase 0: the conversion without HSM, S_DEV = d1.
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
+        CALL       T21Convert
+        CALL       AdcDeviation
+        JNC        T21Fail
+        MOV        R0,#S_DEV
+        CALL       WordStore
+        MOV        R0,#S_PHASE
+        MOV        @R0,#1
+        JMP        AdcWait                                    ; returns to our caller
+
+;**********************
+; Steps 2 and 3, phase 1: the conversion with HSM (d2), and add the pair to the sum.
+T21Second
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_HSM
+        CALL       T21Convert
+        CALL       AdcDeviation
+        JNC        T21Fail
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JZ         .ratio
+        MOV        A,#$100-8                                  ; 5 d2 must fit: d2 within +/- 2048
+        CALL       WordRange
+        JC         T21Fail
+        MOV        A,R6
+        MOV        R2,A
+        MOV        A,R7
+        MOV        R3,A
+        CLR        A
+        CALL       WordTimes5
+        MOV        R0,#S_DEV
+        CALL       WordSubtract                               ; 5 d2 - d1
+        JMP        .add
+.ratio
+        MOV        R0,#S_DEV
+        CALL       WordSubtract
+        CALL       WordNegate                                 ; d1 - d2
+.add
+        MOV        A,#$100-6                                  ; the sum must fit: within +/- 1536
+        CALL       WordRange
+        JC         T21Over
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        JMP        T21Count                                   ; returns to our caller
+
+;**********************
+; Step 1: one conversion, keep the highest and the lowest deviation.
+T21Noise
+        CALL       T21Convert
+        CALL       AdcDeviation
+        JNC        T21Fail
+        MOV        R0,#S_DEV
+        CALL       WordStore
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        JZ         .highest                                   ; the first one is both
+        MOV        R0,#S_SUM
+        CALL       WordSubtract
+        MOV        A,R7
+        JB7        .low
+.highest
+        MOV        R0,#S_DEV
+        CALL       WordLoad
+        MOV        R0,#S_SUM                                  ; S_SUM = the highest
+        CALL       WordStore
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        JZ         .lowest
+.low
+        MOV        R0,#S_DEV
+        CALL       WordLoad
+        MOV        R0,#S_LOW
+        CALL       WordSubtract
+        MOV        A,R7
+        CPL        A
+        JB7        .counted
+.lowest
+        MOV        R0,#S_DEV
+        CALL       WordLoad
+        MOV        R0,#S_LOW
+        CALL       WordStore
+.counted
+        JMP        T21Count                                   ; returns to our caller
+
+;**********************
+; For the conditional jumps of this page: no usable conversion / R7:R6 is out of range.
+T21Fail
+        JMP        ResultFail                                 ; returns to our caller
+T21Over
+        JMP        ResultOver                                 ; returns to our caller
+
+        .DO *>$0700
+        .ER F,Test N21: the first part runs past $0700
+        .FI
+        .no $0700                                             ; page start: conditional jumps must not cross a page
+;**********************
+; One conversion (step 1) or pair (steps 2 and 3) is done: result, or show how far we are.
+; Destroys: A, C, R0-R7
+T21Count
+        MOV        R0,#S_COUNT
+        INC        @R0
+        MOV        A,@R0
+        MOV        R2,A
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JZ         .quarters                                  ; step 3: 4 pairs
+        MOV        A,R2
+        ANL        A,#%00000011
+        JNZ        .wait
+        MOV        A,R2                                       ; steps 1 and 2: 16
+        RR         A
+        RR         A
+        MOV        R2,A
+.quarters                                                     ; R2 = quarters done, 1-4
+        MOV        A,R2
+        JB2        T21Result
+        MOV        R0,#S_FIRST
+        MOV        A,@R0
+        JZ         .wait                                      ; there is a result on the display
+        MOV        A,#S_DIGITS-1
+        ADD        A,R2
+        MOV        R0,A
+        MOV        @R0,#SEG_LOW
+        JMP        ResultWaitShow                             ; returns to our caller
+.wait
+        JMP        AdcWait                                    ; returns to our caller
+
+;**********************
+; Work out the result, show it, and start the next one.
+T21Result
+        MOV        R0,#S_SUM
+        CALL       WordLoad
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_OFF
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .noise
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_PLUS
+        MOV        A,R7
+        CPL        A
+        JB7        .positive
+        MOV        @R0,#SIGN_MINUS
+        CALL       WordNegate
+.positive
+        MOV        R4,#6                                      ; step 2: sum / 64
+        MOV        R1,#32
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JNZ        .round
+        MOV        A,R6                                       ; step 3: sum * 5 / 16
+        MOV        R2,A
+        MOV        A,R7
+        MOV        R3,A
+        CLR        A
+        CALL       WordTimes5
+        MOV        R4,#4
+        MOV        R1,#8
+.round
+        MOV        A,R6
+        ADD        A,R1
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#0
+        MOV        R7,A
+.shift
+        CLR        C
+        MOV        A,R7
+        RRC        A
+        MOV        R7,A
+        MOV        A,R6
+        RRC        A
+        MOV        R6,A
+        DJNZ       R4,.shift
+        ORL        A,R7
+        JNZ        ResultDigits
+        MOV        R0,#S_SIGN                                 ; 000: no sign
+        MOV        @R0,#SIGN_OFF
+        JMP        ResultDigits
+.noise
+        MOV        R0,#S_LOW
+        CALL       WordSubtract                               ; highest - lowest; falls through to ResultDigits: Result.a48 must follow

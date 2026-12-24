@@ -1,0 +1,47 @@
+;**********************
+; Start measuring in pairs: S_STEP, S_INPUT and S_SCALE must be set, and the relays.
+; Destroys: A, C, R0-R7
+PairStart
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_HSM
+        CALL       HighRestart                                ; no digits, no sign, nothing measured; falls through
+PairSettle
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        MOV        A,#ADC_IN_ZERO
+        CALL       HighSelect
+        JMP        ResultSettle                               ; returns to our caller
+
+;**********************
+; One conversion, when StepKeys says it's time. S_PHASE: 0 = measuring zero, 1 = the input.
+; Destroys: A, C, R0-R7
+PairTask
+        CALL       HighConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .key
+        CALL       PairReading
+        JNC        .fail
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB0        .input
+        INC        @R0                                        ; measuring zero: S_DEV
+        MOV        R0,#S_DEV
+        CALL       HighStore
+        MOV        R0,#S_INPUT
+        MOV        A,@R0
+        JMP        .select
+.input
+        JMP        PairAdd                                    ; returns to our caller
+.key                                                          ; broken off by a key: this pair again
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        MOV        A,#ADC_IN_ZERO
+.select
+        CALL       HighSelect
+        JMP        HighWait                                   ; returns to our caller
+.fail                                                         ; no usable conversion: "---", and start again
+        SEL        MB0
+        CALL       ResultFail
+        SEL        MB1
+        JMP        PairSettle                                 ; returns to our caller

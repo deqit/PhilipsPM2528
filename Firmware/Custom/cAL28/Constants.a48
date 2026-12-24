@@ -93,6 +93,13 @@ KEY_EXT         .EQ     %00100000       ; column P43, row P51: HSM on / off
 ; 7-segment codes SEG_*
         .in ../_common/Segments.a48
 
+; The name on the splash screen (../_common/SplashText.a48); the last digit, SPLASH_6, is in Main1.a48 and Main2.a48
+SPLASH_1        .EQ     SEG_C
+SPLASH_2        .EQ     SEG_A
+SPLASH_3        .EQ     SEG_L
+SPLASH_4        .EQ     SEG_2
+SPLASH_5        .EQ     SEG_8
+
 ;**********************
 ; Decimal points (WritePoints), 0 = on
 POINT_2         .EQ     %00001101       ; P71: only the point behind the second digit (test)

@@ -1,5 +1,5 @@
 ;****************************************************************************************
-; Test 99: which scene comes next, and the hidden scene. Placed in the gap in front of the table of test 1.
+; Test 99: which scene comes next. The hidden scene is in Tests/Test_99_Rain.a48. Placed in the gap in front of the table of test 1.
 ; Press a button of the front panel while the finale blinks "dIAG28": the hidden scene follows, and it
 ; stays in the show, every round, until the test stops. Flag F1 = 1: unlocked (used for nothing else).
 ;****************************************************************************************
@@ -37,26 +37,3 @@ T99Keys
         CPL        F1
 .none
         JMP        T99Blink
-
-;**********************
-; The hidden scene: bars fall through the digits, and from step 16 one more digit stops every 8 steps.
-T99Rain
-        MOV        A,R7
-        RR         A
-        RR         A
-        RR         A
-        ANL        A,#%00011111
-        CPL        A
-        ADD        A,R1
-        JC         .rain                                      ; step / 8 < R1: still raining here
-        MOV        A,R1
-        ADD        A,#T99dEqIt-2\256
-        JMP        T99Look
-.rain
-        MOV        A,R1
-        RR         A
-        XRL        A,R1                                       ; each digit its own moment: 3, 2, 2, 3, 1, 0
-        ADD        A,R7
-        ANL        A,#%00000011
-        ADD        A,#T99Drops\256
-        JMP        T99Look

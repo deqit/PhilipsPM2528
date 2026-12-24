@@ -47,7 +47,7 @@ MainLoop
 ; - $0600: Test 99
 ; - $700: SA-data
 ; - $7C0: Test 12 - MUST be on this location because of SA-values.
-        .in Splashscreen.a48
+        .in ../_common/Splashscreen.a48                     ; its text is in Tests/Test_99.a48
         .in Tests/Test_99_Start.a48                         ; fits in the gap before the table of test 1
         .in Tests/Test_99_Bang.a48                          ; fits in the same gap
         .in Tests/Test_99_Next.a48                          ; fits in the same gap
@@ -84,6 +84,7 @@ MainLoop
         .in Tests/Test_05.a48
         .no $0200                                           ; page start: test 7 has conditional jumps that must not cross a page
         .in Tests/Test_07.a48
+        .in Tests/Test_99_Rain.a48                          ; fits in the gap before the next page
         .no $0300                                           ; page start: test 8, for the same reason
         .in Tests/Test_08.a48
         .in Tests/Test_11_Start.a48                         ; fits in the gap before the next page

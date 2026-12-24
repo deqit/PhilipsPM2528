@@ -6,12 +6,12 @@
 
         .or $0000
 
-ROM_NUMBER      .EQ     2               ; on the splash screen
 TEST_FIRST      .EQ     24              ; first card in the menu
 TEST_LAST       .EQ     25              ; last expansion card in the menu
 MENU_N1         .EQ     1               ; 1 = N1 in the menu, after TEST_LAST
 
         .in Constants.a48                                     ; RAM-map, other global constants
+SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .in Start.a48                                         ; vectors, start and main loop
 
 ;****************************************************************************************
@@ -29,8 +29,9 @@ MENU_N1         .EQ     1               ; 1 = N1 in the menu, after TEST_LAST
         .in Adc.a48
         .in ResultStart.a48
         .no $0400                                             ; page start
-        .in Splashscreen.a48
+        .in ../_common/Splashscreen.a48
         .in Result.a48
+        .in ../_common/SplashText.a48
         .DO *>$0500
         .ER F,Result.a48 runs past its page
         .FI

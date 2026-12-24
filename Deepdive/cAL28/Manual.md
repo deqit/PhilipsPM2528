@@ -30,7 +30,7 @@ How to use the cAL28 Testrom: preparing the meter and working the menu. How the 
 6. Switch on.
 
 ## The menu
-After switching on, the display shows `cAL281` (cAL28-1) or `cAL282` (cAL28-2) for 2 s, and then the menu with the first card: `cAL.n20` or `cAL.n24`. The menu waits for you, there's no countdown.
+After switching on, `HELLO PHILIPS 2528` runs in from the right, followed by the name: `cAL281` (cAL28-1) or `cAL282` (cAL28-2). The name stays for 2 s. After about 7 s in all, the display shows the menu with the first card: `cAL.n20` or `cAL.n24`. The menu waits for you, there's no countdown.
 
 | Key | In the menu | During a test |
 | - | - | - |

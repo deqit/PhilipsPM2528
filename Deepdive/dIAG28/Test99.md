@@ -9,7 +9,7 @@ Test 99 is a demo of the 7-segment display and the LEDs in the buttons: a show o
 ## The show
 | Scene | What you see | Time |
 | - | - | - |
-| 1. Text | `HELLO PHILIPS 2528` runs from right to left. "PM" is missing, because 7 segments can't make an M | 5 s |
+| 1. Text | `HELLO PHILIPS 2528 dIAG28` runs from right to left, as on the splash screen. "PM" is missing, because 7 segments can't make an M | 5 s |
 | 2. Snake | Four lit segments run around the outside of the display, two rounds clockwise and two back | 4 s |
 | 3. Wave | The horizontal bars go up and down as a wave through the digits | 4 s |
 | 4. Slot machine | All digits spin, then stop one by one from left to right, until `dIAG28` is left | 5 s |

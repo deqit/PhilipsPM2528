@@ -1,0 +1,27 @@
+;****************************************************************************************
+; The text of the splash screen: "HELLO PHILIPS 2528" and the name of the testrom. Test 99 of dIAG28 shows it as well.
+; Each testrom defines its own name: SPLASH_1 ... SPLASH_6 (SEG_*). Must stay in one page (MOVP).
+; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
+;****************************************************************************************
+
+;**********************
+; Character A of the text (0 = the first blank). Output: A = 7-segment code.
+SplashChar
+        ADD        A,#SplashText\256
+        MOVP       A,@A                                       ; reads the page of this instruction
+        RET
+
+SplashText
+        .db SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK
+        .db SEG_H,SEG_E,SEG_L,SEG_L,SEG_0,SEG_BLANK
+        .db SEG_P,SEG_H,SEG_I,SEG_L,SEG_I,SEG_P,SEG_5,SEG_BLANK
+        .db SEG_2,SEG_5,SEG_2,SEG_8,SEG_BLANK
+SplashName
+        .db SPLASH_1,SPLASH_2,SPLASH_3,SPLASH_4,SPLASH_5,SPLASH_6
+SplashEnd
+SPLASH_STEPS    .EQ     SplashName-SplashText+1               ; the last step shows the name
+SplashPg1       .EQ     SplashChar/$100
+SplashPg2       .EQ     SplashEnd-1/$100
+        .DO SplashPg1!=SplashPg2
+        .ER F,SplashText.a48 crosses a page boundary
+        .FI

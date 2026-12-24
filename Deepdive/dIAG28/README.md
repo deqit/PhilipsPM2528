@@ -41,14 +41,14 @@ The testrom now fills two ROM images of 2 KB each, 4 KB in total. That's all the
 | Image | Socket | Takes the place of | Contents |
 | - | - | - | - |
 | `diag28_lo.bin` | D1810 | 2514.5 | The start-up, the menu, the shared routines, tests 0-4, 12 and 99 |
-| `diag28_hi.bin` | D1813 | 2515.6 | Tests 5-11 |
+| `diag28_hi.bin` | D1813 | 2515.6 | Tests 5-11 and a part of test 99 |
 
 **Why two.** The testrom started as a single image, in D1810 only. With the tests of the CPU, the display, the relays and the interrupts, those 2 KB were full, and there was no room for the option cards. The meter has a second EPROM socket anyway, so using it needs no change to the hardware.
 
 **What it adds.**
 - **All Philips tests are covered.** The second image made room for tests 7 to 11: the galvanic separation N30, the BCD output N34, the analog output N31 and the IEC bus interface N32. Every Philips test from 0 to 11 now has a counterpart.
 - **More than signatures.** The option-card tests don't only send patterns for the analyser. Most of them also check the card themselves and show the result on the display, so you can often find a fault without an analyser.
-- **The basic tests don't need the second image.** The menu and tests 0-4, 12 and 99 run from D1810 alone. If those work but tests 5-11 crash, look at the EPROM in D1813, its socket and its select line.
+- **Both images are needed.** They belong together: always fit both, from the same build. If tests 0-4 work but tests 5-11 crash, look at the EPROM in D1813, its socket and its select line.
 
 The price is that the two images belong together: always program both from the same build, and always replace both EPROMs. One [One ROM](../Tools/README.md#one-rom) can also serve both images (see [What you need](Manual.md#what-you-need)). How the program jumps between the two is on the [Internals](Internals.md#two-rom-banks) page.
 

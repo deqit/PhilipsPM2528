@@ -56,7 +56,7 @@ On the motherboard the three test points sit near the CPU D1809 and the EPROM so
 ## The test menu
 After switching on:
 
-1. **Splash screen:** `dIAG28` for 2 s.
+1. **Splash screen:** `HELLO PHILIPS 2528 dIAG28` runs in from the right, and `dIAG28` stays for 2 s. This takes about 7 s in all.
 2. **Menu:** `t00` (the test number, test 0 first) with all four decimal points lit. Every second one point goes out.
 3. When the last point is out, the test starts.
 

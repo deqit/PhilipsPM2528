@@ -15,7 +15,7 @@ cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` 
 | Shared file | Contents |
 | - | - |
 | `Start.a48` | Vectors, start and main loop |
-| `Splashscreen.a48`, `Menu.a48`, `Keyboard.a48` | Splash screen, menu and keys |
+| `Menu.a48`, `Keyboard.a48` | Menu and keys |
 | `Constants.a48` | RAM map and constants |
 | `HelperRoutines.a48` | Sign lamp; includes the delay, the watchdog pulse and the decimal points from `_common` |
 | `Adc.a48`, `Arithmetic.a48` | Conversions, 16-bit arithmetic |
@@ -33,6 +33,7 @@ The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom share
 | `Display.a48` | The 7-segment table and the six digits |
 | `Delay.a48`, `Watchdog.a48`, `Points.a48` | 10 ms delay, watchdog pulse, decimal points |
 | `Segments.a48` | The 7-segment codes (`SEG_*`) |
+| `Splashscreen.a48`, `SplashText.a48` | The splash screen and its text. The name of the testrom comes from `SPLASH_1` to `SPLASH_6`: the first five are in `Constants.a48`, the last one is in the main file |
 
 `MainsSync.a48` is only used by test N21, so it's only in cAL28-1. `AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2.
 
@@ -44,7 +45,7 @@ flowchart TD
     REL --> IND["InitIndicators<br/>all LEDs off, keyboard columns low"]
     IND --> KEYS["InitKeys<br/>no key down"]
     KEYS --> CLK["ENT0 CLK<br/>2 MHz ADC clock on T0"]
-    CLK --> SPL["Splashscreen<br/>cAL281 or cAL282 for 2 s"]
+    CLK --> SPL["Splashscreen<br/>text, then cAL281 or cAL282 for 2 s"]
     SPL --> MENU["MenuEnter<br/>first card"]
     MENU --> LOOP["Main loop, every 10 ms"]
     LOOP --> WD["PulseWatchdog"]
@@ -177,7 +178,7 @@ Test N1 (`Tests/Test_N01.a48`) is mostly a table with the relay settings of its 
 | 0x2C-0x3E | `T_STATUS00` to `T_STATUS18` | Status cells: the data of the running test |
 | 0x3F | - | Free |
 
-Register bank 1 (0x18-0x1F) isn't used either, so 9 bytes are free. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
+Register bank 1 (0x18-0x1F) is only used by the splash screen, so the tests have 9 free bytes. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
 
 Only one test runs at a time, so all tests share the status cells, as in the [dIAG28 Testrom](../dIAG28/Internals.md). Each test gives them its own meaning, and sets them when it starts:
 
@@ -200,9 +201,9 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | - | - | - |
 | 0x000 | Reset, boot, main loop, initialisation, delays, 16-bit arithmetic, step 4 of test N21 | The same, without test N21 |
 | 0x100 | Keys, choice of the test, mains sync, splash screen | Keys, choice of the test |
-| 0x200 | 7-segment table, display, menu | The same |
+| 0x200 | 7-segment table, display, menu, text of the splash screen | 7-segment table, display, menu |
 | 0x300 | Conversions, start of a result | The same |
-| 0x400 | Test N20 | Splash screen, result on the display |
+| 0x400 | Test N20 | Result on the display, splash screen and its text |
 | 0x500 | Test N20 | Free |
 | 0x600 | Test N21 | Free |
 | 0x700 | Test N21, result on the display | Free |

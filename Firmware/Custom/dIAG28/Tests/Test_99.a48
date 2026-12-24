@@ -1,6 +1,7 @@
 ;****************************************************************************************
 ; Test 99: a demo of the 7-segment display. Not a Philips test, only for fun. Seven scenes, over and over:
-;   1  text: "HELLO PHILIPS 2528" from right to left (7 segments can't make an M)
+;   1  text: "HELLO PHILIPS 2528 dIAG28" from right to left (7 segments can't make an M), the same as the splash
+;      screen: ../_common/SplashText.a48
 ;   2  snake: four segments run around the outside of the display, clockwise and back
 ;   3  wave: the horizontal bars go up and down
 ;   4  slot machine: random digits, that stop one by one from left to right: "dIAG28"
@@ -84,9 +85,8 @@ T99Draw
 T99Text
         MOV        A,R7
         ADD        A,R1
-        ADD        A,#T99Message-2\256
-        MOVP       A,@A
-        JMP        T99Put
+        ADD        A,#SplashText-2\256
+        JMP        T99Look
 
 ; Scene 3: each digit is one step ahead of its left neighbour
 T99Wave
@@ -105,9 +105,12 @@ T99ToLights
 T99ToBang
         JMP        T99Bang
 
-; The hidden scene too
+; The hidden scene is in bank 1
 T99ToRain
-        JMP        T99Rain
+        SEL        MB1
+        CALL       T99Rain
+        SEL        MB0
+        JMP        T99Put
 
 ; Scene 7: the name on for 8 steps, off for 8 (all LEDs are off since scene 6)
 T99Finale
@@ -145,7 +148,7 @@ T99Slot
         JMP        T99Put
 T99Name
         MOV        A,R1
-        ADD        A,#T99dIAG28-2\256
+        ADD        A,#SplashName-2\256
 T99Look                                                       ; A = offset of the pattern in this page
         MOVP       A,@A
                                                               ; falls into T99Put
@@ -198,7 +201,7 @@ T99Snake
 
 ; Passes per step, steps, address
 T99Scenes
-        .db 20,25,T99Text\256
+        .db 20,SPLASH_STEPS,T99Text\256
         .db 6,64,T99Snake\256
         .db 10,40,T99Wave\256
         .db 9,58,T99Slot\256
@@ -224,21 +227,7 @@ T99Blast
         .db SEG_8,SEG_0,SEG_0,SEG_BLANK-BAR_TOP-BAR_BOTTOM,SEG_BLANK-BAR_TOP-BAR_BOTTOM
 T99_BLAST_LEN   .EQ     *-T99Blast
 
-T99dIAG28
-        .db SEG_D,SEG_I,SEG_A,SEG_G,SEG_2,SEG_8
-
-T99dEqIt
-        .db SEG_D,SEG_E,SEG_Q,SEG_I,SEG_T,SEG_BLANK
-
-; Four patterns: the fourth is the first blank of T99Message
-T99Drops
-        .db SEG_BLANK-BAR_TOP,SEG_BLANK-BAR_MIDDLE,SEG_BLANK-BAR_BOTTOM
-T99Message
-        .db SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK
-        .db SEG_H,SEG_E,SEG_L,SEG_L,SEG_0,SEG_BLANK
-        .db SEG_P,SEG_H,SEG_I,SEG_L,SEG_I,SEG_P,SEG_5,SEG_BLANK
-        .db SEG_2,SEG_5,SEG_2,SEG_8
-        .db SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK,SEG_BLANK
+        .in ../_common/SplashText.a48                         ; also has the name, for T99Name
 T99End
 T99PgStart      .EQ     TST_Test99Step/$100
 T99PgEnd        .EQ     T99End-1/$100

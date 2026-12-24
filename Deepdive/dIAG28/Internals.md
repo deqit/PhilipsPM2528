@@ -10,7 +10,7 @@ flowchart TD
     PORTS --> REL["InitRelays<br/>VDC, highest range"]
     REL --> IND["InitIndicators<br/>all LEDs off, keyboard columns low"]
     IND --> TRG["InitTrigger<br/>T1 counter cleared and started"]
-    TRG --> SPL["Splashscreen<br/>dIAG28 for 2 s"]
+    TRG --> SPL["Splashscreen<br/>text, then dIAG28 for 2 s"]
     SPL --> SEL["A = 1, the first test<br/>TestStartStatemachine: IsTestnumberValid, TestEnterMenu"]
     SEL --> LOOP["Main loop, every 10 ms"]
     LOOP --> WD["MainPulseWatchdog<br/>not in T_TestState_STARVE"]
@@ -40,7 +40,7 @@ stateDiagram-v2
 
 The decimal points are D202 P70-P73 (0 = on), the points of the digits in R2-R5 of `Update7SegmentDisplay`; `TestShowPoints` lights points 1 … n, `WritePoints` writes any pattern (test 0 uses it for `t00.0` and its error codes, `TestShowBars` for the point of `t05.` to `t11.`). Test 3 uses its own copy, `T03ShowPoint`. Point 4 (P73) goes out first, point 1 (P70) last.
 
-Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`Splashscreen.a48`): it shows `dIAG28` for 2 s, pulsing the watchdog. It's not a test and not a state.
+Test 2 doesn't touch the digits, so `t02` stays on the display while it runs. Before the state machine starts, Boot calls `Splashscreen` (`_common/Splashscreen.a48`): it runs the text `HELLO PHILIPS 2528 dIAG28` in from the right, one character per 0.2 s, and leaves `dIAG28` on the display for 2 s, pulsing the watchdog. The text is in `_common/SplashText.a48`, which test 99 uses too; the name comes from `SPLASH_1` to `SPLASH_6` in `Constants.a48`. It's not a test and not a state.
 
 > [!NOTE]
 > `MOV A,#1` in Boot selects the test the menu starts with (test 1). `IsTestnumberValid` accepts 0-12 and 99; any other number becomes test 1.
@@ -107,7 +107,7 @@ What each test does is on its own page; the code behind it:
 | 10 | Part A, `t10.A` | `T10Key` looks for a new key press; if there is one, the next part starts and `T10Start` shows it. Then, if a step is due, one word goes out with `T10Word`: in part A the next three bytes (0x55, then always 0x23 more; **SRUP** pulse at the first of the 10 words), in the other parts the fixed reading from `T10Readings`, every 50 passes | `Tests/Test_10.a48`. The device select goes off exactly 4 cycles (10 µs) after the last bit, so that bit is sent outside the loop |
 | 11 | Check 0, **/INT0** an input | One check of `T11Table` per pass (3 bytes: control word, byte, expected status; bit 0 of the control word, rsv, marks a command). `T11Word` sends the word, for a command first with **ATN** and **DAV**; `T11Read` pulses **DLEN2** and reads status and byte. A wrong check shows its number with `T11Show` and starts a new round; only check 6 first tries the next address. A key (`T10Key`) switches to part SA: **SRUP** pulse at the start of a round, always address 22, two more words, rsv on in the commands, and instead of `T11Read` only the **DLEN2** pulse (`T11Load`): the next word shifts the status out | `Tests/Test_11.a48`, and `Tests/Test_11_Start.a48` for the key and the start of a round. The interrupt latch gets its **ENI** pulse after every check without **DAV**, so check 9 still sees the interrupt of check 8 |
 | 12 | Nothing | `TST_Test12Step` jumps into `FreeRun`, which returns only after a trigger | `Tests/Test_12.a48`, included after the SA data so the loop ends at 0x7FF. The trigger check jumps out to `FreeRunExit` (a RET just before the loop, in the same page), so the loop skips no byte: 64 addresses, 64 clocks |
-| 99 | Scene 1, first frame at once | If a frame is due, `T99Draw` jumps to the scene (`JMPP`), which works out the pattern of each digit from the step number, straight into R2-R7. Then the next step or scene, and `Update7SegmentDisplay` | `Tests/Test_99.a48`, `Tests/Test_99_Start.a48` for Init, `Tests/Test_99_Lights.a48` for the button LEDs and the decimal point, `Tests/Test_99_Bang.a48` and `Tests/Test_99_BangLeds.a48` for the big bang, and `Tests/Test_99_Next.a48` for the choice of the next scene. R2-R7 are also RAM 0x02-0x07, so the scenes work in register bank 1 and write them with `MOV @R1`. `T99Scenes` has 3 bytes per scene: passes per step, number of steps, address |
+| 99 | Scene 1, first frame at once | If a frame is due, `T99Draw` jumps to the scene (`JMPP`), which works out the pattern of each digit from the step number, straight into R2-R7. Then the next step or scene, and `Update7SegmentDisplay` | `Tests/Test_99.a48`, `Tests/Test_99_Start.a48` for Init, `Tests/Test_99_Lights.a48` for the button LEDs and the decimal point, `Tests/Test_99_Bang.a48` and `Tests/Test_99_BangLeds.a48` for the big bang, `Tests/Test_99_Next.a48` for the choice of the next scene, and `Tests/Test_99_Rain.a48` in bank 1. The text of scene 1 is that of the splash screen (`_common/SplashText.a48`). R2-R7 are also RAM 0x02-0x07, so the scenes work in register bank 1 and write them with `MOV @R1`. `T99Scenes` has 3 bytes per scene: passes per step, number of steps, address |
 | Shared | | | `Tests/TestWatchdog.a48`: `WdInit` and `WdPhase`, the watchdog phases of tests 5 and 6, one call per window: pulsed for 10 windows, starved (`T_STATE` = `T_TestState_STARVE`, so `MainPulseWatchdog` skips the pulse) until status bit D5 = 0 (time-out) or 120 windows (12 s) have passed, then pulsed again for 5 windows. Returns an event (end of pulsed phase, fired, not fired, recovered). `Tests/TestBars.a48`: `BarSet` (one bar of a digit on or off) and `TestShowBars` (also used by tests 7 to 9). `TestShowDigits`, the last part of `TestShowBars`, shows any five digits with the point after the test number; tests 10 and 11 use it directly |
 
 `TestInit` and `TestStep` in `Tests/TestHelpers.a48` pick the `TST_TestnnInit` and `TST_TestnnStep` routines by test number; an unknown number goes to test 1. For tests 5 to 11 they call `TestInitHigh` and `TestStepHigh` in bank 1 (`Tests/TestDispatch.a48`), which make the choice there with a jump table (`JMPP`). A new test also goes into `IsTestnumberValid` and `TestNextNumber`.
@@ -118,13 +118,13 @@ The testrom fills two 2716s. The CPU sees them as two banks of 2 KB, as in the o
 | Bank | Address | Socket | File | Contents |
 | - | - | - | - | - |
 | MB0 | 0x000-0x7FF | D1810 | `diag28_lo.bin` | Boot, main loop, menu, display and SA routines, SA data, tests 0-4, 12 and 99 |
-| MB1 | 0x800-0xFFF | D1813 | `diag28_hi.bin` | Tests 5 to 11, `Tests/TestDispatch.a48`, `Tests/TestWatchdog.a48`, `Tests/TestBars.a48` |
+| MB1 | 0x800-0xFFF | D1813 | `diag28_hi.bin` | Tests 5 to 11, a part of test 99, `Tests/TestDispatch.a48`, `Tests/TestWatchdog.a48`, `Tests/TestBars.a48` |
 
 `JMP` and `CALL` hold an 11-bit address; the twelfth bit, A11, comes from the last `SEL MB0` or `SEL MB1`. A `RET` restores the full address, but not the bank selection. So every crossing is written out:
 
 | Crossing | Code | Where |
 | - | - | - |
-| Bank 0 calls bank 1 | `SEL MB1`, `CALL`, `SEL MB0` | `TestInit` and `TestStep`, for tests 5 to 11 |
+| Bank 0 calls bank 1 | `SEL MB1`, `CALL`, `SEL MB0` | `TestInit` and `TestStep`, for tests 5 to 11; test 99 for its part in bank 1 |
 | Bank 1 calls bank 0 | `SEL MB0`, `CALL`, `SEL MB1` | The tests in bank 1, for the delay, display, watchdog-pulse and SA routines |
 
 Code in bank 0 always runs with MB0 selected and code in bank 1 with MB1. Conditional jumps stay in their page and `MOVP` reads its own page, so they need no `SEL`. The assembler doesn't check the bank: a forgotten `SEL` gives no error, but a jump into the wrong EPROM.
@@ -161,8 +161,8 @@ flowchart TD
 | 0x000 | Reset: `JMP Boot` |
 | 0x003 | External interrupt: `RETR` (interrupts are not used) |
 | 0x007 | Timer interrupt: `RETR` |
-| 0x008-0x0FC | Boot, main loop, splash screen, test 99 (Init, the big bang and the choice of the next scene), test 1 |
-| 0x0FD-0x0FF | Free |
+| 0x008-0x0F6 | Boot, main loop, splash screen, test 99 (Init, the big bang and the choice of the next scene), test 1 |
+| 0x0F7-0x0FF | Free |
 | 0x100 | `Test01GetByte` and `Test01Table` (moved to the next page start when they wouldn't fit), init routines |
 | 0x200 | 7-segment table, read with `MOVP` by `Lookup7SegmentCodeForDigit` right behind it (same page); display routines |
 | 0x244 … | SA routines, test helpers, test 3, helper routines (`Delay10msecs`, `MainPulseWatchdog`, `PulseWatchdog`, `TestShowPoints`) |
@@ -171,7 +171,8 @@ flowchart TD
 | 0x500 | Test 0 |
 | 0x5EC-0x5FC | Test 99: the figure eight |
 | 0x5FD-0x5FF | Free |
-| 0x600-0x6FF | Test 99: the scenes, their tables and the text |
+| 0x600-0x6F8 | Test 99: the scenes and their tables; the text of the splash screen |
+| 0x6F9-0x6FF | Free |
 | 0x700 | SA data page: `SaGetByte`, the SA test tables, the patterns; then tests 2 and 4 |
 | 0x7A3-0x7B8 | Test 99: the LEDs of the big bang |
 | 0x7B9-0x7BF | Free |
@@ -185,7 +186,8 @@ flowchart TD
 | 0x907 | Test 5 |
 | 0x9E2-0x9FF | Free |
 | 0xA00-0xAD5 | Test 7 |
-| 0xAD6-0xAFF | Free |
+| 0xAD6-0xAF8 | A part of test 99 |
+| 0xAF9-0xAFF | Free |
 | 0xB00-0xBCB | Test 8 |
 | 0xBCC-0xBFC | Test 11: the key, the start of a round |
 | 0xBFD-0xBFF | Free |
@@ -204,7 +206,7 @@ The listing shows the addresses of bank 1 without the 0x800, because the 8048 ov
 
 ### Order and free space
 
-Every test is one file and one block of code, except test 9, which needs two pages, and test 11, which is spread over three gaps and has a second file for one of them; test 99 is spread over seven places and has six files. Eleven things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), test 99 (0x600), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00), 10 (0xE00) and 11 (0xF00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 20 bytes in bank 0 (0x0FD-0x0FF, 0x1FB-0x1FF, 0x4FE-0x4FF, 0x5FD-0x5FF and 0x7B9-0x7BF) and 157 bytes in bank 1, in seven pieces of at most 45 bytes. Digit A is the watchdog in tests 5 and 6.
+Every test is one file and one block of code, except test 9, which needs two pages, and test 11, which is spread over three gaps and has a second file for one of them; test 99 is spread over eight places and has seven files. Eleven things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), test 99 (0x600), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00), 10 (0xE00) and 11 (0xF00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 33 bytes in bank 0 (0x0F7-0x0FF, 0x1FB-0x1FF, 0x4FE-0x4FF, 0x5FD-0x5FF, 0x6F9-0x6FF and 0x7B9-0x7BF) and 122 bytes in bank 1, in seven pieces of at most 45 bytes. Digit A is the watchdog in tests 5 and 6.
 
 ## Initialisation
 Boot calls four routines, in this order.

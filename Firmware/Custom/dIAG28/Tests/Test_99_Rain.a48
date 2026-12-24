@@ -1,0 +1,40 @@
+;****************************************************************************************
+; Test 99, the hidden scene: bars fall through the digits, and from step 16 one more digit stops every 8 steps.
+; In bank 1, the only part of test 99 there. Must stay in one page (MOVP, conditional jumps).
+;****************************************************************************************
+
+;**********************
+; Input: register bank 1, R1 = digit (2-7), R7 = step. Output: A = 7-segment code
+T99Rain
+        MOV        A,R7
+        RR         A
+        RR         A
+        RR         A
+        ANL        A,#%00011111
+        CPL        A
+        ADD        A,R1
+        JC         .rain                                      ; step / 8 < R1: still raining here
+        MOV        A,R1
+        ADD        A,#T99dEqIt-2\256
+        MOVP       A,@A
+        RET
+.rain
+        MOV        A,R1
+        RR         A
+        XRL        A,R1                                       ; each digit its own moment: 3, 2, 2, 3, 1, 0
+        ADD        A,R7
+        ANL        A,#%00000011
+        ADD        A,#T99Drops\256
+        MOVP       A,@A
+        RET
+
+T99dEqIt
+        .db SEG_D,SEG_E,SEG_Q,SEG_I,SEG_T,SEG_BLANK
+T99Drops
+        .db SEG_BLANK-BAR_TOP,SEG_BLANK-BAR_MIDDLE,SEG_BLANK-BAR_BOTTOM,SEG_BLANK
+T99RainEnd
+T99PgRain1      .EQ     T99Rain/$100
+T99PgRain2      .EQ     T99RainEnd-1/$100
+        .DO T99PgRain1!=T99PgRain2
+        .ER F,Test_99_Rain.a48 crosses a page boundary
+        .FI

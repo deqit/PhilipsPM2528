@@ -1,0 +1,43 @@
+;****************************************************************************************
+; Splash screen: the text of SplashText.a48 runs in from the right, and the name of the testrom stays for 2 s.
+; The decimal points stay off, as InitIndicators left them. Pulses the watchdog every 10 ms while it waits.
+; Must stay in one page (conditional jumps).
+; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
+; Destroys: A, C, R0-R7; register bank 1: R1, R6, R7
+;****************************************************************************************
+
+SPLASH_SCROLL   .EQ     20              ; per step: 20 x 10 ms = 0.2 s
+SPLASH_NAME     .EQ     200             ; the name: 200 x 10 ms = 2 s
+
+Splashscreen
+        SEL        RB1                                        ; R1 = digit, R6 = character, R7 = step
+        MOV        R7,#0
+.step
+        SEL        RB1
+        MOV        R1,#2                                      ; the left digit: R2 of bank 0 = RAM $02
+        MOV        A,R7
+        MOV        R6,A
+.digit
+        MOV        A,R6
+        CALL       SplashChar
+        MOV        @R1,A
+        INC        R6
+        INC        R1
+        MOV        A,R1
+        CPL        A
+        JB3        .digit                                     ; until R1 = 8
+        INC        R7
+        SEL        RB0
+        CALL       Update7SegmentDisplay
+        MOV        R4,#SPLASH_SCROLL
+        MOV        R0,#$1F                                    ; R7 of bank 1
+        MOV        A,@R0
+        XRL        A,#SPLASH_STEPS
+        JNZ        .wait
+        MOV        R4,#SPLASH_NAME
+.wait
+        CALL       PulseWatchdog                              ; keeps A
+        CALL       Delay10msecs                               ; keeps A, destroys R2, R3
+        DJNZ       R4,.wait
+        JNZ        .step
+        RET

@@ -38,6 +38,7 @@ After switching on, `PHILIPS 2528` runs in from the right, followed by the name:
 | DOWN | Previous card | For the test, usually the previous step |
 | AUTO | Starts the test | Hold for 1 s: back to the menu, same card |
 | EXT | - | HSM on or off, in the steps that allow it. The lamp in the key is lit while HSM is on; some steps switch HSM themselves |
+| MAN | - | Only in step 5 of test N21: start the round again |
 
 The other keys do nothing, also when their LED is on.
 

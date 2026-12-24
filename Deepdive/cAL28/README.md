@@ -19,7 +19,7 @@ The testrom can't calibrate the meter by itself: the PM2528 stores no calibratio
 | Menu | Card | Status | Use |
 | - | - | - | - |
 | `cAL.n20` | [ADC Control](../N20/README.md) | [Ready](TestN20.md) | cAL28-1 |
-| `cAL.n21` | [ADC Analog](../N21/README.md) | [Noise, fixed error and references](TestN21.md) | cAL28-1 |
+| `cAL.n21` | [ADC Analog](../N21/README.md) | [Noise, fixed error, references and auto-zero](TestN21.md) | cAL28-1 |
 | `cAL.n22` | [DC Amplifier](../N22/README.md) | [Chopper, zero and gain](TestN22.md) | cAL28-1 |
 | `cAL.n23` | [Current Source](../N23/README.md) | [Currents and MΩ ranges](TestN23.md) | cAL28-1 |
 | `cAL.n24` | [AC Amplifier](../N24/README.md) | [Offset, gain and crest factor](TestN24.md) | cAL28-2 |
@@ -33,7 +33,7 @@ The AC trimmers on N1 are part of test N24. The options N26 and N27 aren't in th
 | - | - |
 | [Manual](Manual.md) | What you need, preparing the meter, the menu and the keys |
 | [Test N20](TestN20.md) | The ADC Control: what the test does, what you see, where to look when a bar is missing |
-| [Test N21](TestN21.md) | The ADC Analog: noise, fixed error, setting the two references, and single conversions |
+| [Test N21](TestN21.md) | The ADC Analog: noise, fixed error, setting the two references, single conversions, and the recovery of auto-zero |
 | [Test N22](TestN22.md) | The DC Amplifier: hold still for the scope, zero and gain |
 | [Test N23](TestN23.md) | The Current Source: the four currents, and the voltage on the MΩ ranges |
 | [Test N24](TestN24.md) | The AC Amplifier: hold still for the scope, the gain on three ranges, and the crest factor detector |

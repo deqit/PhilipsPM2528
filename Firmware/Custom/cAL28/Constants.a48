@@ -87,7 +87,8 @@ KEY_UP          .EQ     %00000010       ; row P51
 KEY_DOWN        .EQ     %00000100       ; row P52
 KEY_AUTO        .EQ     %00001000       ; row P53
 KEY_LONG        .EQ     %00010000       ; added to the key in K_EVENT: long press
-KEY_EXT         .EQ     %00100000       ; column P43, row P51: HSM on / off
+KEY_MAN         .EQ     %01000000       ; column P43, row P50: start again (test N21, step 5)
+KEY_EXT         .EQ     %10000000       ; column P43, row P51: HSM on / off
 
 ;**********************
 ; 7-segment codes SEG_*

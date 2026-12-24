@@ -1,6 +1,6 @@
 ;****************************************************************************************
-; The keys OFFSET, UP, DOWN and AUTO (keyboard column P60 of N2 / D201, rows P50-P53) and EXT
-; (column P43, row P51). The function keys, MAN, INT and HR aren't used.
+; The keys OFFSET, UP, DOWN and AUTO (keyboard column P60 of N2 / D201, rows P50-P53), MAN and EXT
+; (column P43, rows P50 and P51). The function keys, INT and HR aren't used.
 ; The scan also refreshes the EXT lamp, which is lit in HSM.
 ;****************************************************************************************
 
@@ -78,8 +78,9 @@ KeyScan
         MOV        A,#%00000111
         MOVD       P4,A                                       ; column P43 low: MAN, EXT, INT, HR
         CALL       KeyRows
-        ANL        A,#%00000010
-        SWAP       A                                          ; row P51 -> KEY_EXT
+        ANL        A,#%00000011
+        RR         A                                          ; row P50 -> KEY_MAN, row P51 -> KEY_EXT
+        RR         A
         ORL        A,R2
         MOV        R2,A
         CALL       KeyDeselect

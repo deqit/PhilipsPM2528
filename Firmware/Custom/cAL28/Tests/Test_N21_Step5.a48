@@ -1,0 +1,116 @@
+;****************************************************************************************
+; Test N21, step 5: how well auto-zero recovers. One round:
+;   1  auto-zero for 10 s, so all built-up error disappears
+;   2  one conversion: the rested value
+;   3  nine more, with only 0.1 s of auto-zero before each (as the original firmware in INT): the last is the tired value
+;   4  shows tired - rested, in units of 10 clock pulses: 100 uV, one count of the 2 V range (HSM: 500 uV)
+; The input is +2VRef, and every conversion starts on the mains pulse of D7.
+;
+; MAN starts the round again, and so does EXT (HSM on / off, Tests/Test_N21.a48). Other keys don't: they are ignored
+; during the pause. Later on they do break off a conversion or make auto-zero longer, so then only the part they spoil is
+; done again: the last quarter of the pause, or the nine conversions.
+;
+; S_PHASE: 0-3 = quarters of the pause done, 4 = rested conversion, 5 = the row; S_COUNT = conversions of the row;
+; S_DEV = the rested value.
+; In bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+T21_QUARTER     .EQ     244             ; passes: a quarter of the pause (2.5 s)
+T21_SHORT_AZ    .EQ     8               ; passes: auto-zero in the row; with the mains sync about 0.1 s
+T21_ROW         .EQ     9               ; conversions in the row
+
+;**********************
+; Every pass of step 5. UP, DOWN and EXT are already handled.
+; Destroys: A, C, R0-R7
+T21Recovery
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        XRL        A,#KEY_MAN
+        JZ         .restart                                   ; just pressed; a long press has no meaning
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB2        .keys                                      ; phases 4 and 5
+.wait
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        JZ         .due
+        DEC        A
+        MOV        @R0,A
+        RET
+.restart
+        JMP        HighRestart                                ; returns to our caller
+
+.keys                                                         ; no conversions while a key is down
+        MOV        R0,#K_RAW
+        MOV        A,@R0
+        MOV        R0,#K_DOWN
+        ORL        A,@R0
+        JZ         .wait
+.again                                                        ; auto-zero gets longer: the row starts again
+        MOV        R0,#S_COUNT
+        MOV        @R0,#0
+.short
+        MOV        R0,#S_WAIT
+        MOV        @R0,#T21_SHORT_AZ
+        RET
+
+.due
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB2        .convert
+        INC        @R0                                        ; the next quarter starts
+        JZ         .quarter
+        MOV        R2,A                                       ; quarters done, 1-3
+        MOV        R0,#S_FIRST
+        MOV        A,@R0
+        JZ         .quarter                                   ; there is a result on the display
+        MOV        A,#S_DIGITS-1
+        ADD        A,R2
+        MOV        R0,A
+        MOV        @R0,#SEG_LOW
+        CALL       HighWaitShow
+.quarter
+        MOV        R0,#S_WAIT
+        MOV        @R0,#T21_QUARTER
+        RET
+
+.convert
+        CLR        A                                          ; the pulse on D7
+        SEL        MB0
+        CALL       MainsSync
+        SEL        MB1
+        CALL       HighConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .broken
+        CALL       HighDeviation
+        JNC        .fail
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB0        .row
+        INC        @R0                                        ; phase 5
+        MOV        R0,#S_DEV
+        CALL       HighStore
+        JMP        .short                                     ; S_COUNT is 0
+.row
+        MOV        R0,#S_COUNT
+        INC        @R0
+        MOV        A,@R0
+        XRL        A,#T21_ROW
+        JNZ        .short
+        MOV        R0,#S_DEV
+        CALL       HighSubtract                               ; tired - rested
+        SEL        MB0
+        CALL       T21ShowTenth                               ; also starts the next round
+        SEL        MB1
+        RET
+.fail
+        JMP        HighFail                                   ; returns to our caller
+
+.broken                                                       ; a key broke the conversion off
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB0        .again
+        DEC        A                                          ; the rested one: the last quarter again
+        MOV        @R0,A
+        JMP        .due                                       ; returns to our caller

@@ -73,11 +73,11 @@ stateDiagram-v2
 The routines in `_common` are described on the [Internals](../dIAG28/Internals.md) page of the dIAG28 Testrom.
 
 ## Keys
-`KeyScan` reads two columns of the [keyboard](../N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
+`KeyScan` reads two columns of the [keyboard](../N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (MAN and EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
 
 | Event | When |
 | - | - |
-| `KEY_OFFSET`, `KEY_UP`, `KEY_DOWN`, `KEY_AUTO`, `KEY_EXT` | The key was just pressed. Two equal scans in a row count, which takes care of the bounce |
+| `KEY_OFFSET`, `KEY_UP`, `KEY_DOWN`, `KEY_AUTO`, `KEY_MAN`, `KEY_EXT` | The key was just pressed. Two equal scans in a row count, which takes care of the bounce |
 | The same with `KEY_LONG` | The key has been down for `KEY_LONG_TICKS` passes (1 s). Once per press |
 
 The press that starts a test can't become a long press: `MenuTask` clears the hold counter. So if you hold AUTO a little too long in the menu, you don't fall back into it.
@@ -137,6 +137,8 @@ Test N21 (`Tests/Test_N21.a48`) does one conversion per pass, and works with the
 The sums are 16 bits. A pair that would make them overflow isn't added: the display then shows `---` with the sign, and the step starts again. The 16-bit routines are in `Arithmetic.a48`; the numbers are in R7:R6. After a key press the pair starts again, and the sum so far is kept.
 
 `MainsSync` (`MainsSync.a48`) lets every conversion of test N21 start on a mains pulse of the status port D1814, as the [original firmware](../Firmware/Measure.md#mains-sync) does for its normal conversions. Step 1 always uses the pulse on D7. Steps 2 and 3 use D7 and D6 in turn, pair by pair: they are half a period apart, so an error by hum averages out. Without pulses it goes on after 26 ms.
+
+Step 5 (`Tests/Test_N21_Step5.a48`, in bank 1) has its own timing: `T21Step` calls `T21Recovery` before it looks at the keys and the waiting time. `S_PHASE` counts the four quarters of the pause (0 to 3), then comes the rested conversion (4) and the row of nine (5). `S_DEV` keeps the rested value. The pause goes on while a key is down. In the row a key makes auto-zero longer, so the row then starts again, with the same rested value. Every conversion starts on the pulse on D7.
 
 Test N22 (`Tests/Test_N22.a48`) is in bank 1. It measures in pairs with HSM: measuring zero, then the output of N22. Bit 0 of `S_PHASE` tells which of the two is next, bit 1 whether N22 is at ×10 or ×1.
 
@@ -213,7 +215,7 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys |
 | 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays |
 | 0xD00 | Measuring in pairs: conversions; step keys | Test N25 |
-| 0xE00 | Test N23 | Ratio |
+| 0xE00 | Test N23, step 5 of test N21 | Ratio |
 | 0xF00 | Free | Test N1 |
 
 Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for the [dIAG28 Testrom](../dIAG28/Internals.md#two-rom-banks).

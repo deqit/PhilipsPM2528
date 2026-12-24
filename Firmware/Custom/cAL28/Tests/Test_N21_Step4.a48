@@ -11,7 +11,12 @@ T21Single
         CALL       AdcDeviation
         JC         .usable
         JMP        ResultFail                                 ; returns to our caller
-.usable
+.usable                                                       ; falls through
+
+;**********************
+; Show R7:R6 / 10 (cut off, not rounded) and its sign. Also for step 5.
+; Destroys: A, C, R0-R7
+T21ShowTenth
         MOV        R0,#S_SIGN
         MOV        @R0,#SIGN_PLUS
         MOV        A,R7

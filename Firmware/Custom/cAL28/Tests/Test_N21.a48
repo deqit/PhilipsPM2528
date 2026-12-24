@@ -14,13 +14,16 @@
 ; Step 4, single conversions: the deviation of each one, in units of 10 CP (Tests/Test_N21_Step4.a48).
 ;         EXT: HSM on / off. OFFSET held: no conversions, so the display holds and auto-zero lasts longer.
 ;
+; Step 5, recovery: how far the count moves in a row of conversions with short auto-zero (Tests/Test_N21_Step5.a48).
+;         EXT: HSM on / off. MAN: the round starts again.
+;
 ; First result: one low bar per quarter of the work. "---": no usable conversion, or with a sign:
 ; the value is too high (+) or too low (-) to show.
 ;
 ; Every conversion starts on a mains edge (MainsSync). Uses T20Convert of Test N20.
 ;****************************************************************************************
 
-T21_STEPS       .EQ     4               ; number of steps
+T21_STEPS       .EQ     5               ; number of steps
 
 ;**********************
 ; Start with step 1.
@@ -45,10 +48,14 @@ T21Step
         MOV        R0,#K_EVENT
         MOV        A,@R0
         JB4        .keys                                      ; long press: no meaning here
-        JB5        .hsm
+        JB7        .hsm
         JB1        .up
         JB2        .down
 .keys
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#5
+        JZ         .recovery                                  ; step 5 has its own timing
         MOV        R0,#K_RAW                                  ; no conversions while a key is down
         MOV        A,@R0
         MOV        R0,#K_DOWN
@@ -60,6 +67,12 @@ T21Step
         DEC        A
         MOV        @R0,A
 .done
+        RET
+
+.recovery
+        SEL        MB1
+        CALL       T21Recovery
+        SEL        MB0
         RET
 
 .hsm

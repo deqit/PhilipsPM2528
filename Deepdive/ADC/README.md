@@ -116,5 +116,9 @@ When you offer a small voltage (but in the same measurement range), the Ramp-dow
 
 ![ADC Full MeasurementCycle](assets/ADC_FullMeasurementCycle_0500mV.png "A complete measurement-cycle")
 
-### High-speed mode
-In high-speed mode (can only be enabled via the GPIB-interface) the ramp-up phase is reduced from 200.000 counts to 40.000 counts, eg, 5 times faster.
+### High Speed Mode (HSM)
+In High Speed Mode the ramp-up phase is reduced from 200.000 counts to 40.000 counts (20 ms instead of 100 ms), so a conversion is 5 times faster. The CPU switches it on with the **HSM** signal to the ADC Control. The original firmware uses HSM:
+- after the command `S1` on the IEC bus (`S0` switches it off again);
+- always, when the [option strap on N30](../N30/Operation.md#option-strap) forces it;
+- for the Vpeak functions;
+- for a short while after an autorange step, during the [settle check](../Firmware/Measure.md#settle-check).

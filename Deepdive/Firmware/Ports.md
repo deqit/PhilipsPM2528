@@ -9,7 +9,7 @@
 | `.1..:....` | **ENI** | O | Pulsed to clear the external interrupt latch |
 | `..1.:....` | **WDOG** | O | Watchdog trigger, pulsed in the main loop |
 | `...1:....` | **POL** | I | Polarity of the conversion |
-| `....:1...` | **HSM** | O | High-speed mode on N20 (5 × faster conversion) |
+| `....:1...` | **HSM** | O | High Speed Mode on N20 (5 × faster conversion) |
 | `....:.1..` | **SRUP** | O | Start of the conversion (pulse) |
 | `....:..1.` | **SAZ** | O | Start autozero (pulse); also clears the CFI latch |
 | `....:...1` | **AZ** | I | Autozero reached = conversion finished |
@@ -74,11 +74,11 @@ K23xx are on the current source N23, K22xx on the DC amplifier N22.
 |  | `...1` | K1601 |
 | P6 | `111.` | ADC multiplexer D1101 (bit 3 = A1, bit 2 = A0, bit 1 = A2): |
 |  | `000.` | &emsp;Y0 ADC TEST: test loop only |
-|  | `001.` | &emsp;Y4 NORM: N22 output, filtered; VDC, ADC in fast mode |
+|  | `001.` | &emsp;Y4 NORM: N22 output, filtered; VDC, ADC in HSM |
 |  | `010.` | &emsp;Y1 Ω 2-wire |
 |  | `011.` | &emsp;Y5 +2 V reference: not used |
 |  | `100.` | &emsp;Y2 N27 output: Vpeak |
-|  | `101.` | &emsp;Y6 FAST: N22 output, unfiltered; VDC in fast mode, ADC |
+|  | `101.` | &emsp;Y6 FAST: N22 output, unfiltered; VDC in HSM, ADC |
 |  | `110.` | &emsp;Y3 N25 output (RMS): VAC, VDC+AC, ADC+AC, Vhf |
 |  | `111.` | &emsp;Y7 4-wire sense: Ω 4W, °C |
 |  | `...1` | **/ES_Enable** (external supply) |

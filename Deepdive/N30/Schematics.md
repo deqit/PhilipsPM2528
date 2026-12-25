@@ -40,7 +40,7 @@ The violet signatures on the outguard side need the [link between pins 12 and 8]
 ![N30 Isolation](assets/N30_Section_Isolation.png "N30 Isolation")
 
 ### Read buffer and strap
-During a read at 0x08 (/EO2 from D3002D), D3005B puts **xDA1** on D7 and the option strap on D6. The strap X3010 connects R3019 (56k2) either to LGND2 (X3011, D6 = 1) or to -5 V (X3012, D6 = 0, which makes the firmware force fast conversion). One link has to be fitted; the original position is unknown.
+During a read at 0x08 (/EO2 from D3002D), D3005B puts **xDA1** on D7 and the option strap on D6. The strap X3010 connects R3019 (56k2) either to LGND2 (X3011, D6 = 1) or to -5 V (X3012, D6 = 0, which makes the firmware force High Speed Mode, HSM). One link has to be fitted; the original position is unknown.
 
 ![N30 Read buffer and strap](assets/N30_Section_ReadBuffer.png "N30 Read buffer and strap")
 

@@ -19,7 +19,7 @@ The input of the ADC is the +2 V reference (multiplexer Y5, **VREF_2V**) in all 
 
 | Step | What it shows | Trimmers | New result every |
 | - | - | - | - |
-| 1: noise | The difference between the highest and the lowest of 16 conversions | - | 6.7 s (HSM: 4 s) |
+| 1: noise | The difference between the highest and the lowest of 16 conversions | - | 6.7 s (High Speed Mode, HSM: 4 s) |
 | 2: fixed error | The clock pulses that every conversion counts too many or too few | R2115, R2104 (see [below](#step-2-fixed-error)) | 11 s |
 | 3: references | How much **+2VRef** differs from **-2VRef** | **CAL-**, **CAL+** | 2.8 s |
 | 4: single conversions | How far each conversion is from its nominal count | - | 0.4 s (HSM: 0.25 s) |
@@ -96,6 +96,8 @@ The display shows the tired value minus the rested one, in the unit of step 4: 1
 - **`---`** also appears when a conversion is more than 5 % off (100 mV).
 
 There is no Philips value for this step.
+
+To see on a scope what auto-zero does, use [step 4 of test N20](TestN20.md#step-4-scope-loop): it repeats one conversion with a fixed period, and the page shows the traces to expect.
 
 ## When something is wrong
 | Symptom | Look at |

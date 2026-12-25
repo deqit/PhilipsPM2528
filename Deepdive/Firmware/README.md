@@ -133,7 +133,7 @@ When a key or IEC command arrives in that window, Reconfigure selects D1701 with
 | IEC parser (0x0549) | The digit check tests only bits 5:4 | `p`-`y` count as `0`-`9` |
 | IEC parser (0x0559) | The command letter isn't cleared after it runs | `R35` gives R3, then R5 |
 | Watchdog restart (0x098b) | Resets the output mode | IEC `D1` is probably lost |
-| BuildSignalPath (0x0b8f) | VDC uses ADC input NORM and in fast mode FAST; ADC does it the other way round | To be measured |
+| BuildSignalPath (0x0b8f) | VDC uses ADC input NORM and in High Speed Mode (HSM) FAST; ADC does it the other way round | To be measured |
 
 ### Checked and fine
 - **Stack:** the worst case uses all 8 levels (three in the main code, one for the interrupt, four in the key handler). It doesn't overflow, but there's no margin.

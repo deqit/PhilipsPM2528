@@ -1,7 +1,7 @@
 ;****************************************************************************************
 ; Test N20, ADC control. Display: "20.", the step and its point, and three digits A, B and C.
 ; Each digit has three bars. A bar is on when that check is good, so all three on = good.
-; UP / DOWN: next / previous step. Both steps switch HSM themselves: one round without, one with.
+; UP / DOWN: next / previous step. Steps 1 and 2 switch HSM themselves: one round without, one with.
 ;
 ; Step 1, control and timing. ADC input at measuring zero, so ramp-down is over at once and the
 ; duration of a conversion is the ramp-up time.
@@ -21,9 +21,9 @@
 ;           top      200 000 counts (HSM: 40 000), +/- 2 %
 ;           middle   the conversion takes twice the ramp-up time, +/- 2 % (HSM: +/- 1 ms)
 ;           bottom   the counter stands still after the conversion
+; Step 3 doesn't exist yet: reserved for a test without N21.
+; Step 4, scope loop: no checks, see Tests/Test_N20_Step4.a48 (bank 1).
 ;****************************************************************************************
-
-T20_STEPS       .EQ     2               ; number of steps
 
 ; Result digits, 7-segment codes. T20_DIGITC must follow T20_DIGITB (T20ModeDigit).
 T20_DIGITA      .EQ     T_STATUS03
@@ -84,6 +84,9 @@ T20Step
         JB1        .up
         JB2        .down
 .keys
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB2        .scope                                     ; step 4 has its own keys and timing
         MOV        R0,#K_RAW                                  ; no conversions while a key is down
         MOV        A,@R0
         MOV        R0,#K_DOWN
@@ -98,21 +101,26 @@ T20Step
         RET
 
 .up
-        MOV        R0,#S_STEP
+        MOV        R0,#S_STEP                                 ; steps 1, 2 and 4: one bit each
         MOV        A,@R0
-        INC        A
-        MOV        R1,A
-        XRL        A,#T20_STEPS+1
-        JZ         T20Init                                    ; after the last step: step 1
-        MOV        A,R1
+        RL         A
+        JB3        T20Init                                    ; after step 4: step 1
         JMP        T20Start                                   ; returns to our caller
 .down
         MOV        R0,#S_STEP
         MOV        A,@R0
-        DEC        A
-        JNZ        T20Start
-        MOV        A,#T20_STEPS                               ; before step 1: the last step
+        RR         A
+        JB7        .last
         JMP        T20Start                                   ; returns to our caller
+.last
+        MOV        A,#4                                       ; before step 1: step 4
+        JMP        T20Start                                   ; returns to our caller
+
+.scope
+        SEL        MB1
+        CALL       T20Scope
+        SEL        MB0
+        RET
 
 .phase
         MOV        R0,#S_STEP                                 ; entry = (step - 1) * T20_PHASES + phase

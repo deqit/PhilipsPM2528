@@ -7,7 +7,7 @@
 ```mermaid
 flowchart TD
     START(["Reconfigure"]) --> CLR["Clear task flags 0-4"]
-    CLR --> STRAP["Read option strap on N30<br/>D6 = 0: force fast conversion"]
+    CLR --> STRAP["Read option strap on N30<br/>D6 = 0: force HSM"]
     STRAP --> WAIT{"Vpeak waiting<br/>for a trigger?"}
     WAIT -- "no" --> PATH["BuildSignalPath<br/>relay bytes + settle time"]
     PATH --> WRITE["Write D1701, D1702, D1703"]
@@ -23,7 +23,7 @@ flowchart TD
 ```
 
 ## Option strap
-Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on N30: with R3019 on -5 V (D6 = 0) the firmware sets fast conversion (Mode bit 2) every time, so the instrument always measures with 20 ms integration. With the strap on LGND2 (D6 = 1) nothing changes. See [N30 Schematics](../N30/Schematics.md#read-buffer-and-strap).
+Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on N30: with R3019 on -5 V (D6 = 0) the firmware switches High Speed Mode (HSM, Mode bit 2) on every time, so the instrument always measures with 20 ms integration. With the strap on LGND2 (D6 = 1) nothing changes. See [N30 Schematics](../N30/Schematics.md#read-buffer-and-strap).
 
 ## Signal path
 `BuildSignalPath` (0x0b21) jumps through `SignalPathJumpTable` (0x0b3f) to a case per function and returns the relay bytes in R2-R7:
@@ -37,7 +37,7 @@ Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on
 
 | Function | Case | Notes |
 | - | - | - |
-| VDC | `caseVdc` | Divider and N22 gain by range; ADC input NORM, or FAST in fast mode |
+| VDC | `caseVdc` | Divider and N22 gain by range; ADC input NORM, or FAST in HSM |
 | VAC, VDC+AC | `BuildAcPath` | N24 and the RMS converter N25 |
 | Ω2W, Ω4W | `BuildOhmPath` | N23 current per range |
 | ADC, ADC+AC | `caseAdc`, `caseAdcAc` | Shunt relays per range (0x0aba) |

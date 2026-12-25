@@ -65,7 +65,7 @@ The display shows `t07.ABC`. The first result comes after one round; from then o
 | Digit | Top bar | Middle bar | Bottom bar |
 | - | - | - | - |
 | A: loop-back | A 0 came back | The 16 bits are one of the four signals | A 1 came back |
-| B: speed and strap | **DA0** came back within 40 µs, in every step | Always on: the strap is read | The strap links X3010 to X3012 (D6 = 0, fast conversion) |
+| B: speed and strap | **DA0** came back within 40 µs, in every step | Always on: the strap is read | The strap links X3010 to X3012 (D6 = 0, which forces High Speed Mode) |
 
 Digit C is the signal the test recognised: `0` = **DA0**, `1` to `3` = **DLEN1** to **DLEN3**, `-` = none.
 

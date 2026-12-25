@@ -28,7 +28,7 @@ The relays are set as the original firmware does it for VDC 200 mV (gain ×10) a
 | 2: zero | Measures the output of N22 at gain ×10 | R2217 (**Voff**) | 4 s |
 | 3: gain | Measures the same input at gain ×10 and at ×1, and works out the ratio | R2232 (**Gain ×10**) | 9.5 s; the relays click twice |
 
-Steps 2 and 3 only use conversions with HSM, so the lamp in the EXT key is on. Every conversion of N22 follows one of measuring zero, and only the difference counts.
+Steps 2 and 3 only use conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. Every conversion of N22 follows one of measuring zero, and only the difference counts.
 
 | Key | What it does |
 | - | - |

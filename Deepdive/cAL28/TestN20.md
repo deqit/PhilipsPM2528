@@ -4,23 +4,26 @@
 Test N20 checks the [ADC Control](../N20/README.md): the logic that starts and ends a conversion, times the ramp-up and passes the clock pulses to the counter. N20 has no trimmers, so there's nothing to adjust: this test shows whether the ADC can be trusted before you go on with the other cards.
 
 ## Setup
-Use **cAL28-1**. All cards in, S1801A at 50 Hz, nothing on the input sockets. You need no instruments.
+Use **cAL28-1**. All cards in, S1801A at 50 Hz, nothing on the input sockets. Steps 1 and 2 need no instruments, step 4 is for a scope.
 
 The test needs N21 and the counter D1806 on N1 as well: N20 can't finish a conversion without them. The table under [When a bar is missing](#when-a-bar-is-missing) helps to tell them apart.
 
 ## What it does
-The CPU sees four things of N20: **AZ**, **POL**, the **XC20** pulses, and, through the counter, the **CPC** pulses. The test has two steps, which differ in the input of the ADC:
+The CPU sees four things of N20: **AZ**, **POL**, the **XC20** pulses, and, through the counter, the **CPC** pulses. Steps 1 and 2 check them, with a different input of the ADC. Step 4 checks nothing: it repeats the same conversion, so that a scope shows a steady picture. There is no step 3 yet, the number is reserved.
 
 | Step | ADC input | Multiplexer D1101 |
 | - | - | - |
 | 1: control and timing | Measuring zero, so the ramp-down is over at once and the conversion takes as long as the ramp-up | Y0 (ADC TEST) |
 | 2: counting | The +2 V reference, so the ramp-down takes as long as the ramp-up | Y5 (**VREF_2V**), which the original firmware never uses |
+| 4: scope loop | The +2 V reference, or measuring zero (key OFFSET) | Y5 or Y0 |
 
-Within a step the test repeats its conversions endlessly, with 200 ms of auto-zero in between, and updates the display after each one. Both steps do one round without HSM and one with HSM in turn, so the lamp in the EXT key goes on and off.
+Within steps 1 and 2 the test repeats its conversions endlessly, with 200 ms of auto-zero in between, and updates the display after each one. Both steps do one round without High Speed Mode (HSM) and one with HSM in turn, so the lamp in the EXT key goes on and off.
 
 | Key | What it does |
 | - | - |
-| UP, DOWN | The other step |
+| UP, DOWN | Next or previous step |
+| EXT | Only in step 4: HSM on or off |
+| OFFSET | Only in step 4: the other input |
 | AUTO, 1 s | Back to the menu |
 
 ## What to expect
@@ -53,6 +56,40 @@ The input of N21 is normally inverted, but the +2 V reference comes in directly.
 The input is +2VRef, and a negative input ramps down with -2VRef. So the count shows the ratio of the two references, and the limit of 2 % leaves room for a meter that isn't adjusted yet. The ± 2 % is not a Philips value; it was chosen for this test.
 
 The top and middle bar look at the same ramp-down in two ways: the top bar with the counter, the middle bar with the time measured by the CPU. If only the counting is wrong, the middle bar stays on.
+
+### Step 4: scope loop
+> [!NOTE]
+> Work in progress: step 4 is new and has only run in the emulator.
+
+Every conversion starts on a mains pulse, and there is always about 100 ms of auto-zero in between, about as short as with the INT trigger of the original firmware. So the picture repeats with a fixed period:
+
+| Input | HSM | Display | Sign | Conversion | Period |
+| - | - | - | - | - | - |
+| +2 V reference | off | `20.4.200` | - | 200 ms | 300 ms |
+| +2 V reference | on | `20.4.040` | - | 40 ms | 140 ms |
+| Measuring zero | off | `20.4.100` | + or - | 100 ms | 200 ms |
+| Measuring zero | on | `20.4.020` | + or - | 20 ms | 120 ms |
+
+The display shows the duration of the conversion in ms, a few ms more or less is possible. The sign lamp shows **POL**, as in step 2. `---` means that the conversion didn't end by itself. The test then breaks it off after 255 ms and goes on, so you can follow the signals on N20 with N21 out of its socket too.
+
+The step starts with the +2 V reference, without HSM. A key breaks off the running conversion, so the picture jumps for a moment.
+
+Trigger on **AZ** (TP2009 on N20): the falling edge is the start of the conversion, the rising edge the end. Take 0 V as the scope ground (TP2103 on N21). Logic 1 is then 0 V, and logic 0 is -5 V.
+
+![Expected scope picture of one round of the loop](assets/cAL28_N20_ScopeLoop.png "Test N20 step 4 - one round, calculated")
+
+- The +2 V reference is a negative input for the ADC. So the integrator (TP2106) goes down first, to about -8.8 V, and comes back with **-2VRef**.
+- The slope amplifier (TP2107) runs into its limit after about 7 ms, and only comes out of it about 7 ms before the end. The limit of 13 V in the picture is an assumption.
+
+For the auto-zero circuit of N21, trigger on the rising edge of **AZ** and zoom in on TP2107:
+
+![Expected scope picture of auto-zero](assets/cAL28_N20_ScopeAutoZero.png "Test N20 step 4 - auto-zero, calculated")
+
+- **Healthy** (CH3): TP2107 is back at 0 V within a few ms, and stays there until the next conversion.
+- **Too slow** (CH4): TP2107 moves away from 0 V, and is still not at rest when the next conversion starts. This is one example, with a V2102 that doesn't switch on properly. Other faults give other shapes.
+- The gate of V2102 (CH2) must be 0 V during auto-zero, and -5 V during a conversion.
+
+Both pictures are calculated from the schematic values, without noise from the mains; they aren't measured.
 
 ## When a bar is missing
 | Symptom | Look at |

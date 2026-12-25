@@ -36,7 +36,7 @@ The IEC task reads the character from the board, masks it to 7 bits and passes i
 | - | - |
 | `F00`-`F11` | Function, in the order of the function IDs |
 | `R0`, `R1`-`R8` | Autorange, or a fixed range |
-| `S0`, `S1` | Integration time 100 ms or 20 ms (fast conversion) |
+| `S0`, `S1` | High Speed Mode (HSM) off or on: integration time 100 ms or 20 ms |
 | `H0`, `H1` | High resolution off or on |
 | `O0`, `O1`, `O0O0`, `O1O1` | Relative reference, input offset compensation |
 | `T0`, `T1`, `T2` | Internal start, start through the IEC bus, IEC bus or rear BNC |

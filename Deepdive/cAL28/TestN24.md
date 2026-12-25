@@ -34,7 +34,7 @@ N24 has no connection of its own to the ADC. Its output goes to the ADC through 
 | 5: gain | The same | On N1: R1419 |
 | 6: crest factor | Reads the crest factor latch on the motherboard (**/CFI**), and clears it again | - |
 
-Steps 2 to 5 only use conversions with HSM, so the lamp in the EXT key is on. Each conversion is compared with measuring zero. There's a new result about every 4 seconds.
+Steps 2 to 5 only use conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. Each conversion is compared with measuring zero. There's a new result about every 4 seconds.
 
 > [!WARNING]
 > Step 5 uses the 200 V range, but it only needs 10 V. Don't connect a high voltage: the relays switch between the ranges as you go through the steps.

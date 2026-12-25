@@ -69,9 +69,9 @@ D1101 (HEF4051) selects the signal that goes to the ADC (N21, **ADC_IN**). D1705
 | Y1 | Ω 2-wire, from the 0 socket via R1102 | Ω 2W |
 | Y2 | N27 output (**PEAK_OUT**) via R1107 | Vpeak |
 | Y3 | N25 output (**RMS_OUT**) | VAC, VDC+AC, ADC+AC, Vhf |
-| Y4 NORM | N22 output (**DC_OUT**), filtered by R1101/C1101 | VDC; ADC in fast mode |
+| Y4 NORM | N22 output (**DC_OUT**), filtered by R1101/C1101 | VDC; ADC in High Speed Mode (HSM) |
 | Y5 | +2 V reference (**VREF_2V**) via R1106 | not used |
-| Y6 FAST | N22 output (**DC_OUT**) via R1108, unfiltered | VDC in fast mode; ADC |
+| Y6 FAST | N22 output (**DC_OUT**) via R1108, unfiltered | VDC in HSM; ADC |
 | Y7 | 4-wire sense (**OHM4W_SENSE**) via R1103 | Ω 4W, °C |
 
 ![N1 ADC Mux](assets/N1_Section_ADCMux.png "N1 ADC input multiplexer")

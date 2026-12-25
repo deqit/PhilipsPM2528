@@ -19,7 +19,7 @@ How to use the cAL28 Testrom: preparing the meter and working the menu. How the 
   | dIAG28 Testrom | ● |  |
   | cAL28-1 |  | ● |
   | cAL28-2 | ● | ● |
-- Test N20 needs nothing else. To set the references in test N21 you need a reference DMM (6½ digits), and for test N22 a scope and a stable voltage of about 0.15 V. Test N23 needs resistors of 100 Ω, 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ, and tests N24 and N25 a function generator, a scope and a true rms DMM. Test N25 also needs a stable DC voltage of 1 V, and test N1 needs 10 V and 30 V DC, and currents from 1 µA to 1 A.
+- Test N20 needs nothing else, except a scope for step 4. To set the references in test N21 you need a reference DMM (6½ digits), and for test N22 a scope and a stable voltage of about 0.15 V. Test N23 needs resistors of 100 Ω, 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ, and tests N24 and N25 a function generator, a scope and a true rms DMM. Test N25 also needs a stable DC voltage of 1 V, and test N1 needs 10 V and 30 V DC, and currents from 1 µA to 1 A.
 
 ## Preparing the meter
 1. Switch the meter off and pull the mains plug.
@@ -38,14 +38,14 @@ After switching on, `PHILIPS 2528` runs in from the right, followed by the name:
 | DOWN | Previous card | For the test, usually the previous step |
 | AUTO | Starts the test | Hold for 1 s: back to the menu, same card |
 | EXT | - | HSM on or off, in the steps that allow it. The lamp in the key is lit while HSM is on; some steps switch HSM themselves |
-| OFFSET | - | Only in steps 2 to 5 of test N24: show the deviation from the last result. The lamp in the key is lit while that is on |
+| OFFSET | - | Steps 2 to 5 of test N24: show the deviation from the last result. The lamp in the key is lit while that is on. Step 4 of test N20: the other input (no lamp) |
 | MAN | - | Only in step 5 of test N21: start the round again |
 
 The other keys do nothing, also when their LED is on.
 
 Every time the menu appears, the relays and lamps return to their start state (VDC, highest range, all lamps off), and HSM is off.
 
-**HSM** is the high-speed mode of the ADC: a ramp-up of 40.000 clocks (20 ms) instead of 200.000 (100 ms). The original firmware uses it for fast readings and for autoranging.
+**High Speed Mode (HSM)** is a mode of the ADC with a shorter conversion: a ramp-up of 40.000 clocks (20 ms) instead of 200.000 (100 ms). The original firmware uses it for quick readings and for autoranging.
 
 ## Reading the display
 | Display | Meaning |

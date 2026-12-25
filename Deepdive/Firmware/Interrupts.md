@@ -66,7 +66,7 @@ The option keys first check that the card is there:
 
 ### After every key
 Whatever key was pressed, the handler then:
-1. sets fast conversion (Mode bit 2) for the Vpeak functions and clears it for all others;
+1. switches High Speed Mode (HSM, Mode bit 2) on for the Vpeak functions and off for all others;
 2. updates the two-sample flag (`UpdateTwoSampleFlag`: Mode bit 0 = HR on in VDC, Ω2W, Ω4W or ADC);
 3. refreshes the LEDs (`ShowModeIndicators`);
 4. requests a reconfigure, so the main loop sets the new signal path.

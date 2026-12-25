@@ -10,7 +10,7 @@ The 8035 has 64 bytes. The firmware uses both register banks: the interrupt hand
 | 0x08-0x17 | Stack | 8 levels of return address + PSW |
 | 0x18-0x1F | Bank 1, R0-R7 | Working registers of the interrupt handler |
 | 0x20 | FuncRange | Function, autorange flag and range (see below) |
-| 0x21 | Mode | Trigger mode, OFFSET, HR, fast conversion, start request |
+| 0x21 | Mode | Trigger mode, OFFSET, HR, High Speed Mode (HSM), start request |
 | 0x22 | SettleDelay10ms | Settling time before a conversion, in steps of 10 ms |
 | 0x23 | TaskFlags | Which tasks the main loop still has to run |
 | 0x24 | MeasurementSequencer | Step of the current measurement |
@@ -65,17 +65,17 @@ Example: `0000:1011` = VDC, autoranging, range 3. At power-on Boot writes `0000:
 | `.11.:....` | &emsp;EXT (EXT key, IEC `T2`: IEC bus or rear BNC) |
 | `...1:....` | Relative reference (OFFSET) |
 | `....:1...` | HR (high resolution) |
-| `....:.1..` | Fast conversion (20 ms instead of 100 ms) |
+| `....:.1..` | HSM: 20 ms ramp-up instead of 100 ms |
 | `....:...1` | Two-sample flag, set with HR in VDC, Ω and ADC |
 
-At power-on Boot writes `1000:0000`: start a measurement, internal trigger, no OFFSET, HR or fast conversion.
+At power-on Boot writes `1000:0000`: start a measurement, internal trigger, no OFFSET, HR or HSM.
 
 ### 0x23 TaskFlags and 0x24 MeasurementSequencer
 The main loop is a simple scheduler. Each bit of TaskFlags is a task; the lowest set bit of 0-4 runs first.
 
 | Mask | Meaning |
 | - | - |
-| `1...:....` | Settle check: after an autorange step, fast conversions run until two readings agree |
+| `1...:....` | Settle check: after an autorange step, HSM conversions run until two readings agree |
 | `...1:....` | Run the display task |
 | `....:1...` | Run the compute task |
 | `....:.1..` | Run the measure task |
@@ -196,7 +196,7 @@ There's no external RAM; the external memory space only holds I/O devices. The d
 | Mask | Read | Write |
 | - | - | - |
 | `1...:....` | **DA1**: serial data in (IEC board status, or the START DVM latch of the BCD board) | **DA0**: serial data out |
-| `.1..:....` | Option strap: 0 forces fast conversion | - |
+| `.1..:....` | Option strap: 0 forces HSM | - |
 
 **0x10 N30 device select** (write only):
 

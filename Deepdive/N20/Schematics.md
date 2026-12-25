@@ -24,7 +24,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **RD** | xRD, x/RD | RampDown active, and inverted | |
 | **STD** | xSTD | Start Down-count: goes high 8 **CP** pulses after RampDown starts and makes the **RC** pulse that restarts the counter | |
 | **XC20** | xXC20 | A pulse of about 1 µs on every counter overflow (rising edge of **C20000**), blocked while **SRUP** is high | TP2005
-| **ENC20** | xENC20 | Enable end-of-RampUp: high from the 9th overflow (from the 1st in HSM), so the next overflow ends RampUp | |
+| **ENC20** | xENC20 | Enable end-of-RampUp: high from the 9th overflow (from the 1st in High Speed Mode, HSM), so the next overflow ends RampUp | |
 | **EC20** | xEC20 | **xXC20** and **xENC20**: the overflow pulse that ends RampUp | |
 | **ERD** | xERD | Enable RampDown overflow: **x/UP** and **xECP**, filtered by R2002/C2008: high from about 70 µs after the counter gate opens in RampDown. Opens the **XC20** gate and freezes D2002B | |
 | **RDY** | xRDY | Ready: set when **COMP** flips during RampDown, cleared by the CPU's **SAZ** pulse. The ~60 µs width is set by the firmware | TP2002

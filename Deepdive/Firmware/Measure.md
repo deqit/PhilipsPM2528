@@ -29,10 +29,10 @@ It then pulses **SAZ** to put the ADC (N20) in auto-zero, and moves on to Settle
 > The normal settling time is only waited when RangeFlags (0x25) bit 1 is set. Reconfigure sets that bit for Vpeak and for MAN/EXT starts; with the internal trigger the conversion only gets the fixed pre-wait of the next step. This is how the code reads, but the exact use of bit 1 still has to be checked.
 
 ## Settle
-Step 0x02 (`stepSettle`) counts the wait down, one `Delay10msecs` per pass through the main loop. Then it loads the pre-wait for the mains sync: 30 ms when the conversion runs with **HSM** (R7 bit 2), 80 ms otherwise.
+Step 0x02 (`stepSettle`) counts the wait down, one `Delay10msecs` per pass through the main loop. Then it loads the pre-wait for the mains sync: 30 ms when the conversion runs in High Speed Mode (HSM, R7 bit 2), 80 ms otherwise.
 
 ## Mains sync
-Step 0x04 (`stepMainsSync`) first counts the pre-wait down. A conversion with **HSM** starts right after it. Otherwise the step waits for a mains edge on the status port D1814 (MOVX 0x20): D7 low, or D6 low. [RangeFlags](Memory.md#0x25-rangeflags) bit 2 chooses which one, and it toggles after every sync, so successive conversions start alternately on D7 and D6. The logic-analyser captures show this D6, D7, D6, D7 pattern.
+Step 0x04 (`stepMainsSync`) first counts the pre-wait down. An HSM conversion starts right after it. Otherwise the step waits for a mains edge on the status port D1814 (MOVX 0x20): D7 low, or D6 low. [RangeFlags](Memory.md#0x25-rangeflags) bit 2 chooses which one, and it toggles after every sync, so successive conversions start alternately on D7 and D6. The logic-analyser captures show this D6, D7, D6, D7 pattern.
 
 The ramp-up of a normal conversion lasts 100 ms, five mains periods at 50 Hz (and at 60 Hz, because the ADC clock changes with S1801A), so mains hum integrates to zero.
 
@@ -72,9 +72,9 @@ Step 0x20 (`stepEvaluate`) decides what happens with the reading:
 - **Otherwise:** the start request is cleared, TaskFlags bit 2 is cleared and bit 3 set: on to [Compute](Compute.md).
 
 ### Settle check
-After every autorange step, and for an external, MAN or IEC start in Ω2W ranges 5-7, TaskFlags bit 7 asks for a settle check: fast conversions (**HSM**, no mains sync) until the reading is stable.
-- With the internal trigger the check ends after the first fast conversion: the bit is cleared and a normal measurement is requested. The fast reading is not shown.
-- With MAN or EXT, in Ω2W ranges 5-7 and in the AC functions, each fast reading is compared with the previous one. When the sign and the first digit pair are equal and the next digit pair is 0 to 3 higher than before, the check ends and a normal measurement starts. Otherwise the new reading is kept and another fast conversion follows.
+After every autorange step, and for an external, MAN or IEC start in Ω2W ranges 5-7, TaskFlags bit 7 asks for a settle check: HSM conversions (without mains sync) until the reading is stable.
+- With the internal trigger the check ends after the first HSM conversion: the bit is cleared and a normal measurement is requested. The HSM reading is not shown.
+- With MAN or EXT, in Ω2W ranges 5-7 and in the AC functions, each HSM reading is compared with the previous one. When the sign and the first digit pair are equal and the next digit pair is 0 to 3 higher than before, the check ends and a normal measurement starts. Otherwise the new reading is kept and another HSM conversion follows.
 - An overload during the check restarts it; after 70 conversions it gives up and the overload is shown.
 
 > [!NOTE]

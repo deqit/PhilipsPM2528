@@ -131,9 +131,9 @@ In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) conn
 | Vhf | all |  |  |  |  |  |  |  |  |  |  |
 
 ## ADC input multiplexer D1101
-The multiplexer input doesn't depend on the range, only on the function and on fast mode. The inputs are described on the [Analog sheet](Analog.md#adc-input-multiplexer).
+The multiplexer input doesn't depend on the range, only on the function and on High Speed Mode (HSM). The inputs are described on the [Analog sheet](Analog.md#adc-input-multiplexer).
 
-| Function | ADC input | In fast mode |
+| Function | ADC input | In HSM |
 | - | - | - |
 | VDC | Y4 NORM (N22, filtered) | Y6 FAST (N22, unfiltered) |
 | VAC, VDC+AC, ADC+AC, Vhf | Y3 N25 (RMS) | same |

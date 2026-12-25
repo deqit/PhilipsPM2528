@@ -32,7 +32,7 @@ The [CPU](#cpu-p8035) runs from the [Address latch and program memory](#address-
 
 ### CPU (P8035)
 - **D1809 (P8035):** an 8048 without on-chip ROM, running at 6 MHz (crystal B1802, 2.5 µs per instruction cycle). It has 64 bytes of internal RAM and no external RAM. C1805/V1803 make the power-on reset; the open jumper JP2 sits across C1805.
-- **Port 1** carries the ADC control lines (**AZ**, **SAZ**, **SRUP**, **HSM**, **POL**), the watchdog trigger (**WDOG**) and the interrupt lines (**ENI**, **/INT0**).
+- **Port 1** carries the ADC control lines (**AZ**, **SAZ**, **SRUP**, **HSM** (High Speed Mode), **POL**), the watchdog trigger (**WDOG**) and the interrupt lines (**ENI**, **/INT0**).
 - **Port 2:** P20-P23 are the expander bus and the high address bits, P24-P27 the device select.
 - **T0** outputs the 2 MHz clock (6 MHz / 3) for the ADC, **T1** counts the overflow pulses (**XC20**) of the ADC counter.
 - D1808B inverts ALE for the address latch (**/ALE**; ALE itself is on test pin TP1008). R1810 (12k1 to ▽2) pulls its LS-TTL output up to a proper CMOS high level, as R1811, R1812 and R1814 do on the other D1808 outputs. (R1810 is not on Fig 7.5; its place follows from the component layout and is still to be checked on the board.)

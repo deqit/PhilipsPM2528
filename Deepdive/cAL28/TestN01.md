@@ -45,7 +45,7 @@ The relays are set as the original firmware does it for these ranges. The LED in
 | 4 to 6 | The voltage across 10 Ω, 1 Ω and 0.1 Ω of the shunt R1604, amplified ×10 by N22 | - |
 | 7 to A | The output of N22, with 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ of R1608 to R1614 as its feedback | - |
 
-The output of N22 is 1 V in every step, except 0.1 V in step 2 and 30 mV in step 3. All steps but step 3 only use conversions with HSM, so the lamp in the EXT key is on. Each conversion is compared with measuring zero, and a result is the average of 8: a new one every 4 seconds.
+The output of N22 is 1 V in every step, except 0.1 V in step 2 and 30 mV in step 3. All steps but step 3 only use conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. Each conversion is compared with measuring zero, and a result is the average of 8: a new one every 4 seconds.
 
 **Step 3** works differently, because 30 mV is so little:
 - It converts without HSM. One count is then 10 µV, or 0.03 %, and the result is the average of 8.

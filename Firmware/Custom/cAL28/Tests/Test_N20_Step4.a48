@@ -1,0 +1,125 @@
+;****************************************************************************************
+; Test N20, step 4: scope loop. The same conversion again and again, to trigger a scope on. No checks.
+; Every conversion starts on the mains pulse of D7, after at least T20_SCOPE_AZ passes of auto-zero. So the
+; picture repeats every 300 ms with +2VRef as input (200 ms conversion, 100 ms auto-zero), or 140 ms with HSM.
+;
+; The display shows the duration of the conversion in ms, the sign lamp shows POL: 0 = -, 1 = +.
+; "---": the conversion didn't end by itself. AdcConvert breaks it off after 255 ms, so the loop goes on, also without N21.
+;
+; EXT: HSM on / off. OFFSET: the other input, +2VRef or measuring zero.
+; S_PHASE: bit 0 = 1: measuring zero. T20Start clears it, and selects +2VRef.
+; In bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+T20_SCOPE_AZ    .EQ     8               ; passes: with the mains sync 0.1 s of auto-zero, as T21_SHORT_AZ
+
+;**********************
+; Every pass of step 4. UP and DOWN are already handled.
+; Destroys: A, C, R0-R7
+T20Scope
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        XRL        A,#KEY_EXT
+        JZ         .hsm                                       ; just pressed; a long press has no meaning
+        XRL        A,#KEY_EXT+KEY_OFFSET
+        JZ         .input
+        MOV        R0,#K_RAW                                  ; no conversions while a key is down
+        MOV        A,@R0
+        MOV        R0,#K_DOWN
+        ORL        A,@R0
+        JNZ        .done
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        JZ         .convert
+        DEC        A
+        MOV        @R0,A
+.done
+        RET
+
+.hsm
+        SEL        MB0
+        CALL       AdcToggleHsm                               ; the key scan updates the lamp
+        SEL        MB1
+        RET
+
+.input
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        XRL        A,#%00000001
+        MOV        @R0,A
+        MOV        R2,#ADC_IN_VREF
+        JZ         .select
+        MOV        R2,#ADC_IN_ZERO
+.select
+        MOV        A,R2
+        JMP        HighSelect                                 ; returns to our caller
+
+.convert
+        CLR        A                                          ; the pulse on D7
+        SEL        MB0
+        CALL       MainsSync
+        SEL        MB1
+        CALL       HighConvert
+        MOV        R0,#S_WAIT
+        MOV        @R0,#T20_SCOPE_AZ
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .done                                      ; a key broke it off
+        JB1        .ended
+        MOV        R0,#T20_DIGITA
+        MOV        @R0,#SEG_DASH
+        INC        R0
+        MOV        @R0,#SEG_DASH
+        INC        R0
+        MOV        @R0,#SEG_DASH
+        MOV        A,#SIGN_OFF
+        JMP        .show
+
+.ended
+        MOV        R0,#A_MS                                   ; three digits, up to 255
+        MOV        A,@R0
+        MOV        R0,#T20_DIGITA
+        MOV        R6,#$100-100
+        CALL       .digit
+        MOV        R6,#$100-10
+        CALL       .digit
+        CALL       .store                                     ; the ones
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB2        .positive
+        MOV        A,#SIGN_MINUS
+        JMP        .show
+.positive
+        MOV        A,#SIGN_PLUS
+.show
+        SEL        MB0
+        CALL       WriteSign
+        CALL       T20Show
+        SEL        MB1
+        RET
+
+;**********************
+; One digit: how often does -R6 fit in A? Its 7-segment code goes to @R0, R0 + 1. Output: A = the remainder.
+; Destroys: C, R5, R7
+.digit
+        MOV        R5,#0
+.subtract
+        MOV        R7,A
+        ADD        A,R6
+        JNC        .fits
+        INC        R5
+        JMP        .subtract
+.fits
+        MOV        A,R5
+        CALL       .store
+        MOV        A,R7
+        RET
+
+; Digit A as 7-segment code to @R0, R0 + 1
+.store
+        SEL        MB0
+        CALL       Lookup7SegmentCodeForDigit
+        SEL        MB1
+        MOV        @R0,A
+        INC        R0
+        RET

@@ -45,7 +45,7 @@ N26 (Vhf) and N27 (Vpeak) are not detected here. They are checked when their key
 Bit 4 of the status port D1814 (MOVX 0x20) is the TEST ADC switch S1801B. When it's set to test, Boot doesn't start the main loop but runs `testAdcMode` (0x09b0):
 1. D1702 P6 = 0001: enables the external supply line **/ES_Enable** and makes the ADC multiplexer D1101 select Y0 (ADC TEST, R1104/R1105 to measuring zero).
 2. Wait 3 × 10 ms.
-3. Run one conversion with **HSM** (`PerformOneMeasurement`, R7 = 4) and show the raw reading (0x2D-0x2F) and its sign on the display.
+3. Run one conversion in High Speed Mode (HSM) (`PerformOneMeasurement`, R7 = 4) and show the raw reading (0x2D-0x2F) and its sign on the display.
 4. Read the switch again: still on test, repeat from step 1; switched back, continue with the normal start.
 
 The loop runs without interrupts, keys or tasks, so it tests the ADC (N20/N21) on its own, without the input path and the signal cards.

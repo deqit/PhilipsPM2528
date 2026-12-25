@@ -93,7 +93,7 @@ The press that starts a test can't become a long press: `MenuTask` clears the ho
 | - | - |
 | `AdcSelect` | Connects an input of the multiplexer D1101 to the ADC |
 | `AdcSrup`, `AdcSaz` | The **SRUP** and **SAZ** pulses, 5 µs as in the original firmware |
-| `AdcToggleHsm` | HSM on or off, in `A_MODE` |
+| `AdcToggleHsm` | High Speed Mode (HSM) on or off, in `A_MODE` |
 | `AdcConvert` | One complete conversion, see below |
 | `AdcCounterPair` | Reads two digits of the counter D1806 |
 | `AdcDeviation` | The count minus its nominal value (200.000, or 40.000 with HSM), as a signed 16-bit number |
@@ -124,6 +124,8 @@ Test N20 (`Tests/Test_N20.a48`) divides a step into phases, one per conversion. 
 After its last phase, a step switches HSM with `AdcToggleHsm` and does its phases again in the other mode. `T20ModeDigit` picks the digit that goes with the mode: B without HSM, C with HSM.
 
 After a key press the step always goes on at phase 0, because phase 1 needs the counter as phase 0 left it.
+
+Step 4, the scope loop (`Tests/Test_N20_Step4.a48`, in bank 1), has no phases and no checks: `T20Step` calls `T20Scope` after the keys UP and DOWN. It waits 8 passes, starts a conversion on the mains pulse on D7 (`MainsSync`) and shows its duration. The 8 passes end a few ms before the mains pulse, so a conversion that is a few ms shorter doesn't change the period. Bit 0 of `S_PHASE` tells which input is selected. Step 3 is reserved, so UP and DOWN go through steps 1, 2 and 4: one bit each, which a rotate moves.
 
 Test N21 (`Tests/Test_N21.a48`) does one conversion per pass, and works with the deviations of `AdcDeviation`: d1 without HSM, d2 with HSM. A fixed error e is the same in both, while the part that depends on the references is five times as large in d1:
 
@@ -220,7 +222,7 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays |
 | 0xD00 | Measuring in pairs: conversions; step keys | Test N25 |
 | 0xE00 | Test N23, step 5 of test N21 | Step 3 of test N1 |
-| 0xF00 | Free | Test N1 |
+| 0xF00 | Step 4 of test N20 | Test N1 |
 
 Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for the [dIAG28 Testrom](../dIAG28/Internals.md#two-rom-banks).
 

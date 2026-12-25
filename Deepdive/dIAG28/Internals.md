@@ -212,7 +212,7 @@ Every test is one file and one block of code, except test 9, which needs two pag
 Boot calls four routines, in this order.
 
 ### CPU port P1
-After a reset all P1 lines are high. `InitPortP1` clears **SRUP** (P1.2), **HSM** (P1.3) and the watchdog line (P1.5), as the original firmware does at boot. **SRUP** must be low: high, it starts a conversion on N20, and it is also the SA round marker. **ENI** (P1.6) stays high, which holds the interrupt latches cleared: the testrom doesn't use the interrupt.
+After a reset all P1 lines are high. `InitPortP1` clears **SRUP** (P1.2), **HSM** (High Speed Mode, P1.3) and the watchdog line (P1.5), as the original firmware does at boot. **SRUP** must be low: high, it starts a conversion on N20, and it is also the SA round marker. **ENI** (P1.6) stays high, which holds the interrupt latches cleared: the testrom doesn't use the interrupt.
 
 ### Relays
 `InitRelays` writes the relay bytes the original firmware uses for VDC on the highest range, in the same order as the original TaskReconfigure. The input is then on the 1000 V divider, the current source and the shunts are off, the ADC multiplexer selects NORM and **/DH_SAMPLE** is high.

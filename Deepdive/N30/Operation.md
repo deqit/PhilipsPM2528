@@ -40,7 +40,11 @@ The CPU sees N30 as two I/O addresses:
 4. On a read, the data from the option board (**DA1**) comes back through B3005, and the bus buffer D3005B puts it on D7.
 
 ### Option strap
-The strap X3010-X3012 is read as D6 at address 0x08. Open (or X3010-X3011): D6 = 1, no effect. X3010-X3012: D6 = 0, the firmware forces fast conversion. The firmware reads the strap in the routine at ROM address 0x0a02.
+The strap X3010 is read as D6 at address 0x08. One link has to be fitted, otherwise the input floats:
+- X3010-X3011: D6 = 1, no effect.
+- X3010-X3012: D6 = 0, the firmware forces High Speed Mode (HSM): it switches **HSM** on for every conversion.
+
+The firmware reads the strap in the routine at ROM address 0x0a02.
 
 ## Testing
 [Test 7](../dIAG28/Test07.md) of the dIAG28 Testrom checks this card. With a piece of wire it checks **DA0**, **DA1**, **DLEN1**-**DLEN3** and the speed of the optocouplers, and shows the result on the display. For the latches and the signals in between there are signatures.

@@ -113,7 +113,7 @@ The CPU now has everything it needs to calculate the input voltage:
 > Vin = (Tdown / Tup) × Vref = (135.100 / 200.000) × 2000 mV = 1351 mV
 
 ## Testing
-[Test N20](../cAL28/TestN20.md) of the cAL28 Testrom checks this card with its own conversions: the control signals, the ramp-up time and the counting, and shows the result on the display.
+[Test N20](../cAL28/TestN20.md) of the cAL28 Testrom checks this card with its own conversions: the control signals, the ramp-up time and the counting, and shows the result on the display. Its step 4 repeats one conversion with a fixed period, to look at these signals with a scope.
 
 ---
 N20 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

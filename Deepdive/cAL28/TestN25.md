@@ -35,7 +35,7 @@ The relays are set as the original firmware does it for the 2 V range of VAC. St
 | 5: divider | Measures the output with K2501 open and closed, and works out the ratio | - | About 13 s; the relay clicks twice |
 | 6: response time | Switches the signal off and on with K1401, and measures how far the output is after 50 ms | - | About 2 s; the relay clicks twice |
 
-Steps 2 to 6 only use conversions with HSM, so the lamp in the EXT key is on. In steps 2 to 5, each conversion is compared with measuring zero, and a result is the average of 8 (step 5: 8 for each position of the relay).
+Steps 2 to 6 only use conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. In steps 2 to 5, each conversion is compared with measuring zero, and a result is the average of 8 (step 5: 8 for each position of the relay).
 
 | Key | What it does |
 | - | - |

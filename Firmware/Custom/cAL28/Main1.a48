@@ -80,4 +80,9 @@ SPLASH_6        .EQ     SEG_1           ; splash screen: "cAL281"
         .DO *>$0700
         .ER F,Test_N21_Step5.a48 runs past its page
         .FI
+        .no $0700                                             ; page start
+        .in Tests/Test_N20_Step4.a48
+        .DO *>$0800
+        .ER F,Test_N20_Step4.a48 runs past its page
+        .FI
         .no $0800,$00                                         ; fill the 2716

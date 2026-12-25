@@ -1,0 +1,19 @@
+;****************************************************************************************
+; Test 08: show the digits.
+;****************************************************************************************
+
+;**********************
+; Show the digits.
+; Destroys: A, R0-R7
+T08Show
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        MOV        R5,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R6,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R7,A
+        MOV        A,#8
+        JMP        TestShowBars                               ; returns to our caller

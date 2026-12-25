@@ -1,0 +1,59 @@
+;****************************************************************************************
+; Test 99: a demo of the 7-segment display. Not a Philips test, only for fun. Seven scenes, over and over:
+;   1  text: "PHILIPS 2528 dIAG28" from right to left (7 segments can't make an M), the same as the splash
+;      screen: ../_common/SplashText.a48
+;   2  snake: four segments run around the outside of the display, clockwise and back
+;   3  wave: the horizontal bars go up and down
+;   4  slot machine: random digits, that stop one by one from left to right: "dIAG28"
+;   5  lights: the LEDs in the buttons and a running decimal point (Tests/Test_99/Test_99_Lights.a48), and an eight running through each digit
+;   6  big bang: two lights collide, the blast rolls outward, three times; the name stays behind
+;      (Tests/Test_99/Test_99_BangLeds.a48 and Tests/Test_99/Test_99_Bang.a48)
+;   7  finale: "dIAG28" blinks (1 Hz, on purpose not faster)
+;
+; Every frame is worked out from the step number alone, straight into R2-R7: these are RAM $02-$07, so
+; the scenes work in register bank 1 and write them with MOV @R1. Update7SegmentDisplay then shows them.
+; T_STEP = step in the scene, T_STATUS00 = offset of the scene in T99Scenes.
+; Bank 1: R1 = digit (2-7), R5 = random number (kept), R6 = pointer to the scene's address, R7 = step.
+;****************************************************************************************
+
+;**********************
+; The next frame, if it is due. Destroys: A, C, R0-R7, register bank 1
+TST_Test99Step
+        CALL       TestIsStepDue
+        JC         .due
+        RET
+.due
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        ADD        A,#T99Scenes\256
+        MOV        R1,A
+        MOVP       A,@A                                       ; passes per step
+        MOV        R0,#T_TICKS
+        MOV        @R0,A
+        INC        R1
+        MOV        A,R1
+        INC        A                                          ; A = pointer to the scene's address
+        CALL       T99Draw                                    ; R2-R7 = the frame; keeps R1
+        MOV        R0,#T_STEP
+        INC        @R0
+        MOV        A,R1
+        MOVP       A,@A                                       ; number of steps
+        XRL        A,@R0
+        JNZ        .show
+        MOV        @R0,A                                      ; step 0 of
+        JMP        T99Next                                    ; the next scene (Tests/Test_99/Test_99_Next.a48)
+.show
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+
+;**********************
+; Draw a frame in R2-R7. Input: A = pointer to the address of the scene.
+; Each scene gives the pattern for digit R1 and goes to T99Put, which comes back for the next digit.
+T99Draw
+        SEL        RB1
+        MOV        R6,A
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        MOV        R7,A
+        MOV        R1,#2                                      ; the left digit
+        MOV        A,R6
+        JMPP       @A

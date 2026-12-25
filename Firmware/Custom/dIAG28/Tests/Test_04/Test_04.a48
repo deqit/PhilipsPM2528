@@ -1,0 +1,18 @@
+;****************************************************************************************
+; Test 04: motherboard expanders D1701-D1703, as Philips test 4 (analog control).
+; Signature analysis: Init and Step of the test task, with the routines of Tests/Shared/SAHelpers.a48.
+; The table of the test (SaTest04) is in Tests/Shared/SAData.a48.
+;****************************************************************************************
+
+;**********************
+; Init: start the test (step 0, first step at once).
+; Destroys: A, R0
+TST_Test04Init
+        MOV        A,#SaTest04\256
+        JMP        SaInit                                     ; returns to our caller
+
+;**********************
+; Step: one step if it is due.
+; Destroys: A, C, R0-R6
+TST_Test04Step
+        JMP        SaStep                                     ; returns to our caller

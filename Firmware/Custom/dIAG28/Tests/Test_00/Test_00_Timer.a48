@@ -1,0 +1,42 @@
+;****************************************************************************************
+; Test 00, phase 1: the timer test.
+;****************************************************************************************
+
+;**********************
+; Timer test: the timer (prescaler 32) must overflow after 256 x 32 = 8192 cycles. The loop
+; below takes 4 cycles per inner pass, so the overflow comes in the 8th of the 256-pass rounds
+; (the watchdog pulse adds a few cycles per round), with R3 = 9 left. Accepted: R3 = 6 ... 11.
+; The timer shares register T with the trigger counter: afterwards T is cleared and the counter
+; started again (a trigger during the test is lost).
+; Output: A = 0: pass, 2: fault; R3 = rounds left at the overflow (round = 17 - R3), 0 = no overflow
+; Destroys: A, R2, R3
+T00TimerTest
+        STOP       TCNT
+        JTF        .clear                                     ; clear the overflow flag
+.clear
+        CLR        A
+        MOV        T,A
+        MOV        R3,#16                                     ; timeout: 16 rounds (about 41 ms)
+        MOV        R2,#0                                      ; 256 passes per round
+        STRT       T
+.wait
+        JTF        .overflow
+        DJNZ       R2,.wait
+        CALL       PulseWatchdog
+        DJNZ       R3,.wait
+        MOV        R3,#0                                      ; no overflow: fault
+.overflow
+        STOP       TCNT
+        CLR        A
+        MOV        T,A
+        STRT       CNT                                        ; trigger counter again
+        MOV        A,R3                                       ; rounds left: 16 - rounds used
+        ADD        A,#$100-6                                  ; C = 1: R3 >= 6
+        JNC        .bad                                       ; R3 < 6: more than 11 rounds used
+        ADD        A,#$100-6                                  ; C = 1: R3 >= 12
+        JC         .bad                                       ; R3 > 11: fewer than 6 rounds used
+        CLR        A
+        RET
+.bad
+        MOV        A,#2
+        RET

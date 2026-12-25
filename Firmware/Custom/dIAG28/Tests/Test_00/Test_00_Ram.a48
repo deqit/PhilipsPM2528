@@ -1,0 +1,56 @@
+;****************************************************************************************
+; Test 00, phase 1: the RAM test.
+;****************************************************************************************
+
+;**********************
+; RAM test of $18-$1F and $28-$3F: every cell $55 and $AA, then every cell its own address
+; (finds shorted or swapped address lines within the tested range).
+; Output: A = 0: pass, 1: fault; at a fault R0 = the cell, R1 = the wrong bits (read XOR expected)
+; Destroys: A, R0, R1
+T00RamTest
+        MOV        R0,#$18
+.cell
+        MOV        @R0,#$55
+        MOV        A,@R0
+        XRL        A,#$55
+        JNZ        .bad
+        MOV        @R0,#$AA
+        MOV        A,@R0
+        XRL        A,#$AA
+        JNZ        .bad
+        CALL       T00NextCell
+        JNZ        .cell
+        MOV        R0,#$18                                    ; every cell its own address
+.fill
+        MOV        A,R0
+        MOV        @R0,A
+        CALL       T00NextCell
+        JNZ        .fill
+        MOV        R0,#$18
+.check
+        MOV        A,@R0
+        XRL        A,R0
+        JNZ        .bad
+        CALL       T00NextCell
+        JNZ        .check
+        CLR        A
+        RET
+.bad
+        MOV        R1,A                                       ; wrong bits
+        MOV        A,#1
+        RET
+
+;**********************
+; R0 = the next tested RAM cell: $18 ... $1F, $28 ... $3F.
+; Output: A = 0 after the last cell ($3F), otherwise not 0
+; Destroys: A, R0
+T00NextCell
+        INC        R0
+        MOV        A,R0
+        XRL        A,#$20
+        JNZ        .end
+        MOV        R0,#$28                                    ; skip $20-$27 (test state)
+.end
+        MOV        A,R0
+        XRL        A,#$40
+        RET

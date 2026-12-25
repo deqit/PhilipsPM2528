@@ -1,0 +1,132 @@
+;****************************************************************************************
+; Test 00: the CPU itself, as Philips test 0 (RAM and I/O test of the microprocessor, SA manual 11.3).
+; Phase 1, once at the start (no analyser), display "t00.0": RAM test, then timer test. A fault
+; stops the test with the error on the display, as the Philips flowchart stops:
+;   E1.cc.bb  RAM: cell $cc, bits $bb wrong (read XOR expected)
+;   E2.  nn   timer: overflow in round nn (decimal; accepted 6-11, nominal 8); E2.  -- = no overflow
+; Phase 2, when both pass, display "t00.1": signature analysis on CPU port P1 with the SA engine
+; (table SaTest00). The display is written before the first round marker and never during the
+; SA rounds: every display write is a PROG pulse, and PROG is the analyser clock here.
+; The trigger ends the test (in either phase or after an error); the menu then goes on with test 1.
+; The CPU ports have no write strobe, so every P1 write is followed by one dummy expander write
+; with no expander selected: its PROG pulse is the analyser clock (no QUAL).
+; RAM tested: $18-$1F (register bank 1) and $28-$3F. Registers, stack and test state ($00-$17,
+; $20-$27) are in use while the test runs and are covered by every other test.
+; T_STATUS00 = result of phase 1: 0 = pass, 1 = RAM, 2 = timer.
+;****************************************************************************************
+
+
+
+
+;**********************
+; Init: phase 1, then phase 2 or the error code.
+; Destroys: A, C, R0-R7
+TST_Test00Init
+        CLR        A
+        CALL       T00ShowPhase                               ; "t00.0"
+        CALL       T00RamTest                                 ; A = 0: pass
+        JNZ        .ramFail
+        CALL       T00TimerTest
+        JNZ        .timerFail
+        MOV        R0,#T_STATUS00
+        MOV        @R0,#0
+        MOV        A,#1
+        CALL       T00ShowPhase                               ; "t00.1", before the first round marker
+        MOV        A,#SaTest00\256
+        JMP        SaInit                                     ; returns to our caller
+
+.ramFail                                                      ; R0 = cell, R1 = wrong bits: "E1.cc.bb"
+        MOV        A,R1
+        ANL        A,#$0F
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A
+        MOV        A,R1
+        SWAP       A
+        ANL        A,#$0F
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A
+        MOV        A,R0
+        ANL        A,#$0F
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R5,A
+        MOV        A,R0
+        SWAP       A
+        ANL        A,#$0F
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R4,A
+        MOV        A,#1
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R3,A
+        MOV        R2,#SEG_E
+        MOV        R0,#T_STATUS00
+        MOV        @R0,#1
+        MOV        A,#%00000101                               ; points after "1" (P71) and the cell (P73)
+        JMP        T00Show                                    ; returns to our caller
+
+.timerFail                                                    ; R3 = rounds left, 0 = no overflow: "E2.  nn"
+        MOV        A,R3
+        JZ         .noOverflow
+        CPL        A
+        ADD        A,#18                                      ; A = round of the overflow: 17 - R3 (1 ... 16)
+        MOV        R1,#$FF                                    ; tens: blank
+        ADD        A,#$100-10                                 ; C = 1: A >= 10
+        JNC        .below10
+        MOV        R1,#1
+        JMP        .ones
+.below10
+        ADD        A,#10
+.ones
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A
+        MOV        A,R1
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A
+        JMP        .e2
+.noOverflow
+        MOV        R6,#SEG_DASH
+        MOV        R7,#SEG_DASH
+.e2
+        MOV        A,#2
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R3,A
+        MOV        R2,#SEG_E
+        MOV        R4,#SEG_BLANK
+        MOV        R5,#SEG_BLANK
+        MOV        R0,#T_STATUS00
+        MOV        @R0,#2
+        MOV        A,#%00001101                               ; point after "2" (P71)
+        JMP        T00Show                                    ; returns to our caller
+
+;**********************
+; Show the phase: "t00.0" (A = 0) or "t00.1" (A = 1).
+; Destroys: A, R1-R7
+T00ShowPhase
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R5,A
+        CLR        A
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R3,A
+        MOV        R4,A
+        MOV        R2,#SEG_T
+        MOV        R6,#SEG_BLANK
+        MOV        R7,#SEG_BLANK
+        MOV        A,#%00001011                               ; point after "t00" (P72)
+                                                              ; falls through
+
+;**********************
+; Write the decimal points (A, active low), then the digits R2-R7.
+; Destroys: A, R1
+T00Show
+        CALL       WritePoints
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+
+;**********************
+; Step: after a fault nothing (the error stays on the display), otherwise one SA step.
+; Destroys: A, C, R0-R6
+TST_Test00Step
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        JNZ        .exit
+        JMP        SaStep                                     ; returns to our caller
+.exit
+        RET

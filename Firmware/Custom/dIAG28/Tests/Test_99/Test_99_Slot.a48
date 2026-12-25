@@ -1,0 +1,27 @@
+;****************************************************************************************
+; Test 99, scene 4: the slot machine.
+;****************************************************************************************
+
+; Scene 4: every 8 steps one more digit stops
+T99Slot
+        MOV        A,R7
+        RR         A
+        RR         A
+        RR         A
+        ANL        A,#%00000111                               ; number of digits that have stopped
+        INC        A
+        CPL        A
+        ADD        A,R1                                       ; C = 1: this one still turns
+        JNC        T99Name
+        MOV        A,R5
+        RL         A
+        ADD        A,R7
+        ADD        A,#$35
+        MOV        R5,A
+        ANL        A,#%00001111
+        ADD        A,#$100-10                                 ; 10-15 become 0-5
+        JC         .digit
+        ADD        A,#10
+.digit
+        CALL       Lookup7SegmentCodeForDigit
+        JMP        T99Put

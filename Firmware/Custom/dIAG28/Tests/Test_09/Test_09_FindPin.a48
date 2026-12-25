@@ -1,0 +1,107 @@
+;****************************************************************************************
+; Test 09, the pin finder: which output matched the whole round, and its pin on the display.
+;****************************************************************************************
+
+;**********************
+; The round is complete: show the pin and start the next round.
+; Destroys: A, C, R0-R7
+T09Show
+        MOV        R0,#T_STATUS04
+        MOV        A,@R0
+        MOV        R4,A                                       ; R4 = T09_F_*
+        JB7        .clear                                     ; only the step before the first round
+        CALL       T09FindPin                                 ; A = pin (BCD), 0 = none
+        MOV        R3,A
+        MOV        R5,#SEG_BLANK                              ; digit 4: A
+        MOV        A,R4
+        CPL        A
+        JB0        .noZero
+        MOV        R5,#SEG_BLANK-BAR_TOP
+.noZero
+        JB1        .noOne
+        MOV        A,R5
+        ANL        A,#$FF-BAR_BOTTOM
+        MOV        R5,A
+.noOne
+        MOV        R6,#SEG_DASH
+        MOV        R7,#SEG_DASH
+        MOV        A,R3
+        JZ         .show
+        MOV        A,R5
+        ANL        A,#$FF-BAR_MIDDLE
+        MOV        R5,A
+        MOV        R6,#SEG_BLANK
+        SEL        MB0                                        ; helper in bank 0
+        MOV        A,R3
+        CALL       Lookup7SegmentCodeForDigit                 ; (uses the low nibble)
+        MOV        R7,A
+        MOV        A,R3
+        SWAP       A
+        ANL        A,#%00001111
+        JZ         .tens
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A
+.tens
+        SEL        MB1
+.show
+        CALL       T09Clear
+        MOV        A,#9
+        JMP        TestShowBars                               ; returns to our caller
+.clear
+        JMP        T09Clear                                   ; returns to our caller
+
+;**********************
+; Which output matched the whole round?
+; Output: A = its pin on X3402 (BCD), 0 = none. Destroys: C, R0, R1, R2, R3
+T09FindPin
+        MOV        A,R4
+        ANL        A,#T09_F_NOPRINT
+        JZ         .print
+        MOV        R0,#T_STATUS00
+        MOV        R1,#T09Pins\256
+        MOV        R2,#4
+.cell
+        MOV        A,@R0
+        MOV        R3,#8
+.bit
+        RRC        A
+        JC         .found
+        INC        R1
+        DJNZ       R3,.bit
+        INC        R0
+        DJNZ       R2,.cell
+        CLR        A
+        RET
+.print
+        MOV        A,#$48
+        RET
+.found
+        MOV        A,R1
+        MOVP       A,@A                                       ; reads the page this instruction is in
+T09FindEnd
+        MOV        R1,A
+        XRL        A,#$34
+        JNZ        .pin
+        MOV        A,R4
+        ANL        A,#T09_F_SWAP
+        JZ         .pin
+        MOV        R1,#$11
+.pin
+        MOV        A,R1
+        RET
+
+T09Pins
+        .db $01,$02,$26,$27,$03,$04,$28,$29                   ; D3404 Q1-Q8:  10E0, 10E1 (bits 1, 2, 4, 8)
+        .db $05,$06,$30,$31,$07,$08,$32,$33                   ; D3404 Q9-Q16: 10E2, 10E3
+        .db $09,$10,$34,$35,$11,$12,$37,$16                   ; D3401 Q1-Q8:  10E4, 10E5 (bits 1, 2, 8), POL.2
+        .db $40,$17,$18,$42,$13,$14,$38,$39                   ; D3401 Q9-Q16: POL.4, FUNC, RANGE
+T09PinsEnd
+T09PgCode       .EQ     T09FindEnd-1/$100
+T09PgStart      .EQ     T09Pins/$100
+T09PgEnd        .EQ     T09PinsEnd-1/$100
+        .DO T09PgCode!=T09PgStart
+        .ER F,T09Pins is not in the page of its MOVP
+        .FI
+        .DO T09PgStart!=T09PgEnd
+        .ER F,T09Pins crosses a page
+        .FI

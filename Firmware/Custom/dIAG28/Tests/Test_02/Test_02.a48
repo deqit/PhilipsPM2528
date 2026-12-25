@@ -1,0 +1,18 @@
+;****************************************************************************************
+; Test 02: display unit N2 outputs (D201, D202), as Philips test 2.
+; Signature analysis: Init and Step of the test task, with the routines of Tests/Shared/SAHelpers.a48.
+; The table of the test (SaTest02) is in Tests/Shared/SAData.a48.
+;****************************************************************************************
+
+;**********************
+; Init: start the test (step 0, first step at once).
+; Destroys: A, R0
+TST_Test02Init
+        MOV        A,#SaTest02\256
+        JMP        SaInit                                     ; returns to our caller
+
+;**********************
+; Step: one step if it is due.
+; Destroys: A, C, R0-R6
+TST_Test02Step
+        JMP        SaStep                                     ; returns to our caller

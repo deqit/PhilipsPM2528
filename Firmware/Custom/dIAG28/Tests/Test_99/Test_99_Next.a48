@@ -1,0 +1,39 @@
+;****************************************************************************************
+; Test 99: which scene comes next. The hidden scene is in Tests/Test_99/Test_99_Rain.a48. Placed in the gap in front of the table of test 1.
+; Press a button of the front panel while the finale blinks "dIAG28": the hidden scene follows, and it
+; stays in the show, every round, until the test stops. Flag F1 = 1: unlocked (used for nothing else).
+;****************************************************************************************
+
+;**********************
+; End of a scene. Destroys: A, C, R0, R1
+T99Next
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        ADD        A,#3
+        MOV        @R0,A
+        XRL        A,#T99_HIDDEN
+        JNZ        .other
+        JF1        .show                                      ; after the finale: the hidden scene, if unlocked
+        JMP        .first
+.other
+        XRL        A,#T99_HIDDEN!T99_END
+        JNZ        .show
+.first
+        MOV        @R0,A                                      ; A = 0: scene 1
+.show
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+
+;**********************
+; Finale: is a button down? Then unlock the hidden scene.
+T99Keys
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        MOV        A,#%00001010                               ; the last key column (P60) low too, LEDs off
+        MOVD       P6,A                                       ; (P40-P43 are always low outside test 3)
+        MOVD       A,P5                                       ; rows: 0 = a button is down
+        XRL        A,#%00001111
+        JZ         .none
+        CLR        F1
+        CPL        F1
+.none
+        JMP        T99Blink

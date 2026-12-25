@@ -1,0 +1,62 @@
+;****************************************************************************************
+; Test 07: the three digits with the results.
+;****************************************************************************************
+
+;**********************
+; Show the results of the round and clear them.
+; Destroys: A, C, R0-R7
+T07Show
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        MOV        R4,A                                       ; R4 = results
+        MOV        R0,#T_STATUS01
+        MOV        A,@R0
+        MOV        R3,A                                       ; R3 = the signal that matched, 0 = none
+        CALL       T07Clear
+; Digit 5: B. Middle bar: always
+        MOV        R6,#SEG_DASH
+        MOV        A,R4
+        CPL        A
+        JB3        .noStrap
+        MOV        R6,#SEG_DASH-BAR_BOTTOM                    ; strap to X3012
+.noStrap
+        MOV        A,R4
+        JB2        .noFast
+        MOV        A,R3
+        JB0        .fast                                      ; the speed only counts for DA0
+        JMP        .noFast
+.fast
+        MOV        A,R6
+        ANL        A,#$FF-BAR_TOP
+        MOV        R6,A
+.noFast
+; Digit 4: A
+        MOV        R5,#SEG_BLANK
+        MOV        A,R4
+        CPL        A
+        JB0        .noZero
+        MOV        R5,#SEG_BLANK-BAR_TOP
+.noZero
+        JB1        .noOne
+        MOV        A,R5
+        ANL        A,#$FF-BAR_BOTTOM
+        MOV        R5,A
+.noOne
+; Digit 6: C, and the middle bar of A
+        MOV        R7,#SEG_DASH
+        MOV        A,R3
+        JZ         .show
+        MOV        A,R5
+        ANL        A,#$FF-BAR_MIDDLE
+        MOV        R5,A
+        MOV        A,R3
+        MOV        R7,#SEG_0
+        JB0        .show
+        MOV        R7,#SEG_1
+        JB1        .show
+        MOV        R7,#SEG_2
+        JB2        .show
+        MOV        R7,#SEG_3
+.show
+        MOV        A,#7
+        JMP        TestShowBars                               ; returns to our caller

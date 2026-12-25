@@ -1,0 +1,35 @@
+;****************************************************************************************
+; Test 10, part A: the next word for the signature analysis. Falls into T10Word: Test_10_Send must
+; follow this file.
+;****************************************************************************************
+
+T10PartA
+        MOV        R0,#T_TICKS
+        MOV        @R0,#T10_TICKS
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        JNZ        .next
+        SEL        MB0
+        CALL       SaPulseMark                                ; word 0: START/STOP of the window
+        SEL        MB1
+        MOV        R0,#T_STATUS01
+        MOV        @R0,#T10_FIRST
+.next
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        INC        A
+        MOV        @R0,A
+        XRL        A,#T10_WORDS
+        JNZ        .bytes
+        MOV        @R0,A                                      ; the last word: 0 is next
+.bytes
+        MOV        R0,#T_STATUS01
+        MOV        A,@R0
+        MOV        R4,A
+        ADD        A,#T10_ADD
+        MOV        R5,A
+        ADD        A,#T10_ADD
+        MOV        R6,A
+        ADD        A,#T10_ADD
+        MOV        @R0,A
+                                                              ; falls into T10Word

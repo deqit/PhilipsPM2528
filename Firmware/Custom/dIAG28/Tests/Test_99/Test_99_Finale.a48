@@ -1,0 +1,14 @@
+;****************************************************************************************
+; Test 99, scene 7: the finale.
+;****************************************************************************************
+
+; Scene 7: the name on for 8 steps, off for 8 (all LEDs are off since scene 6)
+T99Finale
+        JMP        T99Keys                                    ; comes back at T99Blink
+T99Blink
+        MOV        A,R7
+        JB3        T99Blank
+        JMP        T99Name
+T99Blank
+        MOV        A,#SEG_BLANK
+        JMP        T99Put

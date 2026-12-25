@@ -1,0 +1,38 @@
+;****************************************************************************************
+; Test 99, scene 2: the snake.
+;****************************************************************************************
+
+; Scene 2: all digits blank, then switch four segments of the path on
+T99Snake
+        MOV        @R1,#SEG_BLANK
+        INC        R1
+        MOV        A,R1
+        XRL        A,#8
+        JNZ        T99Snake
+        MOV        A,R7
+        JB5        .direction                                 ; steps 32-63: the other way round
+        CPL        A
+.direction
+        MOV        R7,A
+        MOV        R4,#4                                      ; length
+.segment
+        MOV        A,R7
+        INC        R7
+        ANL        A,#%00001111
+        ADD        A,#T99Path\256
+        MOVP       A,@A
+        MOV        R3,A
+        ANL        A,#%00000111
+        MOV        R1,A                                       ; digit
+        MOV        A,R3
+        SWAP       A
+        ANL        A,#%00000111
+        MOV        R3,A                                       ; segment: 1 = a ... 6 = f
+        MOV        A,#%01111111
+.shift
+        RL         A
+        DJNZ       R3,.shift
+        ANL        A,@R1
+        MOV        @R1,A                                      ; 0 = on
+        DJNZ       R4,.segment
+        JMP        T99Done

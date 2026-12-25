@@ -1,0 +1,21 @@
+;****************************************************************************************
+; Test 99: the end of each scene, write the pattern of a digit and go to the next digit.
+;****************************************************************************************
+
+T99Name
+        MOV        A,R1
+        ADD        A,#SplashName-2\256
+T99Look                                                       ; A = offset of the pattern in this page
+        MOVP       A,@A
+                                                              ; falls into T99Put
+T99Put
+        MOV        @R1,A
+        INC        R1
+        MOV        A,R1
+        XRL        A,#8
+        JZ         T99Done
+        MOV        A,R6
+        JMPP       @A                                         ; the same scene, next digit
+T99Done
+        SEL        RB0
+        RET

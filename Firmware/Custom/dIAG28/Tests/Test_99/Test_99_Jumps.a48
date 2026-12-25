@@ -1,0 +1,18 @@
+;****************************************************************************************
+; Test 99: the way to the scenes outside the page of test 99 (JMPP stays in its page).
+;****************************************************************************************
+
+; Scene 5 is outside this page
+T99ToLights
+        JMP        T99Lights
+
+; Scene 6 too
+T99ToBang
+        JMP        T99Bang
+
+; The hidden scene is in bank 1
+T99ToRain
+        SEL        MB1
+        CALL       T99Rain
+        SEL        MB0
+        JMP        T99Put

@@ -1,0 +1,75 @@
+;****************************************************************************************
+; Test 08: START DVM on the BCD output N34, as Philips test 8 (no signature analysis). Not tested on
+; a real card: made from the schematic and checked in an emulator only.
+;
+; Preparation: N30 in its socket, N34 connected to X1901. Then short START DVM (X3402 pin 46) to
+; outguard zero (pin 50). N34 does two things: it sets the latch D3405B, which pulls DA1 low
+; (through N30 to D7 of 0x08) until DLEN2 clears it, and it drives REM_Start into the optocoupler
+; B1801 on N1, which sets D1816B (/INT0 and /INT, as the rear BNC in test 6).
+; Every pass looks at both; one of them is enough for an event. The next event counts only after
+; both were quiet, so a latch that doesn't clear keeps its result on the display. Shown as "t08.ABC":
+;   A  latch         top: DA1 = 0; middle: DA1 was 1 before; bottom: a long DLEN2 pulse clears it.
+;                    Blank: DA1 stayed 1
+;   B  REM_Start     top: /INT0 low; middle: /INT low; bottom: ENI clears both. Blank: /INT0 stayed high
+;   C  firmware      what the original interrupt handler reads after its own short DLEN2 pulse:
+;                    0 = all bits 0 (starts in T1 and T2), 1 = all bits 1 (starts in T2 only),
+;                    dash = mixed (an IEC event), or DA1 stayed 1
+; A and B with all three bars = good. The digits keep the result of the last event.
+; T_STATUS00, T_STATUS01, T_STATUS02 = digits A, B, C (7-segment codes); T_STATUS03 = T08_S_*.
+;****************************************************************************************
+
+T08_DLEN2       .EQ     %10000000       ; 0x10: DLEN2 high
+T08_NONE        .EQ     %11000000       ; 0x10: no DLEN line high
+
+T08_S_START     .EQ     0               ; nothing seen yet
+T08_S_QUIET     .EQ     1               ; DA1 and /INT0 high: ready for an event
+T08_S_DONE      .EQ     2               ; event shown, not quiet since
+
+;**********************
+; Init: digits empty, the latch on N34 cleared, interrupt latches armed (ENI low).
+; Destroys: A, R0, R2, R3
+TST_Test08Init
+        MOV        R0,#T_STATUS00
+        MOV        @R0,#SEG_BLANK
+        INC        R0
+        MOV        @R0,#SEG_BLANK
+        INC        R0
+        MOV        @R0,#SEG_BLANK
+        INC        R0
+        MOV        @R0,#T08_S_START
+        CALL       T08Clear
+        ORL        P1,#%10000000                              ; /INT0 an input
+        ANL        P1,#%10111111                              ; ENI low: the latches are armed
+        RET
+
+;**********************
+; Step: look for an event, then show the digits.
+; Destroys: A, C, R0-R7
+TST_Test08Step
+        MOV        R0,#$08
+        MOVX       A,@R0
+        MOV        R0,#T_STATUS03
+        JB7        .da1High
+        JMP        .active
+.da1High
+        IN         A,P1
+        JB7        .quiet
+.active
+        MOV        A,@R0
+        JB1        .show                                      ; T08_S_DONE: still the same event
+        MOV        R4,#5                                      ; 50 ms: contact bounce of the wire
+        CALL       T08Delay
+        CALL       T08Interrupt
+        CALL       T08Latch
+        MOV        R0,#T_STATUS03
+        MOV        @R0,#T08_S_DONE
+.show
+        JMP        T08Show                                    ; returns to our caller
+.quiet
+        MOV        @R0,#T08_S_QUIET
+        JNI        .key
+        JMP        T08Show
+.key
+        ORL        P1,#%01000000                              ; /INT without /INT0: a key, not for us
+        ANL        P1,#%10111111
+        JMP        T08Show

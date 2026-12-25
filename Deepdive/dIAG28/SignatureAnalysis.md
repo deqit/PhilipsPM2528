@@ -57,14 +57,14 @@ Tests 9 and 10 have their own data, see [Test 9](Test09.md#the-philips-data) and
 | P7 | b3⊕(b0·b1) | b0⊕b1⊕b2⊕b3 | b0⊕b2⊕b3 | b0⊕b1⊕b3 | `0 7 5 A 6 1 3 C F 8 A 5 9 E C 3` |
 
 ## Data format
-Tests and patterns are pure data in `SignatureAnalysis/SAData.a48`, the SA data page, so a new test or device needs table entries, not code. Tests 9, 10 and 11 are the exception: they send serial words, so they have their own code and data in `Tests/Test_09.a48`, `Tests/Test_10.a48` and `Tests/Test_11.a48`.
+Tests and patterns are pure data in `Tests/Shared/SAData.a48`, the SA data page, so a new test or device needs table entries, not code. Tests 9, 10 and 11 are the exception: they send serial words, so they have their own code and data in `Tests/Test_09/Test_09.a48`, `Tests/Test_10/Test_10.a48` and `Tests/Test_11/Test_11.a48`.
 
 | Item | Layout |
 | - | - |
 | Pattern | 16 bytes, one per step; 8 lines per byte. A 4-bit port takes the low nibble, or the high nibble with flag `SA_F_HIGH` |
 | Test | Header: step delay (main-loop passes of 10 ms), number of targets; then the targets in write order |
 | Target | 5 bytes: kind \| flags, address, pattern, mask, fixed. For an 8243: address = device select \| port. For a MOVX write: the I/O address, and the whole pattern byte is used. Lines outside the mask get the fixed value instead of the pattern |
-| Test entry | The test's Init (in `Tests/Test_nn.a48`) passes its table (`SaTestnn`) to `SaInit`; its Step calls `SaStep` |
+| Test entry | The test's Init (in `Tests/Test_nn/Test_nn.a48`) passes its table (`SaTestnn`) to `SaInit`; its Step calls `SaStep` |
 
 The engine knows three target kinds: an 8243 port (`SA_K_8243`), CPU port P1 (`SA_K_P1`, test 0) and a MOVX write to an I/O address (`SA_K_MOVX`, test 7). A kind for the display digits is reserved; the engine skips it until it's implemented.
 

@@ -1,0 +1,74 @@
+;****************************************************************************************
+; Test 07: compare the signal on DA1 with the patterns.
+;****************************************************************************************
+
+;**********************
+; Read DA1 and the strap (the signals were written a step ago, so the optocouplers have settled)
+; and compare DA1 with what each signal should be; after the last step of a round, show the results.
+; Destroys: A, C, R0-R7
+T07Check
+        MOV        R0,#T_STEP                                 ; the step to come
+        MOV        A,@R0
+        MOV        R7,A
+        DEC        A
+        ANL        A,#SA_STEPS-1
+        MOV        R6,A                                       ; R6 = the step before
+        ADD        A,#SaPat01\256                             ; the select pattern of SaTest07
+        SEL        MB0
+        CALL       SaGetByte
+        MOV        R4,A                                       ; bits 7, 6 = the select
+        MOV        A,R6
+        ADD        A,#SaPat23\256                             ; the data pattern
+        CALL       SaGetByte
+        SEL        MB1
+        MOV        R6,A                                       ; bit 7 = the data bit
+; R5 = the signals that are 1 in this step
+        MOV        R5,#0
+        MOV        A,R4
+        ANL        A,#%11000000
+        JZ         .dlen1
+        XRL        A,#%10000000
+        JZ         .dlen2
+        XRL        A,#%11000000                               ; $80 XOR $40
+        JNZ        .data                                      ; $C0: selects nothing
+        MOV        R5,#T07_M_DLEN3
+        JMP        .data
+.dlen1
+        MOV        R5,#T07_M_DLEN1
+        JMP        .data
+.dlen2
+        MOV        R5,#T07_M_DLEN2
+.data
+        MOV        A,R6
+        CPL        A
+        JB7        .read
+        INC        R5                                         ; T07_M_DA0
+.read
+        MOV        R0,#$08
+        MOVX       A,@R0
+        MOV        R4,A                                       ; bit 7 = DA1, bit 6 = strap
+        MOV        R1,#T_STATUS00
+        JB6        .strapHigh
+        MOV        A,@R1
+        ORL        A,#T07_F_STRAP
+        MOV        @R1,A
+.strapHigh
+        MOV        A,R4
+        JB7        .one
+        MOV        A,R5                                       ; a 0: the signals that are 0 match
+        CPL        A
+        MOV        R5,A
+        MOV        A,#T07_F_ZERO
+        JMP        .flag
+.one
+        MOV        A,#T07_F_ONE
+.flag
+        ORL        A,@R1
+        MOV        @R1,A
+        MOV        R0,#T_STATUS01
+        MOV        A,R5
+        ANL        A,@R0
+        MOV        @R0,A
+        MOV        A,R7
+        JZ         T07Show                                    ; step 0 to come: the round is complete
+        RET

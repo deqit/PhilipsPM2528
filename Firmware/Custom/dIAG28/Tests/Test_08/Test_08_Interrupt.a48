@@ -1,0 +1,22 @@
+;****************************************************************************************
+; Test 08, digit B: the interrupt.
+;****************************************************************************************
+
+;**********************
+; Digit B: the interrupt through REM_Start and B1801.
+; Destroys: A, C, R1
+T08Interrupt
+        MOV        R1,#T_STATUS01
+        MOV        @R1,#SEG_BLANK
+        IN         A,P1
+        JB7        .exit                                      ; /INT0 high: no REM_Start
+        CLR        C
+        CPL        C
+        MOV        A,#BAR_TOP                                 ; top: /INT0 low
+        CALL       BarSet
+        CALL       T06IntLow
+        MOV        A,#BAR_MIDDLE                              ; middle: /INT low as well
+        CALL       BarSet
+        JMP        T06Clear                                   ; bottom; returns to our caller
+.exit
+        RET

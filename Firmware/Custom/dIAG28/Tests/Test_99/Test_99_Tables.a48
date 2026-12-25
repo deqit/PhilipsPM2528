@@ -1,0 +1,39 @@
+;****************************************************************************************
+; Test 99: the list of scenes and the tables. Must be in the page of test 99.
+;****************************************************************************************
+
+; Passes per step, steps, address
+T99Scenes
+        .db 20,SPLASH_STEPS,T99Text\256
+        .db 6,64,T99Snake\256
+        .db 10,40,T99Wave\256
+        .db 9,58,T99Slot\256
+        .db 6,80,T99ToLights\256                              ; 4 x 20 steps; scene 6 switches the last function LED off
+        .db 5,48,T99ToBang\256                                ; 3 x 16 steps
+        .db 6,48,T99Finale\256                                ; 3 x 16 steps: three blinks
+T99_HIDDEN      .EQ     *-T99Scenes
+        .db 6,72,T99ToRain\256                                ; only if unlocked, see T99Next
+T99_END         .EQ     *-T99Scenes
+
+; Around the display, anticlockwise from the top right: high nibble = segment (1 = a ... 6 = f), low = digit (2-7)
+T99Path
+        .db $17,$16,$15,$14,$13,$12                           ; top
+        .db $62,$52                                           ; left
+        .db $42,$43,$44,$45,$46,$47                           ; bottom
+        .db $37,$27                                           ; right
+
+T99Bars
+        .db SEG_BLANK-BAR_TOP,SEG_BLANK-BAR_MIDDLE,SEG_BLANK-BAR_BOTTOM,SEG_BLANK-BAR_MIDDLE
+
+; What a digit shows while the wave passes: 8, 0, top and bottom bar
+T99Blast
+        .db SEG_8,SEG_0,SEG_0,SEG_BLANK-BAR_TOP-BAR_BOTTOM,SEG_BLANK-BAR_TOP-BAR_BOTTOM
+T99_BLAST_LEN   .EQ     *-T99Blast
+
+        .in ../_common/SplashText.a48                         ; also has the name, for T99Name
+T99End
+T99PgStart      .EQ     TST_Test99Step/$100
+T99PgEnd        .EQ     T99End-1/$100
+        .DO T99PgStart!=T99PgEnd
+        .ER F,Test 99 doesn't fit in one page
+        .FI

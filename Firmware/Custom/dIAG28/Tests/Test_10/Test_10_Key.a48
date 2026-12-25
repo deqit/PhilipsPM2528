@@ -1,0 +1,30 @@
+;****************************************************************************************
+; Test 10: the key that goes to the next part.
+;****************************************************************************************
+
+;**********************
+; New key press? With all five columns of the key matrix low any key pulls a row low. P40-P43 are low since
+; InitIndicators, P60 is made low here for a moment (P61-P63 as InitIndicators).
+; Output: C = 1: a key went down since the last pass. Destroys: A, R0, R1
+T10Key
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        MOV        A,#%00001010
+        MOVD       P6,A                                       ; P60 low
+        MOVD       A,P5                                       ; rows, 0 = key closed
+        MOV        R1,A
+        MOV        A,#%00001011
+        MOVD       P6,A                                       ; P60 high again
+        ANL        P2,#%00001111                              ; deselect all expanders
+        MOV        A,R1
+        ORL        A,#%11110000
+        CPL        A
+        JZ         .store
+        MOV        A,#1
+.store
+        MOV        R0,#T_STATUS03
+        XCH        A,@R0                                      ; A = the pass before
+        CPL        A
+        ANL        A,@R0
+        RRC        A                                          ; C = down now and not before
+        RET

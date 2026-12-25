@@ -1,0 +1,100 @@
+;****************************************************************************************
+; Test 08, digits A and C: the latch on N34, with its clear pulse and delay.
+;****************************************************************************************
+
+;**********************
+; Digits A and C: the latch D3405B on N34.
+; Destroys: A, C, R0-R5
+T08Latch
+        MOV        R0,#T_STATUS02
+        MOV        @R0,#SEG_DASH
+        MOV        R1,#T_STATUS00
+        MOV        @R1,#SEG_BLANK
+        MOV        R0,#$08
+        MOVX       A,@R0
+        JB7        .exit                                      ; DA1 = 1: not latched
+        MOV        @R1,#SEG_BLANK-BAR_TOP
+        MOV        R0,#T_STATUS03
+        MOV        A,@R0
+        JZ         .firmware                                  ; T08_S_START: never seen high, no middle bar
+        MOV        @R1,#SEG_BLANK-BAR_TOP-BAR_MIDDLE
+.firmware
+        CALL       T08ReadAsFirmware
+        MOV        R0,#T_STATUS02
+        MOV        A,R5
+        JNZ        .notZero
+        MOV        @R0,#SEG_0
+.notZero
+        CPL        A
+        JNZ        .clear
+        MOV        @R0,#SEG_1
+.clear
+        CALL       T08Clear                                   ; also when the firmware's pulse did it
+        MOV        R0,#$08
+        MOVX       A,@R0
+        RLC        A                                          ; C = DA1
+        MOV        R1,#T_STATUS00
+        MOV        A,#BAR_BOTTOM
+        JMP        BarSet                                     ; returns to our caller
+.exit
+        RET
+
+;**********************
+; The same DLEN2 pulse and the same 10 reads of DA1 as the original interrupt handler (0x000d, with
+; 0x0245 and 0x0253), cycle for cycle: 10 cycles (25 us) DLEN2 high, the first read 19 cycles after
+; it, then one read every 22 cycles. Only the last 8 bits count, as in the original.
+; Output: R5 = the bits
+; Destroys: A, R0-R3
+T08ReadAsFirmware
+        MOV        R1,#$10
+        MOV        A,#T08_DLEN2
+        MOVX       @R1,A
+        MOV        R0,#$08
+        MOV        R3,#8                                      ; (not used, as in the original)
+        JMP        .off
+.off
+        MOV        A,#T08_NONE
+        MOVX       @R1,A
+        MOV        A,R5                                       ; from here to .bit: the 7 cycles of the
+        JMP        .wait1                                     ; MOV, RET, MOV and CALL in the original
+.wait1
+        JMP        .wait2
+.wait2
+        MOV        R3,#10
+.bit
+        MOV        R2,#4
+.delay
+        DJNZ       R2,.delay
+        MOVX       A,@R0
+        ANL        A,#%10000000
+        XCH        A,R5
+        ANL        A,#%01111111
+        ORL        A,R5
+        RL         A
+        MOV        R5,A
+        DJNZ       R3,.bit
+        RET
+
+;**********************
+; Clear the latch D3405B with a DLEN2 pulse of 10 ms, then wait 10 ms.
+; Destroys: A, R0, R2-R4
+T08Clear
+        MOV        R0,#$10
+        MOV        A,#T08_DLEN2
+        MOVX       @R0,A
+        MOV        R4,#1
+        CALL       T08Delay
+        MOV        A,#T08_NONE
+        MOVX       @R0,A
+        MOV        R4,#1
+                                                              ; falls into T08Delay
+
+;**********************
+; Wait R4 x 10 ms.
+; Destroys: R2-R4
+T08Delay
+        SEL        MB0                                        ; helper in bank 0
+        CALL       Delay10msecs                               ; destroys R2, R3
+        SEL        MB1
+        DJNZ       R4,T08Delay
+        RET

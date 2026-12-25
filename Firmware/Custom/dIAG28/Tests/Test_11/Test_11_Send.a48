@@ -1,0 +1,47 @@
+;****************************************************************************************
+; Test 11: send a word to N32 and read its status and byte back. Placed in front of the page of test 11.
+;****************************************************************************************
+
+;**********************
+; Send R4 (DIO) and R5 (control) to D3208. R7 = control word from the table: in part SA its bit 0 (a
+; command) goes out as rsv. Takes 5.5 ms. Destroys: A, R0-R3, R5
+T11Word
+        MOV        R0,#T_STATUS04
+        MOV        A,@R0                                      ; 1 = part SA
+        ANL        A,R7
+        ORL        A,R5
+        MOV        R5,A
+        MOV        A,#T09_DLEN3
+        JMP        T09Word                                    ; returns to our caller
+
+;**********************
+; A DLEN2 pulse loads D3206 and D3207. Destroys: A, R0, R2
+T11Load
+        MOV        R0,#$10
+        MOV        A,#T09_DLEN2
+        MOVX       @R0,A
+        CALL       T09Wait
+        MOV        A,#T09_NONE
+        MOVX       @R0,A
+        RET
+
+;**********************
+; Load D3206 and D3207; then 16 reads of DA1, each with a CLOCK pulse after it.
+; Output: R4 = status, R5 = byte. Destroys: A, C, R0, R2, R3
+T11Read
+        CALL       T11Load
+        MOV        R0,#$08
+        CALL       .byte
+        MOV        A,R5
+        MOV        R4,A
+.byte
+        MOV        R3,#8
+.bit
+        CALL       T09Wait
+        MOVX       A,@R0
+        RLC        A                                          ; C = DA1
+        MOV        A,R5
+        RLC        A
+        MOV        R5,A
+        DJNZ       R3,.bit
+        RET

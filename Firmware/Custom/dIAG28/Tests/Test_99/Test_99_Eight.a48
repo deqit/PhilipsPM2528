@@ -1,0 +1,21 @@
+;****************************************************************************************
+; Test 99, scene 5, the digits: one segment runs in an eight, each digit is one step ahead of its
+; left neighbour. Placed in the gap in front of the page of test 99.
+;****************************************************************************************
+
+T99Eight
+        MOV        A,R7
+        ADD        A,R1
+        ANL        A,#%00000111
+        ADD        A,#T99Path8\256
+        MOVP       A,@A
+        JMP        T99Put
+T99Path8
+        .db %1111110,%1111101,%0111111,%1101111               ; a, b, g, e
+        .db %1110111,%1111011,%0111111,%1011111               ; d, c, g, f
+T99Path8End
+T99PgEight1     .EQ     T99Eight/$100
+T99PgEight2     .EQ     T99Path8End-1/$100
+        .DO T99PgEight1!=T99PgEight2
+        .ER F,T99Eight and T99Path8 are not in one page
+        .FI

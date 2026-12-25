@@ -1,0 +1,34 @@
+;****************************************************************************************
+; The watchdog check (digit A), one call per window. WdPhase runs the phases (pulsed, starved,
+; recover); this routine turns its events into bars.
+; D5 is /WDTO (D1807 pin 7, ~Q of D1807A) inverted by D1814: pin 7 goes to logic 1 on the time-out.
+;****************************************************************************************
+
+;**********************
+; Destroys: A, C, R0-R3
+T05Watchdog
+        CALL       WdPhase                                    ; A = event
+        MOV        R1,#T_STATUS00                             ; @R1 = digit A
+        JZ         .ret
+        DEC        A
+        JZ         .pulsed
+        DEC        A
+        JZ         .fired
+        DEC        A
+        JZ         .noFire
+        MOV        A,#BAR_BOTTOM                              ; recovered: bottom bar = D5 back to 1 (C)
+        JMP        BarSet
+.pulsed
+        MOV        A,#BAR_TOP                                 ; top bar = D5 stayed 1 while pulsed (C)
+        JMP        BarSet
+.fired
+        CLR        C
+        CPL        C                                          ; middle bar on: it fired
+        JMP        .middle
+.noFire
+        CLR        C                                          ; middle bar off: it never fired
+.middle
+        MOV        A,#BAR_MIDDLE
+        JMP        BarSet
+.ret
+        RET

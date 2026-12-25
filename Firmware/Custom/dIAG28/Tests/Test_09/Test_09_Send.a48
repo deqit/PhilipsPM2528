@@ -1,0 +1,52 @@
+;****************************************************************************************
+; Test 09: send a word to N34. Tests 10 and 11 use routines from here too.
+;****************************************************************************************
+
+;**********************
+; Send one word: A = select, R4 = Q1-Q8, R5 = Q9-Q16. Then wait 1.5 ms, until PRINT (0.9 ms) is over.
+; Destroys: A, R0-R3
+T09Word
+        MOV        R0,#$10
+        MOVX       @R0,A                                      ; DLEN2 or DLEN3 high
+        CALL       T09Wait
+        MOV        R1,#$08
+        CLR        A
+        CALL       T09Write                                   ; the leading 0
+        MOV        A,R4
+        CALL       T09Byte
+        MOV        A,R5
+        CALL       T09Byte
+        MOV        A,#%10000000
+        CALL       T09Write                                   ; 1: latch A
+        MOV        A,#T09_NONE
+        MOVX       @R0,A                                      ; DLEN low
+        MOV        R2,#3
+.off
+        DJNZ       R2,.off                                    ; 10 cycles (25 us) from write to write
+        CALL       T09Write                                   ; the load pulse, DA0 = 1
+        MOV        R3,#7
+.wait
+        CALL       T09Wait
+        DJNZ       R3,.wait
+        RET
+
+;**********************
+; Send byte A, LSB first. Destroys: A, R2, R3
+T09Byte
+        MOV        R3,#8
+.bit
+        RR         A                                          ; the next bit to bit 7 = DA0
+        CALL       T09Write
+        DJNZ       R3,.bit
+        RET
+
+;**********************
+; Write A to 0x08 (@R1): DA0 = bit 7 and a CLOCK pulse. Then wait 0.2 ms. Destroys: R2
+T09Write
+        MOVX       @R1,A
+                                                              ; falls into T09Wait
+T09Wait
+        MOV        R2,#40
+.wait
+        DJNZ       R2,.wait
+        RET

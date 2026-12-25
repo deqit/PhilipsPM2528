@@ -1,0 +1,101 @@
+;****************************************************************************************
+; Test 01: visual display/keyboard test, as Philips test 1 (no signature analysis).
+; Lights the N2 display parts one at a time, in the order of the Philips SA manual (11.4,
+; PM2528_SignatureAnalysis.pdf p13), one step every 0.5 s, and starts again:
+;   digits 0 ... 9, the four decimal points, +, -, the Vpeak marks v and ^,
+;   units V, mV, mA, uA, degC, MOhm, kOhm, Ohm, REMOTE (unit degC isn't in the Philips list;
+;   added so that H212 and D211 output 3 are tested too),
+;   INT, EXT, MAN, AUTO, OFFSET, HIGH RES., functions V PEAK ... V DC.
+; Each step is one table entry: the complete state of N2, so every step switches the previous
+; lamp off. Polarities: see InitIndicators.
+;****************************************************************************************
+
+T01_TICKS       .EQ     50              ; main-loop passes per step (0.5 s)
+T01_STEPS       .EQ     43              ; entries in Test01Table
+T01_ENTRY       .EQ     4               ; bytes per entry
+
+;**********************
+; Init: start with the first entry, shown at once.
+; Destroys: R0
+TST_Test01Init
+        MOV        R0,#T_STEP
+        MOV        @R0,#0
+        MOV        R0,#T_TICKS
+        MOV        @R0,#0
+        RET
+
+;**********************
+; Step: show entry T_STEP, then go to the next one (after the last: the first).
+; Destroys: A, C, R0-R7
+TST_Test01Step
+        CALL       TestIsStepDue
+        JNC        .exit                                      ; not yet
+        CALL       Test01Offset                               ; A = entry offset
+        CALL       Test01GetByte                              ; digit 0-9, $FF = blank
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A
+        MOV        R6,A
+        MOV        R5,A
+        MOV        R4,A
+        MOV        R3,A
+        MOV        R2,A
+        CALL       Update7SegmentDisplay                      ; destroys R1
+        CALL       Test01Offset
+        MOV        R1,A                                       ; R1 = entry offset
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        INC        R1
+        MOV        A,R1
+        CALL       Test01GetByte                              ; low: D201 P6, high: D201 P7
+        MOVD       P6,A
+        SWAP       A
+        MOVD       P7,A
+        ORL        P2,#%00010000                              ; D201 -> D202
+        INC        R1
+        MOV        A,R1
+        CALL       Test01GetByte                              ; low: D202 P4, high: D202 P5
+        MOVD       P4,A
+        SWAP       A
+        MOVD       P5,A
+        INC        R1
+        MOV        A,R1
+        CALL       Test01GetByte                              ; low: D202 P6, high: D202 P7
+        MOVD       P6,A
+        SWAP       A
+        MOVD       P7,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        MOV        R0,#T_STEP                                 ; next entry
+        MOV        A,@R0
+        INC        A
+        MOV        @R0,A
+        XRL        A,#T01_STEPS
+        JNZ        .ticks
+        MOV        @R0,A                                      ; after the last entry: 0
+.ticks
+        MOV        R0,#T_TICKS
+        MOV        @R0,#T01_TICKS
+.exit
+        RET
+
+;**********************
+; A = offset of entry T_STEP in this page (Test01Table + 4 x T_STEP).
+; Destroys: R0
+Test01Offset
+        MOV        R0,#T_STEP
+        MOV        A,@R0
+        RL         A
+        RL         A
+        ADD        A,#Test01Table\256
+        RET
+
+;**********************
+; The table, read with MOVP: Test01GetByte and the table must be in the same page.
+T01_SIZE        .EQ     T01_STEPS*T01_ENTRY+2       ; Test01GetByte + table (sbasm evaluates left to right)
+        .DO *\256+T01_SIZE>256
+        .no *+256/256*256                           ; next page
+        .FI
+
+; Input: A = offset in this page. Output: A = the byte.
+Test01GetByte
+        MOVP       A,@A
+        RET

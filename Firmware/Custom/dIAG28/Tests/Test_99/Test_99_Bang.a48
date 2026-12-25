@@ -1,0 +1,40 @@
+;****************************************************************************************
+; Test 99, scene 6, the digits: three blasts of 16 steps. Placed in the gap in front of the table of test 1.
+; Steps 0-5: two lights run to the middle, 2 steps per digit. From step 6: the row T99Blast (in
+; Tests/Test_99/Test_99.a48) rolls outward, one step later per digit. Behind the last wave the name stays.
+; R3 = distance to the middle: 0 for the digits 4 and 5, 2 for the outer ones.
+;****************************************************************************************
+T99BangDigit
+        MOV        A,R1
+        ADD        A,#$100-5
+        JC         .distance                                  ; digits 5, 6, 7: 0, 1, 2
+        CPL        A                                          ; digits 4, 3, 2: 0, 1, 2
+.distance
+        MOV        R3,A
+        MOV        A,R7
+        ANL        A,#%00001111                               ; step in this blast
+        ADD        A,#$100-6
+        JC         .blast
+        ADD        A,R3
+        ADD        A,R3
+        ADD        A,#2
+        ANL        A,#%11111110
+        JNZ        .blank
+        MOV        A,#SEG_DASH                                ; step 4 - 2 x R3, or one more: here is the light
+        JMP        T99Put
+.blast
+        CPL        A
+        ADD        A,R3
+        CPL        A                                          ; A = steps since the wave reached this digit
+        JB7        .blank                                     ; not yet
+        ADD        A,#$100-T99_BLAST_LEN
+        JC         .after
+        ADD        A,#T99Blast+T99_BLAST_LEN\256
+        JMP        T99Look
+.after
+        MOV        A,R7
+        JB5        .name                                      ; steps 32-47: the last blast
+.blank
+        JMP        T99Blank
+.name
+        JMP        T99Name

@@ -1,0 +1,138 @@
+;****************************************************************************************
+; Test N20, ADC control. Display: "20.", the step and its point, and three digits A, B and C.
+; Each digit has three bars. A bar is on when that check is good, so all three on = good.
+; UP / DOWN: next / previous step. Steps 1 and 2 switch HSM themselves: one round without, one with.
+;
+; Step 1, control and timing. ADC input at measuring zero, so ramp-down is over at once and the
+; duration of a conversion is the ramp-up time.
+;   digit A top      SAZ sets AZ (it breaks off a running conversion)
+;           middle   SRUP clears AZ
+;           bottom   the conversion ends by itself (without HSM)
+;   digit B: without HSM, digit C: with HSM
+;           top      ramp-up takes 100 ms (HSM: 20 ms)
+;           middle   no XC20 pulses from ramp-up, and RC restarted the counter for ramp-down
+;           bottom   ramp-up is still right when the counter starts at 10 000 or more. If SRUP
+;                    doesn't block the overflow pulse that RC then gives, it's 10 ms short
+; Step 2, counting. ADC input at +2VRef, which should give as many counts as the ramp-up.
+;   digit A top      the conversion ends by itself, without HSM
+;           middle   the same, with HSM
+;           bottom   POL is right: 0, a negative input. The sign lamp shows what POL is: 0 = -, 1 = +
+;   digit B: without HSM, digit C: with HSM
+;           top      200 000 counts (HSM: 40 000), +/- 2 %
+;           middle   the conversion takes twice the ramp-up time, +/- 2 % (HSM: +/- 1 ms)
+;           bottom   the counter stands still after the conversion
+; Step 3 doesn't exist yet: reserved for a test without N21.
+; Step 4, scope loop: no checks, see Tests/Test_N20/Test_N20_Step4.a48 (bank 1).
+;****************************************************************************************
+
+; Result digits, 7-segment codes. T20_DIGITC must follow T20_DIGITB (T20ModeDigit).
+T20_DIGITA      .EQ     T_STATUS03
+T20_DIGITB      .EQ     T_STATUS04
+T20_DIGITC      .EQ     T_STATUS05
+T20_PHASES      .EQ     4               ; entries per step in T20Table
+
+; Bars in T20_DIGITA, T20_DIGITB and T20_DIGITC: 7-segment codes, 0 = on
+BAR_TOP         .EQ     %00000001       ; segment a
+BAR_MIDDLE      .EQ     %01000000       ; segment g
+BAR_BOTTOM      .EQ     %00001000       ; segment d
+
+;**********************
+; Start with step 1.
+; Destroys: A, C, R0-R7
+T20Init
+        MOV        A,#1                                       ; falls through
+
+;**********************
+; Start step A, with HSM off: its input to the ADC, all bars off, and some auto-zero first.
+; Destroys: A, C, R0-R7
+T20Start
+        MOV        R0,#S_STEP
+        MOV        @R0,A
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_NORMAL
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        MOV        R0,#T20_DIGITA
+        MOV        @R0,#SEG_BLANK
+        MOV        R0,#T20_DIGITB
+        MOV        @R0,#SEG_BLANK
+        MOV        R0,#T20_DIGITC
+        MOV        @R0,#SEG_BLANK
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .zero
+        MOV        A,#ADC_IN_VREF
+        JMP        .input
+.zero
+        MOV        A,#ADC_IN_ZERO
+.input
+        CALL       AdcSelect
+        CALL       AdcSaz
+        MOV        A,#SIGN_OFF
+        CALL       WriteSign
+        CALL       AdcWait
+        JMP        T20Show                                    ; returns to our caller
+
+;**********************
+; Every pass: the UP and DOWN keys, the auto-zero time, then one phase of the step.
+; Destroys: A, C, R0-R7
+T20Step
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JB4        .keys                                      ; long press: no meaning here
+        JB1        .up
+        JB2        .down
+.keys
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB2        .scope                                     ; step 4 has its own keys and timing
+        MOV        R0,#K_RAW                                  ; no conversions while a key is down
+        MOV        A,@R0
+        MOV        R0,#K_DOWN
+        ORL        A,@R0
+        JNZ        .done
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        JZ         .phase
+        DEC        A
+        MOV        @R0,A
+.done
+        RET
+
+.up
+        MOV        R0,#S_STEP                                 ; steps 1, 2 and 4: one bit each
+        MOV        A,@R0
+        RL         A
+        JB3        T20Init                                    ; after step 4: step 1
+        JMP        T20Start                                   ; returns to our caller
+.down
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        RR         A
+        JB7        .last
+        JMP        T20Start                                   ; returns to our caller
+.last
+        MOV        A,#4                                       ; before step 1: step 4
+        JMP        T20Start                                   ; returns to our caller
+
+.scope
+        SEL        MB1
+        CALL       T20Scope
+        SEL        MB0
+        RET
+
+.phase
+        MOV        R0,#S_STEP                                 ; entry = (step - 1) * T20_PHASES + phase
+        MOV        A,@R0
+        DEC        A
+        RL         A
+        RL         A
+        MOV        R0,#S_PHASE
+        ADD        A,@R0
+        ADD        A,#T20Table\256
+        JMPP       @A
+T20AfterJmpp                                                  ; JMPP reads this page: table and targets in it
+T20Table
+        .db        T20Break\256, T20AfterBreak\256, T20Normal\256, 0
+        .db        T20Count\256, T20Still\256

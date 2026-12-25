@@ -1,0 +1,53 @@
+;****************************************************************************************
+; Test N21, step 1: noise.
+;****************************************************************************************
+
+;**********************
+; Step 1: one conversion, keep the highest and the lowest deviation.
+T21Noise
+        CALL       T21Convert
+        CALL       AdcDeviation
+        JNC        T21Fail
+        MOV        R0,#S_DEV
+        CALL       WordStore
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        JZ         .highest                                   ; the first one is both
+        MOV        R0,#S_SUM
+        CALL       WordSubtract
+        MOV        A,R7
+        JB7        .low
+.highest
+        MOV        R0,#S_DEV
+        CALL       WordLoad
+        MOV        R0,#S_SUM                                  ; S_SUM = the highest
+        CALL       WordStore
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        JZ         .lowest
+.low
+        MOV        R0,#S_DEV
+        CALL       WordLoad
+        MOV        R0,#S_LOW
+        CALL       WordSubtract
+        MOV        A,R7
+        CPL        A
+        JB7        .counted
+.lowest
+        MOV        R0,#S_DEV
+        CALL       WordLoad
+        MOV        R0,#S_LOW
+        CALL       WordStore
+.counted
+        JMP        T21Count                                   ; returns to our caller
+
+;**********************
+; For the conditional jumps of this page: no usable conversion / R7:R6 is out of range.
+T21Fail
+        JMP        ResultFail                                 ; returns to our caller
+T21Over
+        JMP        ResultOver                                 ; returns to our caller
+
+        .DO *>$0700
+        .ER F,Test N21: the first part runs past $0700
+        .FI

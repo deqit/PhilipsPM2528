@@ -1,0 +1,141 @@
+;****************************************************************************************
+; Test N20: the end of a phase, the conversion and the checks on its time and counts, for steps 1 and 2.
+; T20Convert is also used by test N21.
+;****************************************************************************************
+
+;**********************
+; End of the last phase of a step: show the bars, phase 0 again in the other mode, auto-zero.
+; Destroys: A, C, R0-R7
+T20LastPhase
+        CALL       AdcToggleHsm
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        CALL       AdcWait
+        JMP        T20Show                                    ; returns to our caller
+
+;**********************
+; A conversion. When a key breaks it off, this doesn't return to the phase but
+; to the caller of T20Step: the step goes on at phase 0 when the key is released.
+; Destroys: A, C, R0-R5
+T20Convert
+        CALL       AdcConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .key
+        RET
+.key
+        MOV        A,PSW                                      ; drop our return address: SP - 1
+        DEC        A
+        MOV        PSW,A
+        MOV        R0,#S_PHASE                                ; phase 1 needs the counter of phase 0
+        MOV        @R0,#0
+        JMP        AdcWait                                    ; returns to our caller
+
+;**********************
+; Is the duration that of the ramp-up alone: 97-104 ms, or 18-22 ms with HSM?
+; Output: C = 1: yes. Destroys: A, R0, R2, R3
+T20RampTime
+        MOV        R2,#97
+        MOV        R3,#8
+        CALL       T20IsHsm
+        JNC        T20TimeIn
+        MOV        R2,#18
+        MOV        R3,#5                                      ; falls through
+
+;**********************
+; Output: C = 1: the conversion ended by itself, in R2 ... R2+R3-1 ms. Destroys: A, R0
+T20TimeIn
+        CLR        C
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        CPL        A
+        JB1        T20Return                                  ; not ready
+        MOV        R0,#A_MS
+        MOV        A,R2
+        CPL        A
+        INC        A
+        ADD        A,@R0                                      ; ms - R2
+        CPL        A
+        ADD        A,R3                                       ; C = 1 when ms - R2 < R3
+T20Return
+        RET
+
+;**********************
+; Output: C = 1: the conversion ended by itself, with R2-1:R3:00 <= counts < R2:R4:00 (BCD).
+; Destroys: A, R0, R1
+T20CountIn
+        CLR        C
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        CPL        A
+        JB1        T20Return                                  ; not ready
+        MOV        R0,#A_READ
+        MOV        R1,#A_READ+1
+        MOV        A,@R0
+        XRL        A,R2
+        JZ         .upper
+        MOV        A,@R0                                      ; BCD + 1
+        ADD        A,#1
+        DA         A
+        XRL        A,R2
+        CLR        C
+        JNZ        T20Return
+        MOV        A,R3                                       ; the lower half: C = 1 when byte 2 >= R3
+        CPL        A
+        INC        A
+        ADD        A,@R1
+        RET
+.upper
+        MOV        A,@R1                                      ; the upper half: C = 1 when byte 2 < R4
+        CPL        A
+        ADD        A,R4
+        RET
+
+;**********************
+; Output: C = 1: the conversion ended by itself, with less than 10 000 counts. Destroys: A, R0
+T20NoCarry
+        CLR        C
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        CPL        A
+        JB1        T20Return                                  ; not ready
+        MOV        R0,#A_READ
+        MOV        A,@R0
+        JNZ        T20Return
+        CPL        C
+        RET
+
+;**********************
+; Step 1: bar R1 of digit B or C, then the next phase.
+T20Bar3
+        CALL       T20ModeDigit
+        CALL       T20Bar                                     ; falls through
+
+;**********************
+; End of a phase: show the bars, next phase, auto-zero.
+; Destroys: A, C, R0-R7
+T20Next
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        INC        A
+        MOV        @R0,A
+        CALL       AdcWait                                    ; falls through
+
+;**********************
+; Show the step and the three digits.
+; Destroys: A, C, R0-R7
+T20Show
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R4,A
+        MOV        R0,#T20_DIGITA
+        MOV        A,@R0
+        MOV        R5,A
+        MOV        R0,#T20_DIGITB
+        MOV        A,@R0
+        MOV        R6,A
+        MOV        R0,#T20_DIGITC
+        MOV        A,@R0
+        MOV        R7,A
+        JMP        ShowTest                                   ; returns to our caller

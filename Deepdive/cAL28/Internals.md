@@ -4,13 +4,15 @@
 How the cAL28 Testrom works inside. The source is in the folder `Firmware/Custom/cAL28` of this repository. How to use the testrom is in the [Manual](Manual.md).
 
 ## Two versions
-cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` only say which cards are in the menu and which files go where; everything outside the folder `Tests` is shared. So after a change in a shared file, build both.
+cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` only say which cards are in the menu and which files go where; everything outside the folder `Tests`, and most of `Tests/Shared`, is used by both. So after a change in a shared file, build both.
+
+Every test has its own folder in `Tests`, with `Test_Nxx.a48` as the main file: the description, the constants, Init and Step. A step with its own code has its own file, such as `Test_N21_Step5.a48`; steps that only differ in a table share one file. `Tests/Shared` holds the code for all tests. The place in the ROM is the order of the includes in `Main1.a48` and `Main2.a48`.
 
 | | cAL28-1 | cAL28-2 |
 | - | - | - |
 | Main file | `Main1.a48` | `Main2.a48` |
 | Tests | N20, N21, N22, N23 | N24, N25, N1 |
-| Choice of the test | `Tests/Dispatch1.a48`, `Tests/Dispatch1_High.a48` | `Tests/Dispatch2.a48`, `Tests/Dispatch2_High.a48` |
+| Choice of the test | `Tests/Shared/Dispatch1.a48`, `Tests/Shared/Dispatch1_High.a48` | `Tests/Shared/Dispatch2.a48`, `Tests/Shared/Dispatch2_High.a48` |
 
 | Shared file | Contents |
 | - | - |
@@ -19,11 +21,11 @@ cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` 
 | `Constants.a48` | RAM map and constants |
 | `HelperRoutines.a48` | Sign lamp; includes the delay, the watchdog pulse and the decimal points from `_common` |
 | `Adc.a48`, `Arithmetic.a48` | Conversions, 16-bit arithmetic |
-| `ResultStart.a48`, `Result.a48` | Three digits and a sign on the display |
+| `Tests/Shared/ResultStart.a48`, `Tests/Shared/Result.a48` | Three digits and a sign on the display |
 | `Bridge.a48` | Calls from bank 1 to routines in bank 0 |
-| `StepKeys.a48` | UP and DOWN in a test with steps, its waiting time, and its function LED |
-| `PairTask.a48`, `Pair.a48`, `PairMaths.a48` | Measuring in pairs: measuring zero, then the input |
-| `Ratio.a48` | The ratio of two voltages that should be 10 : 1, for tests N22 and N25 |
+| `Tests/Shared/StepKeys.a48` | UP and DOWN in a test with steps, its waiting time, and its function LED |
+| `Tests/Shared/PairTask.a48`, `Tests/Shared/Pair.a48`, `Tests/Shared/PairMaths.a48` | Measuring in pairs: measuring zero, then the input |
+| `Tests/Shared/Ratio.a48` | The ratio of two voltages that should be 10 : 1, for tests N22 and N25 |
 
 The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom shares with the [dIAG28 Testrom](../dIAG28/README.md):
 
@@ -35,7 +37,7 @@ The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom share
 | `Segments.a48` | The 7-segment codes (`SEG_*`) |
 | `Splashscreen.a48`, `SplashText.a48` | The splash screen and its text. The name of the testrom comes from `SPLASH_1` to `SPLASH_6`: the first five are in `Constants.a48`, the last one is in the main file |
 
-`MainsSync.a48` is only used by test N21, so it's only in cAL28-1. `AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2, like `OffsetKey.a48`, the key OFFSET of test N24.
+`MainsSync.a48` is only used by test N21, so it's only in cAL28-1. `Tests/Shared/AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2, like `Tests/Shared/OffsetKey.a48`, the key OFFSET of test N24.
 
 ## Program flow
 ```mermaid
@@ -109,9 +111,9 @@ A conversion takes up to 200 ms, too long to leave the keys alone. So the wait l
 | `A_READ` | The count, six BCD digits |
 
 ## Tests
-`TestInit` and `TestStep` (`Tests/Dispatch1.a48` or `Tests/Dispatch2.a48`) pick the routines of the test by card number (`T_NUMBER`: 20 = N20, 1 = N1). A test shows its four digits with `ShowTest`: 7-segment codes in R4 to R7. R4 is the step, which gets a decimal point behind it unless it is blank.
+`TestInit` and `TestStep` (`Tests/Shared/Dispatch1.a48` or `Tests/Shared/Dispatch2.a48`) pick the routines of the test by card number (`T_NUMBER`: 20 = N20, 1 = N1). A test shows its four digits with `ShowTest`: 7-segment codes in R4 to R7. R4 is the step, which gets a decimal point behind it unless it is blank.
 
-Test N20 (`Tests/Test_N20.a48`) divides a step into phases, one per conversion. `T20Step` waits 20 passes (200 ms of auto-zero), runs one phase and shows the bars. The jump table `T20Table` picks the phase:
+Test N20 (`Tests/Test_N20/Test_N20.a48`) divides a step into phases, one per conversion. `T20Step` waits 20 passes (200 ms of auto-zero), runs one phase and shows the bars. The jump table `T20Table` picks the phase:
 
 | Step | Phase | Routine | Checks |
 | - | - | - | - |
@@ -125,9 +127,9 @@ After its last phase, a step switches HSM with `AdcToggleHsm` and does its phase
 
 After a key press the step always goes on at phase 0, because phase 1 needs the counter as phase 0 left it.
 
-Step 4, the scope loop (`Tests/Test_N20_Step4.a48`, in bank 1), has no phases and no checks: `T20Step` calls `T20Scope` after the keys UP and DOWN. It waits 8 passes, starts a conversion on the mains pulse on D7 (`MainsSync`) and shows its duration. The 8 passes end a few ms before the mains pulse, so a conversion that is a few ms shorter doesn't change the period. Bit 0 of `S_PHASE` tells which input is selected. Step 3 is reserved, so UP and DOWN go through steps 1, 2 and 4: one bit each, which a rotate moves.
+Step 4, the scope loop (`Tests/Test_N20/Test_N20_Step4.a48`, in bank 1), has no phases and no checks: `T20Step` calls `T20Scope` after the keys UP and DOWN. It waits 8 passes, starts a conversion on the mains pulse on D7 (`MainsSync`) and shows its duration. The 8 passes end a few ms before the mains pulse, so a conversion that is a few ms shorter doesn't change the period. Bit 0 of `S_PHASE` tells which input is selected. Step 3 is reserved, so UP and DOWN go through steps 1, 2 and 4: one bit each, which a rotate moves.
 
-Test N21 (`Tests/Test_N21.a48`) does one conversion per pass, and works with the deviations of `AdcDeviation`: d1 without HSM, d2 with HSM. A fixed error e is the same in both, while the part that depends on the references is five times as large in d1:
+Test N21 (`Tests/Test_N21/Test_N21.a48`) does one conversion per pass, and works with the deviations of `AdcDeviation`: d1 without HSM, d2 with HSM. A fixed error e is the same in both, while the part that depends on the references is five times as large in d1:
 
 | Step | Per conversion or pair | Result |
 | - | - | - |
@@ -140,9 +142,9 @@ The sums are 16 bits. A pair that would make them overflow isn't added: the disp
 
 `MainsSync` (`MainsSync.a48`) lets every conversion of test N21 start on a mains pulse of the status port D1814, as the [original firmware](../Firmware/Measure.md#mains-sync) does for its normal conversions. Step 1 always uses the pulse on D7. Steps 2 and 3 use D7 and D6 in turn, pair by pair: they are half a period apart, so an error by hum averages out. Without pulses it goes on after 26 ms.
 
-Step 5 (`Tests/Test_N21_Step5.a48`, in bank 1) has its own timing: `T21Step` calls `T21Recovery` before it looks at the keys and the waiting time. `S_PHASE` counts the four quarters of the pause (0 to 3), then comes the rested conversion (4) and the row of nine (5). `S_DEV` keeps the rested value. The pause goes on while a key is down. In the row a key makes auto-zero longer, so the row then starts again, with the same rested value. Every conversion starts on the pulse on D7.
+Step 5 (`Tests/Test_N21/Test_N21_Step5.a48`, in bank 1) has its own timing: `T21Step` calls `T21Recovery` before it looks at the keys and the waiting time. `S_PHASE` counts the four quarters of the pause (0 to 3), then comes the rested conversion (4) and the row of nine (5). `S_DEV` keeps the rested value. The pause goes on while a key is down. In the row a key makes auto-zero longer, so the row then starts again, with the same rested value. Every conversion starts on the pulse on D7.
 
-Test N22 (`Tests/Test_N22.a48`) is in bank 1. It measures in pairs with HSM: measuring zero, then the output of N22. Bit 0 of `S_PHASE` tells which of the two is next, bit 1 whether N22 is at ×10 or ×1.
+Test N22 (`Tests/Test_N22/Test_N22.a48`) is in bank 1. It measures in pairs with HSM: measuring zero, then the output of N22. Bit 0 of `S_PHASE` tells which of the two is next, bit 1 whether N22 is at ×10 or ×1.
 
 | Step | Per pair | Result |
 | - | - | - |
@@ -162,17 +164,17 @@ Tests N23, N24, N25 and N1 share their measuring routines. `PairTask` measures z
 | `SCALE_MV` | N23 step 5 | The difference | The sum / 160 in mV |
 | `SCALE_SUM` | N25 step 5 | The difference | None: the test itself takes the sum |
 
-Test N23 (`Tests/Test_N23.a48`) sets the relays from a table, one byte per step, and measures the 0 socket (Y1).
+Test N23 (`Tests/Test_N23/Test_N23.a48`) sets the relays from a table, one byte per step, and measures the 0 socket (Y1).
 
-Test N24 (`Tests/Test_N24.a48`) does the same for the AC ranges, and measures the output of N25 (Y3). It switches K2201 and K2202 off 10 ms before it closes K1609, because K1609 would short the output of N22 at gain ×1. Step 6 reads **/CFI** (D1703 P43) on every pass and clears the latch with **SAZ**.
+Test N24 (`Tests/Test_N24/Test_N24.a48`) does the same for the AC ranges, and measures the output of N25 (Y3). It switches K2201 and K2202 off 10 ms before it closes K1609, because K1609 would short the output of N22 at gain ×1. Step 6 reads **/CFI** (D1703 P43) on every pass and clears the latch with **SAZ**.
 
-Test N25 (`Tests/Test_N25.a48`) works the same way. In step 5, `T25_HALF` tells whether K2501 is open (0) or closed (1). After each half `T25Half` switches the relay, and after the second half `RatioShow` works out the ratio, as in step 3 of test N22.
+Test N25 (`Tests/Test_N25/Test_N25.a48`) works the same way. In step 5, `T25_HALF` tells whether K2501 is open (0) or closed (1). After each half `T25Half` switches the relay, and after the second half `RatioShow` works out the ratio, as in step 3 of test N22.
 
-Step 6 (`Tests/Test_N25_Step6.a48`) doesn't measure in pairs. `T25Off` opens K1401 for a second; `T25Response` closes it, waits 50 ms (`T25_DELAY`) and does the first conversion. The second one follows after another second. `T25Part` (`Tests/Test_N25_Part.a48`) divides the two with `RatioDigit`.
+Step 6 (`Tests/Test_N25/Test_N25_Step6.a48`) doesn't measure in pairs. `T25Off` opens K1401 for a second; `T25Response` closes it, waits 50 ms (`T25_DELAY`) and does the first conversion. The second one follows after another second. `T25Part` (`Tests/Test_N25/Test_N25_Step6_Result.a48`) divides the two with `RatioDigit`.
 
-Test N1 (`Tests/Test_N01.a48`) is mostly a table with the relay settings of its ten steps (`T01Relays`). K1609 ties the 0 socket to measuring zero, while K2201 and K2202 connect it to the output of N22: together they would short N22. So each step opens K1609 first and closes it last, with 10 ms in between.
+Test N1 (`Tests/Test_N01/Test_N01.a48`) is mostly a table with the relay settings of its ten steps (`T01Relays`). K1609 ties the 0 socket to measuring zero, while K2201 and K2202 connect it to the output of N22: together they would short N22. So each step opens K1609 first and closes it last, with 10 ms in between.
 
-Step 3 of test N1 (`Tests/Test_N01_Step3.a48`) has its own measuring routine, because 30 mV is only 600 clock pulses in HSM. It takes 8 conversions without HSM of the zero of N22 (line `T01_ZERO` of the table) and 8 of the range; `T01_HALF` tells which half it is. The difference minus 24.000 is the deviation, and × 5 / 12 makes that 0.01 %.
+Step 3 of test N1 (`Tests/Test_N01/Test_N01_Step3.a48`) has its own measuring routine, because 30 mV is only 600 clock pulses in HSM. It takes 8 conversions without HSM of the zero of N22 (line `T01_ZERO` of the table) and 8 of the range; `T01_HALF` tells which half it is. The difference minus 24.000 is the deviation, and × 5 / 12 makes that 0.01 %.
 
 ## Memory
 ### Internal RAM

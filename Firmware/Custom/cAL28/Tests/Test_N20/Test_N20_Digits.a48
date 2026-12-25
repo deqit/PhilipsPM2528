@@ -1,0 +1,50 @@
+;****************************************************************************************
+; Test N20: the bars of the digits, for steps 1 and 2. Also the jumps to step 2 in the next page: JMPP
+; stays in its page.
+;****************************************************************************************
+
+;**********************
+; Output: R0 = the digit for the mode of A_MODE: B without HSM, C with HSM. Destroys: A (keeps C)
+T20ModeDigit
+        MOV        R0,#A_MODE
+        MOV        A,@R0
+        MOV        R0,#T20_DIGITB
+        JZ         .digit
+        INC        R0
+.digit
+        RET
+
+;**********************
+; Output: C = 1: HSM is on. Destroys: A, R0
+T20IsHsm
+        MOV        R0,#A_MODE
+        MOV        A,@R0
+        ADD        A,#$FF
+        RET
+
+;**********************
+; Bar R1 (BAR_*) of digit R0 (S_DIGIT*): on when C = 1, off when C = 0.
+; Destroys: A
+T20Bar
+        MOV        A,R1
+        JC         .on
+        ORL        A,@R0
+        MOV        @R0,A
+        RET
+.on
+        CPL        A
+        ANL        A,@R0
+        MOV        @R0,A
+        RET
+
+; Step 2, in the next page.
+T20Count
+        JMP        T20CountPage2
+T20Still
+        JMP        T20StillPage2
+
+T20PgTable      .EQ     T20AfterJmpp-1/256
+T20PgEnd        .EQ     *-1/256
+        .DO T20PgTable!=T20PgEnd
+        .ER F,T20Table and its targets must be in the page of the JMPP
+        .FI

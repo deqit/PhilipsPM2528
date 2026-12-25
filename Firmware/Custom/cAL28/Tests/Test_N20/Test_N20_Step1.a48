@@ -1,0 +1,75 @@
+;****************************************************************************************
+; Test N20, step 1: control and timing.
+;****************************************************************************************
+
+;**********************
+; Step 1, phase 0: start a conversion and break it off with SAZ after 6.6 ms, so the counter
+; stops between 10 000 and 20 000 (13 200).
+T20Break
+        CALL       AdcSrup
+        IN         A,P1
+        CPL        A
+        ANL        A,#%00000001
+        MOV        R4,A                                       ; 1 = SRUP cleared AZ
+        MOV        R3,#13
+.outer
+        MOV        R2,#100
+.inner
+        DJNZ       R2,.inner
+        DJNZ       R3,.outer
+        IN         A,P1
+        CPL        A
+        ANL        A,R4
+        MOV        R5,A                                       ; 1 = and AZ is still low
+        CALL       AdcSaz
+        IN         A,P1
+        ANL        A,R5
+        RRC        A                                          ; C = SAZ set it again
+        MOV        R0,#T20_DIGITA
+        MOV        R1,#BAR_TOP
+        CALL       T20Bar
+        MOV        A,R4
+        RRC        A
+        MOV        R1,#BAR_MIDDLE
+        CALL       T20Bar
+        JMP        T20Next                                    ; returns to our caller
+
+;**********************
+; Step 1, phase 1: a conversion, with the counter still at 10 000 or more.
+T20AfterBreak
+        MOV        R1,#4
+        MOVX       A,@R1
+        ANL        A,#%00000001
+        MOV        R6,A                                       ; 1 = the counter was at 10 000 or more
+        CALL       T20Convert
+        CALL       T20IsHsm
+        JC         .time                                      ; digit A is about the normal mode
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        RRC        A
+        RRC        A                                          ; C = ADC_READY
+        MOV        R0,#T20_DIGITA
+        MOV        R1,#BAR_BOTTOM
+        CALL       T20Bar
+.time
+        CALL       T20RampTime
+        MOV        A,R6
+        JNZ        .bar
+        CLR        C
+.bar
+        MOV        R1,#BAR_BOTTOM
+        JMP        T20Bar3                                    ; returns to our caller
+
+;**********************
+; Step 1, phase 2: a conversion after a short one, so the counter starts near 0.
+T20Normal
+        CALL       T20Convert
+        CALL       T20RampTime
+        CALL       T20ModeDigit
+        MOV        R1,#BAR_TOP
+        CALL       T20Bar
+        CALL       T20NoCarry
+        CALL       T20ModeDigit
+        MOV        R1,#BAR_MIDDLE
+        CALL       T20Bar
+        JMP        T20LastPhase                               ; returns to our caller

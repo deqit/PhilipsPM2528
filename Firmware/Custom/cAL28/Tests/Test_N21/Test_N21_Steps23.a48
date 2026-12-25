@@ -1,0 +1,47 @@
+;****************************************************************************************
+; Test N21, steps 2 and 3: the second conversion of a pair, with HSM.
+;****************************************************************************************
+
+;**********************
+; Steps 2 and 3, phase 1: the conversion with HSM (d2), and add the pair to the sum.
+T21Second
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_HSM
+        CALL       T21Convert
+        CALL       AdcDeviation
+        JNC        T21Fail
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JZ         .ratio
+        MOV        A,#$100-8                                  ; 5 d2 must fit: d2 within +/- 2048
+        CALL       WordRange
+        JC         T21Fail
+        MOV        A,R6
+        MOV        R2,A
+        MOV        A,R7
+        MOV        R3,A
+        CLR        A
+        CALL       WordTimes5
+        MOV        R0,#S_DEV
+        CALL       WordSubtract                               ; 5 d2 - d1
+        JMP        .add
+.ratio
+        MOV        R0,#S_DEV
+        CALL       WordSubtract
+        CALL       WordNegate                                 ; d1 - d2
+.add
+        MOV        A,#$100-6                                  ; the sum must fit: within +/- 1536
+        CALL       WordRange
+        JC         T21Over
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_PHASE
+        MOV        @R0,#0
+        JMP        T21Count                                   ; returns to our caller

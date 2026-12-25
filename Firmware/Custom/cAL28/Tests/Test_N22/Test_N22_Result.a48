@@ -1,0 +1,54 @@
+;****************************************************************************************
+; Test N22, steps 2 and 3: all pairs are done, the result.
+;****************************************************************************************
+
+;**********************
+; All pairs of an average are done. Step 2: the result.
+; Destroys: A, C, R0-R7
+T22Full
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB0        .gain
+        MOV        R0,#S_SUM
+        CALL       HighLoad
+        CALL       ResultSign
+        MOV        A,R6                                       ; sum * 5 / 8 = uV
+        MOV        R2,A
+        MOV        A,R7
+        MOV        R3,A
+        MOV        A,#4                                       ; to round
+        CALL       HighTimes5
+        MOV        R4,#3
+        CALL       WordShift
+        MOV        A,R6
+        ORL        A,R7
+        JNZ        .show
+        MOV        R0,#S_SIGN                                 ; 000: no sign
+        MOV        @R0,#SIGN_OFF
+.show
+        SEL        MB0
+        JMP        ResultDigits                               ; returns to our caller
+
+.gain
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB1        T22Ratio
+
+;**********************
+; Step 3, x10 is done: S_LOW = sum / 16. Then the same at x1.
+        CALL       RatioFirst
+        SEL        MB0
+        CALL       ResultClear
+        SEL        MB1
+        MOV        R0,#S_PHASE
+        MOV        @R0,#%00000010
+        MOV        A,#2
+        CALL       ResultBar
+        MOV        A,#T22_X1
+        JMP        T22Gain                                    ; returns to our caller
+
+;**********************
+; Step 3, x1 is done as well: the result, and back to gain x10.
+T22Ratio
+        CALL       RatioShow
+        JMP        T22Gain10                                  ; returns to our caller

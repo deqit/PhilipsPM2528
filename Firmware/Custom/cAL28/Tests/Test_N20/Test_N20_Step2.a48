@@ -1,0 +1,82 @@
+;****************************************************************************************
+; Test N20, step 2: counting.
+;****************************************************************************************
+
+;**********************
+; Step 2, phase 0: the reference as input. Also checks POL, and shows it as the sign.
+T20CountPage2
+        CALL       T20Convert
+        MOV        R1,#BAR_TOP
+        CALL       T20IsHsm
+        JNC        .ends
+        MOV        R1,#BAR_MIDDLE
+.ends
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        MOV        R0,#T20_DIGITA
+        CPL        A
+        MOV        R2,A
+        CPL        A
+        RRC        A
+        RRC        A                                          ; C = ADC_READY
+        CALL       T20Bar
+        MOV        A,R2
+        MOV        R3,#SIGN_OFF
+        JB1        .pol                                       ; not ready, C = 0
+        MOV        R3,#SIGN_MINUS
+        JB2        .pol                                       ; POL = 0, C = 1
+        MOV        R3,#SIGN_PLUS
+        CLR        C
+.pol
+        MOV        R1,#BAR_BOTTOM
+        CALL       T20Bar
+        MOV        A,R3
+        CALL       WriteSign
+        CALL       T20IsHsm
+        JC         .hsm
+        MOV        R2,#$20                                    ; 196 000 ... 203 999
+        MOV        R3,#$60
+        MOV        R4,#$40
+        MOV        R5,#196                                    ; 196 ... 204 ms
+        MOV        R6,#9
+        JMP        .check
+.hsm
+        MOV        R2,#$04                                    ; 39 200 ... 40 799
+        MOV        R3,#$92
+        MOV        R4,#$08
+        MOV        R5,#39                                     ; 39 ... 41 ms
+        MOV        R6,#3
+.check
+        CALL       T20CountIn
+        CALL       T20ModeDigit
+        MOV        R1,#BAR_TOP
+        CALL       T20Bar
+        MOV        A,R5
+        MOV        R2,A
+        MOV        A,R6
+        MOV        R3,A
+        CALL       T20TimeIn
+        CALL       T20ModeDigit
+        MOV        R1,#BAR_MIDDLE
+        CALL       T20Bar
+        JMP        T20Next                                    ; returns to our caller
+
+;**********************
+; Step 2, phase 1: is the counter still where the conversion left it, 200 ms ago?
+T20StillPage2
+        MOV        R0,#A_READ+1
+        MOV        R1,#4
+        CALL       AdcCounterPair
+        XRL        A,@R0
+        MOV        R3,A
+        INC        R0
+        CALL       AdcCounterPair
+        XRL        A,@R0
+        ORL        A,R3                                       ; 0 = the same
+        CLR        C
+        JNZ        .moved
+        CPL        C
+.moved
+        CALL       T20ModeDigit
+        MOV        R1,#BAR_BOTTOM
+        CALL       T20Bar                                     ; falls through

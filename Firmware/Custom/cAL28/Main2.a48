@@ -22,15 +22,15 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .in Arithmetic.a48
         .no $0100                                             ; page start
         .in Keyboard.a48
-        .in Tests/Dispatch2.a48
+        .in Tests/Shared/Dispatch2.a48
         .in ../_common/Display.a48                             ; 7-segment table at $0200
         .in Menu.a48
         .no $0300                                             ; page start
         .in Adc.a48
-        .in ResultStart.a48
+        .in Tests/Shared/ResultStart.a48
         .no $0400                                             ; page start
         .in ../_common/Splashscreen.a48
-        .in Result.a48
+        .in Tests/Shared/Result.a48
         .in ../_common/SplashText.a48
         .DO *>$0500
         .ER F,Result.a48 runs past its page
@@ -46,47 +46,48 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
 ; Code in bank 0 always runs with MB0 selected, code in bank 1 with MB1.
         .TF cal28-2_hi.bin,BIN                                ; before .or: .or closes an open BIN file
         .or $0000
-        .in Tests/Dispatch2_High.a48
+        .in Tests/Shared/Dispatch2_High.a48
         .in Bridge.a48
-        .in Ratio.a48
+        .in Tests/Shared/Ratio.a48
         .DO *>$0100
         .ER F,Ratio.a48 runs past its page
         .FI
         .no $0100                                             ; page start
-        .in PairMaths.a48
+        .in Tests/Shared/PairMaths.a48
         .DO *>$0200
         .ER F,PairMaths.a48 runs past its page
         .FI
         .no $0200                                             ; page start
-        .in Pair.a48
+        .in Tests/Shared/Pair.a48
         .DO *>$0300
         .ER F,Pair.a48 runs past its page
         .FI
         .no $0300                                             ; page start
-        .in PairTask.a48
-        .in StepKeys.a48
-        .in OffsetKey.a48
-        .in Tests/Test_N25_Part.a48
+        .in Tests/Shared/PairTask.a48
+        .in Tests/Shared/StepKeys.a48
+        .in Tests/Shared/OffsetKey.a48
+        .in Tests/Test_N25/Test_N25_Step6_Result.a48
         .DO *>$0400
-        .ER F,Test_N25_Part.a48 runs past its page
+        .ER F,Test_N25_Step6_Result.a48 runs past its page
         .FI
         .no $0400                                             ; page start
-        .in Tests/Test_N24.a48
-        .in AcRelays.a48
+        .in Tests/Test_N24/Test_N24.a48
+        .in Tests/Shared/AcRelays.a48
         .DO *>$0500
         .ER F,AcRelays.a48 runs past its page
         .FI
         .no $0500                                             ; page start
-        .in Tests/Test_N25.a48
-        .in Tests/Test_N25_Step6.a48
+        .in Tests/Test_N25/Test_N25.a48
+        .in Tests/Test_N25/Test_N25_Step5.a48
+        .in Tests/Test_N25/Test_N25_Step6.a48
         .DO *>$0600
         .ER F,Test N25 runs past its page
         .FI
         .no $0600                                             ; page start
-        .in Tests/Test_N01_Step3.a48
+        .in Tests/Test_N01/Test_N01_Step3.a48
         .DO *>$0700
         .ER F,Test_N01_Step3.a48 runs past its page
         .FI
         .no $0700                                             ; page start
-        .in Tests/Test_N01.a48
+        .in Tests/Test_N01/Test_N01.a48
         .no $0800,$00                                         ; fill the 2716

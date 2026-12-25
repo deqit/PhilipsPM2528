@@ -1,0 +1,94 @@
+;****************************************************************************************
+; Test N21, steps 1 to 3: count the conversions or pairs, and work out the result.
+;****************************************************************************************
+
+;**********************
+; One conversion (step 1) or pair (steps 2 and 3) is done: result, or show how far we are.
+; Destroys: A, C, R0-R7
+T21Count
+        MOV        R0,#S_COUNT
+        INC        @R0
+        MOV        A,@R0
+        MOV        R2,A
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JZ         .quarters                                  ; step 3: 4 pairs
+        MOV        A,R2
+        ANL        A,#%00000011
+        JNZ        .wait
+        MOV        A,R2                                       ; steps 1 and 2: 16
+        RR         A
+        RR         A
+        MOV        R2,A
+.quarters                                                     ; R2 = quarters done, 1-4
+        MOV        A,R2
+        JB2        T21Result
+        MOV        R0,#S_FIRST
+        MOV        A,@R0
+        JZ         .wait                                      ; there is a result on the display
+        MOV        A,#S_DIGITS-1
+        ADD        A,R2
+        MOV        R0,A
+        MOV        @R0,#SEG_LOW
+        JMP        ResultWaitShow                             ; returns to our caller
+.wait
+        JMP        AdcWait                                    ; returns to our caller
+
+;**********************
+; Work out the result, show it, and start the next one.
+T21Result
+        MOV        R0,#S_SUM
+        CALL       WordLoad
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_OFF
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .noise
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_PLUS
+        MOV        A,R7
+        CPL        A
+        JB7        .positive
+        MOV        @R0,#SIGN_MINUS
+        CALL       WordNegate
+.positive
+        MOV        R4,#6                                      ; step 2: sum / 64
+        MOV        R1,#32
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JNZ        .round
+        MOV        A,R6                                       ; step 3: sum * 5 / 16
+        MOV        R2,A
+        MOV        A,R7
+        MOV        R3,A
+        CLR        A
+        CALL       WordTimes5
+        MOV        R4,#4
+        MOV        R1,#8
+.round
+        MOV        A,R6
+        ADD        A,R1
+        MOV        R6,A
+        MOV        A,R7
+        ADDC       A,#0
+        MOV        R7,A
+.shift
+        CLR        C
+        MOV        A,R7
+        RRC        A
+        MOV        R7,A
+        MOV        A,R6
+        RRC        A
+        MOV        R6,A
+        DJNZ       R4,.shift
+        ORL        A,R7
+        JNZ        ResultDigits
+        MOV        R0,#S_SIGN                                 ; 000: no sign
+        MOV        @R0,#SIGN_OFF
+        JMP        ResultDigits
+.noise
+        MOV        R0,#S_LOW
+        CALL       WordSubtract                               ; highest - lowest; falls through to ResultDigits: Result.a48 must follow

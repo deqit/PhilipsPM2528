@@ -1,0 +1,102 @@
+;****************************************************************************************
+; Test N22, steps 2 and 3: a pair of conversions is done, add it to the sum.
+;****************************************************************************************
+
+;**********************
+; The conversion of N22: its difference with measuring zero, into the sum. Input: R7:R6 = the reading.
+; Destroys: A, C, R0-R7
+T22Pair
+        MOV        R0,#S_DEV
+        CALL       HighSubtract
+        MOV        R0,#S_PHASE                                ; next: measuring zero
+        MOV        A,@R0
+        ANL        A,#%00000010
+        MOV        @R0,A
+        MOV        A,#ADC_IN_ZERO
+        CALL       HighSelect
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB0        .gain
+        SEL        MB0
+        MOV        A,#$100-3                                  ; step 2: 5 x the sum must fit
+        CALL       WordRange
+        SEL        MB1
+        JNC        .add
+        SEL        MB0
+        JMP        ResultOver                                 ; "---" with its sign; returns to our caller
+
+.gain
+        MOV        A,R7                                       ; step 3: without the sign
+        CPL        A
+        JB7        .positive
+        CALL       HighNegate
+.positive
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB1        .x1
+        MOV        A,R7
+        ADD        A,#$100-$20                                ; x10: 8192 or more (0.4 V)
+        JNC        .fail
+        JMP        .add
+.x1
+        MOV        A,R7
+        JZ         .fail
+        ADD        A,#$100-$10                                ; x1: 256 ... 4095
+        JNC        .add
+.fail
+        JMP        T22Fail                                    ; returns to our caller
+
+.add                                                          ; S_SUMX:S_SUM, 24 bits
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        INC        @R0
+        MOV        R0,#S_SUMX
+        JNZ        .more
+        MOV        @R0,A                                      ; the first pair
+.more
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_SUMX
+        MOV        A,@R0
+        ADDC       A,#0
+        MOV        @R0,A
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        XRL        A,#T22_PAIRS
+        JNZ        .notfull
+        JMP        T22Full                                    ; returns to our caller
+.notfull
+        MOV        A,@R0                                      ; how far are we, in quarters?
+        MOV        R2,A
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        JB0        .eighths
+        MOV        A,R2                                       ; step 2: 2 pairs per quarter
+        JB0        T22NoBar
+        JMP        .half
+.eighths
+        MOV        R0,#S_PHASE                                ; step 3: 4 pairs per quarter, x10 and x1
+        MOV        A,@R0
+        RL         A
+        RL         A                                          ; 8 when x10 is done
+        ADD        A,R2
+        MOV        R2,A
+        ANL        A,#%00000011
+        JNZ        T22NoBar
+        MOV        A,R2
+        RR         A
+.half
+        RR         A
+        JMP        ResultBar                                  ; returns to our caller
+T22NoBar
+        JMP        HighWait                                   ; returns to our caller
+
+        .DO *>$0200
+        .ER F,Test N22: the second part runs past its page
+        .FI

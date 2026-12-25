@@ -61,5 +61,14 @@ flowchart LR
 
 The firmware side of all this (port bits, addresses, internal memory) is described on the [Firmware](../Firmware/README.md) page.
 
+## Testing
+- [Test 0](../dIAG28/Test00.md) (dIAG28): the CPU and port P1
+- [Test 4](../dIAG28/Test04.md) (dIAG28): the port expanders and the relay lines
+- [Test 5](../dIAG28/Test05.md) (dIAG28): the mains sync, the watchdog and the ADC TEST switch
+- [Test 6](../dIAG28/Test06.md) (dIAG28): the interrupts
+- [Test 12](../dIAG28/Test12.md) (dIAG28): the address lines of the CPU
+- [Test N1](../cAL28/TestN01.md) (cAL28): the DC input divider and the current ranges
+- [Test N24](../cAL28/TestN24.md) (cAL28): the AC trimmers
+
 ---
 N1 › **Overview** · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)

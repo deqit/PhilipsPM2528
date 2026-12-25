@@ -83,9 +83,9 @@ The CPU writes an 18-bit word to the SAA1060 D3208 (**DLEN3**) and reads 16 bits
 | `....:.1..` | Q11 | `/rdy` | HEF4738V /Irdy |
 | `....:1...` | Q12 | `ENDS` | EOI driver |
 | `...1:....` | Q13 | `clear sense` | Resets the interrupt latch (D3212) |
-| `..1.:....` | Q14 | `TE` | Not used by the firmware |
+| `..1.:....` | Q14 | `TE` | Not used by the firmware, only by [test 11](../dIAG28/Test11.md) |
 | `.1..:....` | Q15 | `clear trigger` | Resets the trigger latch (D3212) |
-| `1...:....` | Q16 | `atn` | Not used by the firmware |
+| `1...:....` | Q16 | `atn` | Not used by the firmware, only by [test 11](../dIAG28/Test11.md) |
 
 The status register D3207 is clocked out first, MSB first:
 
@@ -107,9 +107,6 @@ D3206 follows with the received byte: its top input is tied to +5 V and the othe
 > - The NOR latch D3214 (with **DLEN2** and **REM_Start**) gates **DA1**. It probably lets the CPU tell a back panel start (EXT START) from a board event.
 > - D3208 pin 13 (Q8) drives DIO8, and rtl in the address loop is tied low. To be checked on a real board.
 > - The order of the address switches (A1 first on Isr) is probably reversed in the KiCad schematic: the signatures Philips printed only fit with A5 first, as in the data sheet. See [Test 11](../dIAG28/Test11.md#the-address-switches-with-an-analyser). To be checked on a real board.
-
-## Testing
-[Test 11](../dIAG28/Test11.md) of the dIAG28 Testrom lets the card test itself: with a jumper and two links it's its own controller, and the display shows the first wrong check and the bus address. A second part gives signatures for almost every signal on the card; they're in the [schematics](Schematics.md) too. The TE and atn bits of the control word, which the firmware never uses, are there for this kind of test.
 
 ---
 N32 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

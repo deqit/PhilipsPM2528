@@ -70,5 +70,8 @@ flowchart LR
 | 18 | 🟦 **/GAIN_X1** | I | Drives the gain relays K2201/K2202 (energised = ×1) | CPU (port expander D1701) |  |
 | 19 | 🟧 **Supply zero** |  | ▽2 via ▽7 | Mainboard |  |
 
+## Testing
+- [Test N22](../cAL28/TestN22.md) (cAL28): zero and gain
+
 ---
 N22 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

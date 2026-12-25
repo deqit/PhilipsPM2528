@@ -69,5 +69,10 @@ flowchart LR
 > [!NOTE]
 > The edge connector is called K1 in the KiCad schematic, X2601 on the mainboard.
 
+## Testing
+There is no test for the card itself.
+
+- [Test 4](../dIAG28/Test04.md) (dIAG28): only the relay lines to the card
+
 ---
 N26 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

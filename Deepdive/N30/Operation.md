@@ -46,8 +46,5 @@ The strap X3010 is read as D6 at address 0x08. One link has to be fitted, otherw
 
 The firmware reads the strap in the routine at ROM address 0x0a02.
 
-## Testing
-[Test 7](../dIAG28/Test07.md) of the dIAG28 Testrom checks this card. With a piece of wire it checks **DA0**, **DA1**, **DLEN1**-**DLEN3** and the speed of the optocouplers, and shows the result on the display. For the latches and the signals in between there are signatures.
-
 ---
 N30 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

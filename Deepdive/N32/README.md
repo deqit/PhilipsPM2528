@@ -91,5 +91,8 @@ One 7-way DIP switch at the back (S3201) sets the bus address (switches 1-5: A5-
 
 _N32 has no relays or analog switches._
 
+## Testing
+- [Test 11](../dIAG28/Test11.md) (dIAG28): the bus interface and the address switches
+
 ---
 N32 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

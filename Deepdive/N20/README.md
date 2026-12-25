@@ -68,5 +68,8 @@ The logic runs between -5 V (logic 0) and supply zero (logic 1), see [Logic leve
 
 _N20 is pure CMOS logic: it has no relays or analog switches._
 
+## Testing
+- [Test N20](../cAL28/TestN20.md) (cAL28): control signals, ramp-up time and counting, and a loop for the scope
+
 ---
 N20 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

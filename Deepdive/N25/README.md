@@ -60,5 +60,8 @@ flowchart LR
 | 18 | ⬛ - |  | Not connected |  |  |
 | 19 | ⬛ - |  | Not connected |  |  |
 
+## Testing
+- [Test N25](../cAL28/TestN25.md) (cAL28): scale, balance, small signals, output divider and response time
+
 ---
 N25 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

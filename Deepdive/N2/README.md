@@ -56,5 +56,10 @@ flowchart LR
 
 _N2 has no relays or analog switches._
 
+## Testing
+- [Test 1](../dIAG28/Test01.md) (dIAG28): the lamps, digits and decimal points
+- [Test 2](../dIAG28/Test02.md) (dIAG28): the outputs of the port expanders
+- [Test 3](../dIAG28/Test03.md) (dIAG28): the keys
+
 ---
 N2 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

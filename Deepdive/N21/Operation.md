@@ -72,8 +72,5 @@ See the first image in this section for reference.
 - The input selector disconnects the reference from the integrator.
 - The ADC Control sets **AZ**: the input selector connects measuring zero and the auto-zero loop closes again.
 
-## Testing
-[Test N21](../cAL28/TestN21.md) of the cAL28 Testrom measures the noise and the fixed error of the ADC, and helps to set the two references.
-
 ---
 N21 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

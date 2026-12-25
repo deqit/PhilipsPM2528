@@ -65,5 +65,8 @@ flowchart LR
 | 18 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
 | 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector), 0/-5 V | ADC Control | TP2109 |
 
+## Testing
+- [Test N21](../cAL28/TestN21.md) (cAL28): noise, fixed error, references and auto-zero
+
 ---
 N21 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

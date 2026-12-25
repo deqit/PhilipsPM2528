@@ -64,5 +64,8 @@ flowchart LR
 | 18 | 🟧 **Measuring zero** |  | ▽1 | Mainboard | TP2302 |
 | 19 | 🟦 **Iout** | O | Measuring current to the Ω input | Input relays K1301/K1302 | TP2308 |
 
+## Testing
+- [Test N23](../cAL28/TestN23.md) (cAL28): the currents and the MΩ ranges
+
 ---
 N23 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

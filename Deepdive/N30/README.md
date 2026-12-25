@@ -72,5 +72,8 @@ flowchart LR
 
 _N30 has no relays or analog switches._
 
+## Testing
+- [Test 7](../dIAG28/Test07.md) (dIAG28): the serial lines, the optocouplers and the option strap
+
 ---
 N30 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

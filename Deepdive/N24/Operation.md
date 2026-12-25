@@ -33,8 +33,5 @@ The same idea as on N22, but much slower:
 - A2402 (LM393, outputs wired together) compares both polarities against about ±0.5 V. When the amplifier runs out of headroom, one of them trips and pulls **CFI** down.
 - On the mainboard, **CFI** sets the latch D1801 (cleared by SAZ), and the CPU reads it as /CFI.
 
-## Testing
-[Test N24](../cAL28/TestN24.md) of the cAL28 Testrom holds the card still for adjustments with a scope, and checks the gain on four ranges and the crest factor indicator.
-
 ---
 N24 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

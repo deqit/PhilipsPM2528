@@ -89,8 +89,5 @@ What the positions are for:
 - **B, D and F** zoom in on the lower digits. The output wraps around like a sawtooth whenever the selected digits roll over (999 → 000).
 - **C, E and G** move that wrap point to mid-scale. A reading that hovers around a round value (for example 1.00000 V in position D) then sits around 0.5 V on the recorder, instead of jumping between 0 V and 0.999 V. This works around a round value of one sign only: around zero the output folds back, as in the table above.
 
-## Testing
-[Test 10](../dIAG28/Test10.md) of the dIAG28 Testrom checks the card: fixed readings for a voltmeter on the output, and the Philips signatures for the receiver and the counters.
-
 ---
 N31 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

@@ -87,5 +87,9 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 
 _N34 has no relays or analog switches._
 
+## Testing
+- [Test 8](../dIAG28/Test08.md) (dIAG28): the START DVM input
+- [Test 9](../dIAG28/Test09.md) (dIAG28): the BCD outputs and **PRINT**
+
 ---
 N34 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

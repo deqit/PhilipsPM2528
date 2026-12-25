@@ -60,5 +60,10 @@ flowchart LR
 | 18 | ⬛ - |  | Not connected |  |  |
 | 19 | 🟧 **Measuring zero** |  | ▽1 via ▽5 | Mainboard | TP2702 |
 
+## Testing
+There is no test for the card itself.
+
+- [Test 4](../dIAG28/Test04.md) (dIAG28): only the control lines to the card
+
 ---
 N27 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)

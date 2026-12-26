@@ -111,7 +111,7 @@ Both pictures are calculated from the schematic values, without noise from the m
 The middle bar of C in step 2 is coarse: its steps are 1 ms, or 2.5 % of the conversion. A reference that is a few percent off can then leave the middle bar on. Judge the references by B.
 
 > [!NOTE]
-> This table is worked out from the schematics. In the emulator nine faults were simulated, among them a dead **SAZ**, a missing **HSM**, leaking **XC20** pulses and a counter that doesn't stop; each showed up as described.
+> This table is worked out from the schematics.
 
 ---
 cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)

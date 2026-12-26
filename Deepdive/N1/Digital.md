@@ -2,7 +2,7 @@
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; N1 › [Overview](README.md) · [Main sheet](MainSheet.md) · **Digital** · [Analog](Analog.md) · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 
 > [!NOTE]
-> The schematics were redrawn in KiCad, based on the Philips documentation and the reference card, and checked against the firmware, a few logic-analyser captures and continuity measurements on the board. You'll find the KiCad files in other parts of this repo.
+> The schematics were redrawn in KiCad, based on the Philips documentation and the reference card. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N1 Schematics Digital](assets/N1_Schematics_Digital.png "N1 Schematics - Digital")

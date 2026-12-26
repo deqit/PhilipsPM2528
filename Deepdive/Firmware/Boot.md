@@ -31,7 +31,7 @@ flowchart TD
 | MeasurementSequencer (0x24), RangeFlags (0x25) | 0 | |
 | N2 D201 | keyboard rows off, OFFSET and HR LEDs off | |
 
-So the instrument always starts in VDC, autorange. The logic-analyser captures confirm this: the first relay writes after power-on are those of VDC range 5.
+So the instrument always starts in VDC, autorange. The first relay writes after power-on are those of VDC range 5.
 
 ## IEC board detection
 From 0x0986 the code is shared with the watchdog restart:

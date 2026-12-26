@@ -30,7 +30,7 @@ Both relays always switch together, so the table below shows them as one column.
 
 "—" means the reading doesn't use the N22 gain in that function.
 
-_Source: the relay tables in the firmware, which match Fig 7.6 of the service manual. Not yet checked on the bench._
+_Source: the relay tables in the firmware. Not yet checked on the bench._
 
 ## Switching FETs
 | FET | Type | Function | Driven by | Active in |

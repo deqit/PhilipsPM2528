@@ -32,7 +32,7 @@ It then pulses **SAZ** to put the ADC (N20) in auto-zero, and moves on to Settle
 Step 0x02 (`stepSettle`) counts the wait down, one `Delay10msecs` per pass through the main loop. Then it loads the pre-wait for the mains sync: 30 ms when the conversion runs in High Speed Mode (HSM, R7 bit 2), 80 ms otherwise.
 
 ## Mains sync
-Step 0x04 (`stepMainsSync`) first counts the pre-wait down. An HSM conversion starts right after it. Otherwise the step waits for a mains edge on the status port D1814 (MOVX 0x20): D7 low, or D6 low. [RangeFlags](Memory.md#0x25-rangeflags) bit 2 chooses which one, and it toggles after every sync, so successive conversions start alternately on D7 and D6. The logic-analyser captures show this D6, D7, D6, D7 pattern.
+Step 0x04 (`stepMainsSync`) first counts the pre-wait down. An HSM conversion starts right after it. Otherwise the step waits for a mains edge on the status port D1814 (MOVX 0x20): D7 low, or D6 low. [RangeFlags](Memory.md#0x25-rangeflags) bit 2 chooses which one, and it toggles after every sync, so successive conversions start alternately on D7 and D6.
 
 The ramp-up of a normal conversion lasts 100 ms, five mains periods at 50 Hz (and at 60 Hz, because the ADC clock changes with S1801A), so mains hum integrates to zero.
 
@@ -80,7 +80,7 @@ After every autorange step, and for an external, MAN or IEC start in Ω2W ranges
 > [!NOTE]
 > The stability test is one-sided: a reading that keeps falling never counts as stable, and it subtracts the BCD digits as a binary number (49 to 50 counts as 7). There is no retry limit for this case. See [Bugs and quirks](README.md#bugs-and-quirks).
 
-The logic-analyser captures show this after power-on: when the first reading needs an autorange step, the next conversions are fast ones, 30 ms after the relays change.
+After power-on, when the first reading needs an autorange step, the next conversions are fast ones, 30 ms after the relays change.
 
 ### Vpeak amplitude
 In Vpeak amplitude (ID 11), N27 measures the high and the low peak one after the other. After the first conversion (SEL = 0, high peak) the task switches N27 to the low peak (D1703 P50 = SEL = 1), waits 200 ms and converts again. Acc collects both, so the result is the peak-to-peak value.

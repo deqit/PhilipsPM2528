@@ -1,7 +1,7 @@
 # Firmware
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › **Overview** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 
-These pages describe the firmware of the PM2528: the overall program flow on this page, one page per task, and how the firmware sees the hardware (addresses, port bits and internal memory). The information comes from the disassembled firmware (Ghidra project in `Firmware/Philips/Ghidra`), checked against the schematics and a few logic-analyser captures.
+These pages describe the firmware of the PM2528: the overall program flow on this page, one page per task, and how the firmware sees the hardware (addresses, port bits and internal memory). The information comes from the disassembled firmware (Ghidra project in `Firmware/Philips/Ghidra`) and the schematics.
 
 The hardware itself is described on the [Motherboard (N1)](../N1/README.md) and [Display Unit (N2)](../N2/README.md) pages.
 
@@ -117,10 +117,10 @@ Bit 7 of TaskFlags isn't a task: it is the settle-check flag, read by [Measure](
 - [Ports](Ports.md): CPU ports and expander ports
 
 ## Bugs and quirks
-The whole ROM was traced from reset, the interrupt vector and the watchdog restart: 3918 bytes are reached, 158 are data tables and 20 are dead code (duplicate jumps and leftovers of patches). Nothing has been tested on an instrument, unless noted.
+The whole ROM was traced from reset, the interrupt vector and the watchdog restart: 3918 bytes are reached, 158 are data tables and 20 are dead code (duplicate jumps and leftovers of patches). Not everything has been tested on an instrument.
 
 ### Likely bug: Vpeak amplitude leaves D1703 selected
-All full deselects of the expanders use `ANL P2,#0x0F`, except the one at 0x0dce: `ANL P2,#0xF0`, a swapped nibble. The EPROM read confirms the byte, so it's in the shipped firmware. It is on the Vpeak amplitude path, so it runs on every reading in that function, and D1703 stays selected until the next conversion ends (about 200 ms of settling plus the conversion).
+All full deselects of the expanders use `ANL P2,#0x0F`, except the one at 0x0dce: `ANL P2,#0xF0`, a swapped nibble. It's in the shipped firmware. It is on the Vpeak amplitude path, so it runs on every reading in that function, and D1703 stays selected until the next conversion ends (about 200 ms of settling plus the conversion).
 
 When a key or IEC command arrives in that window, Reconfigure selects D1701 with `ORL P2`, which then still lands on D1703. D1701 isn't written: N23, K1605-K1610, K1307, K1301-K1306 and K2201/K2202 keep their old state until the next relay update, and D1703 gets D1701's data. A switch to Ω could read overload, VDC on a fixed range could read wrong; autoranging clears it at the next range step. The IEC task has the same issue at 0x05f1: the REMOTE LED write goes to K1403-K1406 instead of N2. It needs N27 fitted to show.
 

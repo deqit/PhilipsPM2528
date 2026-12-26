@@ -9,7 +9,7 @@ How the relays are driven (see [Analog sheet](Analog.md#sections)):
 - **D1701** and **D1703**: directly, a relay is on when its port bit is 0.
 - **D1702**: through the ULN2003 D1704, a relay is on when its bit is 1. K1604 is the exception: it is on when its bit is 0.
 
-_Source: the relay routine in the firmware (0x0b21), run in an emulator, with the expander wiring of Fig 7.6. Relay measurements on the reference unit agree wherever they were made; a few derived values are still to be verified._
+_Source: the relay routine in the firmware (0x0b21), run in an emulator, with the expander wiring of Fig 7.6. A few derived values are still to be verified._
 
 ## Input and divider
 | Relay | Driven by | Switches |

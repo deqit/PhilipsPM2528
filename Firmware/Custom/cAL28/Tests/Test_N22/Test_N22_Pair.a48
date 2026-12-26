@@ -46,28 +46,8 @@ T22Pair
 .fail
         JMP        T22Fail                                    ; returns to our caller
 
-.add                                                          ; S_SUMX:S_SUM, 24 bits
-        MOV        R0,#S_COUNT
-        MOV        A,@R0
-        INC        @R0
-        MOV        R0,#S_SUMX
-        JNZ        .more
-        MOV        @R0,A                                      ; the first pair
-.more
-        MOV        R0,#S_SUM
-        MOV        A,@R0
-        ADD        A,R6
-        MOV        @R0,A
-        INC        R0
-        MOV        A,@R0
-        ADDC       A,R7
-        MOV        @R0,A
-        MOV        R0,#S_SUMX
-        MOV        A,@R0
-        ADDC       A,#0
-        MOV        @R0,A
-        MOV        R0,#S_COUNT
-        MOV        A,@R0
+.add
+        CALL       PairSum
         XRL        A,#T22_PAIRS
         JNZ        .notfull
         JMP        T22Full                                    ; returns to our caller

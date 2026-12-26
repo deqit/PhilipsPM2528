@@ -84,10 +84,6 @@ T21Result
         RRC        A
         MOV        R6,A
         DJNZ       R4,.shift
-        ORL        A,R7
-        JNZ        ResultDigits
-        MOV        R0,#S_SIGN                                 ; 000: no sign
-        MOV        @R0,#SIGN_OFF
         JMP        ResultDigits
 .noise
         MOV        R0,#S_LOW

@@ -43,10 +43,4 @@ T21ShowTenth
         INC        R6
 .next
         DJNZ       R3,.bit
-        MOV        A,R6
-        ORL        A,R7
-        JNZ        .show
-        MOV        R0,#S_SIGN                                 ; 000: no sign
-        MOV        @R0,#SIGN_OFF
-.show
         JMP        ResultDigits                               ; returns to our caller

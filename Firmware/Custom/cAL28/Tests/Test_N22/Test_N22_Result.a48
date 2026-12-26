@@ -20,12 +20,6 @@ T22Full
         CALL       HighTimes5
         MOV        R4,#3
         CALL       WordShift
-        MOV        A,R6
-        ORL        A,R7
-        JNZ        .show
-        MOV        R0,#S_SIGN                                 ; 000: no sign
-        MOV        @R0,#SIGN_OFF
-.show
         SEL        MB0
         JMP        ResultDigits                               ; returns to our caller
 

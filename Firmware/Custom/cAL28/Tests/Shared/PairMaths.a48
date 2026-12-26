@@ -60,6 +60,33 @@ PairReading
         JMP        HighTimes5                                 ; returns to our caller
 
 ;**********************
+; Add R7:R6 to the sum S_SUMX:S_SUM (24 bits) and count it in S_COUNT. The first pair (S_COUNT = 0) also clears
+; S_SUMX; ResultClear clears S_SUM. Output: A = S_COUNT, R0 = its address. Destroys: C
+PairSum
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        INC        @R0
+        MOV        R0,#S_SUMX
+        JNZ        .more
+        MOV        @R0,A                                      ; the first pair
+.more
+        MOV        R0,#S_SUM
+        MOV        A,@R0
+        ADD        A,R6
+        MOV        @R0,A
+        INC        R0
+        MOV        A,@R0
+        ADDC       A,R7
+        MOV        @R0,A
+        MOV        R0,#S_SUMX
+        MOV        A,@R0
+        ADDC       A,#0
+        MOV        @R0,A
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+        RET
+
+;**********************
 ; S_SIGN = the sign of R7:R6, and R7:R6 without its sign. Destroys: A, C, R0
 ResultSign
         MOV        R0,#S_SIGN

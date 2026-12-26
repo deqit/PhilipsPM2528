@@ -147,11 +147,6 @@ T01HighResult
         MOV        R6,A
         MOV        A,R3
         MOV        R7,A
-        ORL        A,R2
-        JNZ        .show
-        MOV        R0,#S_SIGN                                 ; 000: no sign
-        MOV        @R0,#SIGN_OFF
-.show
         SEL        MB0
         CALL       ResultDigits
         SEL        MB1

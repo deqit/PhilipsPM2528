@@ -76,45 +76,17 @@ T22Gain
 ; Every pass: the keys, the auto-zero time, then one conversion.
 ; Destroys: A, C, R0-R7
 T22Step
-        MOV        R0,#K_EVENT
+        MOV        R7,#T22_STEPS
+        CALL       StepKeys
+        JNZ        T22Start                                   ; returns to our caller
+        JNC        .done
+        MOV        R0,#S_STEP
         MOV        A,@R0
-        JB4        .keys                                      ; long press: no meaning here
-        JB1        .up
-        JB2        .down
-.keys
-        MOV        R0,#K_RAW                                  ; no conversions while a key is down
-        MOV        A,@R0
-        MOV        R0,#K_DOWN
-        ORL        A,@R0
-        JNZ        .done
-        MOV        R0,#S_WAIT
-        MOV        A,@R0
-        JZ         .convert
         DEC        A
-        MOV        @R0,A
-.done
+        JNZ        .convert
+.done                                                         ; step 1: nothing
         RET
-.up
-        MOV        R0,#S_STEP
-        MOV        A,@R0
-        XRL        A,#T22_STEPS
-        JZ         T22Init                                    ; after the last step: step 1
-        MOV        A,@R0
-        INC        A
-        JMP        T22Start                                   ; returns to our caller
-.down
-        MOV        R0,#S_STEP
-        MOV        A,@R0
-        DEC        A
-        JNZ        T22Start
-        MOV        A,#T22_STEPS                               ; before step 1: the last step
-        JMP        T22Start                                   ; returns to our caller
-
 .convert
-        MOV        R0,#S_STEP
-        MOV        A,@R0
-        DEC        A
-        JZ         .done                                      ; step 1: nothing
         CALL       HighConvert
         MOV        R0,#A_FLAGS
         MOV        A,@R0

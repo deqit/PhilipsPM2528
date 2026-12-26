@@ -22,8 +22,6 @@ OffsetKey
         MOV        @R0,#1
         MOV        R7,#%00001101                              ; P61 = 0: on
         CALL       OffsetLamp
-        MOV        R0,#S_SIGN
-        MOV        @R0,#SIGN_OFF
         CLR        A
         MOV        R6,A
         MOV        R7,A

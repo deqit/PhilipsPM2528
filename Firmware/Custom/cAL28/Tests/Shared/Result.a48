@@ -5,8 +5,15 @@
 ;****************************************************************************************
 
 ;**********************
-; Show R7:R6 (not negative) as three digits with the sign of S_SIGN, and start the next result. 1000 or more: "---".
+; Show R7:R6 (not negative) as three digits with the sign of S_SIGN, and start the next result. 000 gets no sign.
+; 1000 or more: "---".
 ResultDigits
+        MOV        A,R6
+        ORL        A,R7
+        JNZ        .digits
+        MOV        R0,#S_SIGN
+        MOV        @R0,#SIGN_OFF
+.digits
         MOV        R4,#0
 .hundreds
         MOV        A,R6

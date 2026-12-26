@@ -27,9 +27,6 @@
 ; D3401 Q1-Q8, Q9-Q16; T_STATUS04 = T09_F_*.
 ;****************************************************************************************
 
-T09_DLEN2       .EQ     %10000000       ; 0x10: DLEN2 high
-T09_DLEN3       .EQ     %01000000       ; 0x10: DLEN3 high
-T09_NONE        .EQ     %11000000       ; 0x10: no DLEN line high
 T09_TICKS       .EQ     5               ; passes (10 ms) per step
 
 T09_F_ZERO      .EQ     %00000001       ; DA1 = 0 seen
@@ -92,14 +89,14 @@ TST_Test09Step
 .words
         MOV        A,R6
         CALL       T09GetStep                                 ; R4, R5 = the word of this step
-        MOV        A,#T09_DLEN2
-        CALL       T09Word
+        MOV        A,#DLEN2_HIGH
+        CALL       SendWord
         CALL       T09ReadDA1                                 ; C = 1: DA1 low
         CLR        A
         RLC        A
         MOV        R7,A                                       ; bit 0 = low after the first word
-        MOV        A,#T09_DLEN3
-        CALL       T09Word
+        MOV        A,#DLEN3_HIGH
+        CALL       SendWord
         CALL       T09ReadDA1
         MOV        A,R7
         JB0        .noPrint                                   ; bit 1 stays 0: an output of D3404
@@ -142,8 +139,8 @@ TST_Test09Step
 .round
         MOV        A,#SA_STEPS-1
         CALL       T09GetStep
-        MOV        A,#T09_DLEN2
-        CALL       T09Word                                    ; the 33rd word: changes no output
+        MOV        A,#DLEN2_HIGH
+        CALL       SendWord                                   ; the 33rd word: changes no output
         JMP        T09Show                                    ; returns to our caller
 
 ;**********************

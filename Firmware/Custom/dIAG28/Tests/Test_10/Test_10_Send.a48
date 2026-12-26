@@ -8,7 +8,7 @@
 T10Word
         MOV        R0,#$10
         MOV        R1,#$08
-        MOV        A,#T10_DLEN1
+        MOV        A,#DLEN1_HIGH
         MOVX       @R0,A                                      ; DLEN1 high
         MOV        A,R4
         MOV        R3,#8
@@ -19,17 +19,17 @@ T10Word
         MOV        A,R6
         MOV        R3,#7
         CALL       T10Bits
-        CALL       T09Wait
+        CALL       SendWait
         RR         A
         MOVX       @R1,A                                      ; the last bit
-        MOV        A,#T10_NONE
+        MOV        A,#DLEN_NONE
         MOVX       @R0,A                                      ; exactly 4 cycles (10 us) later: DLEN1 low
-        JMP        T09Wait                                    ; returns to our caller
+        JMP        SendWait                                   ; returns to our caller
 
 ;**********************
 ; Send R3 bits of A, LSB first, each after a wait of 0.2 ms. Output: A rotated by R3. Destroys: R2, R3
 T10Bits
-        CALL       T09Wait
+        CALL       SendWait
         RR         A                                          ; the next bit to bit 7 = DA0
         MOVX       @R1,A                                      ; and a CLOCK pulse
         DJNZ       R3,T10Bits

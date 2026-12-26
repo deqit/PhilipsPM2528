@@ -14,9 +14,9 @@ T08Interrupt
         CPL        C
         MOV        A,#BAR_TOP                                 ; top: /INT0 low
         CALL       BarSet
-        CALL       T06IntLow
+        CALL       IntLow
         MOV        A,#BAR_MIDDLE                              ; middle: /INT low as well
         CALL       BarSet
-        JMP        T06Clear                                   ; bottom; returns to our caller
+        JMP        IntClear                                   ; bottom; returns to our caller
 .exit
         RET

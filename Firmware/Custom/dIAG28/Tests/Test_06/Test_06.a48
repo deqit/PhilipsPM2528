@@ -52,10 +52,10 @@ TST_Test06Step
         CPL        C
         MOV        A,#BAR_TOP                                 ; top: /INT0 low
         CALL       BarSet
-        CALL       T06IntLow
+        CALL       IntLow
         MOV        A,#BAR_MIDDLE                              ; middle: /INT low as well
         CALL       BarSet
-        CALL       T06Clear
+        CALL       IntClear
         JMP        .show
 .noExt
         JNI        .int
@@ -88,41 +88,14 @@ TST_Test06Step
         JMP        TestShowBars                               ; returns to our caller
 
 ;**********************
-; Watchdog or key at digit @R1: top: /INT low; middle: /INT0 high; then T06Clear.
+; Watchdog or key at digit @R1: top: /INT low; middle: /INT0 high; then IntClear.
 ; Destroys: A, C
 T06Check
-        CALL       T06IntLow
+        CALL       IntLow
         MOV        A,#BAR_TOP
         CALL       BarSet
         IN         A,P1
         RLC        A                                          ; C = /INT0 high
         MOV        A,#BAR_MIDDLE
         CALL       BarSet
-                                                              ; falls into T06Clear
-
-;**********************
-; Pulse ENI, then the bottom bar of digit @R1: /INT and /INT0 both high again.
-; Destroys: A, C
-T06Clear
-        ORL        P1,#%01000000
-        ANL        P1,#%10111111                              ; ENI pulse: both latches cleared
-        CALL       T06IntLow
-        JC         .set                                       ; /INT still low: C = 0 below
-        IN         A,P1
-        RLC        A                                          ; C = /INT0 high
-        JMP        .bar
-.set
-        CLR        C
-.bar
-        MOV        A,#BAR_BOTTOM
-        JMP        BarSet
-
-;**********************
-; Output: C = 1: /INT low. Destroys: nothing else
-T06IntLow
-        CLR        C
-        JNI        .low
-        RET
-.low
-        CPL        C
-        RET
+                                                              ; falls into IntClear: Interrupt.a48 must follow

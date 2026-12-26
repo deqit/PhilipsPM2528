@@ -1,51 +1,61 @@
 ;****************************************************************************************
-; Test 09: send a word to N34. Tests 10 and 11 use routines from here too.
+; Shared by tests 8 to 11: the serial data to the option cards, through N30.
+; 0x10 selects the card (DLEN1: N31; DLEN2, DLEN3: N32 or N34). A write to 0x08 sends one bit: DA0 = bit 7,
+; and a CLOCK pulse. SendWord sends a word to a SAA1060 of N32 or N34 (tests 9 and 11). Test 10 has its own
+; routine, because N31 needs another word and other timing; it only uses SendWait.
 ;****************************************************************************************
+
+DLEN1_HIGH      .EQ     %00000000       ; 0x10: DLEN1 high
+DLEN2_HIGH      .EQ     %10000000       ; 0x10: DLEN2 high
+DLEN3_HIGH      .EQ     %01000000       ; 0x10: DLEN3 high
+DLEN_NONE       .EQ     %11000000       ; 0x10: no DLEN line high
 
 ;**********************
 ; Send one word: A = select, R4 = Q1-Q8, R5 = Q9-Q16. Then wait 1.5 ms, until PRINT (0.9 ms) is over.
 ; Destroys: A, R0-R3
-T09Word
+SendWord
         MOV        R0,#$10
         MOVX       @R0,A                                      ; DLEN2 or DLEN3 high
-        CALL       T09Wait
+        CALL       SendWait
         MOV        R1,#$08
         CLR        A
-        CALL       T09Write                                   ; the leading 0
+        CALL       SendBit                                    ; the leading 0
         MOV        A,R4
-        CALL       T09Byte
+        CALL       SendByte
         MOV        A,R5
-        CALL       T09Byte
+        CALL       SendByte
         MOV        A,#%10000000
-        CALL       T09Write                                   ; 1: latch A
-        MOV        A,#T09_NONE
+        CALL       SendBit                                    ; 1: latch A
+        MOV        A,#DLEN_NONE
         MOVX       @R0,A                                      ; DLEN low
         MOV        R2,#3
 .off
         DJNZ       R2,.off                                    ; 10 cycles (25 us) from write to write
-        CALL       T09Write                                   ; the load pulse, DA0 = 1
+        CALL       SendBit                                    ; the load pulse, DA0 = 1
         MOV        R3,#7
 .wait
-        CALL       T09Wait
+        CALL       SendWait
         DJNZ       R3,.wait
         RET
 
 ;**********************
 ; Send byte A, LSB first. Destroys: A, R2, R3
-T09Byte
+SendByte
         MOV        R3,#8
 .bit
         RR         A                                          ; the next bit to bit 7 = DA0
-        CALL       T09Write
+        CALL       SendBit
         DJNZ       R3,.bit
         RET
 
 ;**********************
 ; Write A to 0x08 (@R1): DA0 = bit 7 and a CLOCK pulse. Then wait 0.2 ms. Destroys: R2
-T09Write
+SendBit
         MOVX       @R1,A
-                                                              ; falls into T09Wait
-T09Wait
+                                                              ; falls into SendWait
+;**********************
+; Wait 0.2 ms. Destroys: R2
+SendWait
         MOV        R2,#40
 .wait
         DJNZ       R2,.wait

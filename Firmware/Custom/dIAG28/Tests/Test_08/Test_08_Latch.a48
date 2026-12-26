@@ -47,13 +47,13 @@ T08Latch
 ; Destroys: A, R0-R3
 T08ReadAsFirmware
         MOV        R1,#$10
-        MOV        A,#T08_DLEN2
+        MOV        A,#DLEN2_HIGH
         MOVX       @R1,A
         MOV        R0,#$08
         MOV        R3,#8                                      ; (not used, as in the original)
         JMP        .off
 .off
-        MOV        A,#T08_NONE
+        MOV        A,#DLEN_NONE
         MOVX       @R1,A
         MOV        A,R5                                       ; from here to .bit: the 7 cycles of the
         JMP        .wait1                                     ; MOV, RET, MOV and CALL in the original
@@ -80,11 +80,11 @@ T08ReadAsFirmware
 ; Destroys: A, R0, R2-R4
 T08Clear
         MOV        R0,#$10
-        MOV        A,#T08_DLEN2
+        MOV        A,#DLEN2_HIGH
         MOVX       @R0,A
         MOV        R4,#1
         CALL       T08Delay
-        MOV        A,#T08_NONE
+        MOV        A,#DLEN_NONE
         MOVX       @R0,A
         MOV        R4,#1
                                                               ; falls into T08Delay

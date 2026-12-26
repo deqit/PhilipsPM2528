@@ -20,11 +20,9 @@
 ;
 ; The select goes off 10 us after the last bit, while its CLOCK pulse (15 us) is still high. The
 ; Philips test ROM did that too: the counter D3103 then stops at 23 (signatures of D3103 and D3101 pin 10).
-; T_STATUS00 = part (0-3), T_STATUS01 = next byte of part A, T_STATUS03 = 1: a key was down.
+; T_STATUS00 = part (0-3), T_STATUS01 = next byte of part A, T_KEY_DOWN = 1: a key was down.
 ;****************************************************************************************
 
-T10_DLEN1       .EQ     %00000000       ; 0x10: DLEN1 high
-T10_NONE        .EQ     %11000000       ; 0x10: no DLEN line high
 T10_WORDS       .EQ     10              ; words per round
 T10_FIRST       .EQ     $55             ; first byte of the round
 T10_ADD         .EQ     $23             ; from byte to byte
@@ -34,7 +32,7 @@ T10_REPEAT      .EQ     50              ; passes between two transfers of a fixe
 ;**********************
 ; Destroys: A, R0-R7
 TST_Test10Init
-        MOV        R0,#T_STATUS03
+        MOV        R0,#T_KEY_DOWN
         MOV        @R0,#1                                     ; a key that is still down doesn't count
         MOV        R0,#T_STATUS00
         MOV        @R0,#0
@@ -64,7 +62,7 @@ T10Start
 ;**********************
 ; Destroys: A, C, R0-R7
 TST_Test10Step
-        CALL       T10Key
+        CALL       KeyPressed
         JNC        .noKey
         MOV        R0,#T_STATUS00
         MOV        A,@R0

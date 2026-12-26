@@ -23,7 +23,7 @@
 ; (TP1009, rising), no QUAL; all writes are in the round.
 ; Philips clocks with AZ (208 clocks per round). The data of that test ROM couldn't be recovered
 ; completely, so the signatures in the Philips manual don't apply.
-; T_STATUS03 = 1: a key was down, T_STATUS04 = part (0 = self-test, 1 = SA).
+; T_KEY_DOWN = 1: a key was down, T_STATUS04 = part (0 = self-test, 1 = SA).
 ;****************************************************************************************
 
 ; Control word (Q9-Q16 of D3208). Bit 0 is rsv, but in the table it marks a command
@@ -62,7 +62,7 @@ TST_Test11Init
         MOV        R0,#T_STATUS04
         MOV        @R0,#0                                     ; the self-test first
         DEC        R0
-        MOV        @R0,#1                                     ; T_STATUS03: a key that is still down doesn't count
+        MOV        @R0,#1                                     ; T_KEY_DOWN: a key that is still down doesn't count
         ORL        P1,#%10000000                              ; /INT0 an input
         RET
 

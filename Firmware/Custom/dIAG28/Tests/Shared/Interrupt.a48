@@ -1,0 +1,30 @@
+;****************************************************************************************
+; Shared by tests 6 and 8: the interrupt latches on N1, read at /INT and /INT0 (P1.7), cleared with ENI (P1.6).
+;****************************************************************************************
+
+;**********************
+; Pulse ENI, then the bottom bar of digit @R1: /INT and /INT0 both high again.
+; Destroys: A, C
+IntClear
+        ORL        P1,#%01000000
+        ANL        P1,#%10111111                              ; ENI pulse: both latches cleared
+        CALL       IntLow
+        JC         .set                                       ; /INT still low: C = 0 below
+        IN         A,P1
+        RLC        A                                          ; C = /INT0 high
+        JMP        .bar
+.set
+        CLR        C
+.bar
+        MOV        A,#BAR_BOTTOM
+        JMP        BarSet
+
+;**********************
+; Output: C = 1: /INT low. Destroys: nothing else
+IntLow
+        CLR        C
+        JNI        .low
+        RET
+.low
+        CPL        C
+        RET

@@ -97,6 +97,7 @@ MainLoop
         .in Tests/Shared/TestWatchdog.a48
         .in Tests/Shared/TestBars.a48
         .in Tests/Test_06/Test_06.a48
+        .in Tests/Shared/Interrupt.a48                      ; must follow Test_06
         .in Tests/Test_05/Test_05.a48
         .in Tests/Test_05/Test_05_Sync.a48
         .in Tests/Test_05/Test_05_Watchdog.a48
@@ -115,13 +116,13 @@ MainLoop
         .in Tests/Test_09/Test_09.a48
         .no $0500                                           ; page start: the pin finder of test 9, for the same reason
         .in Tests/Test_09/Test_09_FindPin.a48
-        .in Tests/Test_09/Test_09_Send.a48
+        .in Tests/Shared/SendWord.a48
         .in Tests/Shared/TestDispatch.a48
         .no $0600                                           ; page start: test 10, for the same reason
         .in Tests/Test_10/Test_10.a48
         .in Tests/Test_10/Test_10_PartA.a48
         .in Tests/Test_10/Test_10_Send.a48
-        .in Tests/Test_10/Test_10_Key.a48
+        .in Tests/Shared/KeyPress.a48
         .in Tests/Test_10/Test_10_Readings.a48
         .in Tests/Test_11/Test_11_Send.a48
         .no $0700                                           ; page start: test 11, for its table and conditional jumps

@@ -1,12 +1,13 @@
 ;****************************************************************************************
-; Test 10: the key that goes to the next part.
+; Shared by tests 10 and 11: a key on the front panel goes to the next part of the test.
+; These tests must set T_KEY_DOWN to 1 in their Init: then a key that is still down doesn't count.
 ;****************************************************************************************
 
 ;**********************
 ; New key press? With all five columns of the key matrix low any key pulls a row low. P40-P43 are low since
 ; InitIndicators, P60 is made low here for a moment (P61-P63 as InitIndicators).
 ; Output: C = 1: a key went down since the last pass. Destroys: A, R0, R1
-T10Key
+KeyPressed
         MOV        A,#%01001111
         OUTL       P2,A                                       ; select N2 / D201
         MOV        A,#%00001010
@@ -22,7 +23,7 @@ T10Key
         JZ         .store
         MOV        A,#1
 .store
-        MOV        R0,#T_STATUS03
+        MOV        R0,#T_KEY_DOWN
         XCH        A,@R0                                      ; A = the pass before
         CPL        A
         ANL        A,@R0

@@ -11,17 +11,17 @@ T11Word
         ANL        A,R7
         ORL        A,R5
         MOV        R5,A
-        MOV        A,#T09_DLEN3
-        JMP        T09Word                                    ; returns to our caller
+        MOV        A,#DLEN3_HIGH
+        JMP        SendWord                                   ; returns to our caller
 
 ;**********************
 ; A DLEN2 pulse loads D3206 and D3207. Destroys: A, R0, R2
 T11Load
         MOV        R0,#$10
-        MOV        A,#T09_DLEN2
+        MOV        A,#DLEN2_HIGH
         MOVX       @R0,A
-        CALL       T09Wait
-        MOV        A,#T09_NONE
+        CALL       SendWait
+        MOV        A,#DLEN_NONE
         MOVX       @R0,A
         RET
 
@@ -37,7 +37,7 @@ T11Read
 .byte
         MOV        R3,#8
 .bit
-        CALL       T09Wait
+        CALL       SendWait
         MOVX       A,@R0
         RLC        A                                          ; C = DA1
         MOV        A,R5

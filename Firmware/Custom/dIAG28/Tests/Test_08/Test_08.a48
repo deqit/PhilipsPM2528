@@ -18,9 +18,6 @@
 ; T_STATUS00, T_STATUS01, T_STATUS02 = digits A, B, C (7-segment codes); T_STATUS03 = T08_S_*.
 ;****************************************************************************************
 
-T08_DLEN2       .EQ     %10000000       ; 0x10: DLEN2 high
-T08_NONE        .EQ     %11000000       ; 0x10: no DLEN line high
-
 T08_S_START     .EQ     0               ; nothing seen yet
 T08_S_QUIET     .EQ     1               ; DA1 and /INT0 high: ready for an event
 T08_S_DONE      .EQ     2               ; event shown, not quiet since

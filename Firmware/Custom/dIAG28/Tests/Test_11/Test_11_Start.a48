@@ -9,7 +9,7 @@ T11_SA_ADDRESS  .EQ     22              ; part SA: always this address, as Phili
 ; A key on the front panel switches between the self-test and the signatures (T_STATUS04 = 0, 1).
 ; Destroys: A, C, R0-R7
 TST_Test11Step
-        CALL       T10Key                                     ; C = 1: a key went down
+        CALL       KeyPressed                                 ; C = 1: a key went down
         JNC        .noKey
         MOV        R0,#T_STEP
         MOV        @R0,#0

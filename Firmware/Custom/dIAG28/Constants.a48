@@ -26,9 +26,10 @@ T_TRIG_LOCK     .EQ     $27             ; trigger: passes left in the lock-out, 
 ; Test 99: scene (only T_STATUS00).
 T_STATUS00      .EQ     $28             ; error code  digit A    digit A    results (T07_F_*)  digit A          D3404 Q1-Q8              part (0-3)              address
 T_STATUS01      .EQ     $29             ; -           -          digit B    signals (T07_M_*)  digit B          D3404 Q9-Q16             next byte               expected status
-T_STATUS02      .EQ     $2A             ; -           -          digit C    -                  digit C          D3401 Q1-Q8              key down                byte sent
-T_STATUS03      .EQ     $2B             ; -           -          -          -                  state (T08_S_*)  D3401 Q9-Q16             -                       -
-T_STATUS04      .EQ     $2C             ; -           -          -          -                  -                flags (T09_F_*)          -                       -
+T_STATUS02      .EQ     $2A             ; -           -          digit C    -                  digit C          D3401 Q1-Q8              -                       byte sent
+T_STATUS03      .EQ     $2B             ; -           -          -          -                  state (T08_S_*)  D3401 Q9-Q16             key down                key down
+T_STATUS04      .EQ     $2C             ; -           -          -          -                  -                flags (T09_F_*)          -                       part (0, 1)
+T_KEY_DOWN      .EQ     T_STATUS03      ; tests 10 and 11: 1 = a key was down (Tests/Shared/KeyPress.a48)
 
 ;**********************
 ; Global Settings

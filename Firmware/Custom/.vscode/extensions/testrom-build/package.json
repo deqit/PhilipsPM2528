@@ -1,0 +1,22 @@
+{
+    "name": "testrom-build",
+    "displayName": "Testrom build and flash buttons",
+    "description": "Buttons in the status bar that assemble the testroms and program the One ROM",
+    "version": "1.1.0",
+    "publisher": "local",
+    "engines": { "vscode": "^1.89.0" },
+    "main": "./extension.js",
+    "activationEvents": [ "onStartupFinished" ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "testromBuild.assembleAll",
+                "title": "Assemble all testroms"
+            },
+            {
+                "command": "testromBuild.flash",
+                "title": "Assemble all testroms and program the One ROM"
+            }
+        ]
+    }
+}

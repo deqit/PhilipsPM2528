@@ -29,7 +29,7 @@ A read makes a **CLOCK** pulse too, but no **/WR** pulse, so it doesn't count in
 
 ## Setup
 1. Switch the meter off and pull the mains plug.
-2. Put N30 in its socket X30, on an extender card if you want to measure on it.
+2. Put N30 in its socket X30, on an extender card if you want to measure on it. The [Risercard](../Risercard/README.md#n30-in-socket-x30) needs a small change first.
 3. Disconnect the option boards: take N31 out of socket X31 and unplug the flat cable of N32 or N34 from X1901. The test sends them random data, and N32 and N34 drive **DA1**.
 4. For the loop-back: link pin 2 of the N30 connector X3001 (**DA1**) to pin 1 (**DA0**). Later you move the wire from pin 1 to pins 6, 5 and 4 (see [What to expect](#what-to-expect)).
 5. For signatures on the outguard side: link pin 12 (-5 V) to pin 8 (outguard zero), as in the Philips procedure. Both sides of N30 then have the same logic 0, so one analyser ground fits both.
@@ -42,7 +42,7 @@ The analyser settings differ from the general ones in the [Manual](Manual.md#con
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
 | START | **SRUP** | TP1004 (CPU pin 29) | Rising |
-| STOP | **SRUP** | TP1004 (or leave it open with the SA PM2528 decoder) | Rising |
+| STOP | **SRUP** | TP1004 (or leave it open with the PM2528 SA decoder) | Rising |
 | CLOCK | **/WR** | TP1009, or N30 pin 15 | Rising |
 | QUAL | none | | |
 | DATA | The point under test | N30, see [Expected signatures](#expected-signatures) | |
@@ -52,9 +52,9 @@ The analyser settings differ from the general ones in the [Manual](Manual.md#con
 
 **Threshold.** The outputs of D3005 (pins 3, 5, 7 and 9) drive the LEDs of the optocouplers and don't go fully low: their logic 0 is about 1.5 V above -5 V. Set the threshold of the analyser above that, for example at 2.5 V.
 
-**With DSView.** Load `SA-PM2528_DSView.dsc` (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)) and change it for this test:
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)) and change it for this test:
 1. Connect TP1009 to a free channel and name it /WR. Channels 1 (**PROG**) and 2 (/CS) are not used.
-2. In the SA PM2528 decoder: CLOCK = **/WR**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on N30.
+2. In the PM2528 SA decoder: CLOCK = **/WR**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on N30.
 3. Sample faster than for the other tests, at 20 MHz or more. The CPU takes its data off the bus shortly after the rising edge of **/WR**, and the latches of N30 switch at that same edge: with slow sampling the decoder may catch the new value instead of the old one.
 
 **First check.** Put DATA on pin 11 of N30 (supply zero, logic 1): the decoder must show `3951 (32 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong, not the card.

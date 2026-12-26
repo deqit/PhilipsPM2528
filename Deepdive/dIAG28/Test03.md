@@ -27,7 +27,7 @@ For the display check you need nothing else. For signatures, START, STOP, CLOCK 
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
 | START | **SRUP** | N1 TP1004 (CPU pin 29) | Rising |
-| STOP | **SRUP** | N1 TP1004 (or leave it open with the SA PM2528 decoder) | Rising |
+| STOP | **SRUP** | N1 TP1004 (or leave it open with the PM2528 SA decoder) | Rising |
 | CLOCK | **PROG** | N1 TP1005 (CPU pin 25), or pin 7 of D201 on N2 | Falling |
 | QUAL | /CS of D201 | N2: D201 pin 6 (from D212 pin 4) | Low |
 | DATA | A column, a row or **/INTX** | D201, see [Expected signatures](#expected-signatures); **/INTX** on N2 X1 pin 6 or R201, on N1 X201 pin 6 | |
@@ -37,7 +37,7 @@ For the display check you need nothing else. For signatures, START, STOP, CLOCK 
 
 ![N2 /CS lines](assets/Testrom_N2_CSLines.png "N2 PCB: the /CS lines of D201 and D202 (QUAL)")
 
-**With DSView.** Load `SA-PM2528_DSView.dsc`: see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz, clock on the falling edge). On the rising edge the last bit isn't stable.
+**With DSView.** Load `PM2528-SA_DSView.dsc`: see [DSView decoders](../Tools/DSView.md#pm2528-sa). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz, clock on the falling edge). On the rising edge the last bit isn't stable.
 
 **First check.** Put DATA on pin 24 of D201 (VCC, 0 V = logic 1): the decoder must show `UFP6 (17 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 
@@ -73,7 +73,7 @@ The display doesn't use **/INTX**; check it with the analyser.
 A window in which a key is pressed or released gives a different signature once; that's normal.
 
 ## Expected signatures
-Measured at the 8243 pins and on **/INTX**. All 18 keys were measured on a working meter, on row P50 and **/INTX**. Block E (`UFP0`) differs from logic 1 (`UFP6`) only in the last character.
+Measured at the 8243 pins and on **/INTX**. Block E (`UFP0`) differs from logic 1 (`UFP6`) only in the last character.
 
 ### N2 D201 columns
 Test 3 · 17 clocks per round · logic 1 = **UFP6**

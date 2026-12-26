@@ -33,7 +33,8 @@ Everything I made myself is free to use: copy it, change it, build on it and enj
 
 - **Documentation, Deepdive pages, images, captures, schematics and PCB layouts:** [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), full text in [LICENSE](LICENSE). You may share and adapt them for any purpose, also commercially, as long as you give credit (© Dethmer, DEQIT), link to this project and say if you made changes.
 - **Code (the dIAG28 Testrom in `Firmware/Custom/dIAG28`, the cAL28 Testrom in `Firmware/Custom/cAL28`, and their shared code in `Firmware/Custom/_common`):** [MIT License](https://opensource.org/licenses/MIT), see [Firmware/Custom/dIAG28/LICENSE](Firmware/Custom/dIAG28/LICENSE) and [Firmware/Custom/cAL28/LICENSE](Firmware/Custom/cAL28/LICENSE).
-- **DSView decoder SA PM2528 (`Data/DSView/Decoders/sa_pm2528`):** [GNU General Public License, version 2 or later (GPL-2.0-or-later)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), as stated in the header of `pd.py`. It's based on the libsigrokdecode 'Signature' decoder (© 2019 Shirow Miura), so it keeps that decoder's license.
+- **DSView decoder PM2528 SA (`Data/DSView/Decoders/pm2528-sa`):** [GNU General Public License, version 2 or later (GPL-2.0-or-later)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), as stated in the header of `pd.py`. It's based on the libsigrokdecode 'Signature' decoder (© 2019 Shirow Miura), so it keeps that decoder's license.
+- **DSView decoders PM2528 N30, N31, N32 and N34 (`Data/DSView/Decoders/pm2528-N30`, `pm2528-N31`, `pm2528-N32` and `pm2528-N34`):** also GPL-2.0-or-later, as stated in the headers of their `pd.py`.
 
 This covers my own work only. The third-party material listed under [Legal notice](#legal-notice) keeps its own copyright. The Ghidra project holds the Philips firmware: my annotations are covered by CC BY 4.0, the firmware itself isn't.
 

@@ -74,6 +74,7 @@ _N30 has no relays or analog switches._
 
 ## Testing
 - [Test 7](../dIAG28/Test07.md) (dIAG28): the serial lines, the optocouplers and the option strap
+- [DSView decoder PM2528 N30](../Tools/DSView.md#pm2528-n30): the serial lines decoded from the CPU bus, also without the card
 
 ---
 N30 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

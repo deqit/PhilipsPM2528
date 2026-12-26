@@ -3,16 +3,16 @@
     "CollectMode": 0,
     "Device": "DSLogic",
     "DeviceMode": 0,
-    "Enable RLE Compress": 0,
+    "Enable RLE Compress": 1,
     "Filter Targets": 0,
     "Horizontal trigger position": 0,
     "Language": 31,
     "Max Height": "1X",
     "Operation Mode": 1,
-    "Sample count": "25000960",
-    "Sample rate": "5000000",
+    "Sample count": "200000512",
+    "Sample rate": "20000000",
     "Stop Options": 1,
-    "Threshold Level": "1",
+    "Threshold Level": "2",
     "Title": "DSView v1.3.2",
     "Trigger channel": 0,
     "Trigger hold off": "0",
@@ -27,8 +27,8 @@
             "colour": "default",
             "enabled": true,
             "index": 0,
-            "name": "SRUP",
-            "strigger": 1,
+            "name": "A3",
+            "strigger": 0,
             "type": 10000,
             "view_index": 0
         },
@@ -36,7 +36,7 @@
             "colour": "default",
             "enabled": true,
             "index": 1,
-            "name": "PROG",
+            "name": "A4",
             "strigger": 0,
             "type": 10000,
             "view_index": 1
@@ -45,7 +45,7 @@
             "colour": "default",
             "enabled": true,
             "index": 2,
-            "name": "/CS",
+            "name": "D6",
             "strigger": 0,
             "type": 10000,
             "view_index": 2
@@ -53,43 +53,68 @@
         {
             "colour": "default",
             "enabled": true,
-            "index": 4,
-            "name": "DATA",
+            "index": 3,
+            "name": "D7",
             "strigger": 0,
             "type": 10000,
             "view_index": 3
+        },
+        {
+            "colour": "default",
+            "enabled": true,
+            "index": 4,
+            "name": "/WR",
+            "strigger": 0,
+            "type": 10000,
+            "view_index": 4
+        },
+        {
+            "colour": "default",
+            "enabled": true,
+            "index": 5,
+            "name": "READ",
+            "strigger": 0,
+            "type": 10000,
+            "view_index": 5
         }
     ],
     "decoder": [
         {
             "channel": [
                 {
-                    "clk": 1
+                    "read": 5
                 },
                 {
-                    "qual": 2
+                    "d6": 2
                 },
                 {
-                    "data": 4
+                    "d7": 3
                 },
                 {
-                    "start": 0
+                    "a3": 0
+                },
+                {
+                    "wr": 4
+                },
+                {
+                    "a4": 1
                 }
             ],
-            "id": "sa_pm2528",
-            "label": "SA PM2528",
+            "id": "pm2528_n30",
+            "label": "PM2528 N30",
             "options": {
-                "annbits": "no",
-                "clk_edge": "falling",
-                "qual_level": "low",
-                "start_edge": "rising",
-                "stop_edge": "rising"
+                "delay": 15
             },
             "show": {
-                "sa_pm2528": true,
-                "sa_pm2528: Bits": true,
-                "sa_pm2528: Signatures": true,
-                "sa_pm2528: Warnings": true
+                "pm2528_n30": true,
+                "pm2528_n30: CLOCK": true,
+                "pm2528_n30: DA0": true,
+                "pm2528_n30: DA1": true,
+                "pm2528_n30: DLEN1": true,
+                "pm2528_n30: DLEN2": true,
+                "pm2528_n30: DLEN3": true,
+                "pm2528_n30: Strap": true,
+                "pm2528_n30: Warnings": true
             },
             "stacked decoders": [
             ],

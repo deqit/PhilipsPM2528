@@ -42,7 +42,7 @@ The analyser settings are the same as in test 7, including the [connection point
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
 | START | **SRUP** | TP1004 (CPU pin 29) | Rising |
-| STOP | **SRUP** | TP1004 (or leave it open with the SA PM2528 decoder) | Rising |
+| STOP | **SRUP** | TP1004 (or leave it open with the PM2528 SA decoder) | Rising |
 | CLOCK | **/WR** | TP1009, or N30 pin 15 | Rising |
 | QUAL | none | | |
 | DATA | The point under test | N34, see [Expected signatures](#expected-signatures) | |

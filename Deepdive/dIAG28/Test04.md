@@ -21,7 +21,7 @@ All connections are on the motherboard N1: START, STOP, CLOCK and the ground aro
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
 | START | **SRUP** | TP1004 (CPU pin 29) | Rising |
-| STOP | **SRUP** | TP1004 (or leave it open with the SA PM2528 decoder) | Rising |
+| STOP | **SRUP** | TP1004 (or leave it open with the PM2528 SA decoder) | Rising |
 | CLOCK | **PROG** | TP1005 (CPU pin 25), or pin 7 of the expander | Falling |
 | QUAL | /CS of the device under test | D1701 pin 6 (from D1803 pin 12), D1702 pin 6 (D1803 pin 11), D1703 pin 6 (D1803 pin 10) | Low |
 | DATA | The expander pin under test | D1701-D1703, see [Expected signatures](#expected-signatures) | |
@@ -31,7 +31,7 @@ All connections are on the motherboard N1: START, STOP, CLOCK and the ground aro
 
 ![N1 /CS lines](assets/Testrom_N1_CSLines.png "N1 PCB: the /CS lines of D1701-D1703 (QUAL)")
 
-**With DSView.** Load `SA-PM2528_DSView.dsc` (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)); the channels and decoder fit this test as they are (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz). Only move the QUAL and DATA probes to the motherboard.
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)); the channels and decoder fit this test as they are (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz). Only move the QUAL and DATA probes to the motherboard.
 
 **First check.** Put DATA on pin 24 of the expander (VCC, 0 V = logic 1): the decoder must show the logic-1 value of that device (D1701 and D1702 `A70F (64 clocks)`, D1703 `59A4 (48 clocks)`) and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 

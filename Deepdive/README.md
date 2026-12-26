@@ -46,5 +46,6 @@ For a repair, start with the dIAG28 Testrom: the cAL28 Testrom only works when t
 - See [PM2528 Risercard](Risercard/README.md "A Risercard for testing the Expansionboards")
 ### Tools
 - See [Tools](Tools/README.md "The tools used for the reverse engineering")
+- See [DSView decoders](Tools/DSView.md "Logic analyser decoders for the signatures and the option boards")
 
 Back to the [main page](../README.md).

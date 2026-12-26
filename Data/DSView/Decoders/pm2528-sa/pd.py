@@ -14,7 +14,7 @@
 ## You should have received a copy of the GNU General Public License
 ## along with this program; if not, see http://www.gnu.org/licenses/.
 ##
-## Decoder 'SA PM2528' (id: sa_pm2528), developed by Dethmer Kupers in 2026
+## Decoder 'PM2528 SA' (id: pm2528_sa), developed by Dethmer Kupers in 2026
 ## for the dIAG28 Testrom. Based on the original 'Signature'
 ## decoder by Shirow Miura, modified so it can be installed alongside it.
 ## This decoder should be backwards compatible, although this has not been tested.
@@ -66,8 +66,8 @@ EDGE = {"rising": "r", "falling": "f"}
 
 class Decoder(srd.Decoder):
     api_version = 3
-    id = "sa_pm2528"
-    name = "SA PM2528"
+    id = "pm2528_sa"
+    name = "PM2528 SA"
     longname = "Signature analysis PM2528  (with qualifier)"
     desc = "Signature (HP 5004A) of logic patterns, with clock qualifier"
     license = "gplv2+"

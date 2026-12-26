@@ -20,7 +20,7 @@ START, STOP, CLOCK and the ground are on the motherboard N1, around the CPU D180
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
 | START | **SRUP** | N1 TP1004 (CPU pin 29) | Rising |
-| STOP | **SRUP** | N1 TP1004 (or leave it open with the SA PM2528 decoder) | Rising |
+| STOP | **SRUP** | N1 TP1004 (or leave it open with the PM2528 SA decoder) | Rising |
 | CLOCK | **PROG** | N1 TP1005 (CPU pin 25), or pin 7 of the expander on N2 | Falling |
 | QUAL | /CS of the device under test | N2: D201 pin 6 (from D212 pin 4), D202 pin 6 (from D212 pin 5) | Low |
 | DATA | The expander pin under test | D201 / D202, see [Expected signatures](#expected-signatures) | |
@@ -30,7 +30,7 @@ START, STOP, CLOCK and the ground are on the motherboard N1, around the CPU D180
 
 ![N2 /CS lines](assets/Testrom_N2_CSLines.png "N2 PCB: the /CS lines of D201 and D202 (QUAL)")
 
-**With DSView.** Load `SA-PM2528_DSView.dsc` and compare with the example capture of D201 pin 2: see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz).
+**With DSView.** Load `PM2528-SA_DSView.dsc` and compare with the example capture of D201 pin 2: see [DSView decoders](../Tools/DSView.md#pm2528-sa). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz).
 
 **First check.** Put DATA on pin 24 of the expander (VCC, 0 V = logic 1): the decoder must show the logic-1 value of that device (D201 `59A4 (48 clocks)`, D202 `A70F (64 clocks)`) and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 

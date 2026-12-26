@@ -61,7 +61,7 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 10 | 🟧 **+5V** |  | Outguard supply (+5VOG) | Mainboard |
 
 ### X3402: BCD socket (back panel)
-50-way D-shell, two rows. The layout comes from the owner's manual (3.5, Fig. 9) and matches the schematic. "1" = high (positive BCD).
+50-way D-shell, two rows. The layout comes from the owner's manual (3.5, Fig. 9). "1" = high (positive BCD).
 
 | Pins (bit 1, 2, 4, 8) | Name | I/O | Description |
 | - | - | :-: | - |
@@ -90,6 +90,7 @@ _N34 has no relays or analog switches._
 ## Testing
 - [Test 8](../dIAG28/Test08.md) (dIAG28): the START DVM input
 - [Test 9](../dIAG28/Test09.md) (dIAG28): the BCD outputs and **PRINT**
+- [DSView decoder PM2528 N34](../Tools/DSView.md#pm2528-n34): the reading, the codes and **PRINT** decoded from the CPU bus, also without the card
 
 ---
 N34 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

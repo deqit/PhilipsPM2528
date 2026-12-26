@@ -44,7 +44,7 @@ The strap X3010 is read as D6 at address 0x08. One link has to be fitted, otherw
 - X3010-X3011: D6 = 1, no effect.
 - X3010-X3012: D6 = 0, the firmware forces High Speed Mode (HSM): it switches **HSM** on for every conversion.
 
-The firmware reads the strap in the routine at ROM address 0x0a02.
+The firmware reads the strap in the routine at ROM address 0x0a02, before each measurement. With no card in X30 it can read a 0 too, so the meter can switch to HSM: see [The resistor on D6](../Tools/DSView.md#the-resistor-on-d6).
 
 ---
 N30 › [Overview](README.md) · **Operation** · [Schematics](Schematics.md) · [PCB](PCB.md)

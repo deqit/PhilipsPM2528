@@ -49,7 +49,7 @@ Phase 1 needs no analyser: it shows its result on the display. For phase 2 all c
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
 | START | **SRUP** | TP1004 (CPU pin 29) | Rising |
-| STOP | **SRUP** | TP1004 (or leave it open with the SA PM2528 decoder) | Rising |
+| STOP | **SRUP** | TP1004 (or leave it open with the PM2528 SA decoder) | Rising |
 | CLOCK | **PROG** | TP1005 (CPU pin 25) | Falling |
 | QUAL | none | | |
 | DATA | The P1 line under test | CPU D1809 pins 27-34, see [Expected signatures](#expected-signatures) | |
@@ -57,7 +57,7 @@ Phase 1 needs no analyser: it shows its result on the display. For phase 2 all c
 
 ![N1 analyser connection points](assets/Testrom_N1_AnalyserPoints.png "N1 PCB: the connection points of the signature analyser")
 
-**With DSView.** Load `SA-PM2528_DSView.dsc` (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)) and remove the QUAL channel from the SA PM2528 decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)) and remove the QUAL channel from the PM2528 SA decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
 
 **First check.** Put DATA on an input pin, P1.0 (pin 27), P1.4 (pin 31) or P1.7 (pin 34): it's 1 all the time, so the decoder must show `UP73 (16 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong, not the board.
 

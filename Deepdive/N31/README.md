@@ -66,6 +66,7 @@ _N31 has no relays. Its PWM switch is described on the Schematics page._
 
 ## Testing
 - [Test 10](../dIAG28/Test10.md) (dIAG28): the output voltage, the receiver and the counters
+- [DSView decoder PM2528 N31](../Tools/DSView.md#pm2528-n31): the reading and the output voltage decoded from the CPU bus, also without the card
 
 ---
 N31 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

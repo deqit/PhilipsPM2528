@@ -1,7 +1,4 @@
-##
-## This file is part of the libsigrokdecode project.
-##
-## Copyright (C) 2019 Shirow Miura <shirowmiura@gmail.com>
+## Copyright (C) 2026 Dethmer Kupers dkupers@gmail.com
 ##
 ## This program is free software; you can redistribute it and/or modify
 ## it under the terms of the GNU General Public License as published by
@@ -14,14 +11,14 @@
 ## GNU General Public License for more details.
 ##
 ## You should have received a copy of the GNU General Public License
-## along with this program; if not, see <http://www.gnu.org/licenses/>.
+## along with this program; if not, see http://www.gnu.org/licenses/.
 ##
 
 '''
-Signature analysis function for troubleshooting logic circuits.
-This generates the same signature as Hewlett-Packard 5004A.
-SA PM2528: the 'signature' decoder with an optional clock qualifier (QUAL) and
-latched START/STOP edges, for the PM2528 dIAG28 Testrom.
+PM2528 N30: takes the place of the Galvanic Separation card (N30) of the
+Philips PM2528 multimeter. It turns the CPU bus signals at socket X30 into the
+serial lines for the option boards: DA0, CLOCK, DLEN1, DLEN2, DLEN3 and DA1.
+Decoders for the option boards (N31, N32, N34) can be stacked on top.
 '''
 
 from .pd import Decoder

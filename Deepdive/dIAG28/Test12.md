@@ -25,7 +25,7 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
 | START | **SRUP** | TP1004 (CPU pin 29) | Rising |
-| STOP | **SRUP** | TP1004 (or leave it open with the SA PM2528 decoder) | Rising |
+| STOP | **SRUP** | TP1004 (or leave it open with the PM2528 SA decoder) | Rising |
 | CLOCK | **ALE** | TP1008 (CPU pin 11) | Falling on a signature analyser, **rising** on a logic analyser (see below) |
 | QUAL | none | | |
 | DATA | The address line under test | EPROM D1810, see the pin table | |
@@ -39,9 +39,9 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 2716 pin | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 23 | 22 | 19 |
 
-**With DSView.** Load `SA-PM2528_DSView.dsc` (see [Logic analyser (DSView)](SignatureAnalysis.md#logic-analyser-dsview)) and change it for this test:
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)) and change it for this test:
 1. Connect TP1008 to a free channel (for example channel 5) and name it ALE. Channels 1 (**PROG**) and 2 (/CS) are not used.
-2. In the SA PM2528 decoder: CLOCK = **ALE**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on the EPROM pin.
+2. In the PM2528 SA decoder: CLOCK = **ALE**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on the EPROM pin.
 3. Sample at **10 MHz**. At 5 MHz the **ALE** pulse (high for about 0.5 µs) is only 2-3 samples wide, and the decoder warns about short clock pulses.
 
 **First check.** Put DATA on A6 (pin 2): it's 1 during the whole loop, so the decoder must show `A70F (64 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong, not the board.

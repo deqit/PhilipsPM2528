@@ -93,6 +93,7 @@ _N32 has no relays or analog switches._
 
 ## Testing
 - [Test 11](../dIAG28/Test11.md) (dIAG28): the bus interface and the address switches
+- [DSView decoder PM2528 N32](../Tools/DSView.md#pm2528-n32): the words, characters and messages decoded from the CPU bus
 
 ---
 N32 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)

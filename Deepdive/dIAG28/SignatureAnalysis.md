@@ -32,19 +32,9 @@ Five tests use another CLOCK, all without QUAL: tests 7, 9, 10 and 11 clock on *
 How the firmware runs the tests is on the [Internals](Internals.md#the-sa-engine) page.
 
 ## Logic analyser (DSView)
-A DreamSourceLab logic analyser works as well as a dedicated analyser, with the modified signature decoder **SA PM2528** in `Data/DSView/Decoders/sa_pm2528`. The standard decoder has no QUAL input, and it only looks at START and STOP on clock edges, so it misses the short **SRUP** pulse. The modified one adds an optional QUAL channel (active level selectable, low by default) and latches the START/STOP edges. STOP is optional too: connect **SRUP** to START only, and it's used for both. It's called **SA PM2528** in DSView, so it sits next to the original Signature decoder. To install it, copy the folder `sa_pm2528` into DSView's `decoders` folder and restart DSView.
+A DreamSourceLab logic analyser works as well as a dedicated analyser, with the decoder **PM2528 SA**. Installing it, its settings, the ready configuration and an example capture are on the [DSView decoders](../Tools/DSView.md#pm2528-sa) page.
 
-With START and STOP on the same signal, a dedicated analyser such as the HP 5004A closes the window on one **SRUP** edge and opens a new one on the next: you get a signature every second round. The **SA PM2528** decoder closes the window and opens the next one on the same edge, so it gives a signature every round.
-
-Sample at **5 MHz or more**. A **PROG** pulse is only about 1.8 µs low: at 1 MHz it's just 1–2 samples, and a pulse can fall between samples, which gives a wrong signature.
-
-To help with debugging, the decoder shows the number of counted clocks next to each signature, e.g. `54H9 (48 clocks)`. A round has 16 steps, and each step writes every port of the device once, so a device with three ports written gives 48 clocks and one with four ports 64. A Warnings row marks a signature that differs from the one in the previous window ("Unstable"), which points to a bad probe contact or sampling rather than a fault, warns once when a CLOCK pulse is shorter than 3 samples (sample rate too low), and shows "Logic 0" or "Logic 1" when the signature is `0000` or the logic-1 value for the counted clocks, whatever their number (for example 17: `UFP6`, 48: `59A4`, 64: `A70F`): a stuck line, or the probe on ground or the logic-1 reference.
-
-`Data/DSView` also holds a ready configuration and an example capture:
-- `Configurations/SA-PM2528_DSView.dsc`: open it with *File › Load Configuration*. It names the channels (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA), sets 5 MHz and adds the SA PM2528 decoder with START = **SRUP**, CLOCK = **PROG**, QUAL = /CS and DATA.
-- `Captures/Testrom_D201.2.dsl`: a capture of D201 pin 2 (P40) during test 2, with /CS on D201 pin 6. Open it with *File › Open*; it decodes to `54H9 (48 clocks)` every round.
-
-![DSView: SA PM2528 on D201 pin 2](assets/Testrom_D201.2_screenshot.png)
+With START and STOP on the same signal, a dedicated analyser such as the HP 5004A closes the window on one **SRUP** edge and opens a new one on the next: you get a signature every second round. The PM2528 SA decoder closes the window and opens the next one on the same edge, so it gives a signature every round.
 
 ## Patterns
 Tests 9 and 10 have their own data, see [Test 9](Test09.md#the-philips-data) and [Test 10](Test10.md#the-philips-data), and so has [Test 11](Test11.md#part-sa-signatures). In the other tests, in step i (bits b0-b3) every port gets the value below. All 16 lines differ; P4 is the plain step counter.

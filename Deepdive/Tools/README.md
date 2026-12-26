@@ -1,5 +1,5 @@
 # Tools
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; **Tools**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Tools › **Overview** · [DSView decoders](DSView.md)
 
 This page lists the tools used for this project: what each one is, what it was used for, and where to find it. It's not a list of recommendations.
 
@@ -19,8 +19,8 @@ A universal USB programmer for EPROMs, flash memory and microcontrollers, with t
 - Website: [XGecu programmers](http://www.xgecu.com/EN/TL866_main.html)
 
 ### DSLogic Plus and DSView
-The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView is its open-source program, with protocol decoders from the sigrok project. It is used to watch the CPU bus and the ports, for example during start-up, and as a signature analyser for the dIAG28 Testrom. For that, the Signature decoder was adapted to the PM2528: see [Logic analyser (DSView)](../dIAG28/SignatureAnalysis.md#logic-analyser-dsview).
-- In this repository: captures, configurations and the decoder in `Data/DSView`
+The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView is its open-source program, with protocol decoders from the sigrok project. It is used to watch the CPU bus and the ports, for example during start-up, and as a signature analyser for the dIAG28 Testrom.
+- In this repository: captures, configurations and five decoders in `Data/DSView`, for signature analysis and for the option boards N30, N31, N32 and N34. See [DSView decoders](DSView.md)
 - Website: [DSLogic Plus](https://www.dreamsourcelab.com/shop/logic-analyzer/dslogic-plus/) · [DSView on GitHub](https://github.com/DreamSourceLab/DSView) · [sigrok decoders](https://sigrok.org/wiki/Libsigrokdecode)
 
 ### Siglent SDS2000X Plus
@@ -62,4 +62,4 @@ An AI assistant from Anthropic that works in the terminal, directly on the files
 - Website: [Claude Code](https://claude.com/claude-code)
 
 ---
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; **Tools**
+[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Tools › **Overview** · [DSView decoders](DSView.md)

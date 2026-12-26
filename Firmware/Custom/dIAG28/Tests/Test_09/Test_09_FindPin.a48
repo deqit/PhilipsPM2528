@@ -12,17 +12,7 @@ T09Show
         JB7        .clear                                     ; only the step before the first round
         CALL       T09FindPin                                 ; A = pin (BCD), 0 = none
         MOV        R3,A
-        MOV        R5,#SEG_BLANK                              ; digit 4: A
-        MOV        A,R4
-        CPL        A
-        JB0        .noZero
-        MOV        R5,#SEG_BLANK-BAR_TOP
-.noZero
-        JB1        .noOne
-        MOV        A,R5
-        ANL        A,#$FF-BAR_BOTTOM
-        MOV        R5,A
-.noOne
+        CALL       BarsSeen                                   ; digit 4: A: T09_F_ZERO, T09_F_ONE
         MOV        R6,#SEG_DASH
         MOV        R7,#SEG_DASH
         MOV        A,R3

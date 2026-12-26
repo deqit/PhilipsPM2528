@@ -31,17 +31,7 @@ T07Show
         MOV        R6,A
 .noFast
 ; Digit 4: A
-        MOV        R5,#SEG_BLANK
-        MOV        A,R4
-        CPL        A
-        JB0        .noZero
-        MOV        R5,#SEG_BLANK-BAR_TOP
-.noZero
-        JB1        .noOne
-        MOV        A,R5
-        ANL        A,#$FF-BAR_BOTTOM
-        MOV        R5,A
-.noOne
+        CALL       BarsSeen                                   ; R5: T07_F_ZERO, T07_F_ONE
 ; Digit 6: C, and the middle bar of A
         MOV        R7,#SEG_DASH
         MOV        A,R3

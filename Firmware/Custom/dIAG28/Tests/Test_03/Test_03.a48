@@ -70,7 +70,7 @@ TST_Test03Step
         CPL        A
         JNZ        .found
         MOV        A,#%00001111                               ; no key: no decimal point
-        CALL       T03ShowPoint
+        CALL       WritePoints
         MOV        A,#3                                       ; "t03"
         JMP        TestShowNumber                             ; returns to our caller
 .found
@@ -98,20 +98,8 @@ T03AfterMovp                                                  ; MOVP reads this 
         MOV        R3,A                                       ; "0" of "t03"
         MOV        R2,#SEG_T
         MOV        A,#%00001011                               ; P72 low: point of H204, "t03.2xx"
-        CALL       T03ShowPoint
+        CALL       WritePoints
         JMP        Update7SegmentDisplay                      ; returns to our caller
-
-;**********************
-; Write A to the decimal points: D202 P7, active low, P70-P73 = points of H202-H205.
-; Destroys: A, R1
-T03ShowPoint
-        MOV        R1,A
-        MOV        A,#%01011111
-        OUTL       P2,A                                       ; select N2 / D202
-        MOV        A,R1
-        MOVD       P7,A
-        ANL        P2,#%00001111                              ; deselect all expanders
-        RET
 
 ;**********************
 ; All columns low again, as InitIndicators leaves them (so a key still raises /INTX).

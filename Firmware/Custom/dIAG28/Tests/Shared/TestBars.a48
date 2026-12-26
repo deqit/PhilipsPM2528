@@ -21,6 +21,39 @@ BarSet
         RET
 
 ;**********************
+; Top and bottom bar of a digit that shows what was read: 0 seen = top, 1 seen = bottom (tests 7 and 9).
+; Input: R4 bit 0 = 1: a 0 was seen, bit 1 = 1: a 1 was seen. Output: R5 = 7-segment code. Destroys: A
+BarsSeen
+        MOV        R5,#SEG_BLANK
+        MOV        A,R4
+        CPL        A
+        JB0        .noZero
+        MOV        R5,#SEG_BLANK-BAR_TOP
+.noZero
+        JB1        .noOne
+        MOV        A,R5
+        ANL        A,#$FF-BAR_BOTTOM
+        MOV        R5,A
+.noOne
+        RET
+
+;**********************
+; TestShowBars with the digits in T_STATUS00-T_STATUS02 (tests 6 and 8). A = test number.
+; Destroys: A, R0-R7
+TestShowStatus
+        MOV        R4,A
+        MOV        R0,#T_STATUS00
+        MOV        A,@R0
+        MOV        R5,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R6,A
+        INC        R0
+        MOV        A,@R0
+        MOV        R7,A
+        MOV        A,R4
+                                                              ; falls into TestShowBars
+;**********************
 ; Wait 50 ms, then show "t0n.ABC": A = test number n, R5-R7 = digits 4-6 (7-segment codes).
 ; Destroys: A, R1-R4
 TestShowBars

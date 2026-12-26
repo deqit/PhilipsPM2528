@@ -48,14 +48,7 @@ TST_Test06Step
         IN         A,P1
         JB7        .noExt
         MOV        R1,#T_STATUS02                             ; /INT0 low: EXT START, digit C
-        CLR        C
-        CPL        C
-        MOV        A,#BAR_TOP                                 ; top: /INT0 low
-        CALL       BarSet
-        CALL       IntLow
-        MOV        A,#BAR_MIDDLE                              ; middle: /INT low as well
-        CALL       BarSet
-        CALL       IntClear
+        CALL       IntStart
         JMP        .show
 .noExt
         JNI        .int
@@ -75,17 +68,8 @@ TST_Test06Step
         CALL       Delay10msecs                               ; destroys R2, R3
         SEL        MB1
         DJNZ       R4,.delay
-        MOV        R0,#T_STATUS00
-        MOV        A,@R0
-        MOV        R5,A
-        INC        R0
-        MOV        A,@R0
-        MOV        R6,A
-        INC        R0
-        MOV        A,@R0
-        MOV        R7,A
         MOV        A,#6
-        JMP        TestShowBars                               ; returns to our caller
+        JMP        TestShowStatus                             ; returns to our caller
 
 ;**********************
 ; Watchdog or key at digit @R1: top: /INT low; middle: /INT0 high; then IntClear.
@@ -98,4 +82,4 @@ T06Check
         RLC        A                                          ; C = /INT0 high
         MOV        A,#BAR_MIDDLE
         CALL       BarSet
-                                                              ; falls into IntClear: Interrupt.a48 must follow
+        JMP        IntClear                                   ; bottom; returns to our caller

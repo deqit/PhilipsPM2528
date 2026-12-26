@@ -3,6 +3,19 @@
 ;****************************************************************************************
 
 ;**********************
+; A start (EXT START or START DVM): /INT0 is low. The three bars of digit @R1: top: /INT0 low, middle: /INT
+; low as well, bottom: IntClear.
+; Destroys: A, C
+IntStart
+        CLR        C
+        CPL        C
+        MOV        A,#BAR_TOP
+        CALL       BarSet
+        CALL       IntLow
+        MOV        A,#BAR_MIDDLE
+        CALL       BarSet
+                                                              ; falls into IntClear
+;**********************
 ; Pulse ENI, then the bottom bar of digit @R1: /INT and /INT0 both high again.
 ; Destroys: A, C
 IntClear

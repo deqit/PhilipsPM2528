@@ -10,13 +10,6 @@ T08Interrupt
         MOV        @R1,#SEG_BLANK
         IN         A,P1
         JB7        .exit                                      ; /INT0 high: no REM_Start
-        CLR        C
-        CPL        C
-        MOV        A,#BAR_TOP                                 ; top: /INT0 low
-        CALL       BarSet
-        CALL       IntLow
-        MOV        A,#BAR_MIDDLE                              ; middle: /INT low as well
-        CALL       BarSet
-        JMP        IntClear                                   ; bottom; returns to our caller
+        JMP        IntStart                                   ; returns to our caller
 .exit
         RET

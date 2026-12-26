@@ -61,12 +61,13 @@ TST_Test08Step
         MOV        R0,#T_STATUS03
         MOV        @R0,#T08_S_DONE
 .show
-        JMP        T08Show                                    ; returns to our caller
+        MOV        A,#8
+        JMP        TestShowStatus                             ; returns to our caller
 .quiet
         MOV        @R0,#T08_S_QUIET
         JNI        .key
-        JMP        T08Show
+        JMP        .show
 .key
         ORL        P1,#%01000000                              ; /INT without /INT0: a key, not for us
         ANL        P1,#%10111111
-        JMP        T08Show
+        JMP        .show

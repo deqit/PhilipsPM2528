@@ -192,23 +192,17 @@ T11Show
         ADD        A,#$100-T11_C_ADDRESS-1
         MOV        R6,#SEG_DASH
         MOV        R7,#SEG_DASH
-        MOV        R3,#SEG_1
-        MOV        R4,#SEG_1
-        SEL        MB0
         JNC        .show
         MOV        R0,#T_STATUS00
         MOV        A,@R0
-        MOV        R6,#$FF                                    ; R6 = tens
-.tens
-        INC        R6
-        ADD        A,#$100-10
-        JC         .tens
-        ADD        A,#10
-        CALL       Lookup7SegmentCodeForDigit
-        MOV        R7,A
-        MOV        A,R6
-        CALL       Lookup7SegmentCodeForDigit
-        MOV        R6,A
-.show
+        SEL        MB0                                        ; helper in bank 0
+        CALL       TwoDigits
         SEL        MB1
+        MOV        A,R2
+        MOV        R6,A
+        MOV        A,R3
+        MOV        R7,A
+.show
+        MOV        R3,#SEG_1
+        MOV        R4,#SEG_1
         JMP        TestShowDigits                             ; returns to our caller

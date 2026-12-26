@@ -1,0 +1,22 @@
+;****************************************************************************************
+; A number as two digits.
+; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
+;****************************************************************************************
+
+;**********************
+; Input: A = 0-99. Output: R2 = tens, R3 = ones (7-segment codes). Destroys: A, C, R1
+TwoDigits
+        MOV        R1,#0                                      ; R1 = tens
+.tens
+        ADD        A,#$100-10                                 ; C = 1 when A >= 10
+        JNC        .ones
+        INC        R1
+        JMP        .tens
+.ones
+        ADD        A,#10                                      ; undo the last subtraction: A = ones
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R3,A
+        MOV        A,R1
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R2,A
+        RET

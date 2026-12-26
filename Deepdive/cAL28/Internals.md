@@ -35,6 +35,7 @@ The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom share
 | `Init.a48` | Start state of port P1, the relays and the lamps |
 | `Display.a48` | The 7-segment table and the six digits |
 | `Delay.a48`, `Watchdog.a48`, `Points.a48` | 10 ms delay, watchdog pulse, decimal points |
+| `Number.a48` | A number as two digits: the card number |
 | `Segments.a48` | The 7-segment codes (`SEG_*`) |
 | `Splashscreen.a48`, `SplashText.a48` | The splash screen and its text. The name of the testrom comes from `SPLASH_1` to `SPLASH_6`: the first five are in `Constants.a48`, the last one is in the main file |
 

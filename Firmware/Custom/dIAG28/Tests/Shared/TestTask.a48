@@ -261,18 +261,10 @@ TestEnterMenu
 ; Show "t" and test number A (two digits, left-aligned: t01).
 ; Destroys: A, R1-R7
 TestShowNumber
-        MOV        R1,#0                                      ; R1 = tens
-.tens
-        ADD        A,#$100-10                                 ; C = 1 when A >= 10
-        JNC        .ones
-        INC        R1
-        JMP        .tens
-.ones
-        ADD        A,#10                                      ; undo the last subtraction: A = ones
-        CALL       Lookup7SegmentCodeForDigit
+        CALL       TwoDigits
+        MOV        A,R3
         MOV        R4,A                                       ; ones
-        MOV        A,R1
-        CALL       Lookup7SegmentCodeForDigit
+        MOV        A,R2
         MOV        R3,A                                       ; tens
         MOV        R2,#SEG_T                                  ; 't'
         MOV        R5,#SEG_BLANK

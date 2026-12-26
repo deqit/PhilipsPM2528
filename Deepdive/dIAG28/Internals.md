@@ -1,7 +1,7 @@
 # dIAG28 Testrom · Internals
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
 
-How the dIAG28 Testrom works inside. The source is in the folder `Firmware/Custom/dIAG28` of this repository. The code it shares with the [cAL28 Testrom](../cAL28/README.md) is in `Firmware/Custom/_common`: the start state of the relays and lamps, the 7-segment display, the decimal points, the 10 ms delay and the watchdog pulse. How to use the testrom is in the [Manual](Manual.md); the signature-analysis scheme, the patterns and the data format are on the [Signature analysis](SignatureAnalysis.md) page.
+How the dIAG28 Testrom works inside. The source is in the folder `Firmware/Custom/dIAG28` of this repository. The code it shares with the [cAL28 Testrom](../cAL28/README.md) is in `Firmware/Custom/_common`: the start state of the relays and lamps, the 7-segment display, the decimal points, a number as two digits, the 10 ms delay and the watchdog pulse. How to use the testrom is in the [Manual](Manual.md); the signature-analysis scheme, the patterns and the data format are on the [Signature analysis](SignatureAnalysis.md) page.
 
 ## Program flow
 ```mermaid
@@ -100,15 +100,15 @@ What each test does is on its own page; the code behind it:
 | 3 | Nothing (the display still shows `t03` from the menu) | Pulses **SRUP**, then scans all five columns of the key matrix on every pass (same D201 accesses every scan, for the signatures) and shows the first closed key behind the test number with the decimal point of H204 (`t03.214`; `T03Switch` gives its switch number, `T03ShowPoint` writes the point), or `t03` with no point | `Tests/Test_03/Test_03.a48`; `T03Switch` is checked to be in the page of its `MOVP` |
 | 4 | `SaInit` with `SaTest04` | `SaStep` | `Tests/Test_04/Test_04.a48`; the table in `Tests/Shared/SAData.a48`: 11 targets |
 | 5 | `WdInit` (watchdog phase 0), digit A empty | One window of about 100 ms: `T05Sync` (digit B: D7 pulse, then D6 and D7 again, each half a period later; up to three tries), `T05Watchdog` (digit A: one call of `WdPhase`, its events become the bars), then `TestShowBars`: 50 ms delay and `t05.ABC` with the horizontal bars of digits 4-6 | `Tests/Test_05/Test_05.a48`. The wait loops read the port every 4 cycles, because the sync pulses are 16 µs wide. The trigger isn't lost during a window: T1 counts it in hardware |
-| 6 | `WdInit`, digits empty, **/INT0** an input, **ENI** low (latches armed) | `WdPhase`; at its time-out event: digit A. Otherwise **/INT0** low: digit C; **/INT** low (`JNI`) with status bit D5 = 1: digit B. Each check pulses **ENI** and checks that **/INT** and **/INT0** are high again. Then `TestShowBars` | `Tests/Test_06/Test_06.a48`; the digits in `T_STATUS00`-`T_STATUS02` |
+| 6 | `WdInit`, digits empty, **/INT0** an input, **ENI** low (latches armed) | `WdPhase`; at its time-out event: digit A. Otherwise **/INT0** low: digit C; **/INT** low (`JNI`) with status bit D5 = 1: digit B. Each check pulses **ENI** and checks that **/INT** and **/INT0** are high again. Then `TestShowStatus` | `Tests/Test_06/Test_06.a48`; the digits in `T_STATUS00`-`T_STATUS02` |
 | 7 | Results cleared, `SaInit` with `SaTest07` | If a step is due and there has been one before: `T07Check` reads 0x08, works out from `SaPat01` and `SaPat23` what **DA0** and **DLEN1**-**DLEN3** were in the last step, and drops the signals that don't match D7 from `T_STATUS01`; after step 15 `T07Show` shows `t07.ABC` with `TestShowBars` and clears the results. Then `SaStep`, and exactly 16 cycles (40 µs) after its last write the speed check: a second read of 0x08, compared with the byte just written | `Tests/Test_07/Test_07.a48`; the table in `Tests/Shared/SAData.a48`: 2 targets, both MOVX writes, the data bit last. The reads give no **/WR** pulse and the display is written through **PROG**, so neither changes the signatures. The 16 cycles include the end of `SaStep`: count again after a change there |
-| 8 | Digits empty, the latch on N34 cleared, **ENI** low (latches armed) | Reads **DA1** (0x08) and **/INT0**. One of them low, and quiet before: 50 ms delay, `T08Interrupt` (digit B, with `IntLow` and `IntClear` from `Tests/Shared/Interrupt.a48`) and `T08Latch` (digits A and C). A key press only gets an **ENI** pulse. Then `TestShowBars` | `Tests/Test_08/Test_08.a48`. `T08ReadAsFirmware` copies the **DLEN2** pulse and the reads of the original interrupt handler (0x000D, 0x0245, 0x0253) cycle for cycle: 10 cycles high, the first read 19 cycles later, then one every 22 cycles |
+| 8 | Digits empty, the latch on N34 cleared, **ENI** low (latches armed) | Reads **DA1** (0x08) and **/INT0**. One of them low, and quiet before: 50 ms delay, `T08Interrupt` (digit B, with `IntLow` and `IntClear` from `Tests/Shared/Interrupt.a48`) and `T08Latch` (digits A and C). A key press only gets an **ENI** pulse. Then `TestShowStatus` | `Tests/Test_08/Test_08.a48`. `T08ReadAsFirmware` copies the **DLEN2** pulse and the reads of the original interrupt handler (0x000D, 0x0245, 0x0253) cycle for cycle: 10 cycles high, the first read 19 cycles later, then one every 22 cycles |
 | 9 | All outputs possible, step 15 due at once: the test sends one step before the first round, so that step 0 knows what the outputs were | If a step is due: **SRUP** pulse in step 0, `SendWord` (`Tests/Shared/SendWord.a48`) with **DLEN2** and with **DLEN3**, a read of **DA1** after each (`T09ReadDA1`). `T09Match` then drops the outputs that should have fallen but didn't, or the other way round. After step 15 one more **DLEN2** word, and `T09Show` shows `t09.APP` with `TestShowBars` | `Tests/Test_09/Test_09.a48`, with its own data `T09Words` and the pin table `T09Pins`. It doesn't use `SaStep`, only `SaPulseMark`. `T09Digit5` copies the 10⁵ logic of N34. The load pulse comes exactly 10 cycles after the device select goes off: count again after a change there |
 | 10 | Part A, `t10.A` | `KeyPressed` (`Tests/Shared/KeyPress.a48`) looks for a new key press; if there is one, the next part starts and `T10Start` shows it. Then, if a step is due, one word goes out with `T10Word`: in part A the next three bytes (0x55, then always 0x23 more; **SRUP** pulse at the first of the 10 words), in the other parts the fixed reading from `T10Readings`, every 50 passes | `Tests/Test_10/Test_10.a48`. The device select goes off exactly 4 cycles (10 µs) after the last bit, so that bit is sent outside the loop |
 | 11 | Check 0, **/INT0** an input | One check of `T11Table` per pass (3 bytes: control word, byte, expected status; bit 0 of the control word, rsv, marks a command). `T11Word` sends the word, for a command first with **ATN** and **DAV**; `T11Read` pulses **DLEN2** and reads status and byte. A wrong check shows its number with `T11Show` and starts a new round; only check 6 first tries the next address. A key (`KeyPressed`) switches to part SA: **SRUP** pulse at the start of a round, always address 22, two more words, rsv on in the commands, and instead of `T11Read` only the **DLEN2** pulse (`T11Load`): the next word shifts the status out | `Tests/Test_11/Test_11.a48`, and `Tests/Test_11/Test_11_Start.a48` for the key and the start of a round. The interrupt latch gets its **ENI** pulse after every check without **DAV**, so check 9 still sees the interrupt of check 8 |
 | 12 | Nothing | `TST_Test12Step` jumps into `FreeRun`, which returns only after a trigger | `Tests/Test_12/Test_12.a48`, included after the SA data so the loop ends at 0x7FF. The trigger check jumps out to `FreeRunExit` (a RET just before the loop, in the same page), so the loop skips no byte: 64 addresses, 64 clocks |
 | 99 | Scene 1, first frame at once | If a frame is due, `T99Draw` jumps to the scene (`JMPP`), which works out the pattern of each digit from the step number, straight into R2-R7. Then the next step or scene, and `Update7SegmentDisplay` | `Tests/Test_99/Test_99.a48`, one file per scene (`Tests/Test_99/Test_99_Snake.a48` and so on), `Tests/Test_99/Test_99_Tables.a48` for the tables, `Tests/Test_99/Test_99_Start.a48` for Init, `Tests/Test_99/Test_99_Lights.a48` for the button LEDs and the decimal point, `Tests/Test_99/Test_99_Bang.a48` and `Tests/Test_99/Test_99_BangLeds.a48` for the big bang, `Tests/Test_99/Test_99_Next.a48` for the choice of the next scene, and `Tests/Test_99/Test_99_Rain.a48` in bank 1. The text of scene 1 is that of the splash screen (`_common/SplashText.a48`). R2-R7 are also RAM 0x02-0x07, so the scenes work in register bank 1 and write them with `MOV @R1`. `T99Scenes` has 3 bytes per scene: passes per step, number of steps, address |
-| Shared | | | `Tests/Shared/TestWatchdog.a48`: `WdInit` and `WdPhase`, the watchdog phases of tests 5 and 6, one call per window: pulsed for 10 windows, starved (`T_STATE` = `T_TestState_STARVE`, so `MainPulseWatchdog` skips the pulse) until status bit D5 = 0 (time-out) or 120 windows (12 s) have passed, then pulsed again for 5 windows. Returns an event (end of pulsed phase, fired, not fired, recovered). `Tests/Shared/TestBars.a48`: `BarSet` (one bar of a digit on or off) and `TestShowBars` (also used by tests 7 to 9). `TestShowDigits`, the last part of `TestShowBars`, shows any five digits with the point after the test number; tests 10 and 11 use it directly. `Tests/Shared/Interrupt.a48`: the interrupt latches, for tests 6 and 8. `Tests/Shared/SendWord.a48`: serial words to N32 and N34 and the `DLEN` values, for tests 8 to 11. `Tests/Shared/KeyPress.a48`: a new key press (`T_KEY_DOWN` = `T_STATUS03`), for tests 10 and 11 |
+| Shared | | | `Tests/Shared/TestWatchdog.a48`: `WdInit` and `WdPhase`, the watchdog phases of tests 5 and 6, one call per window: pulsed for 10 windows, starved (`T_STATE` = `T_TestState_STARVE`, so `MainPulseWatchdog` skips the pulse) until status bit D5 = 0 (time-out) or 120 windows (12 s) have passed, then pulsed again for 5 windows. Returns an event (end of pulsed phase, fired, not fired, recovered). `Tests/Shared/TestBars.a48`: `BarSet` (one bar of a digit on or off), `TestShowBars` (three digits, tests 5 to 9), `TestShowStatus` (the same with the digits in `T_STATUS00`-`T_STATUS02`, tests 6 and 8) and `BarsSeen` (0 seen, 1 seen; tests 7 and 9). `TestShowDigits`, the last part of `TestShowBars`, shows any five digits with the point after the test number; tests 10 and 11 use it directly. `Tests/Shared/Interrupt.a48`: the interrupt latches, for tests 6 and 8. `Tests/Shared/SendWord.a48`: serial words to N32 and N34 and the `DLEN` values, for tests 8 to 11. `Tests/Shared/KeyPress.a48`: a new key press (`T_KEY_DOWN` = `T_STATUS03`), for tests 10 and 11 |
 
 `TestInit` and `TestStep` in `Tests/Shared/TestTask.a48` pick the `TST_TestnnInit` and `TST_TestnnStep` routines by test number; an unknown number goes to test 1. For tests 5 to 11 they call `TestInitHigh` and `TestStepHigh` in bank 1 (`Tests/Shared/TestDispatch.a48`), which make the choice there with a jump table (`JMPP`). A new test also goes into `IsTestnumberValid` and `TestNextNumber`.
 
@@ -165,9 +165,9 @@ flowchart TD
 | 0x0F7-0x0FF | Free |
 | 0x100 | `Test01GetByte` and `Test01Table` (moved to the next page start when they wouldn't fit), init routines |
 | 0x200 | 7-segment table, read with `MOVP` by `Lookup7SegmentCodeForDigit` right behind it (same page); display routines |
-| 0x244 … | SA routines, test helpers, test 3, helper routines (`Delay10msecs`, `MainPulseWatchdog`, `PulseWatchdog`, `TestShowPoints`) |
-| 0x4C8-0x4FD | Test 99: the button LEDs and the decimal point |
-| 0x4FE-0x4FF | Free |
+| 0x244 … | SA routines, test helpers, test 3, helper routines (`Delay10msecs`, `TwoDigits`, `MainPulseWatchdog`, `PulseWatchdog`, `TestShowPoints`) |
+| 0x4C6-0x4FB | Test 99: the button LEDs and the decimal point |
+| 0x4FC-0x4FF | Free |
 | 0x500 | Test 0 |
 | 0x5EC-0x5FC | Test 99: the figure eight |
 | 0x5FD-0x5FF | Free |
@@ -182,31 +182,33 @@ flowchart TD
 | Address | Contents |
 | - | - |
 | 0x800 | The watchdog phases (tests 5 and 6), the bar and display routines |
-| 0x886 | Test 6 |
-| 0x907 | Test 5 |
-| 0x9E2-0x9FF | Free |
-| 0xA00-0xAD5 | Test 7 |
-| 0xAD6-0xAF8 | A part of test 99 |
-| 0xAF9-0xAFF | Free |
-| 0xB00-0xBCB | Test 8 |
-| 0xBCC-0xBFC | Test 11: the key, the start of a round |
-| 0xBFD-0xBFF | Free |
+| 0x8A1 | Test 6 |
+| 0x8F7 | The interrupt latches (tests 6 and 8) |
+| 0x91A | Test 5 |
+| 0x9F5-0x9FF | Free |
+| 0xA00-0xAC9 | Test 7 |
+| 0xACA-0xAEC | A part of test 99 |
+| 0xAED-0xAFF | Free |
+| 0xB00-0xBB3 | Test 8 |
+| 0xBB4-0xBE4 | Test 11: the key, the start of a round |
+| 0xBE5-0xBFF | Free |
 | 0xC00-0xCD2 | Test 9: the test itself and its data |
 | 0xCD3-0xCFF | Free |
-| 0xD00-0xDB8 | Test 9: the display and the sending of a word |
-| 0xDB9-0xDEE | `TestInitHigh` and `TestStepHigh` |
-| 0xDEF-0xDFF | Free |
+| 0xD00-0xD7A | Test 9: the display |
+| 0xD7B-0xDAC | The sending of a word (tests 9 to 11) |
+| 0xDAD-0xDE2 | `TestInitHigh` and `TestStepHigh` |
+| 0xDE3-0xDFF | Free |
 | 0xE00-0xEC5 | Test 10 |
 | 0xEC6-0xEEE | Test 11: sending a word, reading the status |
 | 0xEEF-0xEFF | Free |
-| 0xF00-0xFFC | Test 11: the checks and their table |
-| 0xFFD-0xFFF | Free |
+| 0xF00-0xFF3 | Test 11: the checks and their table |
+| 0xFF4-0xFFF | Free |
 
 The listing shows the addresses of bank 1 without the 0x800, because the 8048 overlay of sbasm only knows 0x000-0x7FF.
 
 ### Order and free space
 
-Every test has its own folder in `Tests`, with `Test_nn.a48` as the main file: the description, the constants, Init and Step (Init of test 99 and Step of test 11 are in a `_Start` file, because of the space). Larger tests have more files, one per part, such as `Test_05_Sync.a48`. `Tests/Shared` holds the code for all tests. The folders say nothing about the place in the ROM: that is the order of the includes in `Main.a48`. Most tests are one block of code, but test 9 needs two pages, test 11 is spread over three gaps and test 99 over eight places. Eleven things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), test 99 (0x600), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00), 10 (0xE00) and 11 (0xF00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 39 bytes in bank 0 (0x0F7-0x0FF, 0x1FB-0x1FF, 0x4FE-0x4FF, 0x5FD-0x5FF, 0x6F3-0x6FF and 0x7B9-0x7BF) and 122 bytes in bank 1, in seven pieces of at most 45 bytes. Digit A is the watchdog in tests 5 and 6.
+Every test has its own folder in `Tests`, with `Test_nn.a48` as the main file: the description, the constants, Init and Step (Init of test 99 and Step of test 11 are in a `_Start` file, because of the space). Larger tests have more files, one per part, such as `Test_05_Sync.a48`. `Tests/Shared` holds the code for all tests. The folders say nothing about the place in the ROM: that is the order of the includes in `Main.a48`. Most tests are one block of code, but test 9 needs two pages, test 11 is spread over three gaps and test 99 over eight places. Eleven things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), test 99 (0x600), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00), 10 (0xE00) and 11 (0xF00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 41 bytes in bank 0 (0x0F7-0x0FF, 0x1FB-0x1FF, 0x4FC-0x4FF, 0x5FD-0x5FF, 0x6F3-0x6FF and 0x7B9-0x7BF) and 160 bytes in bank 1, in seven pieces of at most 45 bytes. Digit A is the watchdog in tests 5 and 6.
 
 ## Initialisation
 Boot calls four routines, in this order.

@@ -1,6 +1,5 @@
 ;****************************************************************************************
-; Test N20: the end of a phase, the conversion and the checks on its time and counts, for steps 1 and 2.
-; T20Convert is also used by test N21.
+; Test N20: the end of a phase and the checks on the time and counts of a conversion, for steps 1 and 2.
 ;****************************************************************************************
 
 ;**********************
@@ -12,24 +11,6 @@ T20LastPhase
         MOV        @R0,#0
         CALL       AdcWait
         JMP        T20Show                                    ; returns to our caller
-
-;**********************
-; A conversion. When a key breaks it off, this doesn't return to the phase but
-; to the caller of T20Step: the step goes on at phase 0 when the key is released.
-; Destroys: A, C, R0-R5
-T20Convert
-        CALL       AdcConvert
-        MOV        R0,#A_FLAGS
-        MOV        A,@R0
-        JB3        .key
-        RET
-.key
-        MOV        A,PSW                                      ; drop our return address: SP - 1
-        DEC        A
-        MOV        PSW,A
-        MOV        R0,#S_PHASE                                ; phase 1 needs the counter of phase 0
-        MOV        @R0,#0
-        JMP        AdcWait                                    ; returns to our caller
 
 ;**********************
 ; Is the duration that of the ramp-up alone: 97-104 ms, or 18-22 ms with HSM?

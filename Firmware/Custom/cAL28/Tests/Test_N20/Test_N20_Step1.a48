@@ -41,7 +41,7 @@ T20AfterBreak
         MOVX       A,@R1
         ANL        A,#%00000001
         MOV        R6,A                                       ; 1 = the counter was at 10 000 or more
-        CALL       T20Convert
+        CALL       ConvertOrLeave
         CALL       T20IsHsm
         JC         .time                                      ; digit A is about the normal mode
         MOV        R0,#A_FLAGS
@@ -63,7 +63,7 @@ T20AfterBreak
 ;**********************
 ; Step 1, phase 2: a conversion after a short one, so the counter starts near 0.
 T20Normal
-        CALL       T20Convert
+        CALL       ConvertOrLeave
         CALL       T20RampTime
         CALL       T20ModeDigit
         MOV        R1,#BAR_TOP

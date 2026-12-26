@@ -22,6 +22,7 @@ Every test has its own folder in `Tests`, with `Test_Nxx.a48` as the main file: 
 | `HelperRoutines.a48` | Sign lamp; includes the delay, the watchdog pulse and the decimal points from `_common` |
 | `Adc.a48`, `Arithmetic.a48` | Conversions, 16-bit arithmetic |
 | `Tests/Shared/ResultStart.a48`, `Tests/Shared/Result.a48` | Three digits and a sign on the display |
+| `Tests/Shared/ConvertOrLeave.a48` | A conversion that a key can break off, for tests N20 and N21 |
 | `Bridge.a48` | Calls from bank 1 to routines in bank 0 |
 | `Tests/Shared/StepKeys.a48` | UP and DOWN in a test with steps, its waiting time, and its function LED |
 | `Tests/Shared/PairTask.a48`, `Tests/Shared/Pair.a48`, `Tests/Shared/PairMaths.a48` | Measuring in pairs: measuring zero, then the input |
@@ -37,7 +38,7 @@ The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom share
 | `Segments.a48` | The 7-segment codes (`SEG_*`) |
 | `Splashscreen.a48`, `SplashText.a48` | The splash screen and its text. The name of the testrom comes from `SPLASH_1` to `SPLASH_6`: the first five are in `Constants.a48`, the last one is in the main file |
 
-`MainsSync.a48` is only used by test N21, so it's only in cAL28-1. `Tests/Shared/AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2, like `Tests/Shared/OffsetKey.a48`, the key OFFSET of test N24.
+`MainsSync.a48` and `Tests/Shared/ConvertOrLeave.a48` are only used by tests N20 and N21, so they are only in cAL28-1. `Tests/Shared/AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2, like `Tests/Shared/OffsetKey.a48`, the key OFFSET of test N24.
 
 ## Program flow
 ```mermaid

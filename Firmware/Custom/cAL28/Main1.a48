@@ -24,6 +24,7 @@ SPLASH_6        .EQ     SEG_1           ; splash screen: "cAL281"
         .no $0100                                             ; page start
         .in Keyboard.a48
         .in Tests/Shared/Dispatch1.a48
+        .in Tests/Test_N21/Test_N21_Convert.a48               ; fits in the gap before the 7-segment table
         .in MainsSync.a48
         .in ../_common/Splashscreen.a48
         .in ../_common/Display.a48                             ; 7-segment table at $0200
@@ -39,6 +40,7 @@ SPLASH_6        .EQ     SEG_1           ; splash screen: "cAL281"
         .no $0500                                             ; page start
         .in Tests/Test_N20/Test_N20_Step2.a48
         .in Tests/Test_N20/Test_N20_Checks.a48
+        .in Tests/Shared/ConvertOrLeave.a48
         .no $0600                                             ; page start
         .in Tests/Test_N21/Test_N21.a48                       ; two pages, $0600 and $0700
         .in Tests/Test_N21/Test_N21_Steps23.a48

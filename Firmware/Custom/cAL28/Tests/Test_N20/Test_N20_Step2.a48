@@ -5,7 +5,7 @@
 ;**********************
 ; Step 2, phase 0: the reference as input. Also checks POL, and shows it as the sign.
 T20CountPage2
-        CALL       T20Convert
+        CALL       ConvertOrLeave
         MOV        R1,#BAR_TOP
         CALL       T20IsHsm
         JNC        .ends

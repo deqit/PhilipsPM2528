@@ -1,0 +1,22 @@
+;****************************************************************************************
+; Shared by tests N20 and N21: a conversion that a key can break off. Bank 0.
+;****************************************************************************************
+
+;**********************
+; One conversion. When a key breaks it off, this doesn't return to its caller but one level higher, so the
+; caller doesn't need to check for that: S_PHASE = 0, and the step goes on when the key is released.
+; Only call it from the first level of a test: from T20Step or T21Step, or code they jump to.
+; Destroys: A, C, R0-R5
+ConvertOrLeave
+        CALL       AdcConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        JB3        .key
+        RET
+.key
+        MOV        A,PSW                                      ; drop our return address: SP - 1
+        DEC        A
+        MOV        PSW,A
+        MOV        R0,#S_PHASE                                ; phase 1 needs the counter of phase 0
+        MOV        @R0,#0
+        JMP        AdcWait                                    ; returns to our caller

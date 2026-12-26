@@ -1,0 +1,18 @@
+;****************************************************************************************
+; Test N21: the conversion of steps 1 to 4, on a mains edge. Step 5 calls MainsSync itself.
+;****************************************************************************************
+
+;**********************
+; ConvertOrLeave, but on a mains edge. Step 1 always uses D7. Steps 2 and 3 use D7 and D6 in turn,
+; pair by pair, so the error by hum averages out (both have an even number of pairs).
+; Use it exactly as ConvertOrLeave: a key returns to the caller of T21Step. Destroys: A, C, R0-R5
+T21Convert
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JZ         .edge                                      ; step 1: A = 0
+        MOV        R0,#S_COUNT
+        MOV        A,@R0
+.edge
+        CALL       MainsSync
+        JMP        ConvertOrLeave                             ; returns to our caller

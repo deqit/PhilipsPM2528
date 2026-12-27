@@ -60,6 +60,7 @@ The dashed boxes are options. The boards are not wired to each other directly: a
 - **AC voltage and current** go through the AC amplifier N24. The RMS converter N25 turns them into a DC voltage; current passes N22 first.
 - **Resistance and temperature:** the current source N23 sends a known current through the resistor, and the ADC measures the voltage across it.
 - **Control:** the CPU sets the relays and the multiplexer for the chosen function and range. These lines are left out of the diagram.
+- **Outguard:** the CPU also sends each reading through the galvanic separation N30 to the options N31, N32 or N34. See [Outguard zero](Zeros.md#outguard-zero).
 
 ## The four functional blocks
 ### Analog Front-End

@@ -1,6 +1,9 @@
 # Deepdive
 An explanation of how the PM2528 works, board by board. If you're new to the meter, start with the overview.
 
+> [!NOTE]
+> These pages are moving to the new manual, one by one. It starts at the [preface](../README.md).
+
 ### Overview
 - See [PM2528 Overview](Overview/README.md "A very broad overview")
 ### Motherboard and display

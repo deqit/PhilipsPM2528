@@ -1,73 +1,56 @@
 # The instrument
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · **Instrument** · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** **Overview** · [Introduction](Introduction.md) · [Glossary](Glossary.md)
+**Instrument:** **Overview** · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->
 
 This part introduces the PM2528: what it measures, how it is built up, and which documents Philips made for it. Read it first if you're new to the meter.
 
+## A multimeter with a microprocessor soul
+Unlike modern instruments that rely on integrated chips, the PM2528 is built with a mixture of analog and logic-level circuits driven by an Intel 8035 microcontroller. It has four functional blocks:
+
+```mermaid
+flowchart LR
+    IN(["Input"])
+    AFE["Analog<br/>front-end"]
+    ADC["Analog-to-digital<br/>converter"]
+    CPU["Control logic<br/>and CPU"]
+    UI["Display and<br/>user interface"]
+    IN --> AFE
+    AFE -- "scaled<br/>voltage" --> ADC
+    ADC -- "count" --> CPU
+    CPU -- "reading" --> UI
+    UI -- "keys" --> CPU
+    CPU -. "function, range" .-> AFE
+```
+
+- **Analog front-end:** turns every input signal into a voltage that suits the converter.
+- **Analog-to-digital converter (ADC):** turns that voltage into a count.
+- **Control logic and CPU:** calculates the reading from the count, and sets the function and range.
+- **Display and user interface:** shows the reading and passes on the keys.
+
+[How it works](HowItWorks.md) follows a measurement through these blocks, board by board.
+
+## Measuring functions
+The PM2528 supports a broad range of measurements, including:
+- DC Voltage: 200 mV to 2000 V (max 1000 V continuous)
+- AC Voltage (RMS): 200 mV to 2000 V (600 Vrms max)
+- AC + DC Voltage: 200 mV to 2000 V (600 Vrms / 900 V peak max)
+- DC Current: 2 µA to 2000 mA (2500 mA max)
+- AC + DC Current: 2 µA to 2000 mA (2500 mA max)
+- Resistance (2-wire): 200 Ω to 2000 MΩ
+- Resistance (4-wire): 200 Ω to 2000 kΩ
+- Temperature (via external PT100 sensor): –220 °C to +850 °C
+- Optional features (not present in the reference unit):
+  - Peak voltage capture
+  - High-frequency AC voltage measurement
+
 ## Contents
 | Chapter | What you find there |
 | - | - |
-| [Introduction](Introduction.md) | The measuring functions and ranges, the four functional blocks, and the zeros (measuring zero, supply zero, outguard zero) |
+| [How it works](HowItWorks.md) | The block diagram with all boards, the path of each kind of measurement, and the four functional blocks |
+| [Zeros](Zeros.md) | Measuring zero, supply zero, the zeros on the cards and outguard zero |
 | [Glossary](Glossary.md) | The terms, signal names and part numbers used in this manual |
-
-## Block diagram
-The diagram follows a measurement from the input to the display. The four functional blocks are described in the [Introduction](Introduction.md#system-overview-four-functional-blocks).
-
-```mermaid
-flowchart TB
-    subgraph AFE["Analog front-end"]
-        CS["Current source<br/>N23"]
-        IN(["Input terminals<br/>V/Ω, A, 0"])
-        PROBE(["Probe socket"])
-        REL["Input circuits<br/>relays, divider, shunts<br/>N1"]
-        DCA["DC amplifier<br/>N22"]
-        HF["HF unit<br/>N26"]
-        ACA["AC amplifier<br/>N24"]
-        RMS["RMS converter<br/>N25"]
-        PEAK["Peak detector<br/>N27"]
-        MUX["ADC input multiplexer<br/>N1"]
-    end
-    ADC["Analog-to-digital converter<br/>N21, N20 and the counter on N1"]
-    CPU["Control logic<br/>CPU 8035 and firmware<br/>N1"]
-    DU["Display and user interface<br/>digits, lamps, keys<br/>N2"]
-    SEP["Galvanic separation<br/>N30"]
-    subgraph OG["Outguard (isolated)"]
-        AO["Analog output<br/>N31"]
-        DIG["IEC bus N32<br/>or BCD output N34"]
-    end
-    CS -- "Ω, °C" --> REL
-    IN <--> REL
-    PROBE <-- "Ω 4-wire, °C" --> REL
-    PROBE <-- "Vhf" --> HF
-    REL -- "Ω, °C" --> MUX
-    REL -- "V DC, A DC,<br/>A DC+AC" --> DCA
-    REL -- "V AC, V DC+AC,<br/>Vpeak" --> ACA
-    DCA -- "A DC+AC" --> ACA
-    HF -- "Vhf" --> ACA
-    DCA -- "V DC, A DC" --> MUX
-    ACA --> RMS
-    ACA -- "Vpeak" --> PEAK
-    RMS --> MUX
-    PEAK --> MUX
-    MUX --> ADC
-    ADC --> CPU
-    CPU <--> DU
-    CPU <--> SEP
-    SEP --> AO
-    SEP <--> DIG
-    classDef option stroke-dasharray: 5 4
-    class PEAK,HF,SEP,AO,DIG option
-```
-
-- **Dashed boxes** are options.
-- **DC voltage and current** go through the DC amplifier N22 straight to the ADC.
-- **AC voltage and current** go through the AC amplifier N24. The RMS converter N25 turns them into a DC voltage; current passes N22 first.
-- **Resistance and temperature:** the current source N23 sends a known current through the resistor, and the ADC measures the voltage across it.
-- **Control:** the CPU sets the relays and the multiplexer for the chosen function and range. These lines are left out of the diagram.
-
-The boards are not wired to each other directly: all signals run over the motherboard N1. Its [Overview](../Hardware/N1/README.md#signal-flow) shows the sockets, and the [Hardware](../Hardware/README.md) part describes each board.
 
 ## Philips documentation
 These documents are in this repository, as scans. The rest of this manual builds on them.
@@ -86,5 +69,5 @@ A **reference unit** or **reference card** in this manual is the PM2528 that was
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** **Overview** · [Introduction](Introduction.md) · [Glossary](Glossary.md)
+**Instrument:** **Overview** · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->

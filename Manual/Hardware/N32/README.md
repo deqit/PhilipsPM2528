@@ -16,7 +16,7 @@ This expansion board connects the PM2528 to the IEC bus (IEC 625, the European v
 - An interrupt to the CPU when something happens on the bus (**REM_Start**)
 - Its own clock oscillator and power-on reset for the HEF4738V
 
-The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the IEC bus floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../Instrument/Introduction.md#outguard-zero)).
+The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the IEC bus floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../Instrument/Zeros.md#outguard-zero)).
 
 ## Signal flow
 N32 talks to the CPU through N30 and to the controller over the IEC bus. The interrupt takes its own route back to the CPU. Its flat cable goes to header X1901 on the motherboard, which is wired to the N30 socket X30 and to the optocoupler B1801.

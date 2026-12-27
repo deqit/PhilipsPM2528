@@ -1,7 +1,7 @@
 # Glossary
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [**Instrument**](README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** [Overview](README.md) · [Introduction](Introduction.md) · **Glossary**
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · **Glossary**
 <!-- /menu -->
 
 The terms and signal names that are used throughout this manual. The last column leads to the page with the full explanation.
@@ -33,13 +33,13 @@ The terms and signal names that are used throughout this manual. The last column
 | **INT** | Trigger mode: the meter starts the next measurement by itself | [Interrupts](../PhilipsFirmware/Interrupts.md#external-start) |
 | **Mains sync** | Starting a conversion at a fixed point of the mains period. The ramp-up lasts exactly five periods, so hum averages out | [Measure](../PhilipsFirmware/Measure.md#mains-sync) |
 | **MAN** | Trigger mode: each press of the MAN key starts a measurement | [Interrupts](../PhilipsFirmware/Interrupts.md#external-start) |
-| **Measuring zero (▽1)** | The zero that the measured signal is taken against. It carries only small signal currents | [Introduction](Introduction.md#measuring-zero-and-supply-zero) |
+| **Measuring zero (▽1)** | The zero that the measured signal is taken against. It carries only small signal currents | [Zeros](Zeros.md#measuring-zero-and-supply-zero) |
 | **MOVX** | 8035 instruction for external memory. In the PM2528 it reaches the I/O devices, such as the counter and N30 | [Memory](../PhilipsFirmware/Memory.md#io-addresses-movx) |
 | **OFFSET** | Key that takes the present reading as reference: later readings show the difference (relative reference) | [Compute](../PhilipsFirmware/Compute.md#relative-reference) |
 | **One ROM** | Open-source ROM replacement: a small board in a ROM socket that behaves like the original chip | [Equipment](../Tools/Equipment/OneRom.md) |
 | **One-shot** | Circuit that gives a single pulse of a fixed length after a trigger | [N30](../Hardware/N30/Operation.md#a-serial-transfer) |
 | **Option strap** | Wire link on N30 that can force High Speed Mode | [N30](../Hardware/N30/Operation.md#option-strap) |
-| **Outguard** | The isolated side, with the option boards N31, N32 and N34. It has its own supply and zero (GNDOG) | [Introduction](Introduction.md#outguard-zero) |
+| **Outguard** | The isolated side, with the option boards N31, N32 and N34. It has its own supply and zero (GNDOG) | [Zeros](Zeros.md#outguard-zero) |
 | **Pt100** | Temperature sensor of platinum, 100 Ω at 0 °C. The meter measures its resistance and converts it to °C | [Compute](../PhilipsFirmware/Compute.md#pt100-linearizer) |
 | **Ramp-up, ramp-down** | The two phases of a conversion: charging the integrator from the input, and discharging it with a reference | [ADC](../Hardware/ADC/README.md#the-theory) |
 | **Reference unit, reference card** | The PM2528 that was examined and measured for this manual, and a card of that unit | [Instrument](README.md) |
@@ -48,14 +48,14 @@ The terms and signal names that are used throughout this manual. The last column
 | **Serial poll** | The way a controller on the IEC bus asks a device for its status byte | [IEC](../PhilipsFirmware/IEC.md#serial-poll) |
 | **Settle check** | Quick conversions that the firmware repeats until the reading is stable, for example after a change of range | [Measure](../PhilipsFirmware/Measure.md#settle-check) |
 | **Signature analysis (SA)** | Test method: the firmware sends a known pattern, and an analyser turns the bits on a line into four characters. A different signature means a fault | [Signature analysis](../CustomFirmware/dIAG28/SignatureAnalysis.md) |
-| **Supply zero (▽2)** | The common of the ±15 V and ±5 V supplies, for the logic and the relay coils | [Introduction](Introduction.md#measuring-zero-and-supply-zero) |
+| **Supply zero (▽2)** | The common of the ±15 V and ±5 V supplies, for the logic and the relay coils | [Zeros](Zeros.md#measuring-zero-and-supply-zero) |
 | **Task** | Part of the firmware with one job, such as Measure or Display. The main loop runs the tasks in a fixed order of priority | [Program flow](../PhilipsFirmware/ProgramFlow.md#main-loop) |
 | **Testrom** | Firmware that replaces the Philips EPROMs to test the meter: dIAG28 for the digital part, cAL28 for the analog part | [Custom firmware](../CustomFirmware/README.md#which-one-to-use) |
 | **Vhf** | Function for high-frequency AC voltage, with option board N26 and the probe PM9211 | [N26](../Hardware/N26/README.md) |
 | **Vpeak** | Function for the highest or lowest value of a signal, or the difference (amplitude), with option board N27 | [N27](../Hardware/N27/README.md) |
 | **Watchdog** | Timer that restarts the firmware when the main loop stops running | [Boot](../PhilipsFirmware/Boot.md#watchdog-restart) |
 | **Zero trim** | Small stored correction that is subtracted from every reading in the 200 mV DC range, set by pressing OFFSET twice (with autorange and HR on) | [Compute](../PhilipsFirmware/Compute.md#zero-trim) |
-| **▽3 and up** | Zero of a single card. The number has a meaning only on that card | [Introduction](Introduction.md#card-local-zeros) |
+| **▽3 and up** | Zero of a single card. The number has a meaning only on that card | [Zeros](Zeros.md#card-local-zeros) |
 
 ## Signals
 A "/" in front of a name means the inverted signal, usually active low. The complete lists are in the connector tables on the pages of each board.
@@ -107,5 +107,5 @@ The letter shows the kind of part:
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** [Overview](README.md) · [Introduction](Introduction.md) · **Glossary**
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · **Glossary**
 <!-- /menu -->

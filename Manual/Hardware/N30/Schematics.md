@@ -12,7 +12,7 @@
 ![N30 Schematics](assets/N30_Schematics.png "N30 Schematics")
 
 ## Logic levels
-N30 is the only card with both logic conventions. The CPU side runs between **-5V** and supply zero (▽2): -5 V is logic 0, 0 V is logic 1, as on [N20](../N20/Schematics.md#logic-levels). The outguard side runs between outguard zero and +5 V outguard: 0 V is logic 0, +5 V is logic 1 (see [Outguard zero](../../../Deepdive/Overview/README.md#outguard-zero)). The optocouplers B3001-B3005 cross the isolation barrier and change the logic levels at the same time, so no separate level shifter is needed.
+N30 is the only card with both logic conventions. The CPU side runs between **-5V** and supply zero (▽2): -5 V is logic 0, 0 V is logic 1, as on [N20](../N20/Schematics.md#logic-levels). The outguard side runs between outguard zero and +5 V outguard: 0 V is logic 0, +5 V is logic 1 (see [Outguard zero](../../Instrument/Introduction.md#outguard-zero)). The optocouplers B3001-B3005 cross the isolation barrier and change the logic levels at the same time, so no separate level shifter is needed.
 
 ## Local signals
 The signals on the edge connector are listed on the [overview page](README.md#edge-connector). These are the local ones. N30 has no test points.

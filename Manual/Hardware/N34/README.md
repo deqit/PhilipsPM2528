@@ -15,7 +15,7 @@ This expansion board puts the complete reading on a 50-pin socket at the back of
 - A **PRINT** pulse of about 900 µs after every reading
 - START DVM: an external start command, passed to the CPU as an interrupt (**REM_Start**)
 
-The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the BCD output floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../../Deepdive/Overview/README.md#outguard-zero)).
+The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the BCD output floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../Instrument/Introduction.md#outguard-zero)).
 
 ## Signal flow
 N34 receives the reading from the CPU through N30 and puts it on the back panel. The start command takes its own route back to the CPU. Its flat cable goes to header X1901 on the motherboard, which is wired to the N30 socket X30 and to the optocoupler B1801.
@@ -94,7 +94,7 @@ _N34 has no relays or analog switches._
 ## Testing
 - [Test 8](../../CustomFirmware/dIAG28/Test08.md) (dIAG28): the START DVM input
 - [Test 9](../../CustomFirmware/dIAG28/Test09.md) (dIAG28): the BCD outputs and **PRINT**
-- [DSView decoder PM2528 N34](../../../Deepdive/Tools/DSView.md#pm2528-n34): the reading, the codes and **PRINT** decoded from the CPU bus, also without the card
+- [DSView decoder PM2528 N34](../../Tools/DSView.md#pm2528-n34): the reading, the codes and **PRINT** decoded from the CPU bus, also without the card
 
 ---
 <!-- menu: made by a script, do not edit -->

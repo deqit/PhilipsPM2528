@@ -1,7 +1,7 @@
 # The instrument
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · **Instrument** · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** **Overview** · [Introduction](../../Deepdive/Overview/README.md)
+**Instrument:** **Overview** · [Introduction](Introduction.md)
 <!-- /menu -->
 
 This part introduces the PM2528: what it measures, how it is built up, and which documents Philips made for it. Read it first if you're new to the meter.
@@ -9,7 +9,7 @@ This part introduces the PM2528: what it measures, how it is built up, and which
 ## Contents
 | Chapter | What you find there |
 | - | - |
-| [Introduction](../../Deepdive/Overview/README.md) | The measuring functions and ranges, the four functional blocks, and the zeros (measuring zero, supply zero, outguard zero) |
+| [Introduction](Introduction.md) | The measuring functions and ranges, the four functional blocks, and the zeros (measuring zero, supply zero, outguard zero) |
 
 ## Philips documentation
 These documents are in this repository, as scans. The rest of this manual builds on them.
@@ -30,5 +30,5 @@ The data sheets of the components are in `Data/Documentation/Components`.
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** **Overview** · [Introduction](../../Deepdive/Overview/README.md)
+**Instrument:** **Overview** · [Introduction](Introduction.md)
 <!-- /menu -->

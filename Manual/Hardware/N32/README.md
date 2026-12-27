@@ -16,7 +16,7 @@ This expansion board connects the PM2528 to the IEC bus (IEC 625, the European v
 - An interrupt to the CPU when something happens on the bus (**REM_Start**)
 - Its own clock oscillator and power-on reset for the HEF4738V
 
-The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the IEC bus floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../../Deepdive/Overview/README.md#outguard-zero)).
+The board sits on the outguard side: its data, clock and supply come through the galvanic separation (N30), so the IEC bus floats with the outguard ground, not with the input terminals. Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../Instrument/Introduction.md#outguard-zero)).
 
 ## Signal flow
 N32 talks to the CPU through N30 and to the controller over the IEC bus. The interrupt takes its own route back to the CPU. Its flat cable goes to header X1901 on the motherboard, which is wired to the N30 socket X30 and to the optocoupler B1801.
@@ -97,7 +97,7 @@ _N32 has no relays or analog switches._
 
 ## Testing
 - [Test 11](../../CustomFirmware/dIAG28/Test11.md) (dIAG28): the bus interface and the address switches
-- [DSView decoder PM2528 N32](../../../Deepdive/Tools/DSView.md#pm2528-n32): the words, characters and messages decoded from the CPU bus
+- [DSView decoder PM2528 N32](../../Tools/DSView.md#pm2528-n32): the words, characters and messages decoded from the CPU bus
 
 ---
 <!-- menu: made by a script, do not edit -->

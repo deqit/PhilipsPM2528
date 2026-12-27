@@ -1,5 +1,9 @@
 # Risercard · Schematics
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Risercard › [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [**Tools**](../README.md)<br>
+**Tools:** [Overview](../README.md) · [Equipment and software](../Equipment.md) · [**Risercard**](README.md) · [DSView decoders](../DSView.md)<br>
+**Risercard:** [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- /menu -->
 
 > [!NOTE]
 > This card is not a Philips design: it was designed in KiCad for this project. You'll find the KiCad files in other parts of this repo.
@@ -21,4 +25,6 @@ With a jumper removed, the card side can be driven from a pin header or a test l
 The LED current is about (5 V - V<sub>LED</sub>) / 470 Ω. Pick other values for R1/R2 to change the brightness.
 
 ---
-Risercard › [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- menu: made by a script, do not edit -->
+**Risercard:** [Overview](README.md) · **Schematics** · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- /menu -->

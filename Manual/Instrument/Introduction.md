@@ -1,5 +1,8 @@
 # Introduction: A Multimeter with a Microprocessor Soul
-[⬆ Deepdive](../README.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [**Instrument**](README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Instrument:** [Overview](README.md) · **Introduction**
+<!-- /menu -->
 
 Unlike modern instruments that rely on integrated chips, the PM2528 is built with a mixture of analog and logic-level circuits driven by an Intel 8035 microcontroller.
 
@@ -54,7 +57,12 @@ Each card also has its own zero islands, numbered ▽3 and up. Each one leaves t
 ### Outguard zero
 The outguard side (N30 behind its optocouplers, N31, the IEC board N32 or the BCD board N34) has its own isolated supply, +5 V outguard with **outguard zero** (GNDOG). It doesn't connect to ▽1 or ▽2.
 
-The outguard logic runs between outguard zero and +5 V outguard: logic 0 = 0 V, logic 1 = +5 V, the usual sense. That's the opposite of the inguard logic, where 0 V is logic 1 (see [N1 › Power](../../Manual/Hardware/N1/Power.md)). For scope work, put the probe ground on GNDOG (TP3101 on N31), not on ▽2.
+The outguard logic runs between outguard zero and +5 V outguard: logic 0 = 0 V, logic 1 = +5 V, the usual sense. That's the opposite of the inguard logic, where 0 V is logic 1 (see [N1 › Power](../Hardware/N1/Power.md)). For scope work, put the probe ground on GNDOG (TP3101 on N31), not on ▽2.
 
 > [!NOTE]
 > The KiCad schematics keep ▽1 (GND1) and ▽2 (GND2) as separate nets. The point where they meet on the motherboard isn't drawn yet.
+
+---
+<!-- menu: made by a script, do not edit -->
+**Instrument:** [Overview](README.md) · **Introduction**
+<!-- /menu -->

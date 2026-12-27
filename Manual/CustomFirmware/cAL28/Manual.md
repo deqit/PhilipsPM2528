@@ -15,7 +15,7 @@ How to use the cAL28 Testrom: preparing the meter and working the menu. How the 
   | D1810 | 2514.5 | `cal28-1_lo.bin` | `cal28-2_lo.bin` |
   | D1813 | 2515.6 | `cal28-1_hi.bin` | `cal28-2_hi.bin` |
 
-  Or a single [One ROM](../../../Deepdive/Tools/README.md#one-rom) that serves both files, wired as for the [dIAG28 Testrom](../dIAG28/Manual.md#what-you-need). `Firmware/OneromSet.json` holds all four firmwares. The image select jumpers of the One ROM choose one of them:
+  Or a single [One ROM](../../Tools/Equipment.md#one-rom) that serves both files, wired as for the [dIAG28 Testrom](../dIAG28/Manual.md#what-you-need). `Firmware/OneromSet.json` holds all four firmwares. The image select jumpers of the One ROM choose one of them:
 
   | Firmware | SEL_A | SEL_B |
   | - | :-: | :-: |

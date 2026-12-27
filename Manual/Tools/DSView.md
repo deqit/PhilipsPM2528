@@ -1,7 +1,10 @@
 # Tools · DSView decoders
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Tools › [Overview](README.md) · **DSView decoders**
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [**Tools**](README.md)<br>
+**Tools:** [Overview](README.md) · [Equipment and software](Equipment.md) · [Risercard](Risercard/README.md) · **DSView decoders**
+<!-- /menu -->
 
-This page describes the DSView decoders that were made for the PM2528: how to install and connect them, and what they show. [DSView](README.md#dslogic-plus-and-dsview) is the program of the DreamSourceLab logic analysers.
+This page describes the DSView decoders that were made for the PM2528: how to install and connect them, and what they show. [DSView](Equipment.md#dslogic-plus-and-dsview) is the program of the DreamSourceLab logic analysers.
 
 There are two groups. **PM2528 SA** is a signature analyser for the dIAG28 Testrom. The others show what the CPU sends to the option boards behind the galvanic separation, and most of them work without those boards.
 
@@ -9,10 +12,10 @@ There are two groups. **PM2528 SA** is a signature analyser for the dIAG28 Testr
 | Decoder | Shows | Stacked on | Boards needed |
 | - | - | - | - |
 | [PM2528 SA](#pm2528-sa) | Signatures of the dIAG28 Testrom | - | - |
-| [PM2528 N30](#pm2528-n30) | The serial lines that the galvanic separation [N30](../../Manual/Hardware/N30/README.md) makes of the CPU bus | - | None |
-| [PM2528 N31](#pm2528-n31) | The reading and the output voltage of the analog output [N31](../../Manual/Hardware/N31/README.md) | PM2528 N30 | None |
-| [PM2528 N32](#pm2528-n32) | The traffic with the IEC bus interface [N32](../../Manual/Hardware/N32/README.md) | PM2528 N30 | N30 and N32 |
-| [PM2528 N34](#pm2528-n34) | The reading, the codes and **PRINT** of the BCD output [N34](../../Manual/Hardware/N34/README.md) | PM2528 N30 | None |
+| [PM2528 N30](#pm2528-n30) | The serial lines that the galvanic separation [N30](../Hardware/N30/README.md) makes of the CPU bus | - | None |
+| [PM2528 N31](#pm2528-n31) | The reading and the output voltage of the analog output [N31](../Hardware/N31/README.md) | PM2528 N30 | None |
+| [PM2528 N32](#pm2528-n32) | The traffic with the IEC bus interface [N32](../Hardware/N32/README.md) | PM2528 N30 | N30 and N32 |
+| [PM2528 N34](#pm2528-n34) | The reading, the codes and **PRINT** of the BCD output [N34](../Hardware/N34/README.md) | PM2528 N30 | None |
 
 Everything is in `Data/DSView`: the decoders in `Decoders`, ready settings in `Configurations` and an example in `Captures`.
 
@@ -24,12 +27,12 @@ Everything is in `Data/DSView`: the decoders in `Decoders`, ready settings in `C
 2. Restart DSView.
 
 ## Connecting to socket X30
-This is the setup for PM2528 N30 and the decoders stacked on it. The connections for PM2528 SA are in the [dIAG28 manual](../../Manual/CustomFirmware/dIAG28/Manual.md#connecting-the-analyser).
+This is the setup for PM2528 N30 and the decoders stacked on it. The connections for PM2528 SA are in the [dIAG28 manual](../CustomFirmware/dIAG28/Manual.md#connecting-the-analyser).
 
 > [!WARNING]
 > **-5V** belongs to the measuring circuit, which floats with the input terminals. The analyser connects it to the ground of the computer, so whatever is on the 0 socket ends up at computer ground too. Leave the input terminals open, or use only a floating low-voltage source such as a battery. Never measure mains or other high voltages with the analyser connected.
 
-1. Switch the meter off and pull the mains plug. Put the [Risercard](../Risercard/README.md#n30-in-socket-x30) in socket X30, without N30 in it. The jumpers don't matter, and the two power LEDs stay dark in this slot.
+1. Switch the meter off and pull the mains plug. Put the [Risercard](Risercard/README.md#n30-in-socket-x30) in socket X30, without N30 in it. The jumpers don't matter, and the two power LEDs stay dark in this slot.
 2. Fit a resistor of 4.7 to 10 kΩ (for example 6k8) between TPA16 (**D6**) and TPA11 (supply zero). Without it the meter can switch to High Speed Mode: see [The resistor on D6](#the-resistor-on-d6).
 3. Connect the six signals below to the pins on the instrument side of the riser, with the analyser ground on **-5V** (TPA12), the logic 0 of the CPU side. In X30, TPA02 is not -5V.
 4. Load `Configurations/PM2528-N30.dsc` with *File › Load Configuration*. It names the channels as in the table, sets the sample rate and the threshold, and adds the decoder PM2528 N30.
@@ -49,10 +52,10 @@ This is the setup for PM2528 N30 and the decoders stacked on it. The connections
 
 **Without the configuration file:** sample at **20 MHz** (the strobes are 1.3 µs long), with the threshold at **2.0 V**: the CPU drives a 1 to at least 2.4 V and a 0 to at most 0.45 V. Then add the decoder and assign the channels: it asks for the signals in the order of the table, so channel 0 to 5 from top to bottom.
 
-**With N30 in place** the riser first needs a small change, and the resistor has to come out: see [N30 in socket X30](../Risercard/README.md#n30-in-socket-x30).
+**With N30 in place** the riser first needs a small change, and the resistor has to come out: see [N30 in socket X30](Risercard/README.md#n30-in-socket-x30).
 
 ### The resistor on D6
-The firmware reads the [option strap](../../Manual/Hardware/N30/Operation.md#option-strap) of N30 on D6 before each measurement. With X30 empty, only the pull-up R1818 (51k1) on N1 drives D6, and that is too slow for the 1.3 µs strobe. The CPU can then read a 0, and the firmware switches High Speed Mode (HSM) on. The meter gives a reading about every 70 ms (170 ms with HR), and the last digit with HR goes in steps of 5.
+The firmware reads the [option strap](../Hardware/N30/Operation.md#option-strap) of N30 on D6 before each measurement. With X30 empty, only the pull-up R1818 (51k1) on N1 drives D6, and that is too slow for the 1.3 µs strobe. The CPU can then read a 0, and the firmware switches High Speed Mode (HSM) on. The meter gives a reading about every 70 ms (170 ms with HR), and the last digit with HR goes in steps of 5.
 
 One such read is enough: the firmware switches HSM on, but never off. It stays on until a function or mode key is pressed or the meter is switched off.
 
@@ -65,7 +68,7 @@ One such read is enough: the firmware switches HSM on, but never off. It stays o
 - It does the same as strap X3010-X3011 on the card. Remove it when N30 goes back in.
 
 ## PM2528 N30
-This decoder takes the place of the card N30: it reads the CPU bus and shows the serial lines that N30 would make of it. How the card does that is on the [N30 Operation](../../Manual/Hardware/N30/Operation.md) page.
+This decoder takes the place of the card N30: it reads the CPU bus and shows the serial lines that N30 would make of it. How the card does that is on the [N30 Operation](../Hardware/N30/Operation.md) page.
 
 | Row | Shows |
 | - | - |
@@ -73,7 +76,7 @@ This decoder takes the place of the card N30: it reads the CPU bus and shows the
 | CLOCK | Each **CLOCK** pulse, numbered from the last change of the device select |
 | DLEN1, DLEN2, DLEN3 | Level of each select line, from the first write to 0x10 |
 | DA1 | The bit on D7 at each read of 0x08, drawn up to the **CLOCK** pulse that follows |
-| Strap | The [option strap](../../Manual/Hardware/N30/Operation.md#option-strap) on D6 at each read of 0x08 |
+| Strap | The [option strap](../Hardware/N30/Operation.md#option-strap) on D6 at each read of 0x08 |
 | Warnings | An access that makes no **CLOCK** pulse because the one-shot is still running, a sample rate that is too low, or two channels that are equal during the whole capture |
 
 - **Option** *One-shot delay to CLOCK*: the time from the end of an access to the **CLOCK** pulse, 15 µs by default.
@@ -82,7 +85,7 @@ This decoder takes the place of the card N30: it reads the CPU bus and shows the
 - If the firmware finds no IEC board at start-up, it sends each reading in the format of N34. N31 always gets it.
 
 ## PM2528 N31
-This decoder shows what the analog output receives over **DLEN1**, and the output voltage it would make of it. See [N31 Operation](../../Manual/Hardware/N31/Operation.md).
+This decoder shows what the analog output receives over **DLEN1**, and the output voltage it would make of it. See [N31 Operation](../Hardware/N31/Operation.md).
 
 | Row | Shows |
 | - | - |
@@ -97,12 +100,12 @@ This decoder shows what the analog output receives over **DLEN1**, and the outpu
 - A blank digit on the display is sent as 0.
 
 ## PM2528 N32
-This decoder shows the traffic between the CPU and the IEC bus interface: the words, the characters on the bus and the messages they make. The firmware only uses this protocol when it finds the card at start-up, so N30 and N32 have to be fitted. See [N32 Operation](../../Manual/Hardware/N32/Operation.md).
+This decoder shows the traffic between the CPU and the IEC bus interface: the words, the characters on the bus and the messages they make. The firmware only uses this protocol when it finds the card at start-up, so N30 and N32 have to be fitted. See [N32 Operation](../Hardware/N32/Operation.md).
 
 | Row | Shows |
 | - | - |
 | Bits | **DA0** at each **CLOCK** pulse of a word to the card, and **DA1** at each read |
-| Words | The data and control byte to the card, the status and the received byte from the card, with their [signals](../../Manual/Hardware/N32/Operation.md#status-and-control-words) |
+| Words | The data and control byte to the card, the status and the received byte from the card, with their [signals](../Hardware/N32/Operation.md#status-and-control-words) |
 | Characters | Each character that goes to the bus or comes from it |
 | Messages | Complete readings, commands with their meaning, serial polls with the status byte, a device trigger (GET), and a start from the rear BNC |
 | SRQ | The time that the CPU requests service (`rsv` = 1) |
@@ -112,12 +115,12 @@ This decoder shows the traffic between the CPU and the IEC bus interface: the wo
 - The decoder sees the bus only through the CPU: addressing and the handshake lines are handled by the HEF4738V and are not visible here.
 
 ## PM2528 N34
-This decoder shows what the BCD output receives over **DLEN2** and **DLEN3**: the digits, the codes, the reading they make together and the **PRINT** pulse. See [N34 Operation](../../Manual/Hardware/N34/Operation.md).
+This decoder shows what the BCD output receives over **DLEN2** and **DLEN3**: the digits, the codes, the reading they make together and the **PRINT** pulse. See [N34 Operation](../Hardware/N34/Operation.md).
 
 | Row | Shows |
 | - | - |
 | Bits | **DA0** at each **CLOCK** pulse of a word, and the load clock after it |
-| Digits and codes | D0 to D3 in the **DLEN2** word; D4, D5, polarity, function and range in the **DLEN3** word, with their [codes](../../Manual/Hardware/N34/Operation.md#the-codes). Blanked digits have another colour |
+| Digits and codes | D0 to D3 in the **DLEN2** word; D4, D5, polarity, function and range in the **DLEN3** word, with their [codes](../Hardware/N34/Operation.md#the-codes). Blanked digits have another colour |
 | Reading | The complete reading, for example `+16.288 V (V DC, 20 V range)`, from the load clock to the next reading |
 | PRINT | The **PRINT** pulse, calculated from the typical values: 40 µs after **DLEN3** drops, 900 µs long |
 | Warnings | A word that the SAA1060 would not accept, a digit or code that is not valid, or a **DLEN3** word that isn't a reading |
@@ -128,7 +131,7 @@ This decoder shows what the BCD output receives over **DLEN2** and **DLEN3**: th
 - With an IEC board in the meter, the same select lines carry another protocol, and the decoder shows no readings.
 
 ## PM2528 SA
-This is a signature analyser for the tests of the [dIAG28 Testrom](../../Manual/CustomFirmware/dIAG28/README.md), based on the Signature decoder of sigrok. What signatures are and how to read them is on the [Signature analysis](../../Manual/CustomFirmware/dIAG28/SignatureAnalysis.md) page. It can be installed alongside the original decoder.
+This is a signature analyser for the tests of the [dIAG28 Testrom](../CustomFirmware/dIAG28/README.md), based on the Signature decoder of sigrok. What signatures are and how to read them is on the [Signature analysis](../CustomFirmware/dIAG28/SignatureAnalysis.md) page. It can be installed alongside the original decoder.
 
 **What it adds.** The original has no QUAL input, and it only looks at START and STOP on clock edges, so it misses the short **SRUP** pulse. PM2528 SA has an optional QUAL channel (active level selectable, low by default) and latches the START and STOP edges. STOP is optional too: connect **SRUP** to START only, and it's used for both.
 
@@ -159,4 +162,6 @@ This is a signature analyser for the tests of the [dIAG28 Testrom](../../Manual/
 | "returned a result with an error set" | An old version of the decoder is still installed. Copy the folders again and restart DSView |
 
 ---
-Tools › [Overview](README.md) · **DSView decoders**
+<!-- menu: made by a script, do not edit -->
+**Tools:** [Overview](README.md) · [Equipment and software](Equipment.md) · [Risercard](Risercard/README.md) · **DSView decoders**
+<!-- /menu -->

@@ -1,5 +1,9 @@
 # Risercard
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [**Tools**](../README.md)<br>
+**Tools:** [Overview](../README.md) · [Equipment and software](../Equipment.md) · **Risercard** · [DSView decoders](../DSView.md)<br>
+**Risercard:** **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- /menu -->
 
 Testing the expansion boards isn't exactly convenient. They're packed in tight, so probing components is a hassle. Pulling a board out gives you access, but wiring up all the signals is basically impossible. A simple riser card was developed to solve this.
 
@@ -76,9 +80,9 @@ The riser is designed for the expansion boards N20 ... N27: their slots (X20 ...
 ### N30 in socket X30
 In X30 the supply is on other pins: supply zero on pin 11 and -5V on pin 12. The power LEDs, with their 470 Ω resistors, sit between **DA0** (pin 1) and **DA1** (pin 2).
 
-- **Empty riser, as a tap for a logic analyser:** works without changes. Without N30 nothing drives **DA0**, so the LEDs do no harm. They stay dark, which says nothing about the supply. Use TPA12 as the ground for the CPU side, not TPA02. The connections are on the [DSView decoders](../Tools/DSView.md#connecting-to-socket-x30) page.
-- **Resistor with the empty riser:** fit 4.7 to 10 kΩ between TPA16 (**D6**) and TPA11 (supply zero). Without N30 the CPU can read the option strap as 0, and then the meter measures in High Speed Mode (HSM). Remove the resistor when N30 goes in. See [The resistor on D6](../Tools/DSView.md#the-resistor-on-d6).
-- **Riser with N30 in it:** lift one leg of **R1** and one of **R2** first. Otherwise an LED conducts when **DA0** is 1 and **DA1** is 0, and the two lines pull each other to a wrong level. That disturbs reading from N32 and the loop-back of [test 7](../../Manual/CustomFirmware/dIAG28/Test07.md). Removing JP1 and JP2 is no solution: it interrupts **DA0** and **DA1**, and D2 stays connected between them on the card side.
+- **Empty riser, as a tap for a logic analyser:** works without changes. Without N30 nothing drives **DA0**, so the LEDs do no harm. They stay dark, which says nothing about the supply. Use TPA12 as the ground for the CPU side, not TPA02. The connections are on the [DSView decoders](../DSView.md#connecting-to-socket-x30) page.
+- **Resistor with the empty riser:** fit 4.7 to 10 kΩ between TPA16 (**D6**) and TPA11 (supply zero). Without N30 the CPU can read the option strap as 0, and then the meter measures in High Speed Mode (HSM). Remove the resistor when N30 goes in. See [The resistor on D6](../DSView.md#the-resistor-on-d6).
+- **Riser with N30 in it:** lift one leg of **R1** and one of **R2** first. Otherwise an LED conducts when **DA0** is 1 and **DA1** is 0, and the two lines pull each other to a wrong level. That disturbs reading from N32 and the loop-back of [test 7](../../CustomFirmware/dIAG28/Test07.md). Removing JP1 and JP2 is no solution: it interrupts **DA0** and **DA1**, and D2 stays connected between them on the card side.
 
 > [!WARNING]
 > Pins 1-8 of X30 belong to the outguard side, pins 11-19 to the measuring circuit. Don't connect probe grounds to both sides at the same time: that bridges the isolation.
@@ -87,4 +91,6 @@ In X30 the supply is on other pins: supply zero on pin 11 and -5V on pin 12. The
 > The part about the riser with N30 in it follows from the schematics. It has not been tested on a meter.
 
 ---
-Risercard › **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- menu: made by a script, do not edit -->
+**Risercard:** **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
+<!-- /menu -->

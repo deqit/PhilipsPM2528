@@ -13,7 +13,7 @@ This expansion board turns the displayed reading into a DC voltage, for example 
 - Converting these digits into a voltage with a PWM DAC
 - Filtering and buffering the result to the **HI**/**LO** output
 
-The board sits on the outguard side: it gets its data, clock and supply through the galvanic separation (N30). Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../../Deepdive/Overview/README.md#outguard-zero)).
+The board sits on the outguard side: it gets its data, clock and supply through the galvanic separation (N30). Its logic runs between outguard zero (logic 0) and +5 V outguard (logic 1), not between -5 V and 0 V like the inguard cards (see [Outguard zero](../../Instrument/Introduction.md#outguard-zero)).
 
 ## Signal flow
 N31 receives the reading from the CPU through the galvanic separation N30 and turns it into a voltage on the back panel. N30 and N31 each sit in their own socket on the motherboard, which carries the signals between them and the output to the back-panel connector.
@@ -70,7 +70,7 @@ _N31 has no relays. Its PWM switch is described on the Schematics page._
 
 ## Testing
 - [Test 10](../../CustomFirmware/dIAG28/Test10.md) (dIAG28): the output voltage, the receiver and the counters
-- [DSView decoder PM2528 N31](../../../Deepdive/Tools/DSView.md#pm2528-n31): the reading and the output voltage decoded from the CPU bus, also without the card
+- [DSView decoder PM2528 N31](../../Tools/DSView.md#pm2528-n31): the reading and the output voltage decoded from the CPU bus, also without the card
 
 ---
 <!-- menu: made by a script, do not edit -->

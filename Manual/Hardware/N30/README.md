@@ -47,7 +47,7 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
-▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../../../Deepdive/Overview/README.md#measuring-zero-and-supply-zero).
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../../Instrument/Introduction.md#measuring-zero-and-supply-zero).
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
@@ -78,7 +78,7 @@ _N30 has no relays or analog switches._
 
 ## Testing
 - [Test 7](../../CustomFirmware/dIAG28/Test07.md) (dIAG28): the serial lines, the optocouplers and the option strap
-- [DSView decoder PM2528 N30](../../../Deepdive/Tools/DSView.md#pm2528-n30): the serial lines decoded from the CPU bus, also without the card
+- [DSView decoder PM2528 N30](../../Tools/DSView.md#pm2528-n30): the serial lines decoded from the CPU bus, also without the card
 
 ---
 <!-- menu: made by a script, do not edit -->

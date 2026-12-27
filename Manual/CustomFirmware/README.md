@@ -15,7 +15,7 @@ This part covers the firmware that was developed for this project. It doesn't re
 ## Which one to use
 For a repair, start with the dIAG28 Testrom: the cAL28 Testrom only works when the digital part is good. For the adjustments, go on with the cAL28 Testrom.
 
-There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. The cAL28 Testrom comes in two versions, because its tests don't fit in one pair. One [One ROM](../../Deepdive/Tools/README.md#one-rom) can hold them all.
+There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. The cAL28 Testrom comes in two versions, because its tests don't fit in one pair. One [One ROM](../Tools/Equipment.md#one-rom) can hold them all.
 
 | | [Philips](../PhilipsFirmware/README.md) | [dIAG28 Testrom](dIAG28/README.md) | [cAL28 Testrom](cAL28/README.md) |
 | - | - | - | - |

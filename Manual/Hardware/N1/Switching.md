@@ -94,7 +94,7 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 | Vhf | 200 mV |  |  | ● | ● |  |  |
 | Vhf | 2000 mV |  |  | ● |  | ● |  |
 
-In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) connects the HF unit N26 to N24 IN; it conducts whenever K1401 is off. That only matters in Vhf, the one function that uses N24 with K1401 off.
+In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) connects the line **N26_HFA** to N24 IN; it conducts whenever K1401 is off. That matters in the two functions that use N24 with K1401 off: A DC+AC, where K1610 puts the output of N22 on this line, and Vhf, where the signal comes from N26.
 
 ## Current shunts and N22 routing
 | Relay | Driven by | Switches |
@@ -108,7 +108,7 @@ In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) conn
 | **K1607** | D1701 P61 | N22 output to R1610/R1611 (200 µA) |
 | **K1608** | D1701 P63 | N22 output to R1612/R1613 (20 µA) |
 | **K1609** | D1703 P51 | Ties N22 LO (the 0 socket) to measuring zero |
-| **K1610** | D1701 P60 | N22 output to R1614 and N26 pin 12 (2 µA, and all A DC+AC ranges) |
+| **K1610** | D1701 P60 | N22 output to R1614 and the line **N26_HFA** (N26 pin 12, and V1401 to N24): 2 µA, and all A DC+AC ranges |
 
 | Function | Range | K1601 | K1602 | K1603 | K1604 | K1605 | K1606 | K1607 | K1608 | K1609 | K1610 |
 | - | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |

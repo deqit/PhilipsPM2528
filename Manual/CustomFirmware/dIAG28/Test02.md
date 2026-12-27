@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Test 2
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · **Test 2** · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · **Test 2** · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 Test 2 checks the outputs of the N2 expanders by signature analysis, like the Philips test 2 (display/keyboard LEDs). Every output line of D201 and D202 gets its own pattern; an analyser on a pin shows the signature below when the line works. The general description is on the [Signature analysis](SignatureAnalysis.md) page, the analyser settings are in the [Manual](Manual.md#connecting-the-analyser).
 
@@ -30,7 +34,7 @@ START, STOP, CLOCK and the ground are on the motherboard N1, around the CPU D180
 
 ![N2 /CS lines](assets/Testrom_N2_CSLines.png "N2 PCB: the /CS lines of D201 and D202 (QUAL)")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` and compare with the example capture of D201 pin 2: see [DSView decoders](../Tools/DSView.md#pm2528-sa). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz).
+**With DSView.** Load `PM2528-SA_DSView.dsc` and compare with the example capture of D201 pin 2: see [DSView decoders](../../../Deepdive/Tools/DSView.md#pm2528-sa). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz).
 
 **First check.** Put DATA on pin 24 of the expander (VCC, 0 V = logic 1): the decoder must show the logic-1 value of that device (D201 `59A4 (48 clocks)`, D202 `A70F (64 clocks)`) and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 
@@ -89,4 +93,6 @@ Test 2 · 64 clocks per round · logic 1 = **A70F**
 | P73 | 16 | Decimal point line 3 | `84UC` | `23U7` |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · **Test 2** · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · **Test 2** · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

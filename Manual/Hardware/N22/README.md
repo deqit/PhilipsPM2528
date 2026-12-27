@@ -75,7 +75,7 @@ flowchart LR
 | 19 | 🟧 **Supply zero** |  | ▽2 via ▽7 | Mainboard |  |
 
 ## Testing
-- [Test N22](../../../Deepdive/cAL28/TestN22.md) (cAL28): zero and gain
+- [Test N22](../../CustomFirmware/cAL28/TestN22.md) (cAL28): zero and gain
 
 ---
 <!-- menu: made by a script, do not edit -->

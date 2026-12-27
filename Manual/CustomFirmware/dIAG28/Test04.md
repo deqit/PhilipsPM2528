@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Test 4
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · **Test 4** · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · **Test 4** · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 Test 4 checks the motherboard expanders D1701-D1703 and the lines to the relays and the option cards by signature analysis, like the Philips test 4 (analog control). The general description is on the [Signature analysis](SignatureAnalysis.md) page, the analyser settings are in the [Manual](Manual.md#connecting-the-analyser).
 
@@ -31,7 +35,7 @@ All connections are on the motherboard N1: START, STOP, CLOCK and the ground aro
 
 ![N1 /CS lines](assets/Testrom_N1_CSLines.png "N1 PCB: the /CS lines of D1701-D1703 (QUAL)")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)); the channels and decoder fit this test as they are (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz). Only move the QUAL and DATA probes to the motherboard.
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../../Deepdive/Tools/DSView.md#pm2528-sa)); the channels and decoder fit this test as they are (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz). Only move the QUAL and DATA probes to the motherboard.
 
 **First check.** Put DATA on pin 24 of the expander (VCC, 0 V = logic 1): the decoder must show the logic-1 value of that device (D1701 and D1702 `A70F (64 clocks)`, D1703 `59A4 (48 clocks)`) and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 
@@ -112,4 +116,6 @@ Test 4 · 48 clocks per round · logic 1 = **59A4**
 | P73 | 16 | K1303+K2701 | `9A95` | `F331` |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · **Test 4** · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · **Test 4** · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

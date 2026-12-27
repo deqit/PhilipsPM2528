@@ -1,10 +1,14 @@
 # dIAG28 Testrom · Test 11
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 11** · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 11** · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 > [!NOTE]
 > I don't have the N30 and N32 cards, so test 11 has never run on real hardware. It's based on the schematics and the data sheets, and was only checked in an emulator with a model of the cards, including the HEF4738V.
 
-Test 11 checks the IEC bus interface [N32](../../Manual/Hardware/N32/README.md), like the Philips test 11. You need no controller: the card sends commands to itself, the CPU reads back what arrives, and the display shows the result. The test also finds the bus address that is set on the switches. A second part has [signatures](#part-sa-signatures) for almost every signal on the card.
+Test 11 checks the IEC bus interface [N32](../../Hardware/N32/README.md), like the Philips test 11. You need no controller: the card sends commands to itself, the CPU reads back what arrives, and the display shows the result. The test also finds the bus address that is set on the switches. A second part has [signatures](#part-sa-signatures) for almost every signal on the card.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -24,7 +28,7 @@ Normally a controller sends the commands on the bus. Here the card does it itsel
 - **atn** makes **ATN** active, through jumper JP2.
 - **ENDS** makes **EOI** active, and through the link also **DAV**. That's how the test clocks a byte in.
 
-The HEF4738V sees a normal bus with commands and data, and answers as it would to a real controller. After every step the CPU reads the status register D3207 and the received byte D3206 with **DLEN2**, and compares both with what they should be. See [Status and control words](../../Manual/Hardware/N32/Operation.md#status-and-control-words) for the bits.
+The HEF4738V sees a normal bus with commands and data, and answers as it would to a real controller. After every step the CPU reads the status register D3207 and the received byte D3206 with **DLEN2**, and compares both with what they should be. See [Status and control words](../../Hardware/N32/Operation.md#status-and-control-words) for the bits.
 
 ## What to expect
 Within two seconds the display changes to `t11.APP`, and every round updates it:
@@ -225,4 +229,6 @@ These were calculated from the order in the data sheet of the HEF4738V (A5 first
 The original test 11 used signature analysis, with the **AZ** line of the CPU as the clock. For tests [9](Test09.md#the-philips-data) and [10](Test10.md#the-philips-data) the data could be derived from the printed signatures. Here that only worked partly: a round has 208 clocks, and the test also was its own controller, with a data byte, a talker handshake and a serial poll. But for the exact bytes there are too many possibilities, so the printed signatures of the Philips manual don't apply to this test. Part SA has its own data and its own signatures.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 11** · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · **Test 11** · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

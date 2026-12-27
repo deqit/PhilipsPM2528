@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Manual
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 How to use the dIAG28 Testrom: preparing the meter, building the trigger button, and working the test menu. How the firmware works inside is on the [Internals](Internals.md) page.
 
@@ -14,7 +18,7 @@ How to use the dIAG28 Testrom: preparing the meter, building the trigger button,
   | `diag28_lo.bin` | D1810 | 2514.5 |
   | `diag28_hi.bin` | D1813 | 2515.6 |
 
-  Instead of two EPROMs you can use a single [One ROM](../Tools/README.md#one-rom) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/OneromSet.json` holds a set with the Philips firmware, one with this testrom and one with the [cAL28 Testrom](../cAL28/README.md); in all three, the second file is the one selected through X1.
+  Instead of two EPROMs you can use a single [One ROM](../../../Deepdive/Tools/README.md#one-rom) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/OneromSet.json` holds a set with the Philips firmware, one with this testrom and one with the [cAL28 Testrom](../cAL28/README.md); in all three, the second file is the one selected through X1.
 - A trigger button: a pushbutton and a 10 kΩ resistor (see [The trigger button](#the-trigger-button)).
 - For tests 2, 4 and 7 (and optionally 3): a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Data/DSView`).
 
@@ -47,7 +51,7 @@ Either in the empty N20 socket, or on the motherboard test points:
 | -5 V (logic 0) | pin 2 | TP1006 |
 | **XC20** | pin 15 | TP1013 |
 
-The socket is the easiest: a small plug-in board can carry the resistor and the button. See the [N20 edge connector](../../Manual/Hardware/N20/README.md#edge-connector) for the pin numbering.
+The socket is the easiest: a small plug-in board can carry the resistor and the button. See the [N20 edge connector](../../Hardware/N20/README.md#edge-connector) for the pin numbering.
 
 On the motherboard the three test points sit near the CPU D1809 and the EPROM sockets: TP1006 and TP1007 next to the display connector X201, TP1013 (marked XC20 on the board) in the row of test pins under D1810.
 
@@ -90,7 +94,7 @@ One press is one trigger, however long you hold it: after a press the button has
 | 99 | A demo of the 7-segment display and the LEDs in the buttons: text, a snake, a wave, a slot machine, lights, a big bang and a finale (29 s per round) | [Test 99](Test99.md) |
 
 ## Connecting the analyser
-For the SA tests (0, 2, 3, 4, 7, 9, 10, 11 and 12) you connect a signature analyser, or a logic analyser with the **PM2528 SA** decoder (see [DSView decoders](../Tools/DSView.md#pm2528-sa)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
+For the SA tests (0, 2, 3, 4, 7, 9, 10, 11 and 12) you connect a signature analyser, or a logic analyser with the **PM2528 SA** decoder (see [DSView decoders](../../../Deepdive/Tools/DSView.md#pm2528-sa)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
 
 ### Analyser settings
 | Setting | Edge | Signal |
@@ -126,4 +130,6 @@ On the display unit N2 the /CS of D201 and D202 comes from D212 (pins 4 and 5): 
 | A test never starts | The countdown restarts on every trigger: check that **XC20** stays at 0 V when the button is released |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · **Manual** · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

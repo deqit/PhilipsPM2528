@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Test 0
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test 0** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test 0** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 Test 0 checks the CPU itself, like the Philips test 0 (microprocessor). Phase 1 tests the internal RAM and the timer; if both pass, phase 2 writes signature patterns to CPU port P1. The general description is on the [Signature analysis](SignatureAnalysis.md) page, the analyser settings are in the [Manual](Manual.md#connecting-the-analyser).
 
@@ -57,7 +61,7 @@ Phase 1 needs no analyser: it shows its result on the display. For phase 2 all c
 
 ![N1 analyser connection points](assets/Testrom_N1_AnalyserPoints.png "N1 PCB: the connection points of the signature analyser")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)) and remove the QUAL channel from the PM2528 SA decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../../Deepdive/Tools/DSView.md#pm2528-sa)) and remove the QUAL channel from the PM2528 SA decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
 
 **First check.** Put DATA on an input pin, P1.0 (pin 27), P1.4 (pin 31) or P1.7 (pin 34): it's 1 all the time, so the decoder must show `UP73 (16 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong, not the board.
 
@@ -80,7 +84,9 @@ Measured at the CPU pins. 16 clocks per round, logic 1 = **UP73**.
 | P1.6 | 33 | **ENI** | `0UP8` |
 | P1.7 | 34 | **/INT0** (input) | `UP73` |
 
-**/INT0** reads `UP73` only while nothing pulls it low: an external start, the IEC bus or BCD START DVM would (see [Interrupts](../../Manual/PhilipsFirmware/Interrupts.md)). With N20 removed, **AZ** and **POL** are held high by the CPU's internal pull-ups.
+**/INT0** reads `UP73` only while nothing pulls it low: an external start, the IEC bus or BCD START DVM would (see [Interrupts](../../PhilipsFirmware/Interrupts.md)). With N20 removed, **AZ** and **POL** are held high by the CPU's internal pull-ups.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test 0** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test 0** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

@@ -1,7 +1,11 @@
 # cAL28 Testrom · Test N22
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- /menu -->
 
-Test N22 checks and adjusts the [DC Amplifier](../../Manual/Hardware/N22/README.md): the chopper, the zero and the gain. Run [test N20](TestN20.md) and [test N21](TestN21.md) first, because this test measures with the ADC.
+Test N22 checks and adjusts the [DC Amplifier](../../Hardware/N22/README.md): the chopper, the zero and the gain. Run [test N20](TestN20.md) and [test N21](TestN21.md) first, because this test measures with the ADC.
 
 > [!NOTE]
 > Work in progress: test N22 is new and hasn't been verified on a meter yet.
@@ -39,7 +43,7 @@ Steps 2 and 3 only use conversions in High Speed Mode (HSM), so the lamp in the 
 The display shows `22.A.` and three digits; A is the step. The first result is on its way when low bars appear: `_`, `__`, `___`.
 
 ### Step 1: hold still
-The three digits stay blank. Use this step to adjust the chopper with a scope: **/Chopper** on TP2201, the demodulator on TP2202 and the chopper amplifier on TP2203, against TP2205 (measuring zero). See [N22 Schematics](../../Manual/Hardware/N22/Schematics.md).
+The three digits stay blank. Use this step to adjust the chopper with a scope: **/Chopper** on TP2201, the demodulator on TP2202 and the chopper amplifier on TP2203, against TP2205 (measuring zero). See [N22 Schematics](../../Hardware/N22/Schematics.md).
 
 ### Step 2: zero
 The value is the offset in **µV at the input**, with the sign lamp for + or -. Turn **Voff** (R2217) until it's as close to `000` as possible.
@@ -66,7 +70,7 @@ Step 2 can also be used to set the front-panel trimmer **R1207** (I offset), whi
 This step is a check: a fixed error of one clock pulse can already change the result by about 0.05 %. For the final setting of **Gain ×10** (R2232), compare the 200 mV range of the original firmware with a reference DMM.
 
 > [!NOTE]
-> The gain of 10 needs a resistor on the mainboard, which relay K1303 connects (see [N22 Operation](../../Manual/Hardware/N22/Operation.md#gain)). Without it the gain is about 8.5.
+> The gain of 10 needs a resistor on the mainboard, which relay K1303 connects (see [N22 Operation](../../Hardware/N22/Operation.md#gain)). Without it the gain is about 8.5.
 
 ## When something is wrong
 | Symptom | Look at |
@@ -81,4 +85,6 @@ This step is a check: a fixed error of one clock pulse can already change the re
 > This table is worked out from the schematics.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · **Test N22** · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- /menu -->

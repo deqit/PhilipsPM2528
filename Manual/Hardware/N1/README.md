@@ -66,13 +66,13 @@ flowchart LR
 The firmware side of all this (port bits, addresses, internal memory) is described on the [Philips firmware](../../PhilipsFirmware/README.md) pages.
 
 ## Testing
-- [Test 0](../../../Deepdive/dIAG28/Test00.md) (dIAG28): the CPU and port P1
-- [Test 4](../../../Deepdive/dIAG28/Test04.md) (dIAG28): the port expanders and the relay lines
-- [Test 5](../../../Deepdive/dIAG28/Test05.md) (dIAG28): the mains sync, the watchdog and the ADC TEST switch
-- [Test 6](../../../Deepdive/dIAG28/Test06.md) (dIAG28): the interrupts
-- [Test 12](../../../Deepdive/dIAG28/Test12.md) (dIAG28): the address lines of the CPU
-- [Test N1](../../../Deepdive/cAL28/TestN01.md) (cAL28): the DC input divider and the current ranges
-- [Test N24](../../../Deepdive/cAL28/TestN24.md) (cAL28): the AC trimmers
+- [Test 0](../../CustomFirmware/dIAG28/Test00.md) (dIAG28): the CPU and port P1
+- [Test 4](../../CustomFirmware/dIAG28/Test04.md) (dIAG28): the port expanders and the relay lines
+- [Test 5](../../CustomFirmware/dIAG28/Test05.md) (dIAG28): the mains sync, the watchdog and the ADC TEST switch
+- [Test 6](../../CustomFirmware/dIAG28/Test06.md) (dIAG28): the interrupts
+- [Test 12](../../CustomFirmware/dIAG28/Test12.md) (dIAG28): the address lines of the CPU
+- [Test N1](../../CustomFirmware/cAL28/TestN01.md) (cAL28): the DC input divider and the current ranges
+- [Test N24](../../CustomFirmware/cAL28/TestN24.md) (cAL28): the AC trimmers
 
 ---
 <!-- menu: made by a script, do not edit -->

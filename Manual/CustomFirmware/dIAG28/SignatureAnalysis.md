@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Signature analysis
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+<!-- /menu -->
 
 Signature analysis (SA) checks digital circuits with a known bit stream: the firmware writes fixed patterns to the outputs, and a signature analyser compresses what it sees on a line into four characters. When the signature at a test point matches the table on the test's page, the line works; when it doesn't, the fault lies between the CPU and that point.
 
@@ -32,7 +36,7 @@ Five tests use another CLOCK, all without QUAL: tests 7, 9, 10 and 11 clock on *
 How the firmware runs the tests is on the [Internals](Internals.md#the-sa-engine) page.
 
 ## Logic analyser (DSView)
-A DreamSourceLab logic analyser works as well as a dedicated analyser, with the decoder **PM2528 SA**. Installing it, its settings, the ready configuration and an example capture are on the [DSView decoders](../Tools/DSView.md#pm2528-sa) page.
+A DreamSourceLab logic analyser works as well as a dedicated analyser, with the decoder **PM2528 SA**. Installing it, its settings, the ready configuration and an example capture are on the [DSView decoders](../../../Deepdive/Tools/DSView.md#pm2528-sa) page.
 
 With START and STOP on the same signal, a dedicated analyser such as the HP 5004A closes the window on one **SRUP** edge and opens a new one on the next: you get a signature every second round. The PM2528 SA decoder closes the window and opens the next one on the same edge, so it gives a signature every round.
 
@@ -62,4 +66,6 @@ The engine knows three target kinds: an 8243 port (`SA_K_8243`), CPU port P1 (`S
 Signatures are given at the 8243 pins (tests 0, 7, 9, 10, 11 and 12: at the pins named on the test's page). Behind an inverting stage (the ULN2003s D1704 and D203) the signature is the pin value XOR the logic-1 value: the test pages give it in the **Inverted** column. A line stuck at 0 reads `0000`, a line stuck at 1 reads the logic-1 value.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · **Signature analysis** · [Internals](Internals.md)
+<!-- /menu -->

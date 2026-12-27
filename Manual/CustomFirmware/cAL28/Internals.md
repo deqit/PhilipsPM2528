@@ -1,5 +1,9 @@
 # cAL28 Testrom · Internals
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
+<!-- /menu -->
 
 How the cAL28 Testrom works inside. The source is in the folder `Firmware/Custom/cAL28` of this repository. How to use the testrom is in the [Manual](Manual.md).
 
@@ -77,7 +81,7 @@ stateDiagram-v2
 The routines in `_common` are described on the [Internals](../dIAG28/Internals.md) page of the dIAG28 Testrom.
 
 ## Keys
-`KeyScan` reads two columns of the [keyboard](../../Manual/Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (MAN and EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
+`KeyScan` reads two columns of the [keyboard](../../Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (MAN and EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
 
 | Event | When |
 | - | - |
@@ -102,7 +106,7 @@ The press that starts a test can't become a long press: `MenuTask` clears the ho
 | `AdcCounterPair` | Reads two digits of the counter D1806 |
 | `AdcDeviation` | The count minus its nominal value (200.000, or 40.000 with HSM), as a signed 16-bit number |
 
-`AdcConvert` starts the conversion, counts the **XC20** pulses on T1 and waits for **AZ**. The wait loop takes exactly 400 cycles per round, 1 ms, so the number of rounds is the duration of the conversion. After 255 ms it gives up. The count is the number of **XC20** pulses × 20.000 plus the counter, as in the [original firmware](../../Manual/PhilipsFirmware/Measure.md#convert), but without its correction for HSM.
+`AdcConvert` starts the conversion, counts the **XC20** pulses on T1 and waits for **AZ**. The wait loop takes exactly 400 cycles per round, 1 ms, so the number of rounds is the duration of the conversion. After 255 ms it gives up. The count is the number of **XC20** pulses × 20.000 plus the counter, as in the [original firmware](../../PhilipsFirmware/Measure.md#convert), but without its correction for HSM.
 
 A conversion takes up to 200 ms, too long to leave the keys alone. So the wait loop also looks at the keyboard rows once per ms, with both columns low. When a key is down, it breaks off the conversion with **SAZ**, and the main loop handles the key. No conversion starts while a key is down.
 
@@ -142,7 +146,7 @@ Test N21 (`Tests/Test_N21/Test_N21.a48`) does one conversion per pass, and works
 
 The sums are 16 bits. A pair that would make them overflow isn't added: the display then shows `---` with the sign, and the step starts again. The 16-bit routines are in `Arithmetic.a48`; the numbers are in R7:R6. After a key press the pair starts again, and the sum so far is kept.
 
-`MainsSync` (`MainsSync.a48`) lets every conversion of test N21 start on a mains pulse of the status port D1814, as the [original firmware](../../Manual/PhilipsFirmware/Measure.md#mains-sync) does for its normal conversions. Step 1 always uses the pulse on D7. Steps 2 and 3 use D7 and D6 in turn, pair by pair: they are half a period apart, so an error by hum averages out. Without pulses it goes on after 26 ms.
+`MainsSync` (`MainsSync.a48`) lets every conversion of test N21 start on a mains pulse of the status port D1814, as the [original firmware](../../PhilipsFirmware/Measure.md#mains-sync) does for its normal conversions. Step 1 always uses the pulse on D7. Steps 2 and 3 use D7 and D6 in turn, pair by pair: they are half a period apart, so an error by hum averages out. Without pulses it goes on after 26 ms.
 
 Step 5 (`Tests/Test_N21/Test_N21_Step5.a48`, in bank 1) has its own timing: `T21Step` calls `T21Recovery` before it looks at the keys and the waiting time. `S_PHASE` counts the four quarters of the pause (0 to 3), then comes the rested conversion (4) and the row of nine (5). `S_DEV` keeps the rested value. The pause goes on while a key is down. In the row a key makes auto-zero longer, so the row then starts again, with the same rested value. Every conversion starts on the pulse on D7.
 
@@ -241,4 +245,6 @@ The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware/Custom` 
 The two files of a version belong together: always program both from the same build. After a change in `Firmware/Custom/_common`, build the dIAG28 Testrom again as well.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
+<!-- menu: made by a script, do not edit -->
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
+<!-- /menu -->

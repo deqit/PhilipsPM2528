@@ -73,7 +73,7 @@ The logic runs between -5 V (logic 0) and supply zero (logic 1), see [Logic leve
 _N20 is pure CMOS logic: it has no relays or analog switches._
 
 ## Testing
-- [Test N20](../../../Deepdive/cAL28/TestN20.md) (cAL28): control signals, ramp-up time and counting, and a loop for the scope
+- [Test N20](../../CustomFirmware/cAL28/TestN20.md) (cAL28): control signals, ramp-up time and counting, and a loop for the scope
 
 ---
 <!-- menu: made by a script, do not edit -->

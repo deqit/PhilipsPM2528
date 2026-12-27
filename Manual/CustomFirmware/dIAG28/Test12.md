@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Test 12
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · **Test 12** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · **Test 12** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 Test 12 is the free run, after the Philips free-run test. Philips put a free-run simulator in the ROM socket, so the CPU read NOPs and its address lines counted. The CPU can't do without the ROM, so the test runs a loop of NOPs at the end of the ROM, 0x7C0-0x7FF: the address lines count the same way, and the signatures check the CPU, the address latch and the address and data lines up to the ROM.
 
@@ -39,7 +43,7 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 2716 pin | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 23 | 22 | 19 |
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)) and change it for this test:
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../../Deepdive/Tools/DSView.md#pm2528-sa)) and change it for this test:
 1. Connect TP1008 to a free channel (for example channel 5) and name it ALE. Channels 1 (**PROG**) and 2 (/CS) are not used.
 2. In the PM2528 SA decoder: CLOCK = **ALE**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on the EPROM pin.
 3. Sample at **10 MHz**. At 5 MHz the **ALE** pulse (high for about 0.5 µs) is only 2-3 samples wide, and the decoder warns about short clock pulses.
@@ -67,4 +71,6 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | A6-A10 | `A70F` |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · **Test 12** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · **Test 12** · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

@@ -1,7 +1,11 @@
 # dIAG28 Testrom
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** **dIAG28 Testrom** · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
-The dIAG28 Testrom is test firmware for the PM2528, developed for this project. It takes the place of the two original EPROMs, 2514.5 in socket D1810 and 2515.6 in D1813, and turns the meter into its own test set: it checks the digital side of the instrument, from the CPU through the display unit to the expanders that drive the relays, so a fault can be traced to a card, a chip or a single line. It builds on the analysis of the original firmware (see [Philips firmware](../../Manual/PhilipsFirmware/README.md)), but it is a new program, not a modified copy. For the analog side there is a companion, the [cAL28 Testrom](../cAL28/README.md); the [Deepdive index](../README.md#firmware) compares the two with the original firmware.
+The dIAG28 Testrom is test firmware for the PM2528, developed for this project. It takes the place of the two original EPROMs, 2514.5 in socket D1810 and 2515.6 in D1813, and turns the meter into its own test set: it checks the digital side of the instrument, from the CPU through the display unit to the expanders that drive the relays, so a fault can be traced to a card, a chip or a single line. It builds on the analysis of the original firmware (see [Philips firmware](../../PhilipsFirmware/README.md)), but it is a new program, not a modified copy. For the analog side there is a companion, the [cAL28 Testrom](../cAL28/README.md); the [Custom firmware](../README.md#which-one-to-use) page compares the two with the original firmware.
 
 ![PM2528 front panel showing dIAG28](assets/Testrom_Splashscreen.jpg "The PM2528 with the dIAG28 Testrom: the start-up screen")
 
@@ -50,7 +54,7 @@ The testrom now fills two ROM images of 2 KB each, 4 KB in total. That's all the
 - **More than signatures.** The option-card tests don't only send patterns for the analyser. Most of them also check the card themselves and show the result on the display, so you can often find a fault without an analyser.
 - **Both images are needed.** They belong together: always fit both, from the same build. If tests 0-4 work but tests 5-11 crash, look at the EPROM in D1813, its socket and its select line.
 
-The price is that the two images belong together: always program both from the same build, and always replace both EPROMs. One [One ROM](../Tools/README.md#one-rom) can also serve both images (see [What you need](Manual.md#what-you-need)). How the program jumps between the two is on the [Internals](Internals.md#two-rom-banks) page.
+The price is that the two images belong together: always program both from the same build, and always replace both EPROMs. One [One ROM](../../../Deepdive/Tools/README.md#one-rom) can also serve both images (see [What you need](Manual.md#what-you-need)). How the program jumps between the two is on the [Internals](Internals.md#two-rom-banks) page.
 
 ## Signature analysis
 Signature analysis writes fixed bit streams to the outputs and lets an analyser compress what it sees on a line into four characters. A correct signature means the line works from the CPU to the probe; a wrong one means the fault lies somewhere in between. With a few signatures along a signal path you can find the point where it goes wrong. All you need is a signature analyser, or a logic analyser with a signature decoder: for DSView this repository has one that works with the PM2528 directly. See [Signature analysis](SignatureAnalysis.md).
@@ -64,4 +68,6 @@ Signature analysis writes fixed bit streams to the outputs and lets an analyser 
 | [Internals](Internals.md) | How the firmware works: program flow, the test state machine, the SA engine, the two ROM banks, memory map and building |
 
 ---
-dIAG28 Testrom › **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** **Overview** · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

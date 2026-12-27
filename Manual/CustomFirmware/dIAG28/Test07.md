@@ -1,16 +1,20 @@
 # dIAG28 Testrom · Test 7
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · **Test 7** · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · **Test 7** · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 > [!NOTE]
 > I don't have the N30 card, so test 7 has never run on real hardware. It's based on the schematic and was only checked in an emulator with a model of the card. The signatures are calculated, not measured.
 
-Test 7 checks the galvanic separation [N30](../../Manual/Hardware/N30/README.md), like the Philips test 7. N30 carries the serial data for the option boards across the isolation barrier, so test it before you suspect an option board. The test does two things at the same time: signature analysis of the card, and a loop-back check that needs only a piece of wire and shows its result on the display. Start with the loop-back: it covers most of the card without an analyser.
+Test 7 checks the galvanic separation [N30](../../Hardware/N30/README.md), like the Philips test 7. N30 carries the serial data for the option boards across the isolation barrier, so test it before you suspect an option board. The test does two things at the same time: signature analysis of the card, and a loop-back check that needs only a piece of wire and shows its result on the display. Start with the loop-back: it covers most of the card without an analyser.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
 ## What it does
-N30 sits on the CPU bus, at two I/O addresses (see [N30 Operation](../../Manual/Hardware/N30/Operation.md#how-it-works)). In each of the 16 steps the test writes both once:
+N30 sits on the CPU bus, at two I/O addresses (see [N30 Operation](../../Hardware/N30/Operation.md#how-it-works)). In each of the 16 steps the test writes both once:
 
 | Order | Address | Bits | Pattern | Goes to |
 | :-: | - | - | - | - |
@@ -29,7 +33,7 @@ A read makes a **CLOCK** pulse too, but no **/WR** pulse, so it doesn't count in
 
 ## Setup
 1. Switch the meter off and pull the mains plug.
-2. Put N30 in its socket X30, on an extender card if you want to measure on it. The [Risercard](../Risercard/README.md#n30-in-socket-x30) needs a small change first.
+2. Put N30 in its socket X30, on an extender card if you want to measure on it. The [Risercard](../../../Deepdive/Risercard/README.md#n30-in-socket-x30) needs a small change first.
 3. Disconnect the option boards: take N31 out of socket X31 and unplug the flat cable of N32 or N34 from X1901. The test sends them random data, and N32 and N34 drive **DA1**.
 4. For the loop-back: link pin 2 of the N30 connector X3001 (**DA1**) to pin 1 (**DA0**). Later you move the wire from pin 1 to pins 6, 5 and 4 (see [What to expect](#what-to-expect)).
 5. For signatures on the outguard side: link pin 12 (-5 V) to pin 8 (outguard zero), as in the Philips procedure. Both sides of N30 then have the same logic 0, so one analyser ground fits both.
@@ -52,7 +56,7 @@ The analyser settings differ from the general ones in the [Manual](Manual.md#con
 
 **Threshold.** The outputs of D3005 (pins 3, 5, 7 and 9) drive the LEDs of the optocouplers and don't go fully low: their logic 0 is about 1.5 V above -5 V. Set the threshold of the analyser above that, for example at 2.5 V.
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../Tools/DSView.md#pm2528-sa)) and change it for this test:
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../../Deepdive/Tools/DSView.md#pm2528-sa)) and change it for this test:
 1. Connect TP1009 to a free channel and name it /WR. Channels 1 (**PROG**) and 2 (/CS) are not used.
 2. In the PM2528 SA decoder: CLOCK = **/WR**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on N30.
 3. Sample faster than for the other tests, at 20 MHz or more. The CPU takes its data off the bus shortly after the rising edge of **/WR**, and the latches of N30 switch at that same edge: with slow sampling the decoder may catch the new value instead of the old one.
@@ -150,4 +154,6 @@ These need the link between pins 12 and 8.
 **CLOCK** has no useful signature: the pulse comes about 15 µs after the write, so at the clock edge the line is always at rest. Check it with a scope: one pulse on X3001 pin 3 for every read or write of 0x08.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · **Test 7** · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · **Test 7** · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

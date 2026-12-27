@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Test 6
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · **Test 6** · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · **Test 6** · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 Test 6 checks the interrupt controller, like the Philips test 6. Philips shows `int 1`, `int 2` and `int 3` one after the other; test 6 of the dIAG28 Testrom watches all three interrupt sources at the same time and shows each result as a digit of bars, as [test 5](Test05.md) does. It uses no signature analysis, so you need no analyser.
 
@@ -10,7 +14,7 @@ Test 6 checks the interrupt controller, like the Philips test 6. Philips shows `
 No analyser: the display shows the result. Take out N20 (see the warning above) and connect the trigger button to **XC20**, as described in [The trigger button](Manual.md#the-trigger-button); you need it only to leave the test. For the external start you need access to the rear EXT START BNC (X6).
 
 ## What it does
-Three sources share the single interrupt input **/INT** of the CPU (see [Interrupt controller](../../Manual/Hardware/N1/Digital.md#interrupt-controller)):
+Three sources share the single interrupt input **/INT** of the CPU (see [Interrupt controller](../../Hardware/N1/Digital.md#interrupt-controller)):
 
 | Source | Path | Latch |
 | - | - | - |
@@ -52,4 +56,6 @@ The EXT START input reacts to an edge: C1903 (10 nF) passes the change when you 
 | C stays blank | The EXT START circuit: X6, R1901, C1903, V1903, B1801, D1808 |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · **Test 6** · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · **Test 6** · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

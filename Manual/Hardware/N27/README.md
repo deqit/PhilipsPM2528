@@ -67,7 +67,7 @@ flowchart LR
 ## Testing
 There is no test for the card itself.
 
-- [Test 4](../../../Deepdive/dIAG28/Test04.md) (dIAG28): only the control lines to the card
+- [Test 4](../../CustomFirmware/dIAG28/Test04.md) (dIAG28): only the control lines to the card
 
 ---
 <!-- menu: made by a script, do not edit -->

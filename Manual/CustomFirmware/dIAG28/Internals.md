@@ -1,5 +1,9 @@
 # dIAG28 Testrom · Internals
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
+<!-- /menu -->
 
 How the dIAG28 Testrom works inside. The source is in the folder `Firmware/Custom/dIAG28` of this repository. The code it shares with the [cAL28 Testrom](../cAL28/README.md) is in `Firmware/Custom/_common`: the start state of the relays and lamps, the 7-segment display, the decimal points, a number as two digits, the 10 ms delay and the watchdog pulse. How to use the testrom is in the [Manual](Manual.md); the signature-analysis scheme, the patterns and the data format are on the [Signature analysis](SignatureAnalysis.md) page.
 
@@ -52,7 +56,7 @@ The trigger is a pushbutton on **XC20**, the T1 input of the CPU, as in the Phil
 - `TestIsNextPressed` reads the counter (`MOV A,T`). Not 0: a trigger (C = 1); the counter is cleared and a lock-out starts.
 - During the lock-out the counter is cleared on every pass. While T1 is low (button held) the lock-out starts again, so it ends `TS_TRIG_LOCK` passes (200 ms) after the release. The bounce of press and release gives one trigger.
 
-The interrupt input isn't used: a key press, an external start and a watchdog time-out all arrive on **/INT** (see [Interrupts](../../Manual/PhilipsFirmware/Interrupts.md)), and **ENI** is left high, which holds both interrupt latches cleared. Only tests 6 and 8 set it low to arm them; `TestEnterMenu` sets it high again, and sets **/INT0** (P1.7) high as well, so it is an input.
+The interrupt input isn't used: a key press, an external start and a watchdog time-out all arrive on **/INT** (see [Interrupts](../../PhilipsFirmware/Interrupts.md)), and **ENI** is left high, which holds both interrupt latches cleared. Only tests 6 and 8 set it low to arm them; `TestEnterMenu` sets it high again, and sets **/INT0** (P1.7) high as well, so it is an input.
 
 ## Tests as tasks
 Every test is a task of the main loop. It has two entry points, `TST_TestnnInit` and `TST_TestnnStep` (nn = the test number: `TST_Test05Init`, `TST_Test05Step`):
@@ -220,7 +224,7 @@ After a reset all P1 lines are high. `InitPortP1` clears **SRUP** (P1.2), **HSM*
 `InitRelays` writes the relay bytes the original firmware uses for VDC on the highest range, in the same order as the original TaskReconfigure. The input is then on the 1000 V divider, the current source and the shunts are off, the ADC multiplexer selects NORM and **/DH_SAMPLE** is high.
 
 ### Indicators
-`InitIndicators` switches every lamp on N2 off and sets the keyboard columns low, with the values the original firmware uses. The polarity differs per line; see the expander ports [N2 D201](../../Manual/PhilipsFirmware/Ports.md#n2-d201-keyboard-and-mode-leds) and [N2 D202](../../Manual/PhilipsFirmware/Ports.md#n2-d202-function-unit-sign-and-decimal-point) on the Ports page.
+`InitIndicators` switches every lamp on N2 off and sets the keyboard columns low, with the values the original firmware uses. The polarity differs per line; see the expander ports [N2 D201](../../PhilipsFirmware/Ports.md#n2-d201-keyboard-and-mode-leds) and [N2 D202](../../PhilipsFirmware/Ports.md#n2-d202-function-unit-sign-and-decimal-point) on the Ports page.
 
 ### Trigger
 `InitTrigger` clears the CPU's counter, starts it on T1 and clears the lock-out; see [The trigger](#the-trigger).
@@ -242,4 +246,6 @@ The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware/Custom` 
 A second `.TF` line in `Main.a48`, followed by `.or $0000`, closes the first file and starts the second. The two files belong together: always program both from the same build. After a change in `Firmware/Custom/_common`, build both versions of the cAL28 Testrom again as well.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · **Internals**
+<!-- /menu -->

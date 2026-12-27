@@ -11,22 +11,10 @@ An explanation of how the PM2528 works, board by board. If you're new to the met
 - See [Display Unit (N2)](../Manual/Hardware/N2/README.md "Display Unit (N2)")
 ### Firmware
 - See [Firmware: memory, I/O and ports](../Manual/PhilipsFirmware/README.md "Firmware: memory, I/O and ports")
-- See [dIAG28 Testrom: test firmware](dIAG28/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
-- See [cAL28 Testrom: calibration firmware](cAL28/README.md "cAL28 Testrom: calibration firmware for the analog boards")
+- See [dIAG28 Testrom: test firmware](../Manual/CustomFirmware/dIAG28/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
+- See [cAL28 Testrom: calibration firmware](../Manual/CustomFirmware/cAL28/README.md "cAL28 Testrom: calibration firmware for the analog boards")
 
-There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. The cAL28 Testrom comes in two versions, because its tests don't fit in one pair. One [One ROM](Tools/README.md#one-rom) can hold them all.
-
-| | [Philips](../Manual/PhilipsFirmware/README.md) | [dIAG28 Testrom](dIAG28/README.md) | [cAL28 Testrom](cAL28/README.md) |
-| - | - | - | - |
-| Purpose | Normal use: the meter as Philips made it | Find a fault in the digital part | Check and adjust the analog part |
-| Works on | The whole meter | CPU, display, keys, relay drivers, interrupts, option cards | N20 to N25, and N1 |
-| Card N20 | In | Taken out | In |
-| Operated with | The front keys, or the IEC bus | A trigger button on **XC20** | The front keys |
-| You need | - | For most tests a signature analyser | For test N20 nothing; a reference meter for N21; a scope and a stable voltage for N22; five resistors for N23; a function generator, a scope and a true rms meter for N24 and N25, and a current source up to 1 A for N1 |
-| Images in `Firmware` | `Philips` | `Custom/dIAG28` | `Custom/cAL28` |
-| Tests | - | 0 to 12, and 99 | cAL28-1: N20 to N23; cAL28-2: N24, N25 and N1 |
-
-For a repair, start with the dIAG28 Testrom: the cAL28 Testrom only works when the digital part is good. For the adjustments, go on with the cAL28 Testrom.
+The [Custom firmware](../Manual/CustomFirmware/README.md#which-one-to-use) page compares the three firmwares.
 
 ### ADC
 - See [ADC Overview](../Manual/Hardware/ADC/README.md "The ADC in more detail")

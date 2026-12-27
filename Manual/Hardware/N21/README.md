@@ -70,7 +70,7 @@ flowchart LR
 | 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector), 0/-5 V | ADC Control | TP2109 |
 
 ## Testing
-- [Test N21](../../../Deepdive/cAL28/TestN21.md) (cAL28): noise, fixed error, references and auto-zero
+- [Test N21](../../CustomFirmware/cAL28/TestN21.md) (cAL28): noise, fixed error, references and auto-zero
 
 ---
 <!-- menu: made by a script, do not edit -->

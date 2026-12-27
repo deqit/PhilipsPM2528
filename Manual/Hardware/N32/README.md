@@ -96,7 +96,7 @@ One 7-way DIP switch at the back (S3201) sets the bus address (switches 1-5: A5-
 _N32 has no relays or analog switches._
 
 ## Testing
-- [Test 11](../../../Deepdive/dIAG28/Test11.md) (dIAG28): the bus interface and the address switches
+- [Test 11](../../CustomFirmware/dIAG28/Test11.md) (dIAG28): the bus interface and the address switches
 - [DSView decoder PM2528 N32](../../../Deepdive/Tools/DSView.md#pm2528-n32): the words, characters and messages decoded from the CPU bus
 
 ---

@@ -78,7 +78,7 @@ In X30 the supply is on other pins: supply zero on pin 11 and -5V on pin 12. The
 
 - **Empty riser, as a tap for a logic analyser:** works without changes. Without N30 nothing drives **DA0**, so the LEDs do no harm. They stay dark, which says nothing about the supply. Use TPA12 as the ground for the CPU side, not TPA02. The connections are on the [DSView decoders](../Tools/DSView.md#connecting-to-socket-x30) page.
 - **Resistor with the empty riser:** fit 4.7 to 10 kΩ between TPA16 (**D6**) and TPA11 (supply zero). Without N30 the CPU can read the option strap as 0, and then the meter measures in High Speed Mode (HSM). Remove the resistor when N30 goes in. See [The resistor on D6](../Tools/DSView.md#the-resistor-on-d6).
-- **Riser with N30 in it:** lift one leg of **R1** and one of **R2** first. Otherwise an LED conducts when **DA0** is 1 and **DA1** is 0, and the two lines pull each other to a wrong level. That disturbs reading from N32 and the loop-back of [test 7](../dIAG28/Test07.md). Removing JP1 and JP2 is no solution: it interrupts **DA0** and **DA1**, and D2 stays connected between them on the card side.
+- **Riser with N30 in it:** lift one leg of **R1** and one of **R2** first. Otherwise an LED conducts when **DA0** is 1 and **DA1** is 0, and the two lines pull each other to a wrong level. That disturbs reading from N32 and the loop-back of [test 7](../../Manual/CustomFirmware/dIAG28/Test07.md). Removing JP1 and JP2 is no solution: it interrupts **DA0** and **DA1**, and D2 stays connected between them on the card side.
 
 > [!WARNING]
 > Pins 1-8 of X30 belong to the outguard side, pins 11-19 to the measuring circuit. Don't connect probe grounds to both sides at the same time: that bridges the isolation.

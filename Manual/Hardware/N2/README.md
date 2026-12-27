@@ -61,9 +61,9 @@ flowchart LR
 _N2 has no relays or analog switches._
 
 ## Testing
-- [Test 1](../../../Deepdive/dIAG28/Test01.md) (dIAG28): the lamps, digits and decimal points
-- [Test 2](../../../Deepdive/dIAG28/Test02.md) (dIAG28): the outputs of the port expanders
-- [Test 3](../../../Deepdive/dIAG28/Test03.md) (dIAG28): the keys
+- [Test 1](../../CustomFirmware/dIAG28/Test01.md) (dIAG28): the lamps, digits and decimal points
+- [Test 2](../../CustomFirmware/dIAG28/Test02.md) (dIAG28): the outputs of the port expanders
+- [Test 3](../../CustomFirmware/dIAG28/Test03.md) (dIAG28): the keys
 
 ---
 <!-- menu: made by a script, do not edit -->

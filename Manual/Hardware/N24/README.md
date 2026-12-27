@@ -76,7 +76,7 @@ flowchart LR
 _N24 has no relays. Its only switches are the chopper FETs of the offset servo, described under Operation._
 
 ## Testing
-- [Test N24](../../../Deepdive/cAL28/TestN24.md) (cAL28): gain, frequency response and crest factor detector
+- [Test N24](../../CustomFirmware/cAL28/TestN24.md) (cAL28): gain, frequency response and crest factor detector
 
 ---
 <!-- menu: made by a script, do not edit -->

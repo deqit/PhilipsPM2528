@@ -24,7 +24,7 @@ Everything is in `Data/DSView`: the decoders in `Decoders`, ready settings in `C
 2. Restart DSView.
 
 ## Connecting to socket X30
-This is the setup for PM2528 N30 and the decoders stacked on it. The connections for PM2528 SA are in the [dIAG28 manual](../dIAG28/Manual.md#connecting-the-analyser).
+This is the setup for PM2528 N30 and the decoders stacked on it. The connections for PM2528 SA are in the [dIAG28 manual](../../Manual/CustomFirmware/dIAG28/Manual.md#connecting-the-analyser).
 
 > [!WARNING]
 > **-5V** belongs to the measuring circuit, which floats with the input terminals. The analyser connects it to the ground of the computer, so whatever is on the 0 socket ends up at computer ground too. Leave the input terminals open, or use only a floating low-voltage source such as a battery. Never measure mains or other high voltages with the analyser connected.
@@ -128,7 +128,7 @@ This decoder shows what the BCD output receives over **DLEN2** and **DLEN3**: th
 - With an IEC board in the meter, the same select lines carry another protocol, and the decoder shows no readings.
 
 ## PM2528 SA
-This is a signature analyser for the tests of the [dIAG28 Testrom](../dIAG28/README.md), based on the Signature decoder of sigrok. What signatures are and how to read them is on the [Signature analysis](../dIAG28/SignatureAnalysis.md) page. It can be installed alongside the original decoder.
+This is a signature analyser for the tests of the [dIAG28 Testrom](../../Manual/CustomFirmware/dIAG28/README.md), based on the Signature decoder of sigrok. What signatures are and how to read them is on the [Signature analysis](../../Manual/CustomFirmware/dIAG28/SignatureAnalysis.md) page. It can be installed alongside the original decoder.
 
 **What it adds.** The original has no QUAL input, and it only looks at START and STOP on clock edges, so it misses the short **SRUP** pulse. PM2528 SA has an optional QUAL channel (active level selectable, low by default) and latches the START and STOP edges. STOP is optional too: connect **SRUP** to START only, and it's used for both.
 

@@ -1,5 +1,9 @@
 # cAL28 Testrom · Manual
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · **Manual** · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
+**cAL28 Testrom:** [Overview](README.md) · **Manual** · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 How to use the cAL28 Testrom: preparing the meter and working the menu. How the firmware works inside is on the [Internals](Internals.md) page.
 
@@ -11,7 +15,7 @@ How to use the cAL28 Testrom: preparing the meter and working the menu. How the 
   | D1810 | 2514.5 | `cal28-1_lo.bin` | `cal28-2_lo.bin` |
   | D1813 | 2515.6 | `cal28-1_hi.bin` | `cal28-2_hi.bin` |
 
-  Or a single [One ROM](../Tools/README.md#one-rom) that serves both files, wired as for the [dIAG28 Testrom](../dIAG28/Manual.md#what-you-need). `Firmware/OneromSet.json` holds all four firmwares. The image select jumpers of the One ROM choose one of them:
+  Or a single [One ROM](../../../Deepdive/Tools/README.md#one-rom) that serves both files, wired as for the [dIAG28 Testrom](../dIAG28/Manual.md#what-you-need). `Firmware/OneromSet.json` holds all four firmwares. The image select jumpers of the One ROM choose one of them:
 
   | Firmware | SEL_A | SEL_B |
   | - | :-: | :-: |
@@ -67,4 +71,6 @@ Many results are bars, as in the dIAG28 Testrom: a digit uses only its three hor
 | The menu doesn't react to the keys | The keys OFFSET, UP, DOWN and AUTO share one column of the keyboard: check them with [test 3](../dIAG28/Test03.md) of the dIAG28 Testrom |
 
 ---
-cAL28 Testrom › [Overview](README.md) · **Manual** · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**cAL28 Testrom:** [Overview](README.md) · **Manual** · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- /menu -->

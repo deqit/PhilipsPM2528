@@ -139,7 +139,7 @@ The interrupt handler (0x0003) sees **/INT0** low, pulses **DLEN2** (`N30Prepare
 - **mixed:** an IEC board event.
 
 > [!NOTE]
-> On N34 the **DLEN2** pulse is also the clear of D3405. If the clear arrives before the bits are read, the firmware sees all ones and starts only in T2; if not, all zeros and it starts in T1 and T2. The **DLEN2** pulse is very short and passes through the optocouplers of N30, so this depends on timing. Needs a measurement: [test 8](../../../Deepdive/dIAG28/Test08.md) of the dIAG28 Testrom shows it in digit C.
+> On N34 the **DLEN2** pulse is also the clear of D3405. If the clear arrives before the bits are read, the firmware sees all ones and starts only in T2; if not, all zeros and it starts in T1 and T2. The **DLEN2** pulse is very short and passes through the optocouplers of N30, so this depends on timing. Needs a measurement: [test 8](../../CustomFirmware/dIAG28/Test08.md) of the dIAG28 Testrom shows it in digit C.
 
 ---
 <!-- menu: made by a script, do not edit -->

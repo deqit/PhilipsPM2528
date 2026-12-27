@@ -92,8 +92,8 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 _N34 has no relays or analog switches._
 
 ## Testing
-- [Test 8](../../../Deepdive/dIAG28/Test08.md) (dIAG28): the START DVM input
-- [Test 9](../../../Deepdive/dIAG28/Test09.md) (dIAG28): the BCD outputs and **PRINT**
+- [Test 8](../../CustomFirmware/dIAG28/Test08.md) (dIAG28): the START DVM input
+- [Test 9](../../CustomFirmware/dIAG28/Test09.md) (dIAG28): the BCD outputs and **PRINT**
 - [DSView decoder PM2528 N34](../../../Deepdive/Tools/DSView.md#pm2528-n34): the reading, the codes and **PRINT** decoded from the CPU bus, also without the card
 
 ---

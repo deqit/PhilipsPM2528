@@ -1,10 +1,14 @@
 # dIAG28 Testrom · Test 10
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · **Test 10** · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · **Test 10** · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 > [!NOTE]
 > I don't have the N30 and N31 cards, so test 10 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
 
-Test 10 checks the analog output [N31](../../Manual/Hardware/N31/README.md), like the Philips test 10. It has four parts, and any key on the front panel goes to the next one:
+Test 10 checks the analog output [N31](../../Hardware/N31/README.md), like the Philips test 10. It has four parts, and any key on the front panel goes to the next one:
 
 | Display | Part | You need |
 | - | - | - |
@@ -40,7 +44,7 @@ In parts b, C and d the test sends the same reading twice per second, so after y
 | F | 0.456 V | 0.000 V | 0.999 V |
 | G | 0.956 V | 0.500 V | 0.499 V |
 
-How the switch positions work is on the [N31 Operation](../../Manual/Hardware/N31/Operation.md#output-scaling) page. The values are calculated with a **Vref** of exactly 1.024 V. `t10.C` in position B shows the offset (**Voffset**, R3105), and `t10.d` in position D the full scale (**Cal**, R3103).
+How the switch positions work is on the [N31 Operation](../../Hardware/N31/Operation.md#output-scaling) page. The values are calculated with a **Vref** of exactly 1.024 V. `t10.C` in position B shows the offset (**Voffset**, R3105), and `t10.d` in position D the full scale (**Cal**, R3103).
 
 | Symptom | Look at |
 | - | - |
@@ -198,4 +202,6 @@ The clock counter gave one more detail. Its signatures only fit when the last **
 For part B the printed values at the counter inputs give the number 1734. Two printed values can't be reproduced. For D3104 pin 2 Philips gives `FHAF`, but the calculated value is `FAHF`, so that's probably a printing error. The other one is `2HUH` for the gated **CLOCK**, which depends on the optocouplers.
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · **Test 10** · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · **Test 10** · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

@@ -65,7 +65,7 @@ flowchart LR
 | 19 | ⬛ - |  | Not connected |  |  |
 
 ## Testing
-- [Test N25](../../../Deepdive/cAL28/TestN25.md) (cAL28): scale, balance, small signals, output divider and response time
+- [Test N25](../../CustomFirmware/cAL28/TestN25.md) (cAL28): scale, balance, small signals, output divider and response time
 
 ---
 <!-- menu: made by a script, do not edit -->

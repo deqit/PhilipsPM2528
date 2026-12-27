@@ -1,10 +1,14 @@
 # dIAG28 Testrom · Test 8
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · **Test 8** · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [**dIAG28 Testrom**](README.md) · [cAL28 Testrom](../cAL28/README.md)<br>
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · **Test 8** · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->
 
 > [!NOTE]
 > I don't have the N30 and N34 cards, so test 8 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
 
-Test 8 checks the START DVM input of the BCD output [N34](../../Manual/Hardware/N34/README.md), like the Philips test 8. With this input a device on the BCD socket starts a measurement. The test uses no signature analysis: you need only a piece of wire, and the display shows the result. The BCD outputs themselves are in [test 9](Test09.md).
+Test 8 checks the START DVM input of the BCD output [N34](../../Hardware/N34/README.md), like the Philips test 8. With this input a device on the BCD socket starts a measurement. The test uses no signature analysis: you need only a piece of wire, and the display shows the result. The BCD outputs themselves are in [test 9](Test09.md).
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -17,7 +21,7 @@ Test 8 checks the START DVM input of the BCD output [N34](../../Manual/Hardware/
 Remove the link between pins 12 and 8 of N30, if you used it for test 7. Test 8 doesn't need it.
 
 ## What it does
-A low level on START DVM does two things on N34 (see [START DVM](../../Manual/Hardware/N34/Operation.md#start-dvm)):
+A low level on START DVM does two things on N34 (see [START DVM](../../Hardware/N34/Operation.md#start-dvm)):
 
 | Path | Signals | Cleared by |
 | - | - | - |
@@ -54,4 +58,6 @@ A good card shows `t08.≡≡` and then `0` or `1`. A `1` is expected, because t
 | B without middle or bottom bar | The interrupt controller on N1: see [test 6](Test06.md) |
 
 ---
-dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · **Test 8** · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**dIAG28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test 0](Test00.md) · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · **Test 8** · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)
+<!-- /menu -->

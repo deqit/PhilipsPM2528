@@ -38,15 +38,15 @@ A free, open-source reverse-engineering suite from the NSA. It turns the EPROM d
 - Website: [Ghidra on GitHub](https://github.com/NationalSecurityAgency/ghidra)
 
 ### Visual Studio Code
-A free code editor from Microsoft. It is used to develop the assembler code of the [dIAG28 Testrom](../dIAG28/README.md) and the [cAL28 Testrom](../cAL28/README.md); the build tasks in `Firmware/Custom/.vscode` start the assembler.
+A free code editor from Microsoft. It is used to develop the assembler code of the [dIAG28 Testrom](../../Manual/CustomFirmware/dIAG28/README.md) and the [cAL28 Testrom](../../Manual/CustomFirmware/cAL28/README.md); the build tasks in `Firmware/Custom/.vscode` start the assembler.
 - Website: [Visual Studio Code](https://code.visualstudio.com/)
 
 ### SB-Assembler
-A cross assembler by San Bergmans for many small processors, written in Python. Version 3 with its 8048 overlay builds both testroms: see [Building](../dIAG28/Internals.md#building).
+A cross assembler by San Bergmans for many small processors, written in Python. Version 3 with its 8048 overlay builds both testroms: see [Building](../../Manual/CustomFirmware/dIAG28/Internals.md#building).
 - Website: [SB-Assembler](https://www.sbprojects.net/sbasm/)
 
 ### One ROM
-An open-source ROM replacement: a small board that sits in a ROM socket and behaves like the original chip. It saves erasing and programming EPROMs for every new version of the testrom. One board serves both ROMs of the PM2528, with a flying lead to the second socket: see the [Manual](../dIAG28/Manual.md#what-you-need).
+An open-source ROM replacement: a small board that sits in a ROM socket and behaves like the original chip. It saves erasing and programming EPROMs for every new version of the testrom. One board serves both ROMs of the PM2528, with a flying lead to the second socket: see the [Manual](../../Manual/CustomFirmware/dIAG28/Manual.md#what-you-need).
 - In this repository: the configuration `Firmware/OneromSet.json` and `Firmware/FlashFirmware.ps1`, which programs it and asks which firmware to start
 - Website: [One ROM](https://onerom.org/) · [command-line tool](https://onerom.org/cli) · [One ROM on GitHub](https://github.com/piersfinlayson/one-rom)
 

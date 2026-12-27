@@ -1,7 +1,11 @@
 # cAL28 Testrom · Test N20
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
+**Custom firmware:** [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- /menu -->
 
-Test N20 checks the [ADC Control](../../Manual/Hardware/N20/README.md): the logic that starts and ends a conversion, times the ramp-up and passes the clock pulses to the counter. N20 has no trimmers, so there's nothing to adjust: this test shows whether the ADC can be trusted before you go on with the other cards.
+Test N20 checks the [ADC Control](../../Hardware/N20/README.md): the logic that starts and ends a conversion, times the ramp-up and passes the clock pulses to the counter. N20 has no trimmers, so there's nothing to adjust: this test shows whether the ADC can be trusted before you go on with the other cards.
 
 ## Setup
 Use **cAL28-1**. All cards in, S1801A at 50 Hz, nothing on the input sockets. Steps 1 and 2 need no instruments, step 4 is for a scope.
@@ -38,7 +42,7 @@ A good meter shows `20.1.≡≡≡`, after about 1.5 s.
 | B: timing without HSM | The ramp-up takes 100 ms (97-104 ms accepted) | No **XC20** pulses during ramp-up, and the counter restarts for the ramp-down | The ramp-up time is still right when the counter starts above 10.000 |
 | C: timing with HSM | The ramp-up takes 20 ms (18-22 ms accepted) | As B | As B |
 
-The bottom bar of B and C needs some explanation. The conversion starts with **RC**, which clears the counter. When the counter stands at 10.000 or more, that makes **C20000** rise, just like a real overflow. N20 ignores this edge because **SRUP** is still high (see [Counter overflow gate](../../Manual/Hardware/N20/Schematics.md#counter-overflow-gate)). If that fails, the ramp-up is one overflow short: 90 ms, or 10 ms with HSM. In normal use you'd see that as readings that are wrong now and then, depending on the reading before. The test breaks off a conversion after 6.6 ms, when the counter is at about 13.200, and measures the next one.
+The bottom bar of B and C needs some explanation. The conversion starts with **RC**, which clears the counter. When the counter stands at 10.000 or more, that makes **C20000** rise, just like a real overflow. N20 ignores this edge because **SRUP** is still high (see [Counter overflow gate](../../Hardware/N20/Schematics.md#counter-overflow-gate)). If that fails, the ramp-up is one overflow short: 90 ms, or 10 ms with HSM. In normal use you'd see that as readings that are wrong now and then, depending on the reading before. The test breaks off a conversion after 6.6 ms, when the counter is at about 13.200, and measures the next one.
 
 ### Step 2: counting
 A good meter shows `20.2.≡≡≡` and the - sign, after about 1 s.
@@ -114,4 +118,6 @@ The middle bar of C in step 2 is coarse: its steps are 1 ms, or 2.5 % of the con
 > This table is worked out from the schematics.
 
 ---
-cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- menu: made by a script, do not edit -->
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+<!-- /menu -->

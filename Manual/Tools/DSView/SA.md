@@ -41,7 +41,7 @@ This decoder is a signature analyser for the tests of the [dIAG28 Testrom](../..
 | DATA | DATA | 4 |
 
 ## Example
-![DSView: PM2528 SA on D201 pin 2](assets/Testrom_D201.2_screenshot.png "DSView: the signature of D201 pin 2 during test 2, with the decoder PM2528 SA")
+![DSView: PM2528 SA on D201 pin 2](assets/SA_D201.2.png "DSView: the signature of D201 pin 2 during test 2, with the decoder PM2528 SA")
 
 The signature of D201 pin 2 (P40) during [test 2](../../CustomFirmware/dIAG28/Test02.md), with QUAL on /CS, pin 6 of D201:
 - Each **SRUP** pulse ends a round and starts the next one.

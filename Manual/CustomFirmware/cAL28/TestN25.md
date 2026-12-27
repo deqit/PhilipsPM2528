@@ -28,7 +28,7 @@ The signal reaches N25 through N24. So put the reference DMM on **TP2505**, the 
 > Set the offset of N24 first ([test N24](TestN24.md), step 1), and the gains of N24 (steps 2 to 5 of that test) after N25.
 
 ## What it does
-The relays are set as the original firmware does it for the 2 V range of V AC. Step 3 uses V DC+AC, because V AC blocks DC. The LED in the V AC key is on, or the one in the V DC/AC key in step 3. They return to the start state when you go back to the menu.
+The relays are set as the original firmware does it for the 2 V range of V AC. Step 3 uses V DC+AC, because V AC blocks DC. The LED in the V AC key is on, or the one in the V DC+AC key in step 3. They return to the start state when you go back to the menu.
 
 | Step | What it does | Trimmers | New result every |
 | - | - | - | - |
@@ -102,7 +102,7 @@ There's no trimmer for this either.
 | Symptom | Look at |
 | - | - |
 | Steps 2 and 4: `---` with -, whatever the input | Is the signal on TP2505? If not: N24 and relay K1401. If it is: N25 |
-| Step 3: `---` with -, step 2 is good | Relay K1402 on the mainboard |
+| Step 3: `---` with -, step 2 is good | Relay K1402 on the motherboard |
 | Step 3: one polarity is far too low | The rectifier: A2501, V2501 to V2503, V2508, V2509 |
 | Steps 2 and 3 are off by the same amount | **Cal 1**, and the ADC ([test N21](TestN21.md)) |
 | Step 5: `---` with -, or no click | Relay K2501, or **/DIV10** |

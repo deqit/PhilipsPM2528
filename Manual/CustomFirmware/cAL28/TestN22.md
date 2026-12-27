@@ -70,7 +70,7 @@ Step 2 can also be used to set the front-panel trimmer **R1207** (I offset), whi
 This step is a check: a fixed error of one clock pulse can already change the result by about 0.05 %. For the final setting of **Gain ×10** (R2232), compare the 200 mV range of the original firmware with a reference DMM.
 
 > [!NOTE]
-> The gain of 10 needs a resistor on the mainboard, which relay K1303 connects (see [N22 Operation](../../Hardware/N22/Operation.md#gain)). Without it the gain is about 8.5.
+> The gain of 10 needs a resistor on the motherboard, which relay K1303 connects (see [N22 Operation](../../Hardware/N22/Operation.md#gain)). Without it the gain is about 8.5.
 
 ## When something is wrong
 | Symptom | Look at |
@@ -78,7 +78,7 @@ This step is a check: a fixed error of one clock pulse can already change the re
 | Step 2: `---` without a sign | Run test N20 first. If that is good: is the input shorted, and does TP2204 stay near 0 V? |
 | Step 2: a large value that **Voff** can't bring to zero | The trimmer only covers about ±30 µV. Check **Ioff** and the chopper first |
 | Step 2: the value keeps moving | Draught, a short of another metal than copper, or the chopper |
-| Step 3: about `8.5` | K1303 on the mainboard doesn't close, or R1201 |
+| Step 3: about `8.5` | K1303 on the motherboard doesn't close, or R1201 |
 | Step 3: `---` with a good input voltage | No clicks: the relays K2201 and K2202, or **/GAIN_X1**. Otherwise measure TP2204: about 10 × the input at gain ×10 |
 
 > [!NOTE]

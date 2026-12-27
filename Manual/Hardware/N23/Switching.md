@@ -5,7 +5,7 @@
 **N23:** [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 <!-- /menu -->
 
-N23 has seven relays. They set the measuring current for the Ω ranges and °C. In all other functions they are all off. The CPU drives them directly from port expander D1701 on the mainboard (port bit 0 = on); the port map is on [Firmware › Ports](../../PhilipsFirmware/Ports.md#expander-ports-8243).
+N23 has seven relays. They set the measuring current for the Ω ranges and °C. In all other functions they are all off. The CPU drives them directly from port expander D1701 on the motherboard (port bit 0 = on); the port map is on [Firmware › Ports](../../PhilipsFirmware/Ports.md#expander-ports-8243).
 
 ## Relays
 | Relay | Driven by | Switches |

@@ -39,10 +39,10 @@ A good meter shows `20.1.≡≡≡`, after about 1.5 s.
 | Digit | Top bar | Middle bar | Bottom bar |
 | - | - | - | - |
 | A: control | **SAZ** breaks off a running conversion and sets **AZ** | **SRUP** clears **AZ** | The conversion ends by itself (without HSM) |
-| B: timing without HSM | The ramp-up takes 100 ms (97-104 ms accepted) | No **XC20** pulses during ramp-up, and the counter restarts for the ramp-down | The ramp-up time is still right when the counter starts above 10.000 |
+| B: timing without HSM | The ramp-up takes 100 ms (97-104 ms accepted) | No **XC20** pulses during ramp-up, and the counter restarts for the ramp-down | The ramp-up time is still right when the counter starts above 10 000 |
 | C: timing with HSM | The ramp-up takes 20 ms (18-22 ms accepted) | As B | As B |
 
-The bottom bar of B and C needs some explanation. The conversion starts with **RC**, which clears the counter. When the counter stands at 10.000 or more, that makes **C20000** rise, just like a real overflow. N20 ignores this edge because **SRUP** is still high (see [Counter overflow gate](../../Hardware/N20/Schematics.md#counter-overflow-gate)). If that fails, the ramp-up is one overflow short: 90 ms, or 10 ms with HSM. In normal use you'd see that as readings that are wrong now and then, depending on the reading before. The test breaks off a conversion after 6.6 ms, when the counter is at about 13.200, and measures the next one.
+The bottom bar of B and C needs some explanation. The conversion starts with **RC**, which clears the counter. When the counter stands at 10 000 or more, that makes **C20000** rise, just like a real overflow. N20 ignores this edge because **SRUP** is still high (see [Counter overflow gate](../../Hardware/N20/Schematics.md#counter-overflow-gate)). If that fails, the ramp-up is one overflow short: 90 ms, or 10 ms with HSM. In normal use you'd see that as readings that are wrong now and then, depending on the reading before. The test breaks off a conversion after 6.6 ms, when the counter is at about 13 200, and measures the next one.
 
 ### Step 2: counting
 A good meter shows `20.2.≡≡≡` and the - sign, after about 1 s.
@@ -50,8 +50,8 @@ A good meter shows `20.2.≡≡≡` and the - sign, after about 1 s.
 | Digit | Top bar | Middle bar | Bottom bar |
 | - | - | - | - |
 | A: conversion | It ends by itself, without HSM | It ends by itself, with HSM | The polarity is right: **POL** is logic 0, a negative input |
-| B: counting without HSM | 200.000 counts (± 2 %) | The conversion takes 200 ms (196-204 ms) | The counter stands still after the conversion |
-| C: counting with HSM | 40.000 counts (± 2 %) | The conversion takes 40 ms (39-41 ms) | As B |
+| B: counting without HSM | 200 000 counts (± 2 %) | The conversion takes 200 ms (196-204 ms) | The counter stands still after the conversion |
+| C: counting with HSM | 40 000 counts (± 2 %) | The conversion takes 40 ms (39-41 ms) | As B |
 
 The sign lamp shows what **POL** is: - for logic 0, + for logic 1. It's off when the conversion didn't end.
 

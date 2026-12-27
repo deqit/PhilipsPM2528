@@ -21,7 +21,7 @@ Since the integration time (**Tup**) and **Vref** are fixed and stable, measurin
 
 ## In Practice: how does the PM2528 do this?
 
-Performing a measurement requires four components of the machine: The CPU, module ADC Control, module ADC Analog and a 20.000-count Counter. For understanding how everything works together, the role of every component must be clear.
+Performing a measurement requires four components of the machine: The CPU, module ADC Control, module ADC Analog and a 20 000-count Counter. For understanding how everything works together, the role of every component must be clear.
 
 ```mermaid
 flowchart LR
@@ -50,25 +50,25 @@ flowchart LR
 This is the voltage to be measured. For this section, assume this voltage has been scaled down to normalized voltage levels, ready for processing.
 
 ### The CPU
-The CPU is the director of a measurement. It is in control of the clocksignal, gives a start-signal to the ADC-Control and reads the counter, among other things.
+The CPU is the director of a measurement. It is in control of the clock signal, gives a start-signal to the ADC-Control and reads the counter, among other things.
 
 ### ADC Control (Expansionboard N20)
-This board forms the digital control interface between the microcontroller, the ADC Analog and the Counter. The ADC Control is normaly 'idle', unless commanded by the CPU to perform a measurement.
+This board forms the digital control interface between the microcontroller, the ADC Analog and the Counter. The ADC Control is normally 'idle', unless commanded by the CPU to perform a measurement.
 
 ### ADC Analog (Expansionboard N21)
 Here lies the analog heart of the converter. This board provides a reference voltage for the de-integration phase and contains all analog logic for the dual slope integration process.
 
 ### The Counter
-The 20.000-counts counter just counts pulses, provided by the ADC Control. In return, it provides the actual count-value to the CPU.
+The 20 000-counts counter just counts pulses, provided by the ADC Control. In return, it provides the actual count-value to the CPU.
 
 ### The signals
 The signals used/shown on this page (see also the image above):
 | Signal | Use | Source | Target |
 | - | - | - | - |
 | **SRUP** | Start Ramp-Up | CPU | ADC Control |
-| **SAZ** | Set Auto Zero | CPU | ADC Control |
-| **CP** | Clock Pulses (2Mhz, CPU T0) | CPU | ADC Control |
-| **XC20** | Counter overflow (20.000 counts) @ RampDown | ADC Control | CPU |
+| **SAZ** | Start of auto-zero | CPU | ADC Control |
+| **CP** | Clock Pulses (2 MHz, CPU T0) | CPU | ADC Control |
+| **XC20** | Counter overflow (20 000 counts) @ RampDown | ADC Control | CPU |
 | **Count** | Current value | Counter | CPU |
 | **yellow trace** | Input to ADC Integrator | Signal conditioning | ADC Analog |
 | **purple trace** | ADC Integrator | ADC Analog | ADC Analog |
@@ -91,14 +91,14 @@ The screencapture below shows a full ADC-cycle. The input voltage is about 1351m
 ### @0-100ms: Ramp-up phase
 - The ADC (**purple trace**) is integrating
 - As this is a fixed time phase, under control of the ADC Control, the CPU does not receive any signal. Note there are no timer-overflow (**XC20**) pulses.
-- Watch the clockpulses (**CP**) pulsing
+- Watch the clock pulses (**CP**) pulsing
 
 ### @100ms: The fixed-time Ramp-Up phase is finished
 - The measurement-signal (**yellow trace**) is set to the reference voltage (opposite polarity of the input voltage)
 
 ### @100-170ms: Ramp-down phase
 - The ADC (**purple trace**) keeps draining due to the reference voltage
-- Every 20.000 pulses of the clock, the CPU receives the Counter Overflow pulse (**XC20**) on T1. The CPU's build-in counter counts them.
+- Every 20 000 pulses of the clock, the CPU receives the Counter Overflow pulse (**XC20**) on T1. The CPU's built-in counter counts them.
 
 ### @170ms: Measurement ready
 - The ADC (**purple trace**) has crossed zero, so the conversion is ready. The CPU knows this by looking at the AutoZero signal (**AZ**) every 15 µs. ADC Control controls the **AZ** signal. If there's no **AZ** within 326ms, the firmware concludes this as an overload.
@@ -109,10 +109,10 @@ The screencapture below shows a full ADC-cycle. The input voltage is about 1351m
 The CPU now calculates the measured value, using
 - the current value of the Counter
 - the number of **XC20** pulses
-- Ramp-up phase = 200.000 counts (=fixed)
-- Ramp-down phase = 135.100 counts (=6 x 20.000 from **XC20** + 15.100 from the Counter)
+- Ramp-up phase = 200 000 counts (=fixed)
+- Ramp-down phase = 135 100 counts (=6 x 20 000 from **XC20** + 15 100 from the Counter)
 - Reference-voltage = 2000mV
->Vin = (Tdown / Tup) × Vref = (135.100 / 200.000) * 2000mV = 1351mV
+>Vin = (Tdown / Tup) × Vref = (135 100 / 200 000) * 2000mV = 1351mV
 
 ### A second example
 When you offer a small voltage (but in the same measurement range), the Ramp-down phase will be shorter as the ADC won't be charged up as much in the Ramp-Up phase. See the image below for a measurement of 500mV.
@@ -120,7 +120,7 @@ When you offer a small voltage (but in the same measurement range), the Ramp-dow
 ![ADC Full MeasurementCycle](assets/ADC_FullMeasurementCycle_0500mV.png "A complete measurement-cycle")
 
 ### High Speed Mode (HSM)
-In High Speed Mode the ramp-up phase is reduced from 200.000 counts to 40.000 counts (20 ms instead of 100 ms), so a conversion is 5 times faster. The CPU switches it on with the **HSM** signal to the ADC Control. The original firmware uses HSM:
+In High Speed Mode the ramp-up phase is reduced from 200 000 counts to 40 000 counts (20 ms instead of 100 ms), so a conversion is 5 times faster. The CPU switches it on with the **HSM** signal to the ADC Control. The original firmware uses HSM:
 - after the command `S1` on the IEC bus (`S0` switches it off again);
 - always, when the [option strap on N30](../N30/Operation.md#option-strap) forces it;
 - for the Vpeak functions;

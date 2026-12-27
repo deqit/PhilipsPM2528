@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> I don't have this board. The description below is based on the schematics and the firmware.
+> The reference unit doesn't have this board. The description below is based on the schematics and the firmware.
 
 ## Block diagram
 ```mermaid

@@ -46,7 +46,7 @@ The EXT START input reacts to an edge: C1903 (10 nF) passes the change when you 
 
 | Symptom | Look at |
 | - | - |
-| A stays blank | The watchdog never times out: see [test 5](Test05.md), digit B |
+| A stays blank | The watchdog never times out: see [test 5](Test05.md), digit A |
 | A, B or C without top bar | The source doesn't reach its latch, or the latch doesn't work: D1811A (A, B), D1816B (C) |
 | A or B without middle bar | **/INT0** is low as well: D1816B is set by the wrong source, or **/INT0** is stuck low |
 | C without middle bar | D1816B is set, but **/INT** stays high: D1817A, R1813 |

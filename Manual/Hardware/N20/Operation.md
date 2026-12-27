@@ -89,7 +89,7 @@ See the first image in this section for reference.
 ### @100ms: The fixed-time Ramp-Up phase is finished, starting the Ramp-Down phase
 (please add 100ms to the time in the image)
 ![N20 Start RampDown](assets/N20_RampDown.png "N20 Start RampDown")
-- The ADC Control detects that the Ramp-Up phase has finished: the counter has overflowed 10 times, which is 200.000 **CP** pulses.
+- The ADC Control detects that the Ramp-Up phase has finished: the counter has overflowed 10 times, which is 200 000 **CP** pulses.
 - The ADC Control resets **UP** to signal the ADC Analog Ramp-Up is finished.
 - The ADC Control sets **DN+** to tell the ADC Analog that the Ramp-Down phase starts. The ADC Analog selects the positive reference for de-integrating. For a negative input, the ADC Control would set **DN-** instead (not pictured).
 - The ADC Control resets the counter via **RC**. The counter resets and sets/keeps the **C20000** signal high (it's active low).
@@ -110,11 +110,11 @@ See the first image in this section for reference.
 - The ADC Control sets **AZ**. That tells the CPU the conversion is done, and the ADC Analog switches its input to measuring zero (**yellow trace**).
 
 The CPU now has everything it needs to calculate the input voltage:
-- Ramp-up phase = 200.000 counts (fixed)
-- Ramp-down phase = the number of **XC20** pulses × 20.000, plus the value left in the Counter. Here 135.100 counts (6 × 20.000 + 15.100), the same as the number of **CPC** pulses
+- Ramp-up phase = 200 000 counts (fixed)
+- Ramp-down phase = the number of **XC20** pulses × 20 000, plus the value left in the Counter. Here 135 100 counts (6 × 20 000 + 15 100), the same as the number of **CPC** pulses
 - Reference voltage = 2000 mV
 
-> Vin = (Tdown / Tup) × Vref = (135.100 / 200.000) × 2000 mV = 1351 mV
+> Vin = (Tdown / Tup) × Vref = (135 100 / 200 000) × 2000 mV = 1351 mV
 
 ---
 <!-- menu: made by a script, do not edit -->

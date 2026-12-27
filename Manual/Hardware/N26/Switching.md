@@ -5,7 +5,7 @@
 **N26:** [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 <!-- /menu -->
 
-N26 has five relays on three drive lines. They connect the HF probe loop in Vhf, and quieten the probe socket when it carries the Pt100 / 4-wire lines. The CPU drives them from port expander D1702 on the mainboard, through the ULN2003 D1704 (port bit 1 = on); the port map is on [Firmware › Ports](../../PhilipsFirmware/Ports.md#expander-ports-8243).
+N26 has five relays on three drive lines. They connect the HF probe loop in Vhf, and quieten the probe socket when it carries the Pt100 / 4-wire lines. The CPU drives them from port expander D1702 on the motherboard, through the ULN2003 D1704 (port bit 1 = on); the port map is on [Firmware › Ports](../../PhilipsFirmware/Ports.md#expander-ports-8243).
 
 ## Relays
 | Relay | Driven by | Switches |

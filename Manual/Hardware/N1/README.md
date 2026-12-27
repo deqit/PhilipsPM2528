@@ -13,7 +13,7 @@ The motherboard holds everything that isn't on an expansion board or the display
 - The input and feedback networks of the AC amplifier (N24)
 - The CPU (P8035), the firmware EPROMs and the decoding logic
 - The ADC counter, read by the CPU after each conversion
-- Three I/O expanders (8243) that drive about 50 relays and read some status lines
+- Three I/O expanders (8243) that drive the 43 relays (27 here, the others on the cards) and read some status lines
 - The ADC input multiplexer, which selects the signal for the ADC
 - Interrupts (keys, IEC bus, external start), watchdog and mains synchronisation
 - Sockets X20-X31 for the expansion boards, and X1901 for the flat cable of the IEC or BCD option

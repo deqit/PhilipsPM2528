@@ -30,7 +30,7 @@ The testrom can't calibrate the meter by itself: the PM2528 stores no calibratio
 | `cAL.n25` | [RMS Converter](../../Hardware/N25/README.md) | [Offsets, scale, balance, divider and response time](TestN25.md) | cAL28-2 |
 | `cAL.n01` | [Motherboard](../../Hardware/N1/README.md) | [DC input divider and current ranges](TestN01.md) | cAL28-2 |
 
-The AC trimmers on N1 are part of test N24. The options N26 and N27 aren't in the list: I don't have these cards.
+The AC trimmers on N1 are part of test N24. The options N26 and N27 aren't in the list: the reference unit doesn't have these cards.
 
 ## The pages
 | Page | Contents |

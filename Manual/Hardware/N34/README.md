@@ -60,9 +60,9 @@ The flat cable goes to X1901 on the motherboard, which is wired to the option bu
 | 5 | 🟦 **CLOCK** | I | Serial clock | N30 (via X1901) |
 | 6 | ⬛ - |  | Not connected |  |
 | 7 | ⬛ - |  | Not connected |  |
-| 8 | 🟦 **REM_Start** | O | Start request: drives the LED of optocoupler B1801 (STDO in the Philips drawings) | Mainboard: B1801 pin 1 (shared with EXT START) |
-| 9 | 🟧 **Outguard zero** |  | GNDOG | Mainboard |
-| 10 | 🟧 **+5V** |  | Outguard supply (+5VOG) | Mainboard |
+| 8 | 🟦 **REM_Start** | O | Start request: drives the LED of optocoupler B1801 (STDO in the Philips drawings) | Motherboard: B1801 pin 1 (shared with EXT START) |
+| 9 | 🟧 **Outguard zero** |  | GNDOG | Motherboard |
+| 10 | 🟧 **+5V** |  | Outguard supply (+5VOG) | Motherboard |
 
 ### X3402: BCD socket (back panel)
 50-way D-shell, two rows. The layout comes from the owner's manual (3.5, Fig. 9). "1" = high (positive BCD).

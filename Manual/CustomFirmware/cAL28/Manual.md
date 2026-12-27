@@ -49,7 +49,7 @@ The other keys do nothing, also when their LED is on.
 
 Every time the menu appears, the relays and lamps return to their start state (V DC, highest range, all lamps off), and HSM is off.
 
-**High Speed Mode (HSM)** is a mode of the ADC with a shorter conversion: a ramp-up of 40.000 clocks (20 ms) instead of 200.000 (100 ms). The original firmware uses it for quick readings and for autoranging.
+**High Speed Mode (HSM)** is a mode of the ADC with a shorter conversion: a ramp-up of 40 000 clocks (20 ms) instead of 200 000 (100 ms). The original firmware uses it for quick readings and for autoranging.
 
 ## Reading the display
 | Display | Meaning |
@@ -58,7 +58,7 @@ Every time the menu appears, the relays and lamps return to their start state (V
 | `cAL.n20` | Menu, card N20 selected |
 | `20.1.` and three digits | The test of N20 is running, step 1 (`01.` for N1); the meaning of the digits is on the page of the test |
 
-The LED in a function key shows which function the relays are set for, and so what to connect: V DC, V AC, V DC/AC, Ω2W or A DC. Tests N20 and N21 only measure inside the meter, so there all function LEDs are off. The unit lamps stay off as well, except mV in step 5 of test N23.
+The LED in a function key shows which function the relays are set for, and so what to connect: V DC, V AC, V DC+AC, Ω2W or A DC. Tests N20 and N21 only measure inside the meter, so there all function LEDs are off. The unit lamps stay off as well, except mV in step 5 of test N23.
 
 Many results are bars, as in the dIAG28 Testrom: a digit uses only its three horizontal segments, and each bar is one check. All three lit (≡) means good. A test that measures a polarity also uses the + and - signs on the display. The tests from N21 on show values: three digits, with the sign lamp for + or -.
 

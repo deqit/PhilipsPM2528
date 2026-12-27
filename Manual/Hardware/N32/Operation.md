@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> I don't have this board. The description below is based on the schematics, the data sheets, the firmware and the programming manual. The firmware side is on the [Firmware: IEC](../../PhilipsFirmware/IEC.md) page.
+> The reference unit doesn't have this board. The description below is based on the schematics, the data sheets, the firmware and the programming manual. The firmware side is on the [Firmware: IEC](../../PhilipsFirmware/IEC.md) page.
 
 ## Block diagram
 ```mermaid

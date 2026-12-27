@@ -50,10 +50,10 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Motherboard |  |
 | 2 | ⬛ - |  | Not connected |  |  |
-| 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
-| 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
+| 3 | 🟧 **-15V** |  | Supply | Motherboard |  |
+| 4 | 🟧 **+15V** |  | Supply | Motherboard |  |
 | 5 | ⬛ - |  | Not connected |  |  |
 | 6 | 🟦 **/INTEGRATE** | I | Relays K2604 + K2605 | CPU (D1702) | TP2607 |
 | 7 | 🟦 **/VHF** | I | Relays K2602 + K2603 | CPU (D1702) | TP2606 |
@@ -67,11 +67,8 @@ flowchart LR
 | 15 | 🟦 **-VDC** | I | Rectified signal from the probe | Probe socket |  |
 | 16 | 🟦 **+VDC** | I | Rectified signal from the probe | Probe socket |  |
 | 17 | 🟧 **0V probe** |  | Probe zero | Probe socket |  |
-| 18 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard | TP2604 |
-| 19 | 🟧 **Supply zero** |  | ▽2 via ▽4 (relay) | Mainboard |  |
-
-> [!NOTE]
-> The edge connector is called K1 in the KiCad schematic, X2601 on the mainboard.
+| 18 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Motherboard | TP2604 |
+| 19 | 🟧 **Supply zero** |  | ▽2 via ▽4 (relay) | Motherboard |  |
 
 ## Testing
 There is no test for the card itself.

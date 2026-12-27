@@ -64,7 +64,7 @@ Example: `0000:1011` = V DC, autoranging, range 3. At power-on Boot writes `0000
 | `.11.:....` | Trigger: |
 | `.00.:....` | &emsp;INT |
 | `.01.:....` | &emsp;MAN |
-| `.10.:....` | &emsp;EXT (IEC `T1`: IEC bus only) |
+| `.10.:....` | &emsp;EXT (IEC `T1`: a start from the IEC board, or START DVM of the BCD board) |
 | `.11.:....` | &emsp;EXT (EXT key, IEC `T2`: IEC bus or rear BNC) |
 | `...1:....` | Relative reference (OFFSET) |
 | `....:1...` | HR (high resolution) |
@@ -78,7 +78,7 @@ The main loop is a simple scheduler. Each bit of TaskFlags is a task; the lowest
 
 | Mask | Meaning |
 | - | - |
-| `1...:....` | Settle check: after an autorange step, HSM conversions run until two readings agree |
+| `1...:....` | Settle check: after an autorange step, HSM conversions run until two readings agree; with the internal trigger there is only one |
 | `...1:....` | Run the display task |
 | `....:1...` | Run the compute task |
 | `....:.1..` | Run the measure task |

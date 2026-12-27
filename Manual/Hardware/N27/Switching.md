@@ -5,14 +5,14 @@
 **N27:** [Overview](README.md) · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · **Switching**
 <!-- /menu -->
 
-N27 has one relay, which sets the input scale, and an analog switch D2701 (HEF4066), which selects the high or the low peak. Both are driven from D1703 on the mainboard; the port map is on [Firmware › Ports](../../PhilipsFirmware/Ports.md#expander-ports-8243).
+N27 has one relay, which sets the input scale, and an analog switch D2701 (HEF4066), which selects the high or the low peak. Both are driven from D1703 on the motherboard; the port map is on [Firmware › Ports](../../PhilipsFirmware/Ports.md#expander-ports-8243).
 
 ● = energised / closed · blank = released / open
 
 ## Relay
 | Relay | Driven by | Switches |
 | - | - | - |
-| **K2701** | **/X1** (pin 9), D1703 P73 on the mainboard (port bit 0 = on). The same line drives K1303 on the mainboard | Shorts R2705 of the input divider, so the input passes at full size (×1 instead of ÷10) |
+| **K2701** | **/X1** (pin 9), D1703 P73 on the motherboard (port bit 0 = on). The same line drives K1303 on the motherboard | Shorts R2705 of the input divider, so the input passes at full size (×1 instead of ÷10) |
 
 | Function | Range | K2701 | Scale |
 | - | - | :-: | :-: |

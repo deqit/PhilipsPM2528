@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> I don't have the N30 and N31 cards, so test 10 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
+> The reference unit doesn't have the N30 and N31 cards, so test 10 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
 
 Test 10 checks the analog output [N31](../../Hardware/N31/README.md), like the Philips test 10. It has four parts, and any key on the front panel goes to the next one:
 

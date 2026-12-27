@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> The PCB was redrawn in KiCad, based on the Philips documentation. I don't have the board, so it follows the drawing. The tracks aren't drawn. You'll find the KiCad files in other parts of this repo.
+> The PCB was redrawn in KiCad, based on the Philips documentation. The reference unit doesn't have this board, so it follows the drawing. The tracks aren't drawn. You'll find the KiCad files in other parts of this repo.
 
 ## Layout
 ![N34 PCB](assets/N34_PCB.png "N34 PCB")

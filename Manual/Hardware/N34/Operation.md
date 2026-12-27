@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> I don't have this board. The description below is based on the schematics, the firmware and the owner's manual (3.5, BCD parallel output PM9292).
+> The reference unit doesn't have this board. The description below is based on the schematics, the firmware and the owner's manual (3.5, BCD parallel output PM9292).
 
 ## Block diagram
 ```mermaid

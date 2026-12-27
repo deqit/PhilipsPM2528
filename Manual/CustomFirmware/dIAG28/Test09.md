@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> I don't have the N30 and N34 cards, so test 9 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
+> The reference unit doesn't have the N30 and N34 cards, so test 9 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
 
 Test 9 checks the outputs of the BCD output [N34](../../Hardware/N34/README.md), like the Philips test 9. It does two things at the same time: signature analysis of the card, and a pin finder that needs only a piece of wire. The pin finder shows on the display which output of the BCD socket you touched. Start with that one: it covers all the switching outputs without an analyser.
 

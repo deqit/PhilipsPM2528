@@ -57,18 +57,18 @@ flowchart LR
 | 4 | 🟦 **DLEN3** | O | Device select 3 (outguard) | N32 or N34 via X1901 |  |
 | 5 | 🟦 **DLEN2** | O | Device select 2 (outguard) | N32 or N34 via X1901 |  |
 | 6 | 🟦 **DLEN1** | O | Device select 1 (outguard) | N31 |  |
-| 7 | 🟧 **+5V outguard** |  | Outguard supply | Mainboard |  |
-| 8 | 🟧 **Outguard zero** |  | GNDOG | Mainboard |  |
+| 7 | 🟧 **+5V outguard** |  | Outguard supply | Motherboard |  |
+| 8 | 🟧 **Outguard zero** |  | GNDOG | Motherboard |  |
 | 9 | ⬛ - |  | Not connected |  |  |
 | 10 | ⬛ - |  | Not connected |  |  |
-| 11 | 🟧 **Supply zero** |  | ▽2 | Mainboard |  |
-| 12 | 🟧 **-5V** |  | Supply | Mainboard |  |
+| 11 | 🟧 **Supply zero** |  | ▽2 | Motherboard |  |
+| 12 | 🟧 **-5V** |  | Supply | Motherboard |  |
 | 13 | ⬛ - |  | Not connected |  |  |
 | 14 | 🟦 **D7** | I/O | CPU data bus bit 7 | CPU |  |
 | 15 | 🟦 **/WR** | I | CPU write strobe | CPU |  |
 | 16 | 🟦 **D6** | I/O | CPU data bus bit 6 | CPU |  |
 | 17 | 🟦 **A4** | I | CPU address bit 4 | CPU |  |
-| 18 | 🟦 **READ** | I | I/O read strobe (IORD) | Mainboard |  |
+| 18 | 🟦 **READ** | I | I/O read strobe (IORD) | Motherboard |  |
 | 19 | 🟦 **A3** | I | CPU address bit 3 | CPU |  |
 
 > [!NOTE]

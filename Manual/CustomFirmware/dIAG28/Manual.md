@@ -18,9 +18,9 @@ How to use the dIAG28 Testrom: preparing the meter, building the trigger button,
   | `diag28_lo.bin` | D1810 | 2514.5 |
   | `diag28_hi.bin` | D1813 | 2515.6 |
 
-  Instead of two EPROMs you can use a single [One ROM](../../Tools/Equipment/OneRom.md) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/OneromSet.json` holds a set with the Philips firmware, one with this testrom and one with the [cAL28 Testrom](../cAL28/README.md); in all three, the second file is the one selected through X1.
+  Instead of two EPROMs you can use a single [One ROM](../../Tools/Equipment/OneRom.md) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/OneromSet.json` holds four sets: the Philips firmware, this testrom, and the two versions of the [cAL28 Testrom](../cAL28/README.md); in all four, the second file is the one selected through X1.
 - A trigger button: a pushbutton and a 10 kΩ resistor (see [The trigger button](#the-trigger-button)).
-- For tests 2, 4 and 7 (and optionally 3): a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Data/DSView`).
+- For tests 0, 2, 4, 7, 9, 10, 11 and 12 (and optionally 3): a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Data/DSView`).
 
 ## Preparing the meter
 1. Switch the meter off and pull the mains plug.
@@ -61,7 +61,7 @@ On the motherboard the three test points sit near the CPU D1809 and the EPROM so
 After switching on:
 
 1. **Splash screen:** `PHILIPS 2528 dIAG28` runs in from the right, and `dIAG28` stays for 2 s. This takes about 6 s in all.
-2. **Menu:** `t00` (the test number, test 0 first) with all four decimal points lit. Every second one point goes out.
+2. **Menu:** `t01` (the test number; the menu starts with test 1, and test 0 comes after 99) with all four decimal points lit. Every second one point goes out.
 3. When the last point is out, the test starts.
 
 ![Test menu showing t01](assets/Testrom_Menu_countdown.jpg "The test menu: test 1 selected, all four decimal points lit at the start of the countdown")
@@ -91,7 +91,7 @@ One press is one trigger, however long you hold it: after a press the button has
 | 10 | `t10.A`: measure the receiver of N31 with the analyser (CLOCK on **/WR**, TP1009). A key goes to `t10.b`, `t10.C` and `t10.d`: fixed readings, for a voltmeter on the analog output (`t10.b` also for the analyser, with the signals of N31 itself) | [Test 10](Test10.md) |
 | 11 | `t11.APP`: N32 tests itself, with its jumper in TEST and two links on the bus socket. A = `≡`: good, otherwise the number of the first wrong check; PP = the IEC address on the switches. A key goes to `t11. SA`: signatures (CLOCK on **/WR**, TP1009), and back | [Test 11](Test11.md) |
 | 12 | `t12`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**, TP1008) | [Test 12](Test12.md) |
-| 99 | A demo of the 7-segment display and the LEDs in the buttons: text, a snake, a wave, a slot machine, lights, a big bang and a finale (29 s per round) | [Test 99](Test99.md) |
+| 99 | A demo of the 7-segment display and the LEDs in the buttons: text, a snake, a wave, a slot machine, lights, a big bang and a finale (about 28 s per round) | [Test 99](Test99.md) |
 
 ## Connecting the analyser
 For the SA tests (0, 2, 3, 4, 7, 9, 10, 11 and 12) you connect a signature analyser, or a logic analyser with the **PM2528 SA** decoder (see [DSView decoders](../../Tools/DSView/SA.md)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.

@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> I don't have the N30 and N34 cards, so test 8 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
+> The reference unit doesn't have the N30 and N34 cards, so test 8 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
 
 Test 8 checks the START DVM input of the BCD output [N34](../../Hardware/N34/README.md), like the Philips test 8. With this input a device on the BCD socket starts a measurement. The test uses no signature analysis: you need only a piece of wire, and the display shows the result. The BCD outputs themselves are in [test 9](Test09.md).
 

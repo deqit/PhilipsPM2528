@@ -5,7 +5,7 @@
 **N20:** **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md)
 <!-- /menu -->
 
-This expansion board is the digital control of the dual-slope ADC. It sits between the CPU, the ADC Analog (N21) and the Counter on the mainboard.
+This expansion board is the digital control of the dual-slope ADC. It sits between the CPU, the ADC Analog (N21) and the Counter on the motherboard.
 
 ## Functions
 - Running the Ramp-Up and Ramp-Down phases of a conversion
@@ -48,21 +48,21 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Supply zero** |  | ▽2, logic 1 | Mainboard | TP2013 |
-| 2 | 🟧 **-5V** |  | Supply, logic 0 | Mainboard | TP2012 |
+| 1 | 🟧 **Supply zero** |  | ▽2, logic 1 | Motherboard | TP2013 |
+| 2 | 🟧 **-5V** |  | Supply, logic 0 | Motherboard | TP2012 |
 | 3 | 🟦 **RC** | O | Reset Counter | Counter | TP2003 |
 | 4 | 🟦 **CPC** | O | ClockPulses for Counter | Counter | TP2011 |
-| 5 | 🟦 **C20000** | I | Counter overflow (20.000 counts) | Counter |  |
+| 5 | 🟦 **C20000** | I | Counter overflow (20 000 counts) | Counter |  |
 | 6 | 🟦 **POL** | O | Polarity of the input | CPU |  |
-| 7 | 🟦 **HSM** | I | High Speed Mode: RampUp of 40.000 counts instead of 200.000 | CPU |  |
+| 7 | 🟦 **HSM** | I | High Speed Mode: RampUp of 40 000 counts instead of 200 000 | CPU |  |
 | 8 | 🟦 **SRUP** | I | Start Ramp-Up | CPU |  |
-| 9 | 🟦 **SAZ** | I | Set Auto Zero | CPU |  |
+| 9 | 🟦 **SAZ** | I | Start of auto-zero | CPU |  |
 | 10 | ⬛ - |  | Not connected |  |  |
 | 11 | 🟦 **DN-** | O | RampDown phase, for -pol input signals | ADC Analog | TP2010 |
-| 12 | 🟦 **AZ** | O | AutoZero active (through R2003, 1 kΩ) | ADC Analog, CPU | TP2009 (before R2003) |
+| 12 | 🟦 **AZ** | O | AutoZero active | ADC Analog, CPU | TP2009 |
 | 13 | 🟦 **DN+** | O | RampDown phase, for +pol input signals | ADC Analog | TP2008 |
 | 14 | 🟦 **UP** | O | RampUp phase | ADC Analog | TP2007 |
-| 15 | 🟦 **XC20** | O | Counter overflow (20.000 counts) during RampDown | CPU.T1 |  |
+| 15 | 🟦 **XC20** | O | Counter overflow (20 000 counts) during RampDown | CPU.T1 |  |
 | 16 | 🟦 **CP** | I | Clock Pulses (2 MHz) | CPU.T0 | TP2001 |
 | 17 | ⬛ - |  | Not connected |  |  |
 | 18 | ⬛ - |  | Not connected |  |  |

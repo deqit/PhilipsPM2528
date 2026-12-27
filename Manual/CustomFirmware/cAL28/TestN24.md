@@ -108,7 +108,7 @@ The three digits are blank as long as the detector is quiet. When it trips, the 
 ## When something is wrong
 | Symptom | Look at |
 | - | - |
-| Steps 2 to 5: `---` with -, whatever the input | Relay K1401 on the mainboard, the [AC amplifier input](../../Hardware/N1/MainSheet.md#ac-amplifier-input), N24, N25 |
+| Steps 2 to 5: `---` with -, whatever the input | Relay K1401 on the motherboard, the [AC amplifier input](../../Hardware/N1/MainSheet.md#ac-amplifier-input), N24, N25 |
 | One range is not flat, the others are | Its trimmer capacitor, see [Frequency response](#frequency-response) |
 | Only step 2 is good | Relay K1403: without it, N24 always has a gain of 10 |
 | Step 3, 4 or 5 is far too high | Relay K1404 (step 3), K1405 (step 4) or K1406 (step 5) |

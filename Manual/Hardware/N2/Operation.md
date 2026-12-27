@@ -96,7 +96,7 @@ The [Firmware: Display](../../PhilipsFirmware/Display.md#digits) page describes 
 | Driven by | Through | Shows |
 | - | - | - |
 | D202 P4 | D211 (74LS145, BCD decoder) | Unit: Ω, kΩ, MΩ, °C, µA, mA, mV, V |
-| D202 P5 | D210 (74LS145, BCD decoder) | Function: V DC, V AC, V DC/AC, Ω2W, Ω4W, A DC, A DC/AC, °C, Vhf, Vpeak |
+| D202 P5 | D210 (74LS145, BCD decoder) | Function: V DC, V AC, V DC+AC, Ω2W, Ω4W, A DC, A DC+AC, °C, Vhf, Vpeak |
 | D202 P6 | D203 (ULN2003) | Sign lamps + and -, Vpeak high and low marks (▲, ▼) |
 | D202 P7 | R210-R213 | Decimal points of H202-H205 |
 | D201 P6 | directly, and D203 for REM | OFFSET, HR, REMOTE |
@@ -113,8 +113,8 @@ The 18 keys form a matrix of five columns and four rows:
 
 | Column | Row P50 | Row P51 | Row P52 | Row P53 |
 | - | - | - | - | - |
-| P40 | V DC | V AC | V DC/AC | Ω2W |
-| P41 | Ω4W | A DC | A DC/AC | °C |
+| P40 | V DC | V AC | V DC+AC | Ω2W |
+| P41 | Ω4W | A DC | A DC+AC | °C |
 | P42 | Vhf | Vpeak | - | - |
 | P43 | MAN | EXT | INT | HR |
 | P60 | OFFSET | UP | DOWN | AUTO |

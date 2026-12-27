@@ -98,7 +98,7 @@ K26xx are on the HF unit N26. **/DH_SAMPLE** low samples the data-hold line of t
 | P4 (input) | `1...` | **/CFI** (crest factor exceeded) |
 |  | `.1..` | N27 **/STADC** (peak stable) |
 |  | `..1.` | N27 **/BSY** (peak changing) |
-|  | `...1` | /DH (data hold) |
+|  | `...1` | **/DATAHOLD** (data hold) |
 | P5 | `1...` | N27 **/RESET** (read back: N27 fitted) |
 |  | `.1..` | K2501 |
 |  | `..1.` | K1609 |

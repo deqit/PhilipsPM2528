@@ -57,7 +57,7 @@ Seen from the output, this is a weak voltage source (0.09 V behind 0.9 MΩ or 9 
 ### Output
 K2305 connects the common node straight to the output in the low ranges. In the MΩ ranges it stays open and the current reaches **Iout** through the [MΩ dividers](#mω-ranges).
 
-**Filter:** C2305 (1.33 nF) connects the output node to pin 17, which the Philips drawing labels "FILTER N22/15": the output of the DC amplifier N22. In the Ω ranges N22 runs at ×1, so its output follows the measured voltage. The capacitor then carries no DC current and doesn't slow down the settling, but hum and noise on the test leads see a low impedance. This is an interpretation, not confirmed by Philips documentation; the link on the mainboard is still to be verified.
+**Filter:** C2305 (1.33 nF) connects the output node to pin 17, which the Philips drawing labels "FILTER N22/15": the output of the DC amplifier N22. In the Ω ranges N22 runs at ×1, so its output follows the measured voltage. The capacitor then carries no DC current and doesn't slow down the settling, but hum and noise on the test leads see a low impedance. This is an interpretation, not confirmed by Philips documentation; the link on the motherboard is still to be verified.
 
 **Protection:** R2324 (330 Ω, 4 W) and the PTC R2325 (100 Ω cold) sit in series with the output. V2309 (BC337, base and collector tied) clamps the node behind them at about +0.6 V against positive voltage on the Ω input. With the normal negative output it stays off.
 

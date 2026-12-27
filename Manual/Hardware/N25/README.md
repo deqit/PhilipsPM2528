@@ -44,20 +44,20 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Motherboard |  |
 | 2 | ⬛ - |  | Not connected |  |  |
-| 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
-| 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
-| 5 | 🟧 **+5V** |  | Supply (output clamp) | Mainboard |  |
+| 3 | 🟧 **-15V** |  | Supply | Motherboard |  |
+| 4 | 🟧 **+15V** |  | Supply | Motherboard |  |
+| 5 | 🟧 **+5V** |  | Supply (output clamp) | Motherboard |  |
 | 6 | ⬛ - |  | Not connected |  |  |
 | 7 | 🟦 **IN** | I | AC signal | N24 (OUT) | TP2505 |
-| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard | TP2506 |
+| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Motherboard | TP2506 |
 | 9 | ⬛ - |  | Not connected |  |  |
 | 10 | ⬛ - |  | Not connected |  |  |
-| 11 | 🟧 **Measuring zero** |  | ▽1 via ▽5 | Mainboard |  |
-| 12 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard |  |
+| 11 | 🟧 **Measuring zero** |  | ▽1 via ▽5 | Motherboard |  |
+| 12 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Motherboard |  |
 | 13 | 🟦 **OUT** | O | DC voltage = RMS value of IN | ADC input selector (D1101) | TP2503 |
-| 14 | 🟧 **Supply zero** |  | ▽2 via ▽6 (relay) | Mainboard |  |
+| 14 | 🟧 **Supply zero** |  | ▽2 via ▽6 (relay) | Motherboard |  |
 | 15 | 🟦 **/DIV10** | I | Relay K2501 (÷10) | CPU (D1703) |  |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | ⬛ - |  | Not connected |  |  |

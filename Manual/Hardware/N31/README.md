@@ -46,11 +46,11 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Outguard zero** |  | GNDOG | Mainboard | TP3101 |
+| 1 | 🟧 **Outguard zero** |  | GNDOG | Motherboard | TP3101 |
 | 2 | ⬛ - |  | Not connected |  |  |
 | 3 | ⬛ - |  | Not connected |  |  |
 | 4 | ⬛ - |  | Not connected |  |  |
-| 5 | 🟧 **+5V** |  | Outguard supply | Mainboard |  |
+| 5 | 🟧 **+5V** |  | Outguard supply | Motherboard |  |
 | 6 | ⬛ - |  | Not connected |  |  |
 | 7 | ⬛ - |  | Not connected |  |  |
 | 8 | ⬛ - |  | Not connected |  |  |
@@ -60,7 +60,7 @@ flowchart LR
 | 12 | ⬛ - |  | Not connected |  |  |
 | 13 | ⬛ - |  | Not connected |  |  |
 | 14 | 🟦 **LO** | O | Output ground (= outguard 0 V) | Back panel | TP3101 |
-| 15 | 🟦 **HI** | O | Analog output, 0 to about 1 V | Back panel | TP3102 |
+| 15 | 🟦 **HI** | O | Analog output, 0 to about 1 V | Back panel | TP3102 (before R3107) |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | 🟦 **DLEN1** | I | Data enable: high while the CPU shifts the reading out | CPU (via N30) |  |
 | 18 | 🟦 **DA0** | I | Serial data, LSB first | CPU (via N30) |  |

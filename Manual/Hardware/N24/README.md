@@ -12,10 +12,10 @@ This expansion board is the wideband amplifier for the AC functions. Its output 
 - Keeping its own DC offset at zero with a slow chopper servo
 - Detecting signals with a crest factor that is too high (**CFI**)
 
-N24 has no relays: the gain is set by the input network on the mainboard, and the firmware doesn't touch this board.
+N24 has no relays: the gain is set by the input network on the motherboard, and the firmware doesn't touch this board.
 
 ## Signal flow
-N24 gets its input and feedback networks from the mainboard and feeds the RMS converter and the peak detector. All its signals go through its socket X24 on the motherboard.
+N24 gets its input and feedback networks from the motherboard and feeds the RMS converter and the peak detector. All its signals go through its socket X24 on the motherboard.
 
 ```mermaid
 flowchart LR
@@ -53,25 +53,25 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard | TP2405 |
-| 2 | 🟧 **-5V** |  | Supply | Mainboard |  |
-| 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
-| 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
-| 5 | 🟧 **+5V** |  | Supply (not used on the card) | Mainboard |  |
-| 6 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Motherboard | TP2405 |
+| 2 | 🟧 **-5V** |  | Supply | Motherboard |  |
+| 3 | 🟧 **-15V** |  | Supply | Motherboard |  |
+| 4 | 🟧 **+15V** |  | Supply | Motherboard |  |
+| 5 | 🟧 **+5V** |  | Supply (not used on the card) | Motherboard |  |
+| 6 | 🟧 **Supply zero** |  | ▽2 via ▽3 | Motherboard |  |
 | 7 | ⬛ - |  | Not connected |  |  |
 | 8 | ⬛ - |  | Not connected |  |  |
-| 9 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
-| 10 | 🟦 **IN** | I | AC input signal, from the input network | Mainboard (K1404-K1406) |  |
-| 11 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
+| 9 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Motherboard |  |
+| 10 | 🟦 **IN** | I | AC input signal, from the input network | Motherboard (K1404-K1406) |  |
+| 11 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Motherboard |  |
 | 12 | ⬛ - |  | Not connected |  |  |
-| 13 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Mainboard |  |
+| 13 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Motherboard |  |
 | 14 | 🟦 **CFI** | O | Crest Factor Indicator: 0 V at rest, pulled towards -15 V when the signal is too high | CFI latch D1801 (CPU) |  |
 | 15 | ⬛ - |  | Not connected |  |  |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | 🟦 **OUT** | O | Amplified AC signal | N25 (IN), N27 (IN), K1403 | TP2407 |
 | 18 | ⬛ - |  | Not connected |  |  |
-| 19 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Mainboard |  |
+| 19 | 🟧 **Supply zero** |  | ▽2 via ▽6 | Motherboard |  |
 
 _N24 has no relays. Its only switches are the chopper FETs of the offset servo, described under Operation._
 

@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> The schematic was redrawn in KiCad, based on the Philips documentation. I don't have the board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
+> The schematic was redrawn in KiCad, based on the Philips documentation. The reference unit doesn't have this board, so it follows the drawing. You'll find the KiCad files in other parts of this repo.
 
 ## Full schematic
 ![N31 Schematics](assets/N31_Schematics.png "N31 Schematics")

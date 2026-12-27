@@ -104,9 +104,9 @@ The press that starts a test can't become a long press: `MenuTask` clears the ho
 | `AdcToggleHsm` | High Speed Mode (HSM) on or off, in `A_MODE` |
 | `AdcConvert` | One complete conversion, see below |
 | `AdcCounterPair` | Reads two digits of the counter D1806 |
-| `AdcDeviation` | The count minus its nominal value (200.000, or 40.000 with HSM), as a signed 16-bit number |
+| `AdcDeviation` | The count minus its nominal value (200 000, or 40 000 with HSM), as a signed 16-bit number |
 
-`AdcConvert` starts the conversion, counts the **XC20** pulses on T1 and waits for **AZ**. The wait loop takes exactly 400 cycles per round, 1 ms, so the number of rounds is the duration of the conversion. After 255 ms it gives up. The count is the number of **XC20** pulses × 20.000 plus the counter, as in the [original firmware](../../PhilipsFirmware/Measure.md#convert), but without its correction for HSM.
+`AdcConvert` starts the conversion, counts the **XC20** pulses on T1 and waits for **AZ**. The wait loop takes exactly 400 cycles per round, 1 ms, so the number of rounds is the duration of the conversion. After 255 ms it gives up. The count is the number of **XC20** pulses × 20 000 plus the counter, as in the [original firmware](../../PhilipsFirmware/Measure.md#convert), but without its correction for HSM.
 
 A conversion takes up to 200 ms, too long to leave the keys alone. So the wait loop also looks at the keyboard rows once per ms, with both columns low. When a key is down, it breaks off the conversion with **SAZ**, and the main loop handles the key. No conversion starts while a key is down.
 
@@ -124,7 +124,7 @@ Test N20 (`Tests/Test_N20/Test_N20.a48`) divides a step into phases, one per con
 | Step | Phase | Routine | Checks |
 | - | - | - | - |
 | 1 | 0 | `T20Break` | Starts a conversion and breaks it off after 6.6 ms: **SRUP** and **SAZ** |
-| 1 | 1 | `T20AfterBreak` | A conversion with the counter above 10.000: does it end, and is the time right |
+| 1 | 1 | `T20AfterBreak` | A conversion with the counter above 10 000: does it end, and is the time right |
 | 1 | 2 | `T20Normal` | A conversion with the counter near 0: the time, and no **XC20** during ramp-up |
 | 2 | 0 | `T20Count` | A conversion of the reference: count, time and polarity. `WriteSign` sets the sign lamp |
 | 2 | 1 | `T20Still` | 200 ms later: does the counter still have the same value |
@@ -160,13 +160,13 @@ Test N22 (`Tests/Test_N22/Test_N22.a48`) is in bank 1. It measures in pairs with
 
 `RatioDigit` works out one decimal digit at a time: it adds the remainder ten times and counts how often Q fits. `T22Gain` sets the relays and gives N22 one second to settle.
 
-Tests N23, N24, N25 and N1 share their measuring routines. `PairTask` measures zero and then the input in `S_INPUT`, both with HSM, and `PairAdd` adds the difference without its sign. In HSM, 1 V is 20.000 clock pulses. `S_SCALE` sets what the result means, after 8 pairs:
+Tests N23, N24, N25 and N1 share their measuring routines. `PairTask` measures zero and then the input in `S_INPUT`, both with HSM, and `PairAdd` adds the difference without its sign. In HSM, 1 V is 20 000 clock pulses. `S_SCALE` sets what the result means, after 8 pairs:
 
 | `S_SCALE` | Used in | Per pair | Result |
 | - | - | - | - |
-| `SCALE_1V` | N23 steps 1 to 4, N24 steps 2 and 3, N25 steps 2 and 3, N1 (all but steps 2 and 3) | The difference minus 20.000 | The sum / 16 in 0.01 % |
-| `SCALE_HALF` | N24 step 4 | 2 × the difference minus 20.000 | The sum / 16 in 0.01 % |
-| `SCALE_TENTH` | N24 step 5, N25 step 4, N1 step 2 | 10 × the difference minus 20.000 | The sum / 16 in 0.01 % |
+| `SCALE_1V` | N23 steps 1 to 4, N24 steps 2 and 3, N25 steps 2 and 3, N1 (all but steps 2 and 3) | The difference minus 20 000 | The sum / 16 in 0.01 % |
+| `SCALE_HALF` | N24 step 4 | 2 × the difference minus 20 000 | The sum / 16 in 0.01 % |
+| `SCALE_TENTH` | N24 step 5, N25 step 4, N1 step 2 | 10 × the difference minus 20 000 | The sum / 16 in 0.01 % |
 | `SCALE_MV` | N23 step 5 | The difference | The sum / 160 in mV |
 | `SCALE_SUM` | N25 step 5 | The difference | None: the test itself takes the sum |
 
@@ -180,7 +180,7 @@ Step 6 (`Tests/Test_N25/Test_N25_Step6.a48`) doesn't measure in pairs. `T25Off` 
 
 Test N1 (`Tests/Test_N01/Test_N01.a48`) is mostly a table with the relay settings of its ten steps (`T01Relays`). K1609 ties the 0 socket to measuring zero, while K2201 and K2202 connect it to the output of N22: together they would short N22. So each step opens K1609 first and closes it last, with 10 ms in between.
 
-Step 3 of test N1 (`Tests/Test_N01/Test_N01_Step3.a48`) has its own measuring routine, because 30 mV is only 600 clock pulses in HSM. It takes 8 conversions without HSM of the zero of N22 (line `T01_ZERO` of the table) and 8 of the range; `T01_HALF` tells which half it is. The difference minus 24.000 is the deviation, and × 5 / 12 makes that 0.01 %.
+Step 3 of test N1 (`Tests/Test_N01/Test_N01_Step3.a48`) has its own measuring routine, because 30 mV is only 600 clock pulses in HSM. It takes 8 conversions without HSM of the zero of N22 (line `T01_ZERO` of the table) and 8 of the range; `T01_HALF` tells which half it is. The difference minus 24 000 is the deviation, and × 5 / 12 makes that 0.01 %.
 
 ## Memory
 ### Internal RAM

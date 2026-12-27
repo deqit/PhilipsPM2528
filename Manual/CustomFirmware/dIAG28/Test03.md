@@ -15,8 +15,8 @@ On every pass of the main loop (about 12 ms) the test scans the matrix: it pulls
 
 | Block | Column (D201) | Diode | Row P50 | Row P51 | Row P52 | Row P53 |
 | - | - | - | - | - | - | - |
-| A | P40 | V201 | S201 V DC | S202 V AC | S203 V DC/AC | S204 Ω2W |
-| B | P41 | V202 | S205 Ω4W | S206 A DC | S207 A DC/AC | S208 °C |
+| A | P40 | V201 | S201 V DC | S202 V AC | S203 V DC+AC | S204 Ω2W |
+| B | P41 | V202 | S205 Ω4W | S206 A DC | S207 A DC+AC | S208 °C |
 | C | P42 | V203 | S209 Vhf | S210 Vpeak | | |
 | D | P43 | V204 | S214 MAN | S213 EXT | S212 INT | S211 HR |
 | E | P60 | V205 | S218 OFFSET | S217 UP | S216 DOWN | S215 AUTO |
@@ -99,11 +99,11 @@ Hold the key: its block signature appears on its row pin of D201 and on **/INTX*
 | - | - | - | :-: | :-: |
 | S201 | V DC | P50 | 1 | `1UFP` |
 | S202 | V AC | P51 | 23 | `1UFP` |
-| S203 | V DC/AC | P52 | 22 | `1UFP` |
+| S203 | V DC+AC | P52 | 22 | `1UFP` |
 | S204 | Ω2W | P53 | 21 | `1UFP` |
 | S205 | Ω4W | P50 | 1 | `P244` |
 | S206 | A DC | P51 | 23 | `P244` |
-| S207 | A DC/AC | P52 | 22 | `P244` |
+| S207 | A DC+AC | P52 | 22 | `P244` |
 | S208 | °C | P53 | 21 | `P244` |
 | S209 | Vhf | P50 | 1 | `UHU5` |
 | S210 | Vpeak | P51 | 23 | `UHU5` |

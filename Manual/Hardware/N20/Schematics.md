@@ -24,7 +24,7 @@ The signals on the edge connector are listed on the [overview page](README.md#ed
 | **ECP** | xECP | Enable Clock Pulses: the gate that lets **CP** through to the counter as **CPC** | |
 | **SCP** | xSCP | Stop Clock Pulses: **SAZ** or **xRDY**. Closes the counter gate at once | |
 | **UP** | x/UP | RampUp active (inverted) | |
-| **AZ** | xAZ | AutoZero active, before R2003 (1 kΩ) to the edge connector | TP2009
+| **AZ** | xAZ | AutoZero active; the same net as **AZ** on the edge connector | TP2009
 | **RD** | xRD, x/RD | RampDown active, and inverted | |
 | **STD** | xSTD | Start Down-count: goes high 8 **CP** pulses after RampDown starts and makes the **RC** pulse that restarts the counter | |
 | **XC20** | xXC20 | A pulse of about 1 µs on every counter overflow (rising edge of **C20000**), blocked while **SRUP** is high | TP2005
@@ -53,7 +53,7 @@ Makes **RC** (Reset Counter) and **CPC** (Clock Pulses for the Counter).
 Makes **UP** and **AZ** for N21.
 - D2009A makes **UP**. It is set on a rising edge of **CP** while **SRUP** is high and **AZ** is already cleared (D2010A), and cleared on the next rising edge after **xEC20**. **xAZ** keeps it cleared.
 - D2009B makes **AZ**. It is cleared on the falling edge of **CP** while **SRUP** and **RC** are both high (D2010D), so just before RampUp starts. It is set on a falling edge once RampDown is over and **xRDY** is high (D2010B: **xRDY** and **x/RD**). The CPU's **SAZ** sets it directly as well.
-- R2003 (1 kΩ) decouples **AZ** on the edge connector from **xAZ** on the card (TP2009).
+- **xAZ** on the card (TP2009) goes straight to **AZ** on the edge connector. R2003 (1 kΩ) used to decouple the two, but a Philips modification bypasses it, and R1828 on the motherboard does its job. The schematic shows R2003 as "do not fit"; the reference unit has a 1 Ω resistor in its place.
 
 ![N20 RampUp and AutoZero](assets/N20_Section_UpAutozero.png "N20 RampUp and AutoZero")
 
@@ -67,14 +67,14 @@ Makes **POL**, **DN+** and **DN-**.
 ### Counter overflow gate
 Makes **XC20** for the CPU: one pulse for every counter overflow during RampDown. The same pulses, as **xXC20** and **xEC20**, let D2002B count the overflows of RampUp and end it.
 
-**C20000** is the carry output /CO5 of the counter D1806 (HEF4737) on N1. It goes low at a count of 10.000 and high again at 0. So it rises on every overflow (19.999 → 0, every 20.000 **CPC** pulses), but also when **RC** clears a counter that stands at 10.000 or more.
+**C20000** is the carry output /CO5 of the counter D1806 (HEF4737) on N1. It goes low at a count of 10 000 and high again at 0. So it rises on every overflow (19 999 → 0, every 20 000 **CPC** pulses), but also when **RC** clears a counter that stands at 10 000 or more.
 
 - **Overflow pulse.** D2001B makes the pulse **xXC20** (TP2005) on each rising edge of **C20000**. Its Q output charges C2006 (100 pF) through R2001 (15k4), τ = 1.54 µs. When C2006 reaches the threshold of the clear input, the flip-flop resets itself and Q drops again. V2001 (BAW62) then empties C2006 through Q, so the next overflow finds it discharged. At a threshold of half the supply the pulse lasts τ·ln2, about 1.1 µs (not measured). D2002B counts the falling edge at the end of this pulse.
-- **No pulse at the start of a conversion.** The D input of D2001B is **SRUP**, inverted by D2006D. The firmware holds **SRUP** high for one instruction (5 µs), and in that time **RC** clears the counter. When the previous result left 10.000 or more in the counter, that reset makes **C20000** rise. With D low, D2001B does not react to it. Without this, the pulse would end just after **AZ** is cleared, and D2002B would count it as the first overflow of RampUp, so RampUp would end one overflow early: after 90 ms instead of 100 ms (in **HSM** 10 ms instead of 20 ms).
+- **No pulse at the start of a conversion.** The D input of D2001B is **SRUP**, inverted by D2006D. The firmware holds **SRUP** high for one instruction (5 µs), and in that time **RC** clears the counter. When the previous result left 10 000 or more in the counter, that reset makes **C20000** rise. With D low, D2001B does not react to it. Without this, the pulse would end just after **AZ** is cleared, and D2002B would count it as the first overflow of RampUp, so RampUp would end one overflow early: after 90 ms instead of 100 ms (in **HSM** 10 ms instead of 20 ms).
 - **RampDown window.** D2007A gives **x/UP** AND **xECP**: high while the counter gate is open and RampUp is over, so only while the counter runs in RampDown.
   - **UP** and the gate switch on opposite edges of **CP**. At the start of RampUp the gate opens half a clock period (0.25 µs) before **UP** is set, and at the end **UP** is cleared half a clock period before the gate closes. Both times D2007A gives a spike of 0.25 µs. The one at the end comes just after the overflow that ends RampUp, while its **xXC20** pulse is still high.
   - R2002 (46k4) and C2008 (2.2 nF), τ = 102 µs, filter this into **xERD**. In 0.25 µs C2008 charges only a fraction of a percent, so the spikes are lost.
-  - The price is a delay: **xERD** reaches half the supply τ·ln2, about 70 µs, after the gate opens for RampDown, and drops again about 70 µs after **xRDY** closes it. The first overflow of RampDown comes only after 20.000 clocks (10 ms), and after the gate has closed the counter doesn't move, so neither delay loses a pulse.
+  - The price is a delay: **xERD** reaches half the supply τ·ln2, about 70 µs, after the gate opens for RampDown, and drops again about 70 µs after **xRDY** closes it. The first overflow of RampDown comes only after 20 000 clocks (10 ms), and after the gate has closed the counter doesn't move, so neither delay loses a pulse.
 - **Gate to the CPU.** D2007B passes **xXC20** to the CPU as **XC20** while **xERD** is high. The firmware counts these on T1 from just after **SRUP**, so the overflows of RampUp, including the one that ends it, must not get through.
 - **Freeze of D2002B.** **xERD** is also on the clock input CP0 of D2002B (HEF4518B). This counter steps on the falling edge of **xXC20** at /CP1 only while CP0 is low, so **xERD** freezes it for all of RampDown. That is needed: D2002B is a BCD counter, at 0 after the 10th overflow of RampUp. Counting on, it would reach 9 after 9 more overflows (in **HSM** 3, after one) and set **xENC20** again. The next overflow would then give **xEC20** in the middle of RampDown: D2001A would latch **POL** anew and D2005B would close the counter gate.
 - **End of RampUp.** D2007C passes **xXC20** as **xEC20** while **xENC20** is high ([End of RampUp](#end-of-rampup)).
@@ -85,7 +85,7 @@ Makes **XC20** for the CPU: one pulse for every counter overflow during RampDown
 Makes **xENC20**.
 - D2002B counts the overflow pulses **xXC20** during RampUp. **xAZ** resets it, and **xERD** stops it in RampDown.
 - D2004A and D2008A set **xENC20** when the count is 9 (bits 0 and 3), or at a count of 1 when **HSM** is high.
-- The next overflow, the 10th (200.000 counts, 100 ms) or in **HSM** the 2nd (40.000 counts, 20 ms), then gives **xEC20** and ends RampUp.
+- The next overflow, the 10th (200 000 counts, 100 ms) or in **HSM** the 2nd (40 000 counts, 20 ms), then gives **xEC20** and ends RampUp.
 
 ![N20 End of RampUp](assets/N20_Section_EndOfRampUp.png "N20 End of RampUp")
 

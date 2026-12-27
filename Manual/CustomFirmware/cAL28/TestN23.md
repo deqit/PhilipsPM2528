@@ -61,7 +61,7 @@ By calculation, 1 MΩ gives about 474 mV. This step is meant to check that calcu
 ## When something is wrong
 | Symptom | Look at |
 | - | - |
-| All steps: `---` | Is the resistor connected? Then test N22, relay K1302 on the mainboard, and **+2VRef** |
+| All steps: `---` | Is the resistor connected? Then test N22, relay K1302 on the motherboard, and **+2VRef** |
 | One step: `---`, the others are good | The relay of that current: K2301 (step 1), K2302 (step 2), K2303 (step 3) or K2304 (step 4) |
 | Steps 1 to 4: `---`, step 5 is good | Relay K2305 |
 | All four currents are off by the same amount | **+2VRef** and the ADC ([test N21](TestN21.md)) |

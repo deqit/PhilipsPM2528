@@ -14,7 +14,7 @@ This expansion board is the analog half of the dual-slope ADC: the integrator, t
 - Correcting its own offset during auto-zero
 
 ## Signal flow
-N21 receives the conditioned input from the mainboard and is steered by the ADC Control (N20). The counter and the CPU on the mainboard turn the result into a reading. All its signals go through its socket X21 on the motherboard; the ones for N20 continue through socket X20.
+N21 receives the conditioned input from the motherboard and is steered by the ADC Control (N20). The counter and the CPU on the motherboard turn the result into a reading. All its signals go through its socket X21 on the motherboard; the ones for N20 continue through socket X20.
 
 ```mermaid
 flowchart LR
@@ -49,16 +49,16 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
-| 2 | 🟧 **-5V** |  | Supply | Mainboard |  |
-| 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
-| 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
-| 5 | 🟧 **+5V** |  | Supply | Mainboard |  |
-| 6 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard | TP2103 |
-| 7 | 🟦 **+2VRef** | O | 2V Reference | Mainboard | TP2101 |
-| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
-| 9 | 🟦 **INPUT** | I | Conditioned input-signal (inverted) | Mainboard | TP2108 |
-| 10 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Motherboard |  |
+| 2 | 🟧 **-5V** |  | Supply | Motherboard |  |
+| 3 | 🟧 **-15V** |  | Supply | Motherboard |  |
+| 4 | 🟧 **+15V** |  | Supply | Motherboard |  |
+| 5 | 🟧 **+5V** |  | Supply | Motherboard |  |
+| 6 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Motherboard | TP2103 |
+| 7 | 🟦 **+2VRef** | O | 2V Reference | Motherboard | TP2101 |
+| 8 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Motherboard |  |
+| 9 | 🟦 **INPUT** | I | Conditioned input-signal (inverted) | Motherboard | TP2108 |
+| 10 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Motherboard |  |
 | 11 | 🟦 **DN-** | I | RampDown phase, for -pol input signals | ADC Control |  |
 | 12 | 🟦 **AZ** | I | AutoZero active | ADC Control |  |
 | 13 | 🟦 **DN+** | I | RampDown phase, for +pol input signals | ADC Control |  |
@@ -66,7 +66,7 @@ flowchart LR
 | 15 | ⬛ - |  | Not connected |  |  |
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | ⬛ - |  | Not connected |  |  |
-| 18 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Mainboard |  |
+| 18 | 🟧 **Supply zero** |  | ▽2 via ▽4 | Motherboard |  |
 | 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector), 0/-5 V | ADC Control | TP2109 |
 
 ## Testing

@@ -76,7 +76,7 @@ The step compares the two references, and leaves out the fixed error of step 2: 
 The full travel of **CAL+** is about 430 clock pulses (4.3 mV). If it runs out, look at jumper D (see [Voltage reference](../../Hardware/N21/Schematics.md#voltage-reference)).
 
 ### Step 4: single conversions
-This step doesn't average or compare anything: every conversion shows how far its count is from 200.000, or from 40.000 with HSM. The unit is ten clock pulses: 100 µV, or 500 µV with HSM. So the range is ten times larger than in the other steps, up to 5 % off (25 % with HSM).
+This step doesn't average or compare anything: every conversion shows how far its count is from 200 000, or from 40 000 with HSM. The unit is ten clock pulses: 100 µV, or 500 µV with HSM. So the range is ten times larger than in the other steps, up to 5 % off (25 % with HSM).
 
 Use it when the other steps show `---` or a high value:
 - **The values move steadily one way:** drift. Hold OFFSET for about ten seconds and let go. If the first value after that is back where it started, the 200 ms of auto-zero are too short: look at V2102 and C2104.

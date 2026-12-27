@@ -14,7 +14,7 @@ The display unit is the front panel: six 7-segment digits, the indicator lamps a
 - Making its own -5 V supply
 
 ## Signal flow
-The display unit hangs on the CPU's expander bus. The peripheral select on the mainboard tells it whether the CPU talks to its I/O expanders or to the digit shift registers. It connects to the motherboard through connector X201.
+The display unit hangs on the CPU's expander bus. The peripheral select on the motherboard tells it whether the CPU talks to its I/O expanders or to the digit shift registers. It connects to the motherboard through connector X201.
 
 ```mermaid
 flowchart LR
@@ -43,15 +43,15 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to |
 | -: | - | :-: | - | - |
-| 1 | 🟦 **/PS2** | I | Select the digit shift registers | Mainboard (D1803A) |
-| 2 | 🟦 **/PS1** | I | Select the I/O expanders | Mainboard (D1803A) |
+| 1 | 🟦 **/PS2** | I | Select the digit shift registers | Motherboard (D1803A) |
+| 2 | 🟦 **/PS1** | I | Select the I/O expanders | Motherboard (D1803A) |
 | 3 | 🟦 **PROG** | I | Expander strobe, also the shift clock | CPU |
 | 4 | 🟦 **P22** | I/O | Expander bus bit 2 | CPU |
 | 5 | 🟦 **P20** | I/O | Expander bus bit 0, also the serial segment data | CPU |
-| 6 | 🟦 **/INTX** | O | Key pressed (interrupt) | Mainboard (interrupt controller) |
+| 6 | 🟦 **/INTX** | O | Key pressed (interrupt) | Motherboard (interrupt controller) |
 | 7 | ⬛ - |  | Not connected |  |
-| 8 | 🟧 **-10VUNREG** |  | Unregulated supply | Mainboard |
-| 9 | 🟧 **Supply zero** |  | ▽2 | Mainboard |
+| 8 | 🟧 **-10VUNREG** |  | Unregulated supply | Motherboard |
+| 9 | 🟧 **Supply zero** |  | ▽2 | Motherboard |
 | 10 | ⬛ - |  | Not connected |  |
 | 11 | 🟦 **P21** | I/O | Expander bus bit 1 | CPU |
 | 12 | 🟦 **P23** | I/O | Expander bus bit 3 | CPU |

@@ -35,7 +35,7 @@ The same idea as on N22, but much slower:
 ### Crest factor indicator
 - BAV45 / BAW62 diodes clamp the input to a node (R2446 to zero), and BZX79-B8V2 zeners reference it to **OUT**.
 - A2402 (LM393, outputs wired together) compares both polarities against about ±0.5 V. When the amplifier runs out of headroom, one of them trips and pulls **CFI** down.
-- On the mainboard, **CFI** sets the latch D1801 (cleared by SAZ), and the CPU reads it as /CFI.
+- On the motherboard, **CFI** sets the latch D1801 (cleared by SAZ), and the CPU reads it as /CFI.
 
 ---
 <!-- menu: made by a script, do not edit -->

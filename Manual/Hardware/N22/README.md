@@ -54,17 +54,17 @@ flowchart LR
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
-| 1 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Mainboard |  |
+| 1 | 🟧 **Supply zero** |  | ▽2 via ▽5 | Motherboard |  |
 | 2 | ⬛ - |  | Not connected |  |  |
-| 3 | 🟧 **-15V** |  | Supply | Mainboard |  |
-| 4 | 🟧 **+15V** |  | Supply | Mainboard |  |
+| 3 | 🟧 **-15V** |  | Supply | Motherboard |  |
+| 4 | 🟧 **+15V** |  | Supply | Motherboard |  |
 | 5 | ⬛ - |  | Not connected |  |  |
 | 6 | ⬛ - |  | Not connected |  |  |
-| 7 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Mainboard | TP2205 |
+| 7 | 🟧 **Measuring zero** |  | ▽1 via ▽4 | Motherboard | TP2205 |
 | 8 | 🟦 **LO** | O | Feedback divider foot, wired to the '0' input socket | Input socket '0' |  |
-| 9 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Mainboard |  |
+| 9 | 🟧 **Measuring zero** |  | ▽1 via ▽3 | Motherboard |  |
 | 10 | 🟦 **HI** | I | Signal to amplify | Input relays (K1202-K1204, K1307), N26 |  |
-| 11 | 🟧 **Measuring zero** |  | ▽1 via ▽6 | Mainboard |  |
+| 11 | 🟧 **Measuring zero** |  | ▽1 via ▽6 | Motherboard |  |
 | 12 | ⬛ - |  | Not connected |  |  |
 | 13 | ⬛ - |  | Not connected |  |  |
 | 14 | 🟦 **HIOUT1** | O | Amplifier output | Relays K1306, K1606-K1610, N26 | TP2204 |
@@ -72,7 +72,7 @@ flowchart LR
 | 16 | ⬛ - |  | Not connected |  |  |
 | 17 | ⬛ - |  | Not connected |  |  |
 | 18 | 🟦 **/GAIN_X1** | I | Drives the gain relays K2201/K2202 (energised = ×1) | CPU (port expander D1701) |  |
-| 19 | 🟧 **Supply zero** |  | ▽2 via ▽7 | Mainboard |  |
+| 19 | 🟧 **Supply zero** |  | ▽2 via ▽7 | Motherboard |  |
 
 ## Testing
 - [Test N22](../../CustomFirmware/cAL28/TestN22.md) (cAL28): zero and gain

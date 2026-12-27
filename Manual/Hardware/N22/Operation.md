@@ -35,7 +35,7 @@ N22 is a chopper-stabilised amplifier: a fast DC-coupled path does the work, and
 
 ### Gain
 - The output goes back through the divider R2233 (14k7) + R2232 (**Gain ×10** trim) to **LO**, then R2234 (1k96) to zero.
-- On the mainboard, relay K1303 puts another 9.98 kΩ in parallel with R2234: the last resistor of the input divider R1201 (pins 13 and 14).
+- On the motherboard, relay K1303 puts another 9.98 kΩ in parallel with R2234: the last resistor of the input divider R1201 (pins 13 and 14).
 - The relays K2201 and K2202 short this divider: closed = ×1, open = ×10. **/GAIN_X1** drives them.
 
 | Function | Ranges | Gain |

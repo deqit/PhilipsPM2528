@@ -42,6 +42,5 @@ There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for 
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · **Custom firmware** · [Tools](../Tools/README.md)<br>
 **Custom firmware:** [dIAG28 Testrom](../../Deepdive/dIAG28/README.md) · [cAL28 Testrom](../../Deepdive/cAL28/README.md)
 <!-- /menu -->

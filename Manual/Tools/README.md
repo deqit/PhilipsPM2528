@@ -22,6 +22,5 @@ This part describes what was used to examine the meter, and the tools that were 
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · **Tools**<br>
 **Tools:** [Equipment and software](../../Deepdive/Tools/README.md) · [Risercard](../../Deepdive/Risercard/README.md) · [DSView decoders](../../Deepdive/Tools/DSView.md)
 <!-- /menu -->

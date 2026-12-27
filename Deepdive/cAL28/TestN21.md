@@ -1,7 +1,7 @@
 # cAL28 Testrom · Test N21
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · **Test N21** · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
-Test N21 checks and adjusts the [ADC Analog](../N21/README.md): the integrator, the comparator and the two references. Run [test N20](TestN20.md) first: this test relies on its timing and counting.
+Test N21 checks and adjusts the [ADC Analog](../../Manual/Hardware/N21/README.md): the integrator, the comparator and the two references. Run [test N20](TestN20.md) first: this test relies on its timing and counting.
 
 > [!NOTE]
 > Work in progress: test N21 is new and hasn't been verified on a meter yet.
@@ -53,7 +53,7 @@ The step can't tell noise from drift: a reading that slowly moves one way gives 
 There is no Philips value for this. The step shows how far the values of the next steps can be trusted.
 
 ### Step 2: fixed error
-Some errors are the same in every conversion, whatever the input: the comparator offset, and the clock pulses that N20 doesn't count at the start of the ramp-down (see [Comparator](../N21/Schematics.md#comparator)). The step finds them by measuring the same voltage with and without HSM. The normal ramp-up is exactly five times as long, so the count is five times as high, but a fixed error stays the same size:
+Some errors are the same in every conversion, whatever the input: the comparator offset, and the clock pulses that N20 doesn't count at the start of the ramp-down (see [Comparator](../../Manual/Hardware/N21/Schematics.md#comparator)). The step finds them by measuring the same voltage with and without HSM. The normal ramp-up is exactly five times as long, so the count is five times as high, but a fixed error stays the same size:
 
 > Fixed error = (5 × count with HSM - normal count) / 4
 
@@ -69,7 +69,7 @@ The step compares the two references, and leaves out the fixed error of step 2: 
 2. Turn **CAL+** (R2118) until the display shows `000`. The sign lamp tells the direction.
 3. Check TP2102 again, and repeat if needed: the current through the zener depends a little on **+2VRef**.
 
-The full travel of **CAL+** is about 430 clock pulses (4.3 mV). If it runs out, look at jumper D (see [Voltage reference](../N21/Schematics.md#voltage-reference)).
+The full travel of **CAL+** is about 430 clock pulses (4.3 mV). If it runs out, look at jumper D (see [Voltage reference](../../Manual/Hardware/N21/Schematics.md#voltage-reference)).
 
 ### Step 4: single conversions
 This step doesn't average or compare anything: every conversion shows how far its count is from 200.000, or from 40.000 with HSM. The unit is ten clock pulses: 100 µV, or 500 µV with HSM. So the range is ten times larger than in the other steps, up to 5 % off (25 % with HSM).

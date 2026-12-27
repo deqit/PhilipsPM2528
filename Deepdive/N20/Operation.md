@@ -91,7 +91,7 @@ See the first image in this section for reference.
 - The ADC Control resets the counter via **RC**. The counter resets and sets/keeps the **C20000** signal high (it's active low).
 
 > [!NOTE]
-> **CPC** pauses for about 4.5 µs around the **RC** pulse while **DN+** is already active, so about 9 clock pulses are not counted. On N21, the comparator trims this back (**DBZ**, see [N21 Comparator](../N21/Schematics.md#comparator)).
+> **CPC** pauses for about 4.5 µs around the **RC** pulse while **DN+** is already active, so about 9 clock pulses are not counted. On N21, the comparator trims this back (**DBZ**, see [N21 Comparator](../../Manual/Hardware/N21/Schematics.md#comparator)).
 
 ### @100-170ms: Ramp-down phase
 See the first image in this section for reference.

@@ -1,5 +1,9 @@
 # ADC Analog (Expansionboard N21)
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [**Hardware**](../README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [Tools](../../Tools/README.md)<br>
+**Hardware:** [N1](../../../Deepdive/N1/README.md) · [N2](../../../Deepdive/N2/README.md) · [ADC](../../../Deepdive/ADC/README.md) · [N20](../../../Deepdive/N20/README.md) · **N21** · [N22](../../../Deepdive/N22/README.md) · [N23](../../../Deepdive/N23/README.md) · [N24](../../../Deepdive/N24/README.md) · [N25](../../../Deepdive/N25/README.md) · [N26](../../../Deepdive/N26/README.md) · [N27](../../../Deepdive/N27/README.md) · [N30](../../../Deepdive/N30/README.md) · [N31](../../../Deepdive/N31/README.md) · [N32](../../../Deepdive/N32/README.md) · [N34](../../../Deepdive/N34/README.md)<br>
+**N21:** **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- /menu -->
 
 This expansion board is the analog half of the dual-slope ADC: the integrator, the comparator and the voltage reference.
 
@@ -41,7 +45,7 @@ flowchart LR
 
 🟦 signal · 🟧 supply / zero · ⬛ not connected
 
-▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../Overview/README.md#measuring-zero-and-supply-zero).
+▽1 = measuring zero, ▽2 = supply zero (Philips numbering). "▽2 via ▽4" means the card's own zero ▽4, which N1 joins to ▽2. See [Measuring zero and supply zero](../../../Deepdive/Overview/README.md#measuring-zero-and-supply-zero).
 
 | Pin | Name | I/O | Description | Connected to | Testpoint |
 | -: | - | :-: | - | - | - |
@@ -66,7 +70,9 @@ flowchart LR
 | 19 | 🟦 **COMP** | O | COMParator output (zero-crossing detector), 0/-5 V | ADC Control | TP2109 |
 
 ## Testing
-- [Test N21](../cAL28/TestN21.md) (cAL28): noise, fixed error, references and auto-zero
+- [Test N21](../../../Deepdive/cAL28/TestN21.md) (cAL28): noise, fixed error, references and auto-zero
 
 ---
-N21 › **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- menu: made by a script, do not edit -->
+**N21:** **Overview** · [Operation](Operation.md) · [Schematics](Schematics.md) · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- /menu -->

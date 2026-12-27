@@ -25,7 +25,7 @@ The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView 
 
 ### Siglent SDS2000X Plus
 A mixed-signal oscilloscope: analog and digital channels on one screen. That's just what the ADC needs, where the ramp of the integrator and the logic that controls it belong together.
-- Results: the traces of [ADC Control N20](../N20/Operation.md#scope-traces), [ADC Analog N21](../N21/Operation.md#scope-traces) and the [ADC overview](../ADC/README.md)
+- Results: the traces of [ADC Control N20](../N20/Operation.md#scope-traces), [ADC Analog N21](../../Manual/Hardware/N21/Operation.md#scope-traces) and the [ADC overview](../ADC/README.md)
 - Website: [Siglent SDS2000X Plus](https://www.siglenteu.com/digital-oscilloscopes/sds2000xp/)
 
 ### Risercard

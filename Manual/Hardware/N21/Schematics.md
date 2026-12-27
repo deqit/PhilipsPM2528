@@ -1,5 +1,9 @@
 # ADC Analog (Expansionboard N21) · Schematics
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; N21 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [**Hardware**](../README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [Tools](../../Tools/README.md)<br>
+**Hardware:** [N1](../../../Deepdive/N1/README.md) · [N2](../../../Deepdive/N2/README.md) · [ADC](../../../Deepdive/ADC/README.md) · [N20](../../../Deepdive/N20/README.md) · [**N21**](README.md) · [N22](../../../Deepdive/N22/README.md) · [N23](../../../Deepdive/N23/README.md) · [N24](../../../Deepdive/N24/README.md) · [N25](../../../Deepdive/N25/README.md) · [N26](../../../Deepdive/N26/README.md) · [N27](../../../Deepdive/N27/README.md) · [N30](../../../Deepdive/N30/README.md) · [N31](../../../Deepdive/N31/README.md) · [N32](../../../Deepdive/N32/README.md) · [N34](../../../Deepdive/N34/README.md)<br>
+**N21:** [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- /menu -->
 
 > [!NOTE]
 > The schematic was redrawn in KiCad, based on the Philips documentation and the reference card. You'll find the KiCad files in other parts of this repo.
@@ -52,7 +56,7 @@ The threshold (+ input, pin 2) is a small summing node, held at measuring zero b
 - **R2104 "DBZ (fine)"** (680k, as a variable resistor in series with R2103, 64k9) adds a fraction of the buffer signal **xBuffer**: 442 Ω / (64k9 + 0…680k), about 0.68 % down to 0.06 %. During ramp-down the buffer carries the reference (±2 V), so the threshold moves by about 1.2 to 13.6 mV and reverses with the reference polarity. The trip point, and with it the moment the counter stops, moves by the same amount for positive and negative inputs.
 
 > [!NOTE]
-> "DBZ" is printed on the Philips drawing without explanation. Interpretation, not confirmed by Philips documentation: the threshold shift makes the comparator trip a little late for both polarities, which makes up for the ~9 clock pulses that N20 doesn't count at the start of ramp-down (see [N20 Operation](../N20/Operation.md#100ms-the-fixed-time-ramp-up-phase-is-finished-starting-the-ramp-down-phase)). That is about one display count. It still has to be measured (capture of TP2107 and TP2109 at the end of ramp-down).
+> "DBZ" is printed on the Philips drawing without explanation. Interpretation, not confirmed by Philips documentation: the threshold shift makes the comparator trip a little late for both polarities, which makes up for the ~9 clock pulses that N20 doesn't count at the start of ramp-down (see [N20 Operation](../../../Deepdive/N20/Operation.md#100ms-the-fixed-time-ramp-up-phase-is-finished-starting-the-ramp-down-phase)). That is about one display count. It still has to be measured (capture of TP2107 and TP2109 at the end of ramp-down).
 
 ![N21 Comparator](assets/N21_Section_Comparator.png "N21 Comparator")
 
@@ -82,4 +86,6 @@ D2102 (HEF4104) shifts **UP**, **DN+**, **DN-** and **AZ** from the 0/-5 V logic
 ![N21 Level shifter](assets/N21_Section_LevelShifter.png "N21 Level shifter")
 
 ---
-N21 › [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- menu: made by a script, do not edit -->
+**N21:** [Overview](README.md) · [Operation](Operation.md) · **Schematics** · [PCB](PCB.md) · [Switching](Switching.md)
+<!-- /menu -->

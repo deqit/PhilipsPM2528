@@ -30,6 +30,5 @@ The data sheets of the components are in `Data/Documentation/Components`.
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Manual:** [Preface](../../README.md) · **Instrument** · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
 **Instrument:** [Overview](../../Deepdive/Overview/README.md)
 <!-- /menu -->

@@ -19,7 +19,7 @@ The testrom can't calibrate the meter by itself: the PM2528 stores no calibratio
 | Menu | Card | Status | Use |
 | - | - | - | - |
 | `cAL.n20` | [ADC Control](../N20/README.md) | [Control, timing and counting, and a scope loop](TestN20.md) | cAL28-1 |
-| `cAL.n21` | [ADC Analog](../N21/README.md) | [Noise, fixed error, references and auto-zero](TestN21.md) | cAL28-1 |
+| `cAL.n21` | [ADC Analog](../../Manual/Hardware/N21/README.md) | [Noise, fixed error, references and auto-zero](TestN21.md) | cAL28-1 |
 | `cAL.n22` | [DC Amplifier](../N22/README.md) | [Chopper, zero and gain](TestN22.md) | cAL28-1 |
 | `cAL.n23` | [Current Source](../N23/README.md) | [Currents and MΩ ranges](TestN23.md) | cAL28-1 |
 | `cAL.n24` | [AC Amplifier](../N24/README.md) | [Offset, gain, frequency response and crest factor](TestN24.md) | cAL28-2 |

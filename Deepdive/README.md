@@ -31,7 +31,7 @@ For a repair, start with the dIAG28 Testrom: the cAL28 Testrom only works when t
 ### ADC
 - See [ADC Overview](ADC/README.md "The ADC in more detail")
 - See [ADC Control (Expansionboard N20)](N20/README.md "ADC Control (Expansionboard N20)")
-- See [ADC Analog (Expansionboard N21)](N21/README.md "ADC Analog (Expansionboard N21)")
+- See [ADC Analog (Expansionboard N21)](../Manual/Hardware/N21/README.md "ADC Analog (Expansionboard N21)")
 ### DC and resistance
 - See [DC Amplifier (Expansionboard N22)](N22/README.md "DC Amplifier (Expansionboard N22)")
 - See [Current Source (Expansionboard N23)](N23/README.md "Current Source (Expansionboard N23)")

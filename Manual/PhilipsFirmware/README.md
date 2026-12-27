@@ -33,6 +33,5 @@ The chapters cover the whole program flow. They are based on the disassembled fi
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · **Philips firmware** · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
 **Philips firmware:** [Program flow](../../Deepdive/Firmware/README.md) · [Boot](../../Deepdive/Firmware/Boot.md) · [Interrupts](../../Deepdive/Firmware/Interrupts.md) · [Reconfigure](../../Deepdive/Firmware/Reconfigure.md) · [Measure](../../Deepdive/Firmware/Measure.md) · [Compute](../../Deepdive/Firmware/Compute.md) · [Display](../../Deepdive/Firmware/Display.md) · [IEC](../../Deepdive/Firmware/IEC.md) · [Memory](../../Deepdive/Firmware/Memory.md) · [Ports](../../Deepdive/Firmware/Ports.md)
 <!-- /menu -->

@@ -1,7 +1,7 @@
 # Hardware
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · **Hardware** · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Hardware:** [N1](../../Deepdive/N1/README.md) · [N2](../../Deepdive/N2/README.md) · [ADC](../../Deepdive/ADC/README.md) · [N20](../../Deepdive/N20/README.md) · [N21](../../Deepdive/N21/README.md) · [N22](../../Deepdive/N22/README.md) · [N23](../../Deepdive/N23/README.md) · [N24](../../Deepdive/N24/README.md) · [N25](../../Deepdive/N25/README.md) · [N26](../../Deepdive/N26/README.md) · [N27](../../Deepdive/N27/README.md) · [N30](../../Deepdive/N30/README.md) · [N31](../../Deepdive/N31/README.md) · [N32](../../Deepdive/N32/README.md) · [N34](../../Deepdive/N34/README.md)
+**Hardware:** [N1](../../Deepdive/N1/README.md) · [N2](../../Deepdive/N2/README.md) · [ADC](../../Deepdive/ADC/README.md) · [N20](../../Deepdive/N20/README.md) · [N21](N21/README.md) · [N22](../../Deepdive/N22/README.md) · [N23](../../Deepdive/N23/README.md) · [N24](../../Deepdive/N24/README.md) · [N25](../../Deepdive/N25/README.md) · [N26](../../Deepdive/N26/README.md) · [N27](../../Deepdive/N27/README.md) · [N30](../../Deepdive/N30/README.md) · [N31](../../Deepdive/N31/README.md) · [N32](../../Deepdive/N32/README.md) · [N34](../../Deepdive/N34/README.md)
 <!-- /menu -->
 
 This part describes the electronics, board by board. Every board has the same set of pages, so you know where to look.
@@ -15,7 +15,7 @@ This part describes the electronics, board by board. Every board has the same se
 | **ADC** | |
 | [ADC](../../Deepdive/ADC/README.md) | How the dual-slope converter works, over N20 and N21 together |
 | [N20](../../Deepdive/N20/README.md) | ADC Control: the digital half |
-| [N21](../../Deepdive/N21/README.md) | ADC Analog: integrator, comparator and voltage reference |
+| [N21](N21/README.md) | ADC Analog: integrator, comparator and voltage reference |
 | **DC and resistance** | |
 | [N22](../../Deepdive/N22/README.md) | DC Amplifier: high-impedance input amplifier |
 | [N23](../../Deepdive/N23/README.md) | Current Source: measuring current for resistance and temperature |
@@ -48,7 +48,7 @@ The KiCad files are in [`Schematics`](../../Schematics), with one folder per boa
 | - | - | - |
 | N1 | Philips documentation and the reference unit | [Filtering in the DC current function](../../Deepdive/N1/Analog.md); some derived values in [Switching](../../Deepdive/N1/Switching.md); the point where measuring zero and supply zero meet isn't drawn |
 | N2, N20, N22, N24, N25 | Philips documentation and the reference unit | - |
-| N21 | Philips documentation and the reference card | The meaning of ["DBZ"](../../Deepdive/N21/Schematics.md) on the Philips drawing |
+| N21 | Philips documentation and the reference card | The meaning of ["DBZ"](N21/Schematics.md) on the Philips drawing |
 | N23 | Philips documentation and the reference card | The [filter link](../../Deepdive/N23/Schematics.md) to N22 on the motherboard |
 | N26 | Philips documentation only | The function of [R2631](../../Deepdive/N26/Schematics.md) |
 | N27 | Philips documentation only | - |
@@ -61,6 +61,5 @@ The KiCad files are in [`Schematics`](../../Schematics), with one folder per boa
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · **Hardware** · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Hardware:** [N1](../../Deepdive/N1/README.md) · [N2](../../Deepdive/N2/README.md) · [ADC](../../Deepdive/ADC/README.md) · [N20](../../Deepdive/N20/README.md) · [N21](../../Deepdive/N21/README.md) · [N22](../../Deepdive/N22/README.md) · [N23](../../Deepdive/N23/README.md) · [N24](../../Deepdive/N24/README.md) · [N25](../../Deepdive/N25/README.md) · [N26](../../Deepdive/N26/README.md) · [N27](../../Deepdive/N27/README.md) · [N30](../../Deepdive/N30/README.md) · [N31](../../Deepdive/N31/README.md) · [N32](../../Deepdive/N32/README.md) · [N34](../../Deepdive/N34/README.md)
+**Hardware:** [N1](../../Deepdive/N1/README.md) · [N2](../../Deepdive/N2/README.md) · [ADC](../../Deepdive/ADC/README.md) · [N20](../../Deepdive/N20/README.md) · [N21](N21/README.md) · [N22](../../Deepdive/N22/README.md) · [N23](../../Deepdive/N23/README.md) · [N24](../../Deepdive/N24/README.md) · [N25](../../Deepdive/N25/README.md) · [N26](../../Deepdive/N26/README.md) · [N27](../../Deepdive/N27/README.md) · [N30](../../Deepdive/N30/README.md) · [N31](../../Deepdive/N31/README.md) · [N32](../../Deepdive/N32/README.md) · [N34](../../Deepdive/N34/README.md)
 <!-- /menu -->

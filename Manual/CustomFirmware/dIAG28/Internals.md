@@ -124,12 +124,7 @@ The testrom fills two 2716s. The CPU sees them as two banks of 2 KB, as in the o
 | MB0 | 0x000-0x7FF | D1810 | `diag28_lo.bin` | Boot, main loop, menu, display and SA routines, SA data, tests 0-4, 12 and 99 |
 | MB1 | 0x800-0xFFF | D1813 | `diag28_hi.bin` | Tests 5 to 11, a part of test 99, `Tests/Shared/TestDispatch.a48`, `Tests/Shared/TestWatchdog.a48`, `Tests/Shared/TestBars.a48` |
 
-`JMP` and `CALL` hold an 11-bit address; the twelfth bit, A11, comes from the last `SEL MB0` or `SEL MB1`. A `RET` restores the full address, but not the bank selection. So every crossing is written out:
-
-| Crossing | Code | Where |
-| - | - | - |
-| Bank 0 calls bank 1 | `SEL MB1`, `CALL`, `SEL MB0` | `TestInit` and `TestStep`, for tests 5 to 11; test 99 for its part in bank 1 |
-| Bank 1 calls bank 0 | `SEL MB0`, `CALL`, `SEL MB1` | The tests in bank 1, for the delay, display, watchdog-pulse and SA routines |
+`JMP` and `CALL` hold an 11-bit address; the twelfth bit, A11, comes from the last `SEL MB0` or `SEL MB1`. A `RET` restores the full address, but not the bank selection. So every call to the other bank has a `SEL` before it, and a second one after it to switch back.
 
 Code in bank 0 always runs with MB0 selected and code in bank 1 with MB1. Conditional jumps stay in their page and `MOVP` reads its own page, so they need no `SEL`. The assembler doesn't check the bank: a forgotten `SEL` gives no error, but a jump into the wrong EPROM.
 
@@ -157,62 +152,6 @@ flowchart TD
 | `SaWriteTarget` | Writes the pattern value of the current step to one target (an 8243 port, CPU port P1 or an I/O address with MOVX), masked and combined with the fixed value |
 | `SaPulseMark` | A short pulse on **SRUP** (P1.2), the round marker |
 | `SaGetByte` | Reads a byte from the SA data page with `MOVP`, which reads the page it is in; so it sits in the SA data page itself, next to the tables |
-
-## Memory map
-### Bank 0: D1810
-| Address | Contents |
-| - | - |
-| 0x000 | Reset: `JMP Boot` |
-| 0x003 | External interrupt: `RETR` (interrupts are not used) |
-| 0x007 | Timer interrupt: `RETR` |
-| 0x008-0x0F6 | Boot, main loop, splash screen, test 99 (Init, the big bang and the choice of the next scene), test 1 |
-| 0x0F7-0x0FF | Free |
-| 0x100 | `Test01GetByte` and `Test01Table` (moved to the next page start when they wouldn't fit), init routines |
-| 0x200 | 7-segment table, read with `MOVP` by `Lookup7SegmentCodeForDigit` right behind it (same page); display routines |
-| 0x244 … | SA routines, test helpers, test 3, helper routines (`Delay10msecs`, `TwoDigits`, `MainPulseWatchdog`, `PulseWatchdog`, `TestShowPoints`) |
-| 0x4C6-0x4FB | Test 99: the button LEDs and the decimal point |
-| 0x4FC-0x4FF | Free |
-| 0x500 | Test 0 |
-| 0x5EC-0x5FC | Test 99: the figure eight |
-| 0x5FD-0x5FF | Free |
-| 0x600-0x6F2 | Test 99: the scenes and their tables; the text of the splash screen |
-| 0x6F3-0x6FF | Free |
-| 0x700 | SA data page: `SaGetByte`, the SA test tables, the patterns; then tests 2 and 4 |
-| 0x7A3-0x7B8 | Test 99: the LEDs of the big bang |
-| 0x7B9-0x7BF | Free |
-| 0x7C0-0x7FF | Test 12: the free-run loop |
-
-### Bank 1: D1813
-| Address | Contents |
-| - | - |
-| 0x800 | The watchdog phases (tests 5 and 6), the bar and display routines |
-| 0x8A1 | Test 6 |
-| 0x8F7 | The interrupt latches (tests 6 and 8) |
-| 0x91A | Test 5 |
-| 0x9F5-0x9FF | Free |
-| 0xA00-0xAC9 | Test 7 |
-| 0xACA-0xAEC | A part of test 99 |
-| 0xAED-0xAFF | Free |
-| 0xB00-0xBB3 | Test 8 |
-| 0xBB4-0xBE4 | Test 11: the key, the start of a round |
-| 0xBE5-0xBFF | Free |
-| 0xC00-0xCD2 | Test 9: the test itself and its data |
-| 0xCD3-0xCFF | Free |
-| 0xD00-0xD7A | Test 9: the display |
-| 0xD7B-0xDAC | The sending of a word (tests 9 to 11) |
-| 0xDAD-0xDE2 | `TestInitHigh` and `TestStepHigh` |
-| 0xDE3-0xDFF | Free |
-| 0xE00-0xEC5 | Test 10 |
-| 0xEC6-0xEEE | Test 11: sending a word, reading the status |
-| 0xEEF-0xEFF | Free |
-| 0xF00-0xFF3 | Test 11: the checks and their table |
-| 0xFF4-0xFFF | Free |
-
-The listing shows the addresses of bank 1 without the 0x800, because the 8048 overlay of sbasm only knows 0x000-0x7FF.
-
-### Order and free space
-
-Every test has its own folder in `Tests`, with `Test_nn.a48` as the main file: the description, the constants, Init and Step (Init of test 99 and Step of test 11 are in a `_Start` file, because of the space). Larger tests have more files, one per part, such as `Test_05_Sync.a48`. `Tests/Shared` holds the code for all tests. The folders say nothing about the place in the ROM: that is the order of the includes in `Main.a48`. Most tests are one block of code, but test 9 needs two pages, test 11 is spread over three gaps and test 99 over eight places. Eleven things sit at a fixed address: in bank 0 the 7-segment table (0x200), test 0 (0x500, so its conditional jumps don't cross a page), test 99 (0x600), the SA data page (0x700) and the free-run loop (0x7C0), and in bank 1 tests 7 (0xA00), 8 (0xB00), 9 (0xC00 and 0xD00), 10 (0xE00) and 11 (0xF00), for their conditional jumps too. Everything else follows in the order of the includes in `Main.a48`. The page limits are checked by the assembler: it stops on a conditional jump that leaves its page (the 8048 can only jump within the page), if code runs into the 7-segment table or the SA data page, if a table runs past the end of its page, or if a table and its `MOVP` end up in different pages. After a change that gives such an error, a different order of the includes fixes it. Free: 41 bytes in bank 0 (0x0F7-0x0FF, 0x1FB-0x1FF, 0x4FC-0x4FF, 0x5FD-0x5FF, 0x6F3-0x6FF and 0x7B9-0x7BF) and 160 bytes in bank 1, in seven pieces of at most 45 bytes. Digit A is the watchdog in tests 5 and 6.
 
 ## Initialisation
 Boot calls four routines, in this order.
@@ -244,6 +183,8 @@ The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware/Custom` 
 | `diag28_hi.bin` | D1813 |
 
 A second `.TF` line in `Main.a48`, followed by `.or $0000`, closes the first file and starts the second. The two files belong together: always program both from the same build. After a change in `Firmware/Custom/_common`, build both versions of the cAL28 Testrom again as well.
+
+Every test has its own folder in `Tests`, with `Test_nn.a48` as the main file; `Tests/Shared` holds the code for all tests. The place in the ROM follows from the order of the includes in `Main.a48`, and some parts have a fixed address. The 8048 can only do a conditional jump within a page of 256 bytes, and the assembler stops when a jump or a table crosses a page. After such an error, another order of the includes usually helps.
 
 ---
 <!-- menu: made by a script, do not edit -->

@@ -65,7 +65,7 @@ Signature analysis writes fixed bit streams to the outputs and lets an analyser 
 | [Manual](Manual.md) | What you need, preparing the meter, the trigger button, the test menu, connecting the analyser |
 | [Test 0](Test00.md) … [Test 99](Test99.md) | One page per test: what it does, what you see or measure, the expected signatures |
 | [Signature analysis](SignatureAnalysis.md) | Signature analysis in the PM2528 and the testrom: the scheme, the DSView decoder, the patterns, the data format, reading a signature |
-| [Internals](Internals.md) | How the firmware works: program flow, the test state machine, the SA engine, the two ROM banks, memory map and building |
+| [Internals](Internals.md) | How the firmware works: program flow, the test state machine, the SA engine, the two ROM banks and building |
 
 ---
 <!-- menu: made by a script, do not edit -->

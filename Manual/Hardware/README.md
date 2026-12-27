@@ -4,7 +4,7 @@
 **Hardware:** **Overview** · [N1](N1/README.md) · [N2](N2/README.md) · [ADC](ADC/README.md) · [N20](N20/README.md) · [N21](N21/README.md) · [N22](N22/README.md) · [N23](N23/README.md) · [N24](N24/README.md) · [N25](N25/README.md) · [N26](N26/README.md) · [N27](N27/README.md) · [N30](N30/README.md) · [N31](N31/README.md) · [N32](N32/README.md) · [N34](N34/README.md)
 <!-- /menu -->
 
-This part describes the electronics, board by board. Every board has the same set of pages, so you know where to look.
+This part describes the electronics, board by board. Every board has the same set of pages, so you know where to look. All schematics are also in [one PDF](../../Schematics/PM2528_Schematics.pdf), to print or to zoom in.
 
 ## Contents
 | Board | Function |

@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 A free, open-source program for schematics and PCB layouts. Every board was redrawn in it, the symbols, footprints and 3D models for the Philips parts were made in it, and the riser card was designed in it. The schematic images, PCB images and 3D views in this manual come from KiCad too.
-- In this repository: the boards in `Schematics`, the libraries in `Schematics/_KiCad`
+- In this repository: the boards in `Schematics`, the libraries in `Schematics/_KiCad`, and all schematics as [one PDF](../../../Schematics/PM2528_Schematics.pdf)
 - Website: [KiCad](https://www.kicad.org/)
 
 ---

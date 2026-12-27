@@ -8,7 +8,7 @@
 This decoder is a signature analyser for the tests of the [dIAG28 Testrom](../../CustomFirmware/dIAG28/README.md). It is based on the Signature decoder of sigrok, and can be installed alongside it. What signatures are and how to read them is on the [Signature analysis](../../CustomFirmware/dIAG28/SignatureAnalysis.md) page.
 
 > [!IMPORTANT]
-> PM2528 SA works on its own, without PM2528 N30, and it isn't connected to socket X30. How to connect it is described on the dIAG28 pages: see [Connecting the analyser](../../CustomFirmware/dIAG28/Manual.md#connecting-the-analyser), and the page of each test for the pins to measure. The configuration `Configurations/PM2528-SA_DSView.dsc` names the channels and adds the decoder.
+> PM2528 SA works on its own, without PM2528 N30, and it isn't connected to socket X30. How to connect it is described on the dIAG28 pages: see [Connecting the analyser](../../CustomFirmware/dIAG28/Manual.md#connecting-the-analyser), and the page of each test for the pins to measure. The configuration `Configurations/PM2528-SA.dsc` names the channels and adds the decoder.
 
 | Row | Shows |
 | - | - |
@@ -31,7 +31,7 @@ This decoder is a signature analyser for the tests of the [dIAG28 Testrom](../..
 | Logic 0, Logic 1 | The signature is `0000`, or the logic-1 value for the counted clocks (for example 17: `UFP6`, 48: `59A4`, 64: `A70F`): a stuck line, or the probe on ground or the logic-1 reference |
 
 ## Configuration
-`Configurations/PM2528-SA_DSView.dsc` sets a sample rate of 5 MHz and a threshold of 2.0 V. Open it with *File › Load Configuration*. The page of each test gives the changes it needs.
+`Configurations/PM2528-SA.dsc` sets a sample rate of 5 MHz and a threshold of 2.0 V. Open it with *File › Load Configuration*. The page of each test gives the changes it needs.
 
 | Signal | Input of the decoder | Channel |
 | - | - | -: |

@@ -9,6 +9,17 @@ This is an independent service manual for the Philips PM2528, a digital multimet
 
 It began with a half-working meter that I picked up without any manuals. There wasn't a complete service manual anywhere, so I started drawing, measuring and disassembling, and wrote down everything I found. Fixing the meter was the goal; the road towards it turned out to be the interesting part.
 
+## What you'll find here
+- **All 14 boards**, redrawn in KiCad with 3D views, and as [one PDF](Schematics/PM2528_Schematics.pdf) to print
+- **The Philips firmware**, disassembled and explained [from switching on to showing a reading](Manual/PhilipsFirmware/README.md)
+- **Two testroms** that turn the meter into [its own test set](Manual/CustomFirmware/README.md): one to find faults, one to adjust it
+- **Five decoders** for a logic analyser, to [see what the boards tell each other](Manual/Tools/DSView/README.md)
+- **A manual** that ties it together, with the original Philips documents next to it
+
+| [Boards in 3D](Manual/Hardware/README.md) | [Schematics](Schematics/PM2528_Schematics.pdf) | [Testroms](Manual/CustomFirmware/README.md) |
+| :-: | :-: | :-: |
+| ![3D view of the board N22](Manual/assets/Preview_PCB.jpg "The DC Amplifier (N22) in KiCad") | ![Part of the schematic of N22](Manual/assets/Preview_Schematic.png "Part of the schematic of the DC Amplifier (N22)") | ![The display with the text dIAG28](Manual/assets/Preview_dIAG28.jpg "The dIAG28 Testrom starting up") |
+
 > [!WARNING]
 > **Mains voltage and dangerous measuring voltages.** Switch the meter off and pull the mains plug before you open it or take out a board. The measuring circuit floats with the input terminals: the ground clip of an oscilloscope or logic analyser connects it to earth. Never have a high voltage on the inputs while the meter is open. You work on it at your own risk.
 
@@ -37,7 +48,7 @@ The manual is work in progress. It may be incomplete, and some parts may not be 
 | Folder | Contents |
 | - | - |
 | `Manual` | This manual |
-| [`Schematics`](Schematics) | KiCad files of every board, the risercard and a system sheet that joins the boards, with libraries for the Philips parts |
+| [`Schematics`](Schematics) | All schematics as one PDF, and the KiCad files of every board, the risercard and a system sheet that joins the boards, with libraries for the Philips parts |
 | [`Firmware`](Firmware) | The Philips EPROM dumps with the Ghidra project, and the custom firmware |
 | [`Data`](Data) | The Philips manuals, data sheets, photos of the boards, and logic analyser captures and decoders |
 

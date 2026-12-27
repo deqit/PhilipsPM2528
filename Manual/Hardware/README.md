@@ -51,10 +51,10 @@ The KiCad files are in [`Schematics`](../../Schematics), with one folder per boa
 | N21 | Philips documentation and the reference card | The meaning of ["DBZ"](N21/Schematics.md) on the Philips drawing |
 | N23 | Philips documentation and the reference card | The [filter link](N23/Schematics.md) to N22 on the motherboard |
 | N26 | Philips documentation only | The function of [R2631](N26/Schematics.md) |
-| N27 | Philips documentation only | C2711 is missing on the [PCB](N27/PCB.md) |
-| N30 | Philips documentation only | [Pin 2](N30/README.md) of the connector; C3001 is missing on the [PCB](N30/PCB.md) |
+| N27 | Philips documentation only | - |
+| N30 | Philips documentation only | [Pin 2](N30/README.md) of the connector |
 | N31 | Philips documentation only | The [switch positions](N31/PCB.md) of S3101 on the PCB |
-| N32 | Philips documentation only | Jumper JP2 is missing on the [PCB](N32/PCB.md) |
+| N32 | Philips documentation only | - |
 | N34 | Philips documentation only | The [pin of one line](N34/README.md) on X1901 |
 
 "Philips documentation only" means that the reference unit doesn't have the board, so nothing was measured on it.

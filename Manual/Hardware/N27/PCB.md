@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> The PCB was redrawn in KiCad, based on the Philips documentation. The tracks aren't drawn. C2711 is missing. You'll find the KiCad files in other parts of this repo.
+> The PCB was redrawn in KiCad, based on the Philips documentation. The tracks aren't drawn. You'll find the KiCad files in other parts of this repo.
 
 ## Layout
 ![N27 PCB](assets/N27_PCB.png "N27 PCB")

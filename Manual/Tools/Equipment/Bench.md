@@ -13,8 +13,9 @@ A universal USB programmer for EPROMs, flash memory and microcontrollers, with t
 
 ## DSLogic Plus and DSView
 The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView is its open-source program, with protocol decoders from the sigrok project. It is used to watch the CPU bus and the ports, for example during start-up, and as a signature analyser for the dIAG28 Testrom.
+- Version used: [DSView 1.6.2 by mrehkopf](https://github.com/mrehkopf/DSView), a further development of the original program
 - In this repository: captures, configurations and five decoders in `Data/DSView`, for signature analysis and for the option boards N30, N31, N32 and N34. See [DSView decoders](../DSView/README.md)
-- Website: [DSLogic Plus](https://www.dreamsourcelab.com/shop/logic-analyzer/dslogic-plus/) · [DSView on GitHub](https://github.com/DreamSourceLab/DSView) · [sigrok decoders](https://sigrok.org/wiki/Libsigrokdecode)
+- Website: [DSLogic Plus](https://www.dreamsourcelab.com/shop/logic-analyzer/dslogic-plus/) · [original DSView](https://github.com/DreamSourceLab/DSView) · [sigrok decoders](https://sigrok.org/wiki/Libsigrokdecode)
 
 ## Siglent SDS2000X Plus
 A mixed-signal oscilloscope: analog and digital channels on one screen. That's just what the ADC needs, where the ramp of the integrator and the logic that controls it belong together.

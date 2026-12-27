@@ -36,7 +36,7 @@ Five tests use another CLOCK, all without QUAL: tests 7, 9, 10 and 11 clock on *
 How the firmware runs the tests is on the [Internals](Internals.md#the-sa-engine) page.
 
 ## Logic analyser (DSView)
-A DreamSourceLab logic analyser works as well as a dedicated analyser, with the decoder **PM2528 SA**. Installing it, its settings, the ready configuration and an example capture are on the [DSView decoders](../../Tools/DSView.md#pm2528-sa) page.
+A DreamSourceLab logic analyser works as well as a dedicated analyser, with the decoder **PM2528 SA**. Installing it, its settings, the ready configuration and an example capture are on the [DSView decoders](../../Tools/DSView/SA.md) page.
 
 With START and STOP on the same signal, a dedicated analyser such as the HP 5004A closes the window on one **SRUP** edge and opens a new one on the next: you get a signature every second round. The PM2528 SA decoder closes the window and opens the next one on the same edge, so it gives a signature every round.
 

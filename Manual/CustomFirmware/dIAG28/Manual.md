@@ -94,7 +94,7 @@ One press is one trigger, however long you hold it: after a press the button has
 | 99 | A demo of the 7-segment display and the LEDs in the buttons: text, a snake, a wave, a slot machine, lights, a big bang and a finale (29 s per round) | [Test 99](Test99.md) |
 
 ## Connecting the analyser
-For the SA tests (0, 2, 3, 4, 7, 9, 10, 11 and 12) you connect a signature analyser, or a logic analyser with the **PM2528 SA** decoder (see [DSView decoders](../../Tools/DSView.md#pm2528-sa)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
+For the SA tests (0, 2, 3, 4, 7, 9, 10, 11 and 12) you connect a signature analyser, or a logic analyser with the **PM2528 SA** decoder (see [DSView decoders](../../Tools/DSView/SA.md)). What the signals are for is explained on the [Signature analysis](SignatureAnalysis.md#signature-analysis-in-the-pm2528) page.
 
 ### Analyser settings
 | Setting | Edge | Signal |

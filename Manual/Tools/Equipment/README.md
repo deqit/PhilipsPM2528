@@ -1,7 +1,7 @@
 # Tools · Equipment and software
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [**Tools**](../README.md)<br>
-**Tools:** [Overview](../README.md) · **Equipment and software** · [Risercard](../Risercard/README.md) · [DSView decoders](../DSView.md)<br>
+**Tools:** [Overview](../README.md) · **Equipment and software** · [Risercard](../Risercard/README.md) · [DSView decoders](../DSView/README.md)<br>
 **Equipment and software:** **Overview** · [On the bench](Bench.md) · [Ghidra](Ghidra.md) · [Assembler and editor](Assembler.md) · [One ROM](OneRom.md) · [KiCad](KiCad.md)
 <!-- /menu -->
 

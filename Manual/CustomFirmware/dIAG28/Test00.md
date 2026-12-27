@@ -61,7 +61,7 @@ Phase 1 needs no analyser: it shows its result on the display. For phase 2 all c
 
 ![N1 analyser connection points](assets/Testrom_N1_AnalyserPoints.png "N1 PCB: the connection points of the signature analyser")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView.md#pm2528-sa)) and remove the QUAL channel from the PM2528 SA decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and remove the QUAL channel from the PM2528 SA decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
 
 **First check.** Put DATA on an input pin, P1.0 (pin 27), P1.4 (pin 31) or P1.7 (pin 34): it's 1 all the time, so the decoder must show `UP73 (16 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong, not the board.
 

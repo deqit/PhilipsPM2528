@@ -41,7 +41,7 @@ For the display check you need nothing else. For signatures, START, STOP, CLOCK 
 
 ![N2 /CS lines](assets/Testrom_N2_CSLines.png "N2 PCB: the /CS lines of D201 and D202 (QUAL)")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc`: see [DSView decoders](../../Tools/DSView.md#pm2528-sa). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz, clock on the falling edge). On the rising edge the last bit isn't stable.
+**With DSView.** Load `PM2528-SA_DSView.dsc`: see [DSView decoders](../../Tools/DSView/SA.md). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz, clock on the falling edge). On the rising edge the last bit isn't stable.
 
 **First check.** Put DATA on pin 24 of D201 (VCC, 0 V = logic 1): the decoder must show `UFP6 (17 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 

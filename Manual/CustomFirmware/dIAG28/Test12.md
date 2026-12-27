@@ -43,7 +43,7 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 2716 pin | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 23 | 22 | 19 |
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView.md#pm2528-sa)) and change it for this test:
+**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and change it for this test:
 1. Connect TP1008 to a free channel (for example channel 5) and name it ALE. Channels 1 (**PROG**) and 2 (/CS) are not used.
 2. In the PM2528 SA decoder: CLOCK = **ALE**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on the EPROM pin.
 3. Sample at **10 MHz**. At 5 MHz the **ALE** pulse (high for about 0.5 µs) is only 2-3 samples wide, and the decoder warns about short clock pulses.

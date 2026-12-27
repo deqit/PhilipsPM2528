@@ -1,7 +1,7 @@
 # Custom firmware
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · **Custom firmware** · [Tools](../Tools/README.md)<br>
-**Custom firmware:** [dIAG28 Testrom](dIAG28/README.md) · [cAL28 Testrom](cAL28/README.md)
+**Custom firmware:** **Overview** · [dIAG28 Testrom](dIAG28/README.md) · [cAL28 Testrom](cAL28/README.md)
 <!-- /menu -->
 
 This part covers the firmware that was developed for this project. It doesn't replace the original firmware in daily use: it turns the meter into its own test set. You put it in the sockets of the Philips EPROMs, run the tests, and put the originals back.
@@ -42,5 +42,5 @@ There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for 
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Custom firmware:** [dIAG28 Testrom](dIAG28/README.md) · [cAL28 Testrom](cAL28/README.md)
+**Custom firmware:** **Overview** · [dIAG28 Testrom](dIAG28/README.md) · [cAL28 Testrom](cAL28/README.md)
 <!-- /menu -->

@@ -1,7 +1,7 @@
 # Firmware · Task: Display
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · **Display** · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** [Overview](README.md) · [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · **Display** · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->
 
 `TaskDisplay` (0x0f71, TaskFlags bit 4) shows the reading on N2 and sends it to the option boards. It ends in `FinishReadingOutput` (0x0735), which also decides whether the next measurement starts by itself. The task runs with the interrupt off.
@@ -61,5 +61,5 @@ At the end `FinishReadingOutput` clears the start request and TaskFlags bit 4. T
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · **Display** · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** [Overview](README.md) · [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · **Display** · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->

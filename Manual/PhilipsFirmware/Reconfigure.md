@@ -1,7 +1,7 @@
 # Firmware · Task: Reconfigure
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** [Overview](README.md) · [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->
 
 `TaskReconfigure` (0x09fa, TaskFlags bit 1) turns the settings in [FuncRange](Memory.md#0x20-funcrange) (0x20) and [Mode](Memory.md#0x21-mode) (0x21) into relay and multiplexer settings, writes them to the expanders D1701-D1703, and then decides whether a measurement can start. It runs after every key press and IEC command, and before every measurement: even with nothing changed, each reading starts by writing the relays again.
@@ -83,5 +83,5 @@ During the conversion, [Measure](Measure.md#convert) checks N27's **/BSY**: when
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** [Overview](README.md) · [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->

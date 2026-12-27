@@ -1,7 +1,7 @@
 # Firmware · Program flow
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Philips firmware:** **Program flow** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** [Overview](README.md) · **Program flow** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->
 
 This page describes the program as a whole: the CPU, the program memory, the main loop with its tasks, and the bugs that were found. Each task has its own page.
@@ -138,5 +138,5 @@ The plate comments in the Ghidra project (`Firmware/Philips/Ghidra`) describe ev
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Philips firmware:** **Program flow** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** [Overview](README.md) · **Program flow** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->

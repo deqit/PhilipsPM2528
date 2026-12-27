@@ -1,7 +1,7 @@
 # Philips firmware
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · **Philips firmware** · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** **Overview** · [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->
 
 This part explains the original firmware: two EPROMs of 2 KB each, 2514.5 in socket D1810 and 2515.6 in D1813, for the Intel 8035 on the motherboard. It shows what the meter does between switching on and showing a reading, and how the program sees the hardware.
@@ -35,5 +35,5 @@ The chapters cover the whole program flow. They are based on the disassembled fi
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+**Philips firmware:** **Overview** · [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
 <!-- /menu -->

@@ -1,7 +1,7 @@
 # cAL28 Testrom
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
-**Custom firmware:** [dIAG28 Testrom](../dIAG28/README.md) · **cAL28 Testrom**<br>
+**Custom firmware:** [Overview](../README.md) · [dIAG28 Testrom](../dIAG28/README.md) · **cAL28 Testrom**<br>
 **cAL28 Testrom:** **Overview** · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 <!-- /menu -->
 

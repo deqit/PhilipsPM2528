@@ -8,7 +8,7 @@
 One ROM is an open-source ROM replacement: a small board that sits in a ROM socket and behaves like the original chip. It saves erasing and programming EPROMs for every new version of the testrom, and it holds several firmwares at the same time.
 
 ## In the PM2528
-![One ROM in the PM2528](assets/OneRom.jpg "One ROM in socket D1810, with the flying lead to the empty socket D1813")
+<img src="assets/OneRom.jpg" width="600" alt="One ROM in the PM2528" title="One ROM in socket D1810, with the flying lead to the empty socket D1813">
 
 One board serves both ROMs of the PM2528:
 1. Switch the meter off and pull the mains plug.

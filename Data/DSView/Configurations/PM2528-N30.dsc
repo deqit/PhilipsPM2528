@@ -4,16 +4,30 @@
     "Device": "DSLogic",
     "DeviceMode": 0,
     "Enable RLE Compress": 1,
+    "Ext. Clock Frequency [Hz]": "10000",
     "Filter Targets": 0,
     "Horizontal trigger position": 0,
     "Language": 31,
+    "LogicStacking": {
+        "channel_count": 32,
+        "drift_correction_enabled": false,
+        "drift_master_channel": 0,
+        "enabled": false,
+        "master_channels": "4294967295",
+        "master_handle": "0",
+        "reference_alignment_enabled": false,
+        "reference_edge_mode": 0,
+        "secondaries": [
+        ],
+        "show_sync_channel": false
+    },
     "Max Height": "1X",
     "Operation Mode": 1,
-    "Sample count": "200000512",
+    "Sample count": "100352",
     "Sample rate": "20000000",
     "Stop Options": 1,
     "Threshold Level": "2",
-    "Title": "DSView v1.3.2",
+    "Title": "DSView v1.6.2",
     "Trigger channel": 0,
     "Trigger hold off": "0",
     "Trigger margin": 8,
@@ -64,7 +78,7 @@
             "enabled": true,
             "index": 4,
             "name": "/WR",
-            "strigger": 0,
+            "strigger": 3,
             "type": 10000,
             "view_index": 4
         },
@@ -85,9 +99,6 @@
                     "read": 5
                 },
                 {
-                    "d6": 2
-                },
-                {
                     "d7": 3
                 },
                 {
@@ -97,9 +108,13 @@
                     "wr": 4
                 },
                 {
+                    "d6": 2
+                },
+                {
                     "a4": 1
                 }
             ],
+            "colour": "default",
             "id": "pm2528_n30",
             "label": "PM2528 N30",
             "options": {
@@ -122,6 +137,13 @@
             "view_index": -1
         }
     ],
+    "search": {
+        "conditions": [
+        ],
+        "find": "event",
+        "patterns": [
+        ]
+    },
     "trigger": {
         "advTriggerMode": false,
         "serialTriggerBits": 0,

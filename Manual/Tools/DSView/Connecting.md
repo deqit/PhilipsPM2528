@@ -18,9 +18,11 @@ This is the setup for PM2528 N30 and the decoders stacked on it. The connections
 
 | Configuration | Decoders | Capture |
 | - | - | - |
-| `PM2528-N30.dsc` | PM2528 N30 | 10 s |
+| `PM2528-N30.dsc` | PM2528 N30 | 5 ms, from a falling edge of **/WR** |
 | `PM2528-N31.dsc` | PM2528 N30 and N31, DIGIT SELECT in position A | 20 ms, from a falling edge of **/WR** |
 | `PM2528-N34.dsc` | PM2528 N30 and N34 | 20 ms, from a falling edge of **/WR** |
+
+That is enough for one reading. To follow several readings, or the start-up of the meter, set a longer time in DSView and keep the sample rate at 20 MHz.
 
 The six connections are the same for all three:
 

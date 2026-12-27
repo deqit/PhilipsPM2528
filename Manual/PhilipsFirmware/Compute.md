@@ -1,5 +1,8 @@
 # Firmware · Task: Compute
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · **Compute** · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · **Compute** · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->
 
 `TaskCompute` (0x0e15, TaskFlags bit 3) turns the conversion result in Acc (0x30-0x33) into the reading in Result (0x34-0x37). Most functions need nothing more than a copy: the ADC already counts in display units, because the signal cards scale every range to the same 2 V full scale. The exceptions are the input offset compensation, the sign in Ω, the Vpeak peak hold, the Pt100 linearizer and the relative reference.
 
@@ -46,4 +49,6 @@ With OFFSET on (Mode bit 4), the stored reference is subtracted from the result:
 At the end the task sets TaskFlags bit 4 and clears bit 3, so the main loop runs the [Display](Display.md) task next.
 
 ---
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · **Compute** · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · **Compute** · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->

@@ -90,7 +90,7 @@ The digits 0-9 come from the table `SevenSegmentPatterns` (0x0800); the other co
 | L | 0x47 | `0100:0111` | d e f | Overload: `0L` on digits 3 and 2 (0x0fdc) |
 | upper c | 0x1E | `0001:1110` | a f g | Crest-factor mark on digit 0 (0x0ffa) |
 
-The [Firmware: Display](../../../Deepdive/Firmware/Display.md#digits) page describes when each one is shown.
+The [Firmware: Display](../../PhilipsFirmware/Display.md#digits) page describes when each one is shown.
 
 ### The indicators
 | Driven by | Through | Shows |

@@ -124,7 +124,7 @@ In High Speed Mode the ramp-up phase is reduced from 200.000 counts to 40.000 co
 - after the command `S1` on the IEC bus (`S0` switches it off again);
 - always, when the [option strap on N30](../N30/Operation.md#option-strap) forces it;
 - for the Vpeak functions;
-- for a short while after an autorange step, during the [settle check](../../../Deepdive/Firmware/Measure.md#settle-check).
+- for a short while after an autorange step, during the [settle check](../../PhilipsFirmware/Measure.md#settle-check).
 
 ---
 <!-- menu: made by a script, do not edit -->

@@ -29,7 +29,7 @@ Every page has the same menu, at the top and at the bottom: the first line has t
 ## Status
 The manual is work in progress. It may be incomplete, and some parts may not be fully accurate yet. The start page of a part shows what is still open.
 
-It's also moving to a new layout. The Hardware part is complete in its new place. The chapters of the other parts are still in the [Deepdive](Deepdive/README.md), with the old menu, and move to `Manual` one by one.
+It's also moving to a new layout. The parts Hardware and Philips firmware are complete in their new place. The chapters of the other parts are still in the [Deepdive](Deepdive/README.md), with the old menu, and move to `Manual` one by one.
 
 ## What's in the repository
 | Folder | Contents |

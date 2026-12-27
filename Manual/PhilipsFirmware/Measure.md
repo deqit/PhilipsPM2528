@@ -1,5 +1,8 @@
 # Firmware · Task: Measure
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · **Measure** · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · **Measure** · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->
 
 `TaskMeasure` (0x0c3f, TaskFlags bit 2) runs one measurement: it waits for the input to settle, synchronises with the mains, runs the A/D conversion and checks the range. The task is a sequencer: [MeasurementSequencer](Memory.md#0x23-taskflags-and-0x24-measurementsequencer) (0x24) holds one bit per step, and each pass through the main loop runs one step (or one 10 ms tick of a wait). So keys and the IEC bus stay responsive during a measurement.
 
@@ -46,7 +49,7 @@ Step 0x08 (`stepConvert`) calls `PerformOneMeasurement` (0x087f):
 6. Pulse **SAZ** (and switch **HSM** off).
 7. Combine the timer (steps of 20 000, converted to BCD and doubled) with the five digits of the counter D1806 (MOVX 0x00-0x04) into Reading (0x2C-0x2F). With **HSM** the result is halved and multiplied by 10, a net ×5, to make up for the shorter ramp-up.
 
-The ADC itself is described on the [ADC](../../Manual/Hardware/ADC/README.md) page.
+The ADC itself is described on the [ADC](../Hardware/ADC/README.md) page.
 
 For Vpeak with MAN or EXT, the step then reads N27's **/BSY** (D1703 P4 bit 1). When the peak changed during the conversion, the reading is thrown away and Reconfigure waits for the next stable peak.
 
@@ -78,7 +81,7 @@ After every autorange step, and for an external, MAN or IEC start in Ω2W ranges
 - An overload during the check restarts it; after 70 conversions it gives up and the overload is shown.
 
 > [!NOTE]
-> The stability test is one-sided: a reading that keeps falling never counts as stable, and it subtracts the BCD digits as a binary number (49 to 50 counts as 7). There is no retry limit for this case. See [Bugs and quirks](README.md#bugs-and-quirks).
+> The stability test is one-sided: a reading that keeps falling never counts as stable, and it subtracts the BCD digits as a binary number (49 to 50 counts as 7). There is no retry limit for this case. See [Bugs and quirks](ProgramFlow.md#bugs-and-quirks).
 
 After power-on, when the first reading needs an autorange step, the next conversions are fast ones, 30 ms after the relays change.
 
@@ -86,4 +89,6 @@ After power-on, when the first reading needs an autorange step, the next convers
 In Vpeak amplitude (ID 11), N27 measures the high and the low peak one after the other. After the first conversion (SEL = 0, high peak) the task switches N27 to the low peak (D1703 P50 = SEL = 1), waits 200 ms and converts again. Acc collects both, so the result is the peak-to-peak value.
 
 ---
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · **Measure** · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · **Measure** · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->

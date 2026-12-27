@@ -33,7 +33,7 @@ A riser card developed for this project. It lifts an expansion board out of the 
 
 ## Firmware
 ### Ghidra
-A free, open-source reverse-engineering suite from the NSA. It turns the EPROM dumps back into readable code, and it knows the MCS-48 family of the 8035. All functions, labels, memory addresses and ports are annotated in the project; the [Firmware](../Firmware/README.md) pages are based on it.
+A free, open-source reverse-engineering suite from the NSA. It turns the EPROM dumps back into readable code, and it knows the MCS-48 family of the 8035. All functions, labels, memory addresses and ports are annotated in the project; the [Philips firmware](../../Manual/PhilipsFirmware/README.md) pages are based on it.
 - In this repository: the project in `Firmware/Philips/Ghidra`
 - Website: [Ghidra on GitHub](https://github.com/NationalSecurityAgency/ghidra)
 

@@ -28,7 +28,7 @@ The CPU drives the relays through three 8243 I/O expanders, each in its own box:
 
 The small violet values on the expander outputs are the signatures of test 4 of the [dIAG28 Testrom](../../../Deepdive/dIAG28/Test04.md#expected-signatures), measured at the 8243 pins with QUAL on the chip's **/CS** (pin 6). D1701 and D1702 count 64 clocks per round (logic 1 = `A70F`), D1703 48 (logic 1 = `59A4`). D1703 P4x carries no signature: test 4 doesn't write it.
 
-All three expanders hang on the same bus (P20-P23 and **EXP_PROG**); the chip select picks one. Each expander has four 4-bit ports, P4-P7. The full list of which bit drives which relay is on the [Firmware](../../../Deepdive/Firmware/Ports.md#expander-ports-8243) page. Which relay is on in which function and range is on the [Switching](Switching.md) page.
+All three expanders hang on the same bus (P20-P23 and **EXP_PROG**); the chip select picks one. Each expander has four 4-bit ports, P4-P7. The full list of which bit drives which relay is on the [Firmware](../../PhilipsFirmware/Ports.md#expander-ports-8243) page. Which relay is on in which function and range is on the [Switching](Switching.md) page.
 
 ### Relay drivers 1 (D1701)
 D1701 drives its relays directly; a relay is on when its port bit is 0. Each coil has a BAX12A across it to catch the switch-off spike.

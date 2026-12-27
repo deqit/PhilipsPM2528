@@ -63,7 +63,7 @@ flowchart LR
     style N1 fill:#fff3a0,color:#000
 ```
 
-The firmware side of all this (port bits, addresses, internal memory) is described on the [Firmware](../../../Deepdive/Firmware/README.md) page.
+The firmware side of all this (port bits, addresses, internal memory) is described on the [Philips firmware](../../PhilipsFirmware/README.md) pages.
 
 ## Testing
 - [Test 0](../../../Deepdive/dIAG28/Test00.md) (dIAG28): the CPU and port P1

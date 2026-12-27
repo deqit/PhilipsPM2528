@@ -80,7 +80,7 @@ Measured at the CPU pins. 16 clocks per round, logic 1 = **UP73**.
 | P1.6 | 33 | **ENI** | `0UP8` |
 | P1.7 | 34 | **/INT0** (input) | `UP73` |
 
-**/INT0** reads `UP73` only while nothing pulls it low: an external start, the IEC bus or BCD START DVM would (see [Interrupts](../Firmware/Interrupts.md)). With N20 removed, **AZ** and **POL** are held high by the CPU's internal pull-ups.
+**/INT0** reads `UP73` only while nothing pulls it low: an external start, the IEC bus or BCD START DVM would (see [Interrupts](../../Manual/PhilipsFirmware/Interrupts.md)). With N20 removed, **AZ** and **POL** are held high by the CPU's internal pull-ups.
 
 ---
 dIAG28 Testrom › [Overview](README.md) · [Manual](Manual.md) · **Test 0** · [Test 1](Test01.md) · [Test 2](Test02.md) · [Test 3](Test03.md) · [Test 4](Test04.md) · [Test 5](Test05.md) · [Test 6](Test06.md) · [Test 7](Test07.md) · [Test 8](Test08.md) · [Test 9](Test09.md) · [Test 10](Test10.md) · [Test 11](Test11.md) · [Test 12](Test12.md) · [Test 99](Test99.md) · [Signature analysis](SignatureAnalysis.md) · [Internals](Internals.md)

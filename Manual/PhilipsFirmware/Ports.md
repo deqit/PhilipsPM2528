@@ -1,5 +1,8 @@
 # Firmware · Ports
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**
+<!-- /menu -->
 
 ## CPU ports
 ### Port 1: ADC control
@@ -130,7 +133,7 @@ K1403-K1406 select the feedback networks of the AC amplifier; with K1403 off, it
 |  | `..1.` | EXT LED |
 |  | `...1` | INT LED (all written inverted: 0 = on) |
 
-A pressed key reads 0 on its row. The key matrix is on the [N2](../../Manual/Hardware/N2/Operation.md#the-keyboard) page.
+A pressed key reads 0 on its row. The key matrix is on the [N2](../Hardware/N2/Operation.md#the-keyboard) page.
 
 ### N2 D202: function, unit, sign and decimal point
 | Port | Mask | Meaning |
@@ -170,4 +173,6 @@ When a digit group is selected (P2 = `10..:....`), each 8243 write clocks the di
 All interrupts arrive on the single external interrupt input. How the handler tells the sources apart is described on the [Interrupts](Interrupts.md#recognising-the-source) page.
 
 ---
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**
+<!-- menu: made by a script, do not edit -->
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · **Ports**
+<!-- /menu -->

@@ -38,7 +38,7 @@ SA_H_COUNT      .EQ     1               ; number of targets
 SA_H_SIZE       .EQ     2               ; the first target follows the header
 SA_T_SIZE       .EQ     5               ; bytes per target entry
 
-; 8243 devices: the P2 high nibble that selects them (see Deepdive/Firmware/Ports.md).
+; 8243 devices: the P2 high nibble that selects them (see Manual/PhilipsFirmware/Ports.md).
 SA_D201         .EQ     $40             ; N2 D201: keyboard, mode LEDs (P5 is an input)
 SA_D202         .EQ     $50             ; N2 D202: unit, function, sign, decimal point
 SA_D1701        .EQ     $C0             ; motherboard relays, active low

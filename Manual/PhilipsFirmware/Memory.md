@@ -1,5 +1,8 @@
 # Firmware · Memory
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · **Memory** · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · **Memory** · [Ports](Ports.md)
+<!-- /menu -->
 
 ## Internal memory (RAM)
 The 8035 has 64 bytes. The firmware uses both register banks: the interrupt handler (and the IEC task) switch to bank 1.
@@ -247,4 +250,6 @@ A read at 0x08 or 0x20 therefore also has counter digit 1 on D0-D3. The firmware
 With **/DH_SAMPLE** (D1702 P70) low, a `MOVX` read goes to the program ROM instead of the I/O devices, one 256-byte page at a time (page from P2.0-P2.3). The Philips name CHSUM suggests a ROM checksum, but the firmware never uses it: it drives the line low only for the data-hold sample in [Reconfigure](Reconfigure.md#data-hold), with the interrupt off and no `MOVX` in that window. There is no checksum routine. Writes aren't affected.
 
 ---
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · **Memory** · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · **Memory** · [Ports](Ports.md)
+<!-- /menu -->

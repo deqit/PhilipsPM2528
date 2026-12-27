@@ -1,11 +1,12 @@
-# Firmware
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › **Overview** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+# Firmware · Program flow
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Philips firmware:** **Program flow** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->
 
-These pages describe the firmware of the PM2528: the overall program flow on this page, one page per task, and how the firmware sees the hardware (addresses, port bits and internal memory). The information comes from the disassembled firmware (Ghidra project in `Firmware/Philips/Ghidra`) and the schematics.
+This page describes the program as a whole: the CPU, the program memory, the main loop with its tasks, and the bugs that were found. Each task has its own page.
 
-The hardware itself is described on the [Motherboard (N1)](../../Manual/Hardware/N1/README.md) and [Display Unit (N2)](../../Manual/Hardware/N2/README.md) pages.
-
-For testing the hardware there's also separate test firmware, the [dIAG28 Testrom](../dIAG28/README.md): it replaces the two Philips EPROMs and offers a display test and signature-analysis tests, chosen with a menu. Its companion, the [cAL28 Testrom](../cAL28/README.md), is for checking and adjusting the analog cards.
+The information comes from the disassembled firmware and the schematics. The hardware itself is described on the [Motherboard (N1)](../Hardware/N1/README.md) and [Display Unit (N2)](../Hardware/N2/README.md) pages.
 
 ## The CPU
 | Item | Value |
@@ -108,14 +109,6 @@ The fixed order is also the priority:
 
 Bit 7 of TaskFlags isn't a task: it is the settle-check flag, read by [Measure](Measure.md#settle-check).
 
-## Pages
-- [Boot](Boot.md): start-up, the ADC test loop and the watchdog restart
-- [Interrupts](Interrupts.md): the external interrupt and its sources
-- [Main loop](#main-loop): the scheduler on this page
-- [Reconfigure](Reconfigure.md), [Measure](Measure.md), [Compute](Compute.md), [Display](Display.md) and [IEC](IEC.md): the tasks of the main loop
-- [Memory](Memory.md): internal RAM and the I/O addresses
-- [Ports](Ports.md): CPU ports and expander ports
-
 ## Bugs and quirks
 The whole ROM was traced from reset, the interrupt vector and the watchdog restart: 3918 bytes are reached, 158 are data tables and 20 are dead code (duplicate jumps and leftovers of patches). Not everything has been tested on an instrument.
 
@@ -144,4 +137,6 @@ When a key or IEC command arrives in that window, Reconfigure selects D1701 with
 The plate comments in the Ghidra project (`Firmware/Philips/Ghidra`) describe every memory location and port bit, in bitwise notation.
 
 ---
-Firmware › **Overview** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Philips firmware:** **Program flow** · [Boot](Boot.md) · [Interrupts](Interrupts.md) · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->

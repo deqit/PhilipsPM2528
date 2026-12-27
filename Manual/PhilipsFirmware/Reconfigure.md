@@ -1,5 +1,8 @@
 # Firmware · Task: Reconfigure
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->
 
 `TaskReconfigure` (0x09fa, TaskFlags bit 1) turns the settings in [FuncRange](Memory.md#0x20-funcrange) (0x20) and [Mode](Memory.md#0x21-mode) (0x21) into relay and multiplexer settings, writes them to the expanders D1701-D1703, and then decides whether a measurement can start. It runs after every key press and IEC command, and before every measurement: even with nothing changed, each reading starts by writing the relays again.
 
@@ -23,7 +26,7 @@ flowchart TD
 ```
 
 ## Option strap
-Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on N30: with R3019 on -5 V (D6 = 0) the firmware switches High Speed Mode (HSM, Mode bit 2) on every time, so the instrument always measures with 20 ms integration. With the strap on LGND2 (D6 = 1) nothing changes. See [N30 Schematics](../../Manual/Hardware/N30/Schematics.md#read-buffer-and-strap).
+Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on N30: with R3019 on -5 V (D6 = 0) the firmware switches High Speed Mode (HSM, Mode bit 2) on every time, so the instrument always measures with 20 ms integration. With the strap on LGND2 (D6 = 1) nothing changes. See [N30 Schematics](../Hardware/N30/Schematics.md#read-buffer-and-strap).
 
 ## Signal path
 `BuildSignalPath` (0x0b21) jumps through `SignalPathJumpTable` (0x0b3f) to a case per function and returns the relay bytes in R2-R7:
@@ -79,4 +82,6 @@ With a manual or external trigger, Vpeak high and low measure a single event. Th
 During the conversion, [Measure](Measure.md#convert) checks N27's **/BSY**: when the peak changed while converting, the reading is discarded and Reconfigure waits for the next **/STADC**.
 
 ---
-Firmware › [Overview](README.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · [Interrupts](Interrupts.md) · **Reconfigure** · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->

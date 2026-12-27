@@ -10,13 +10,13 @@ An explanation of how the PM2528 works, board by board. If you're new to the met
 - See [Motherboard (N1)](../Manual/Hardware/N1/README.md "Motherboard (N1)")
 - See [Display Unit (N2)](../Manual/Hardware/N2/README.md "Display Unit (N2)")
 ### Firmware
-- See [Firmware: memory, I/O and ports](Firmware/README.md "Firmware: memory, I/O and ports")
+- See [Firmware: memory, I/O and ports](../Manual/PhilipsFirmware/README.md "Firmware: memory, I/O and ports")
 - See [dIAG28 Testrom: test firmware](dIAG28/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
 - See [cAL28 Testrom: calibration firmware](cAL28/README.md "cAL28 Testrom: calibration firmware for the analog boards")
 
 There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. The cAL28 Testrom comes in two versions, because its tests don't fit in one pair. One [One ROM](Tools/README.md#one-rom) can hold them all.
 
-| | [Philips](Firmware/README.md) | [dIAG28 Testrom](dIAG28/README.md) | [cAL28 Testrom](cAL28/README.md) |
+| | [Philips](../Manual/PhilipsFirmware/README.md) | [dIAG28 Testrom](dIAG28/README.md) | [cAL28 Testrom](cAL28/README.md) |
 | - | - | - | - |
 | Purpose | Normal use: the meter as Philips made it | Find a fault in the digital part | Check and adjust the analog part |
 | Works on | The whole meter | CPU, display, keys, relay drivers, interrupts, option cards | N20 to N25, and N1 |

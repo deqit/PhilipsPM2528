@@ -1,5 +1,8 @@
 # Firmware · Interrupts
-[⬆ Deepdive](../README.md) &nbsp;|&nbsp; Firmware › [Overview](README.md) · [Boot](Boot.md) · **Interrupts** · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [**Philips firmware**](README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · **Interrupts** · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->
 
 The 8035 has one external interrupt input, and everything that doesn't come from the main loop arrives there: key presses, the external start, IEC board events and the watchdog. `EXTIRQ` (0x003) switches to register bank 1 and saves A; `ExtIrqHandler` (0x0007) finds the source and acts on it. The handler never runs a task itself: it changes the settings and sets task flags, and the main loop does the rest.
 
@@ -81,4 +84,6 @@ When the main loop stops pulsing the watchdog, the interrupt arrives with status
 The tasks disable the interrupt (`DIS I`) around timing-critical code: the data-hold sample in Reconfigure, the range check in Measure, the display task and the IEC task (which also runs in register bank 1).
 
 ---
-Firmware › [Overview](README.md) · [Boot](Boot.md) · **Interrupts** · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- menu: made by a script, do not edit -->
+**Philips firmware:** [Program flow](ProgramFlow.md) · [Boot](Boot.md) · **Interrupts** · [Reconfigure](Reconfigure.md) · [Measure](Measure.md) · [Compute](Compute.md) · [Display](Display.md) · [IEC](IEC.md) · [Memory](Memory.md) · [Ports](Ports.md)
+<!-- /menu -->

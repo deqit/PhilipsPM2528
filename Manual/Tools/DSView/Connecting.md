@@ -14,7 +14,15 @@ This is the setup for PM2528 N30 and the decoders stacked on it. The connections
 2. Fit a resistor of 4.7 to 10 kΩ (for example 6k8) between TPA16 (**D6**) and TPA11 (supply zero). Without it the meter can switch to High Speed Mode: see [The resistor on D6](#the-resistor-on-d6).
 3. Connect the six signals below to the pins on the instrument side of the riser, with the analyser ground on **-5V** (TPA12), the logic 0 of the CPU side. In X30, TPA02 is not -5V.
 4. Load `Configurations/PM2528-N30.dsc` with *File › Load Configuration*. It names the channels as in the table, sets the sample rate and the threshold, and adds the decoder PM2528 N30.
-5. Add a stacked decoder if needed.
+5. Add a stacked decoder if needed. For N31 and N34 there are ready configurations, to load instead of the one in step 4:
+
+| Configuration | Decoders | Capture |
+| - | - | - |
+| `PM2528-N30.dsc` | PM2528 N30 | 10 s |
+| `PM2528-N31.dsc` | PM2528 N30 and N31, DIGIT SELECT in position A | 20 ms, from a falling edge of **/WR** |
+| `PM2528-N34.dsc` | PM2528 N30 and N34 | 20 ms, from a falling edge of **/WR** |
+
+The six connections are the same for all three:
 
 | Signal | X30 pin | Risercard | Channel |
 | - | -: | - | -: |

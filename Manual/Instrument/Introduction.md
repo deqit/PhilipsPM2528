@@ -24,7 +24,7 @@ The PM2528 supports a broad range of measurements, including:
 - High-frequency AC voltage measurement
 
 ## System Overview: Four Functional Blocks
-The PM2528 is organized into four primary functional blocks, each with clearly defined responsibilities.
+The PM2528 is organized into four primary functional blocks, each with clearly defined responsibilities. The [block diagram](README.md#block-diagram) shows how they work together.
 
 ### Analog Front-End
 

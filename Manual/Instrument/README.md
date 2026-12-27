@@ -65,7 +65,7 @@ The PM2528 supports a broad range of measurements, including:
 ## Contents
 | Chapter | What you find there |
 | - | - |
-| [How it works](HowItWorks.md) | The block diagram with all boards, and the path of each kind of measurement |
+| [How it works](HowItWorks.md) | The block diagram with all boards, the path per function, and an example that follows one measurement from input to display |
 | [Zeros](Zeros.md) | Measuring zero, supply zero, the zeros on the cards and outguard zero |
 | [Glossary](Glossary.md) | The terms, signal names and part numbers used in this manual |
 

@@ -11,7 +11,7 @@ It began with a half-working meter that I picked up without any manuals. There w
 > **Mains voltage and dangerous measuring voltages.** Switch the meter off and pull the mains plug before you open it or take out a board. The measuring circuit floats with the input terminals: the ground clip of an oscilloscope or logic analyser connects it to earth. Never have a high voltage on the inputs while the meter is open. You work on it at your own risk.
 
 ## Where to start
-- **My meter is broken.** Read the [Introduction](Manual/Instrument/Introduction.md), then see [which test firmware to use](Manual/CustomFirmware/README.md#which-one-to-use). The dIAG28 Testrom leads you to a faulty board, chip or line; the [Hardware](Manual/Hardware/README.md) part explains the board you end up at. There is no fault-finding guide by symptom yet.
+- **My meter is broken.** Read the [Introduction](Manual/Instrument/Introduction.md), then see [which test firmware to use](Manual/CustomFirmware/README.md#which-one-to-use). The dIAG28 Testrom leads you to a faulty board, chip or line; the [Hardware](Manual/Hardware/README.md) part explains the board you end up at.
 - **I want to know how it works.** Read the parts below in order.
 - **I want to build or change something.** See [Custom firmware](Manual/CustomFirmware/README.md) and [Tools](Manual/Tools/README.md).
 

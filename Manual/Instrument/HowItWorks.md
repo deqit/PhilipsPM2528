@@ -4,7 +4,7 @@
 **Instrument:** [Overview](README.md) · **How it works** · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->
 
-This page follows a measurement through the meter, from the input to the display. The [Hardware](../Hardware/README.md) part describes each board.
+This page follows a measurement through the meter, from the input to the display, board by board. The functional blocks are described on the [Overview](README.md) page. The [Hardware](../Hardware/README.md) part describes each board.
 
 ## Block diagram
 ```mermaid
@@ -61,24 +61,6 @@ The dashed boxes are options. The boards are not wired to each other directly: a
 - **Resistance and temperature:** the current source N23 sends a known current through the resistor, and the ADC measures the voltage across it.
 - **Control:** the CPU sets the relays and the multiplexer for the chosen function and range. These lines are left out of the diagram.
 - **Outguard:** the CPU also sends each reading through the galvanic separation N30 to the options N31, N32 or N34. See [Outguard zero](Zeros.md#outguard-zero).
-
-## The four functional blocks
-### Analog Front-End
-
-All measurements begin here. The analog section accepts voltage, current, resistance, or temperature inputs and scales them down to normalized voltage levels. These conditioned signals are then routed to the ADC for digitization. The analog input circuits also include protection circuitry and signal routing via relays, depending on the selected function and range.
-
-### Analog-to-Digital Converter (ADC)
-At the heart of the PM2528 is a dual-slope integrating ADC, a method widely used in precision multimeters of this era for its excellent noise rejection and accuracy. Unlike modern designs that use a single-chip ADC, the PM2528 implements this function across two full circuit boards.
-
-### Control Logic and CPU
-
-The PM2528 is controlled by an Intel 8035 microcontroller running at 6 MHz. It has 64 bytes of internal RAM and no on-chip ROM. The firmware lives in two external 2 KB EPROMs.
-
-This microcontroller handles sequencing of measurement operations, display updates, user inputs, and communication over GPIB. Inputs to the CPU include front panel controls, GPIB interface, ADC conversion results and external trigger signals. Outputs are sent to a 7-segment display,  LEDs, Relay drivers and some external interfaces.
-
-### Display and User Interface
-
-The user interacts with the multimeter through a combination of buttons and a display: A 6-digit 7-segment LED array shows readings and units, LEDs (in fact: small lamps) indicate selected modes and functions, and function-keys allow measurement mode selection, ranging, and triggering.
 
 ---
 <!-- menu: made by a script, do not edit -->

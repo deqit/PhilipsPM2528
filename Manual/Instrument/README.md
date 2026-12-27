@@ -27,13 +27,26 @@ flowchart LR
     style OG stroke-dasharray: 5 4
 ```
 
-- **Analog front-end:** turns every input signal into a voltage that suits the converter.
-- **Analog-to-digital converter (ADC):** turns that voltage into a count.
-- **Control logic and CPU:** calculates the reading from the count, and sets the function and range.
-- **Display and user interface:** shows the reading and passes on the keys.
-- **Outguard:** the connections to other equipment, as options: an analog output, and the IEC bus for remote control or a BCD output. The measuring circuit floats with the input terminals. The outguard side is separated from it and has its own supply, so that other equipment is not connected to the voltage being measured.
+### Analog front-end
+All measurements begin here. The front-end accepts voltage, current, resistance and temperature, and turns each of them into a voltage that suits the converter. Relays choose the path for the function and range, and protection circuits guard the inputs.
 
-[How it works](HowItWorks.md) follows a measurement through these blocks, board by board.
+### Analog-to-digital converter (ADC)
+The converter turns the voltage into a count. It is a dual-slope integrating ADC, a method widely used in precision multimeters of this era for its noise rejection and accuracy. Modern meters use a single chip for this; the PM2528 needs two full circuit boards.
+
+### Control logic and CPU
+An Intel 8035 microcontroller runs the meter. It works at 6 MHz, with 64 bytes of internal RAM and the firmware in two external EPROMs of 2 KB each. The CPU:
+- sets the relays for the chosen function and range,
+- starts each conversion, and calculates the reading from the count,
+- updates the display,
+- responds to the keys, the external trigger and the IEC bus.
+
+### Display and user interface
+Six 7-segment digits show the reading, and LEDs and small lamps show the function, the unit, the sign and the trigger mode. The keys select the function, the range and the way of triggering.
+
+### Outguard
+The outguard holds the connections to other equipment, as options: an analog output, and the IEC bus for remote control or a BCD output. The measuring circuit floats with the input terminals. The outguard side is separated from it and has its own supply, so that other equipment is not connected to the voltage being measured.
+
+[How it works](HowItWorks.md) follows a measurement through these blocks, with all the boards.
 
 ## Measuring functions
 The PM2528 supports a broad range of measurements, including:
@@ -52,7 +65,7 @@ The PM2528 supports a broad range of measurements, including:
 ## Contents
 | Chapter | What you find there |
 | - | - |
-| [How it works](HowItWorks.md) | The block diagram with all boards, the path of each kind of measurement, and the four functional blocks |
+| [How it works](HowItWorks.md) | The block diagram with all boards, and the path of each kind of measurement |
 | [Zeros](Zeros.md) | Measuring zero, supply zero, the zeros on the cards and outguard zero |
 | [Glossary](Glossary.md) | The terms, signal names and part numbers used in this manual |
 

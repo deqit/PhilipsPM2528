@@ -3,6 +3,8 @@
 **Manual:** **Preface** · [Instrument](Manual/Instrument/README.md) · [Hardware](Manual/Hardware/README.md) · [Philips firmware](Manual/PhilipsFirmware/README.md) · [Custom firmware](Manual/CustomFirmware/README.md) · [Tools](Manual/Tools/README.md)
 <!-- /menu -->
 
+![Front of the Philips PM2528](Manual/assets/PM2528_Top.jpg "The PM2528 with its cover off")
+
 This is an independent service manual for the Philips PM2528, a digital multimeter built around an Intel 8035 microcontroller and a stack of analog boards. It explains how the meter works, down to every board, signal and firmware routine, so that you can understand yours and repair it.
 
 It began with a half-working meter that I picked up without any manuals. There wasn't a complete service manual anywhere, so I started drawing, measuring and disassembling, and wrote down everything I found. Fixing the meter was the goal; the road towards it turned out to be the interesting part.

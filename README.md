@@ -24,7 +24,7 @@ It began with a half-working meter that I picked up without any manuals. There w
 | [Custom firmware](Manual/CustomFirmware/README.md) | The dIAG28 and cAL28 Testroms, for finding faults and for adjusting the meter |
 | [Tools](Manual/Tools/README.md) | The risercard, the decoders for a logic analyser, and the equipment used |
 
-Every page has the same menu, at the top and at the bottom: the first line has the parts, the second the chapters of the part, and the third the pages of the chapter.
+Every page has a menu at the top: the first line has the parts, the second the chapters of the part, and the third the pages of the chapter. The last line is repeated at the bottom.
 
 ## Status
 The manual is work in progress. It may be incomplete, and some parts may not be fully accurate yet. The start page of a part shows what is still open.

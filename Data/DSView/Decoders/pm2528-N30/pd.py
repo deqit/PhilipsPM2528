@@ -50,7 +50,8 @@ OUTPUT_PYTHON format (for the stacked decoders), in time order:
 DLEN is only sent when the selection changes.
 '''
 
-WR, A3, READ, A4, D6, D7 = range(6)
+# The same order as in "channels" below, and as the probes on the DSView page
+A3, A4, D6, D7, WR, READ = range(6)
 
 # D7 D6 -> DLEN line (D3007: A0 = D7, A1 = D6)
 SELECT = {(0, 0): 1, (1, 0): 2, (0, 1): 3, (1, 1): 0}
@@ -88,12 +89,12 @@ class Decoder(srd.Decoder):
     outputs = ["pm2528_n30"]
     tags = ["Debug/trace", "Embedded/industrial"]
     channels = (
-        {"id": "wr", "name": "/WR", "desc": "CPU write strobe (X30 pin 15)", "idn": "dec_pm2528_n30_chan_wr"},
         {"id": "a3", "name": "A3", "desc": "Address bit 3 (X30 pin 19)", "idn": "dec_pm2528_n30_chan_a3"},
-        {"id": "read", "name": "READ", "desc": "I/O read strobe, active high (X30 pin 18)", "idn": "dec_pm2528_n30_chan_read"},
         {"id": "a4", "name": "A4", "desc": "Address bit 4 (X30 pin 17)", "idn": "dec_pm2528_n30_chan_a4"},
         {"id": "d6", "name": "D6", "desc": "Data bus bit 6 (X30 pin 16)", "idn": "dec_pm2528_n30_chan_d6"},
         {"id": "d7", "name": "D7", "desc": "Data bus bit 7 (X30 pin 14)", "idn": "dec_pm2528_n30_chan_d7"},
+        {"id": "wr", "name": "/WR", "desc": "CPU write strobe (X30 pin 15)", "idn": "dec_pm2528_n30_chan_wr"},
+        {"id": "read", "name": "READ", "desc": "I/O read strobe, active high (X30 pin 18)", "idn": "dec_pm2528_n30_chan_read"},
     )
     options = (
         {"id": "delay", "desc": "One-shot delay to CLOCK (us)", "default": 15, "idn": "dec_pm2528_n30_opt_delay"},

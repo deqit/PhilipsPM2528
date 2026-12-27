@@ -47,7 +47,7 @@ This is the setup for PM2528 N30 and the decoders stacked on it. The connections
 
 ![Risercard analyser connection points for the PM2528 N30 decoder](assets/N30_Riser_AnalyserPoints.png "Risercard in socket X30: the connection points of the logic analyser")
 
-**Without the configuration file:** sample at **20 MHz** (the strobes are 1.3 µs long), with the threshold at **2.0 V**: the CPU drives a 1 to at least 2.4 V and a 0 to at most 0.45 V. Then add the decoder and assign the channels.
+**Without the configuration file:** sample at **20 MHz** (the strobes are 1.3 µs long), with the threshold at **2.0 V**: the CPU drives a 1 to at least 2.4 V and a 0 to at most 0.45 V. Then add the decoder and assign the channels: it asks for the signals in the order of the table, so channel 0 to 5 from top to bottom.
 
 **With N30 in place** the riser first needs a small change, and the resistor has to come out: see [N30 in socket X30](../Risercard/README.md#n30-in-socket-x30).
 

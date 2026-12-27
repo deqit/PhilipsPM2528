@@ -40,7 +40,7 @@ A2503 (LM308) averages Vin² / Vout with C2507 (330n), plus C2506 (3µ3) when S2
 SLOW is the factory setting (marked "norm" on the card), and the only one that meets the 30 Hz specification. S2501B also adds C2515/C2516 to the output filter. These figures come from a simulation of an ideal converter, so they are indicative.
 
 ### Output
-A2503's output goes through 2k61 + 9k09 to **OUT**, then through 1k3 and K2501 to zero. With K2501 closed that divides by exactly 10. The firmware closes K2501 in the 2000 V range (VAC and VDC+AC) and in the Vpeak functions. V2514 (BAV45) clamps **OUT** at about +3.6 V to protect the ADC input.
+A2503's output goes through 2k61 + 9k09 to **OUT**, then through 1k3 and K2501 to zero. With K2501 closed that divides by exactly 10. The firmware closes K2501 in the 2000 V range (V AC and V DC+AC) and in the Vpeak functions. V2514 (BAV45) clamps **OUT** at about +3.6 V to protect the ADC input.
 
 ---
 <!-- menu: made by a script, do not edit -->

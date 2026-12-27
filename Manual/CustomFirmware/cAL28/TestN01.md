@@ -15,9 +15,9 @@ Use **cAL28-2**. All cards in, S1801A at 50 Hz. Let the meter warm up with the c
 
 | Step | Range | On the input | Sockets |
 | - | - | - | - |
-| 1 | VDC 20 V | 10 V DC | V/Ω and 0 |
-| 2 | VDC 200 V | 10 V DC | V/Ω and 0 |
-| 3 | VDC 2000 V | 30 V DC | V/Ω and 0 |
+| 1 | V DC 20 V | 10 V DC | V/Ω and 0 |
+| 2 | V DC 200 V | 10 V DC | V/Ω and 0 |
+| 3 | V DC 2000 V | 30 V DC | V/Ω and 0 |
 | 4 | 20 mA | 10 mA DC | A and 0 |
 | 5 | 200 mA | 100 mA DC | A and 0 |
 | 6 | 2000 mA | 1 A DC | A and 0 |

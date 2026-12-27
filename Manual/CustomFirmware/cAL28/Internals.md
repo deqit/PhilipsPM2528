@@ -43,13 +43,13 @@ The folder `Firmware/Custom/_common` holds the code that the cAL28 Testrom share
 | `Segments.a48` | The 7-segment codes (`SEG_*`) |
 | `Splashscreen.a48`, `SplashText.a48` | The splash screen and its text. The name of the testrom comes from `SPLASH_1` to `SPLASH_6`: the first five are in `Constants.a48`, the last one is in the main file |
 
-`MainsSync.a48` and `Tests/Shared/ConvertOrLeave.a48` are only used by tests N20 and N21, so they are only in cAL28-1. `Tests/Shared/AcRelays.a48` sets the relays for VAC and VDC+AC, and is only in cAL28-2, like `Tests/Shared/OffsetKey.a48`, the key OFFSET of test N24.
+`MainsSync.a48` and `Tests/Shared/ConvertOrLeave.a48` are only used by tests N20 and N21, so they are only in cAL28-1. `Tests/Shared/AcRelays.a48` sets the relays for V AC and V DC+AC, and is only in cAL28-2, like `Tests/Shared/OffsetKey.a48`, the key OFFSET of test N24.
 
 ## Program flow
 ```mermaid
 flowchart TD
     RESET(["Reset at 0x000"]) --> PORTS["InitPortP1<br/>P1: SRUP, HSM, watchdog low"]
-    PORTS --> REL["InitRelays<br/>VDC, highest range"]
+    PORTS --> REL["InitRelays<br/>V DC, highest range"]
     REL --> IND["InitIndicators<br/>all LEDs off, keyboard columns low"]
     IND --> KEYS["InitKeys<br/>no key down"]
     KEYS --> CLK["ENT0 CLK<br/>2 MHz ADC clock on T0"]

@@ -40,9 +40,9 @@ The 8035 has 64 bytes. The firmware uses both register banks: the interrupt hand
 | Mask | Meaning |
 | - | - |
 | `1111:....` | Function ID (the same numbers as IEC command F00-F11): |
-| `0000:....` | &emsp;VDC |
-| `0001:....` | &emsp;VAC |
-| `0010:....` | &emsp;VDC+AC |
+| `0000:....` | &emsp;V DC |
+| `0001:....` | &emsp;V AC |
+| `0010:....` | &emsp;V DC+AC |
 | `0011:....` | &emsp;Ω 2-wire |
 | `0100:....` | &emsp;Ω 4-wire |
 | `0101:....` | &emsp;A DC |
@@ -55,7 +55,7 @@ The 8035 has 64 bytes. The firmware uses both register banks: the interrupt hand
 | `....:1...` | Autoranging |
 | `....:.111` | Range r0-r7 |
 
-Example: `0000:1011` = VDC, autoranging, range 3. At power-on Boot writes `0000:1101`: VDC, autoranging, range 5.
+Example: `0000:1011` = V DC, autoranging, range 3. At power-on Boot writes `0000:1101`: V DC, autoranging, range 5.
 
 ### 0x21 Mode
 | Mask | Meaning |
@@ -69,7 +69,7 @@ Example: `0000:1011` = VDC, autoranging, range 3. At power-on Boot writes `0000:
 | `...1:....` | Relative reference (OFFSET) |
 | `....:1...` | HR (high resolution) |
 | `....:.1..` | HSM: 20 ms ramp-up instead of 100 ms |
-| `....:...1` | Two-sample flag, set with HR in VDC, Ω and A DC |
+| `....:...1` | Two-sample flag, set with HR in V DC, Ω and A DC |
 
 At power-on Boot writes `1000:0000`: start a measurement, internal trigger, no OFFSET, HR or HSM.
 

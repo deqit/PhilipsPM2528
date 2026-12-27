@@ -9,7 +9,7 @@ After reset the CPU jumps from 0x000 to `Boot` (0x096b). Boot sets the defaults,
 ## Flow
 ```mermaid
 flowchart TD
-    RESET(["Reset (0x000)"]) --> DEF["Defaults<br/>VDC, autorange, range 5, internal trigger"]
+    RESET(["Reset (0x000)"]) --> DEF["Defaults<br/>V DC, autorange, range 5, internal trigger"]
     DEF --> IND["Mode LEDs on N2<br/>(0x0986)"]
     WD(["Watchdog restart"]) -.-> IND
     IND --> IEC{"IEC board<br/>answers?"}
@@ -27,14 +27,14 @@ flowchart TD
 | What | Value | Meaning |
 | - | - | - |
 | P1 | watchdog, **HSM** and **SRUP** low | ADC idle |
-| FuncRange (0x20) | 0x0D | VDC, autorange on, range 5 (20 V) |
+| FuncRange (0x20) | 0x0D | V DC, autorange on, range 5 (20 V) |
 | Mode (0x21) | 0x80 | HR off, OFFSET off, internal trigger, start request set |
 | ZeroTrim (0x28) | 0 | No input offset compensation |
 | TaskFlags (0x23) | 0x02 | Reconfigure requested |
 | MeasurementSequencer (0x24), RangeFlags (0x25) | 0 | |
 | N2 D201 | keyboard rows off, OFFSET and HR LEDs off | |
 
-So the instrument always starts in VDC, autorange. The first relay writes after power-on are those of VDC range 5.
+So the instrument always starts in V DC, autorange. The first relay writes after power-on are those of V DC range 5.
 
 ## IEC board detection
 From 0x0986 the code is shared with the watchdog restart:
@@ -57,7 +57,7 @@ The loop runs without interrupts, keys or tasks, so it tests the ADC (N20/N21) o
 > The 50/60 Hz part of the same switch (S1801A) isn't read by the firmware at all: it only selects the ADC clock in hardware.
 
 ## Into the main loop
-`normalStartup` (0x09d5) pulses **ENI**, the watchdog and **SAZ**, then falls into `MainLoop` (0x09d9). The main loop selects register bank 0, enables the external interrupt, starts the 2 MHz ADC clock on T0, pulses the watchdog and runs the task of the lowest set bit in TaskFlags. Because Boot left TaskFlags at 0x02 and the start request set, the first task is [Reconfigure](Reconfigure.md), which sets the relays for VDC range 5 and starts the first measurement.
+`normalStartup` (0x09d5) pulses **ENI**, the watchdog and **SAZ**, then falls into `MainLoop` (0x09d9). The main loop selects register bank 0, enables the external interrupt, starts the 2 MHz ADC clock on T0, pulses the watchdog and runs the task of the lowest set bit in TaskFlags. Because Boot left TaskFlags at 0x02 and the start request set, the first task is [Reconfigure](Reconfigure.md), which sets the relays for V DC range 5 and starts the first measurement.
 
 ## Watchdog restart
 The watchdog D1807 needs a pulse from the main loop. When it fires, its interrupt lands in `ExtIrqHandler`, which recognises it (status port bit 5 low) and recovers at `watchdogRecovery` (0x0084):

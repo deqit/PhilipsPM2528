@@ -72,16 +72,16 @@ D1101 (HEF4051) selects the signal that goes to the ADC (N21, **ADC_IN**). D1705
 | Y0 | ADC TEST (R1104/R1105) | ADC test loop (switch S1801B) |
 | Y1 | Ω 2-wire, from the 0 socket via R1102 | Ω 2W |
 | Y2 | N27 output (**PEAK_OUT**) via R1107 | Vpeak |
-| Y3 | N25 output (**RMS_OUT**) | VAC, VDC+AC, A DC+AC, Vhf |
-| Y4 NORM | N22 output (**DC_OUT**), filtered by R1101/C1101 | VDC; A DC in High Speed Mode (HSM) |
+| Y3 | N25 output (**RMS_OUT**) | V AC, V DC+AC, A DC+AC, Vhf |
+| Y4 NORM | N22 output (**DC_OUT**), filtered by R1101/C1101 | V DC; A DC in High Speed Mode (HSM) |
 | Y5 | +2 V reference (**VREF_2V**) via R1106 | not used |
-| Y6 FAST | N22 output (**DC_OUT**) via R1108, unfiltered | VDC in HSM; A DC |
+| Y6 FAST | N22 output (**DC_OUT**) via R1108, unfiltered | V DC in HSM; A DC |
 | Y7 | 4-wire sense (**OHM4W_SENSE**) via R1103 | Ω 4W, °C |
 
 ![N1 ADC Mux](assets/N1_Section_ADCMux.png "N1 ADC input multiplexer")
 
 > [!NOTE]
-> The DC current function (A DC) uses the filtered and unfiltered inputs the other way round from VDC. That might be deliberate or a firmware bug. To be verified on the instrument.
+> The DC current function (A DC) uses the filtered and unfiltered inputs the other way round from V DC. That might be deliberate or a firmware bug. To be verified on the instrument.
 
 ---
 <!-- menu: made by a script, do not edit -->

@@ -13,7 +13,7 @@ Test N24 checks and adjusts the [AC Amplifier](../../Hardware/N24/README.md), to
 ## Setup
 Use **cAL28-2**. All cards in, S1801A at 50 Hz. Let the meter warm up with the cover on before you adjust anything. What goes on the V/Ω and 0 sockets depends on the step:
 
-| Step | VAC range | On the input | Instruments |
+| Step | V AC range | On the input | Instruments |
 | - | - | - | - |
 | 1: hold still | 2 V | A short | Scope, DMM |
 | 2: gain | 200 mV | 0.1 V rms, 1 kHz sine | Function generator, reference DMM (true rms) |
@@ -25,7 +25,7 @@ Use **cAL28-2**. All cards in, S1801A at 50 Hz. Let the meter warm up with the c
 The voltage doesn't have to be exact, but it has to be stable, within 10 % of the value in the table, and measured with the reference DMM on the sockets.
 
 ## What it does
-The relays are set as the original firmware does it for VAC. The LED in the V AC key is on. They return to the start state when you go back to the menu.
+The relays are set as the original firmware does it for V AC. The LED in the V AC key is on. They return to the start state when you go back to the menu.
 
 N24 has no connection of its own to the ADC. Its output goes to the ADC through the [RMS Converter](../../Hardware/N25/README.md) (N25), so steps 2 to 5 measure N24, its feedback network and N25 together.
 

@@ -10,7 +10,7 @@ N22 has two relays and two switching FETs. The relays set the gain of the amplif
 ## Relays
 | Relay | Driven by | Switches | Energised in |
 | - | - | - | - |
-| **K2201** | **/GAIN_X1** (pin 18), from port expander D1701 P72 on the mainboard. Low = energised; V2215 is the flyback diode | Shorts **HIOUT1** (pin 14) to **LO** (pin 8), bypassing the feedback divider R2233/R2232: gain ×1 | VDC 2 V–2000 V, Ω 2-wire (all ranges), A DC+AC 20 mA–2000 mA |
+| **K2201** | **/GAIN_X1** (pin 18), from port expander D1701 P72 on the mainboard. Low = energised; V2215 is the flyback diode | Shorts **HIOUT1** (pin 14) to **LO** (pin 8), bypassing the feedback divider R2233/R2232: gain ×1 | V DC 2 V–2000 V, Ω 2-wire (all ranges), A DC+AC 20 mA–2000 mA |
 | **K2202** | **/GAIN_X1**, in parallel with K2201 | Shorts **HIOUT2** (pin 15) to **LO** (pin 8), so R2235 is bypassed as well | Same as K2201 |
 
 Both relays always switch together, so the table below shows them as one column.
@@ -20,9 +20,9 @@ Both relays always switch together, so the table below shows them as one column.
 
 | Function | Range | K2201 + K2202 | Gain |
 | - | - | :-: | :-: |
-| VDC | 200 mV |  | ×10 |
-| VDC | 2 V – 2000 V | ● | ×1 |
-| VAC, VAC+DC | all |  | — |
+| V DC | 200 mV |  | ×10 |
+| V DC | 2 V – 2000 V | ● | ×1 |
+| V AC, V AC+DC | all |  | — |
 | Ω 2-wire | 200 Ω – 2000 MΩ | ● | ×1 |
 | Ω 4-wire | 200 Ω – 2000 kΩ |  | — |
 | °C | |  | — |

@@ -17,8 +17,8 @@ N25 has one relay. It divides the output by 10 in the highest voltage range, on 
 
 | Function | Range | K2501 |
 | - | - | :-: |
-| VAC, VDC+AC | 200 mV – 200 V |  |
-| VAC, VDC+AC | 2000 V | ● |
+| V AC, V DC+AC | 200 mV – 200 V |  |
+| V AC, V DC+AC | 2000 V | ● |
 | Vpeak high, low, ampl | 2000 mV – 200 V |  |
 | Vpeak high, low, ampl | 2000 V | ● |
 | All other functions |  |  |

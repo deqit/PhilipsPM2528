@@ -28,7 +28,7 @@ The signal reaches N25 through N24. So put the reference DMM on **TP2505**, the 
 > Set the offset of N24 first ([test N24](TestN24.md), step 1), and the gains of N24 (steps 2 to 5 of that test) after N25.
 
 ## What it does
-The relays are set as the original firmware does it for the 2 V range of VAC. Step 3 uses VDC+AC, because VAC blocks DC. The LED in the V AC key is on, or the one in the V DC/AC key in step 3. They return to the start state when you go back to the menu.
+The relays are set as the original firmware does it for the 2 V range of V AC. Step 3 uses V DC+AC, because V AC blocks DC. The LED in the V AC key is on, or the one in the V DC/AC key in step 3. They return to the start state when you go back to the menu.
 
 | Step | What it does | Trimmers | New result every |
 | - | - | - | - |

@@ -42,7 +42,7 @@ After reset the firmware sets its defaults and then runs a main loop that acts a
 
 ```mermaid
 flowchart TD
-    RESET(["Reset (0x000)"]) --> DEF["Set defaults<br/>VDC, autorange, internal trigger"]
+    RESET(["Reset (0x000)"]) --> DEF["Set defaults<br/>V DC, autorange, internal trigger"]
     DEF --> DET["Detect IEC board<br/>(0x0986)"]
     DET --> TEST{"S1801B<br/>TEST ADC?"}
     TEST -- "yes" --> TLOOP["ADC test loop<br/>measure and show, forever"]
@@ -115,7 +115,7 @@ The whole ROM was traced from reset, the interrupt vector and the watchdog resta
 ### Likely bug: Vpeak amplitude leaves D1703 selected
 All full deselects of the expanders use `ANL P2,#0x0F`, except the one at 0x0dce: `ANL P2,#0xF0`, a swapped nibble. It's in the shipped firmware. It is on the Vpeak amplitude path, so it runs on every reading in that function, and D1703 stays selected until the next conversion ends (about 200 ms of settling plus the conversion).
 
-When a key or IEC command arrives in that window, Reconfigure selects D1701 with `ORL P2`, which then still lands on D1703. D1701 isn't written: N23, K1605-K1610, K1307, K1301-K1306 and K2201/K2202 keep their old state until the next relay update, and D1703 gets D1701's data. A switch to Ω could read overload, VDC on a fixed range could read wrong; autoranging clears it at the next range step. The IEC task has the same issue at 0x05f1: the REMOTE LED write goes to K1403-K1406 instead of N2. It needs N27 fitted to show.
+When a key or IEC command arrives in that window, Reconfigure selects D1701 with `ORL P2`, which then still lands on D1703. D1701 isn't written: N23, K1605-K1610, K1307, K1301-K1306 and K2201/K2202 keep their old state until the next relay update, and D1703 gets D1701's data. A switch to Ω could read overload, V DC on a fixed range could read wrong; autoranging clears it at the next range step. The IEC task has the same issue at 0x05f1: the REMOTE LED write goes to K1403-K1406 instead of N2. It needs N27 fitted to show.
 
 ### Other bugs
 | Where | What | Effect |
@@ -126,7 +126,7 @@ When a key or IEC command arrives in that window, Reconfigure selects D1701 with
 | IEC parser (0x0549) | The digit check tests only bits 5:4 | `p`-`y` count as `0`-`9` |
 | IEC parser (0x0559) | The command letter isn't cleared after it runs | `R35` gives R3, then R5 |
 | Watchdog restart (0x098b) | Resets the output mode | IEC `D1` is probably lost |
-| BuildSignalPath (0x0b8f) | VDC uses ADC input NORM and in High Speed Mode (HSM) FAST; A DC does it the other way round | To be measured |
+| BuildSignalPath (0x0b8f) | V DC uses ADC input NORM and in High Speed Mode (HSM) FAST; A DC does it the other way round | To be measured |
 
 ### Checked and fine
 - **Stack:** the worst case uses all 8 levels (three in the main code, one for the interrupt, four in the key handler). It doesn't overflow, but there's no margin.

@@ -31,7 +31,7 @@ As long as OFFSET is off (Mode bit 4 = 0), the task copies every reading into 0x
 
 ## Digits
 - **AC functions** can't be negative: a negative reading, a little noise around zero, is shown as 0.
-- **Resolution:** the ADC always delivers six digits. VDC, Ω2W, Ω4W, A DC and A DC+AC show 5½ digits with HR and blank the last digit without HR. The other functions, and Ω2W ranges 6 and 7, show one digit less: one blank digit with HR, two without.
+- **Resolution:** the ADC always delivers six digits. V DC, Ω2W, Ω4W, A DC and A DC+AC show 5½ digits with HR and blank the last digit without HR. The other functions, and Ω2W ranges 6 and 7, show one digit less: one blank digit with HR, two without.
 - **Overload** (F0 from [Measure](Measure.md#range-check)): the display shows `0L` and the IEC status gets the overload code.
 - **CFI:** in the AC functions a crest-factor overload (F1, the **/CFI** latch D1801) lights a mark on digit 0.
 

@@ -25,10 +25,10 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 
 | Function | Range | K1201 | K1202 | K1203 | K1204 |
 | - | - | :-: | :-: | :-: | :-: |
-| VDC | 200 mV – 2000 mV | ● |  |  |  |
-| VDC | 20 V |  | ● |  |  |
-| VDC | 200 V |  |  | ● |  |
-| VDC | 2000 V |  |  |  | ● |
+| V DC | 200 mV – 2000 mV | ● |  |  |  |
+| V DC | 20 V |  | ● |  |  |
+| V DC | 200 V |  |  | ● |  |
+| V DC | 2000 V |  |  |  | ● |
 | Ω 2-wire | all | ● |  |  |  |
 | All other functions | |  |  |  |  |
 
@@ -45,10 +45,10 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 
 | Function | Range | K1301<br>+K1306 | K1302 | K1303 | K1304<br>+K1305 | K1307 |
 | - | - | :-: | :-: | :-: | :-: | :-: |
-| VDC | 200 mV – 2000 mV |  |  | ● |  |  |
-| VDC | 20 V – 2000 V |  |  |  |  |  |
-| VAC | all |  |  |  |  |  |
-| VDC+AC | all |  |  |  |  |  |
+| V DC | 200 mV – 2000 mV |  |  | ● |  |  |
+| V DC | 20 V – 2000 V |  |  |  |  |  |
+| V AC | all |  |  |  |  |  |
+| V DC+AC | all |  |  |  |  |  |
 | Ω 2-wire | all |  | ● | ● | ● |  |
 | Ω 4-wire | all | ● |  | ● | ● | ● |
 | A DC | 2 µA – 2000 µA |  |  |  |  |  |
@@ -71,15 +71,15 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 
 | Function | Range | K1401 | K1402 | K1403 | K1404 | K1405 | K1406 |
 | - | - | :-: | :-: | :-: | :-: | :-: | :-: |
-| VDC | all |  |  |  |  |  |  |
-| VAC | 200 mV | ● |  |  |  |  |  |
-| VAC | 2000 mV | ● |  | ● | ● |  |  |
-| VAC | 20 V | ● |  | ● |  | ● |  |
-| VAC | 200 V – 2000 V | ● |  | ● |  |  | ● |
-| VDC+AC | 200 mV | ● | ● |  |  |  |  |
-| VDC+AC | 2000 mV | ● | ● | ● | ● |  |  |
-| VDC+AC | 20 V | ● | ● | ● |  | ● |  |
-| VDC+AC | 200 V – 2000 V | ● | ● | ● |  |  | ● |
+| V DC | all |  |  |  |  |  |  |
+| V AC | 200 mV | ● |  |  |  |  |  |
+| V AC | 2000 mV | ● |  | ● | ● |  |  |
+| V AC | 20 V | ● |  | ● |  | ● |  |
+| V AC | 200 V – 2000 V | ● |  | ● |  |  | ● |
+| V DC+AC | 200 mV | ● | ● |  |  |  |  |
+| V DC+AC | 2000 mV | ● | ● | ● | ● |  |  |
+| V DC+AC | 20 V | ● | ● | ● |  | ● |  |
+| V DC+AC | 200 V – 2000 V | ● | ● | ● |  |  | ● |
 | Ω 2-wire, Ω 4-wire | all |  |  |  |  |  |  |
 | A DC | all |  |  |  |  |  |  |
 | A DC+AC | 2 µA – 2000 µA |  |  | ● |  | ● |  |
@@ -112,9 +112,9 @@ In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) conn
 
 | Function | Range | K1601 | K1602 | K1603 | K1604 | K1605 | K1606 | K1607 | K1608 | K1609 | K1610 |
 | - | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| VDC | all |  |  |  |  |  |  |  |  |  |  |
-| VAC | all |  |  |  |  |  |  |  |  | ● |  |
-| VDC+AC | all |  |  |  |  |  |  |  |  | ● |  |
+| V DC | all |  |  |  |  |  |  |  |  |  |  |
+| V AC | all |  |  |  |  |  |  |  |  | ● |  |
+| V DC+AC | all |  |  |  |  |  |  |  |  | ● |  |
 | Ω 2-wire, Ω 4-wire | all |  |  |  |  |  |  |  |  |  |  |
 | A DC | 2 µA |  |  |  |  | ● |  |  |  | ● | ● |
 | A DC | 20 µA |  |  |  |  | ● |  |  | ● | ● |  |
@@ -139,15 +139,15 @@ The multiplexer input doesn't depend on the range, only on the function and on H
 
 | Function | ADC input | In HSM |
 | - | - | - |
-| VDC | Y4 NORM (N22, filtered) | Y6 FAST (N22, unfiltered) |
-| VAC, VDC+AC, A DC+AC, Vhf | Y3 N25 (RMS) | same |
+| V DC | Y4 NORM (N22, filtered) | Y6 FAST (N22, unfiltered) |
+| V AC, V DC+AC, A DC+AC, Vhf | Y3 N25 (RMS) | same |
 | Ω 2-wire | Y1 Ω 2-wire | same |
 | Ω 4-wire, °C | Y7 4-wire sense | same |
 | A DC | Y6 FAST (N22, unfiltered) | Y4 NORM (N22, filtered) |
 | Vpeak high, low, ampl | Y2 N27 (peak) | same |
 
 ## Other expander lines
-- **/ES_Enable** (D1702 P60, external supply for the probe): driven low only in VDC.
+- **/ES_Enable** (D1702 P60, external supply for the probe): driven low only in V DC.
 - **/DH_SAMPLE** (D1702 P70): high in every function; the firmware pulses it low only while it reads the data-hold line.
 
 ---

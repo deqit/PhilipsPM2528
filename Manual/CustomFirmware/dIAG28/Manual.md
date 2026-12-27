@@ -71,7 +71,7 @@ After switching on:
 | Nothing | The points count down; at 0 the test starts | The test runs, endlessly |
 | Press the button | The next test (0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 99 → 0), the countdown starts again | Back to the menu, same test, countdown starts again; after test 0 the menu goes on with test 1 |
 
-So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Test 0 is the exception: once it's stopped it's finished, and the menu shows `t01`, so without a further press test 1 follows. Every time the menu appears, the relays and indicators return to their start state (VDC, highest range, all lamps off).
+So to choose a test: press the button until its number shows, then wait 4 s. To stop a test: press once, and you're back in the menu. Test 0 is the exception: once it's stopped it's finished, and the menu shows `t01`, so without a further press test 1 follows. Every time the menu appears, the relays and indicators return to their start state (V DC, highest range, all lamps off).
 
 One press is one trigger, however long you hold it: after a press the button has to be released for 200 ms before the next press counts. A press during the splash screen is remembered and selects the next test as soon as the menu appears.
 

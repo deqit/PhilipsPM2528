@@ -95,7 +95,7 @@ The front-panel trimmer R1207 (100k, between +15 V and -15 V) cancels the input 
 
 ### AC amplifier input
 The AC amplifier itself sits on N24, but its input resistor and its feedback networks are on the motherboard. N24 is an inverting amplifier with an input resistance of R1404 + R1405 = 1.112 MΩ.
-- K1402 bridges the input capacitor C1401 (with R1402) for the VDC+AC and Vpeak high/low functions; the others are AC coupled.
+- K1402 bridges the input capacitor C1401 (with R1402) for the V DC+AC and Vpeak high/low functions; the others are AC coupled.
 - V1401 (BSV79) connects the HF unit N26 to the amplifier input in the Vhf function. It conducts only when K1401 is off (its gate is on **K1401_DRV**).
 - R1421-R1423 with trimmer R1422 ("A AC") and C1430-C1432 form the network below V1401.
 

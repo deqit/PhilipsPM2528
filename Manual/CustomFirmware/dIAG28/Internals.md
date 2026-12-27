@@ -11,7 +11,7 @@ How the dIAG28 Testrom works inside. The source is in the folder `Firmware/Custo
 ```mermaid
 flowchart TD
     RESET(["Reset at 0x000"]) --> PORTS["InitPortP1<br/>P1: SRUP, HSM, watchdog low"]
-    PORTS --> REL["InitRelays<br/>VDC, highest range"]
+    PORTS --> REL["InitRelays<br/>V DC, highest range"]
     REL --> IND["InitIndicators<br/>all LEDs off, keyboard columns low"]
     IND --> TRG["InitTrigger<br/>T1 counter cleared and started"]
     TRG --> SPL["Splashscreen<br/>text, then dIAG28 for 2 s"]
@@ -221,7 +221,7 @@ Boot calls four routines, in this order.
 After a reset all P1 lines are high. `InitPortP1` clears **SRUP** (P1.2), **HSM** (High Speed Mode, P1.3) and the watchdog line (P1.5), as the original firmware does at boot. **SRUP** must be low: high, it starts a conversion on N20, and it is also the SA round marker. **ENI** (P1.6) stays high, which holds the interrupt latches cleared: the testrom doesn't use the interrupt.
 
 ### Relays
-`InitRelays` writes the relay bytes the original firmware uses for VDC on the highest range, in the same order as the original TaskReconfigure. The input is then on the 1000 V divider, the current source and the shunts are off, the ADC multiplexer selects NORM and **/DH_SAMPLE** is high.
+`InitRelays` writes the relay bytes the original firmware uses for V DC on the highest range, in the same order as the original TaskReconfigure. The input is then on the 1000 V divider, the current source and the shunts are off, the ADC multiplexer selects NORM and **/DH_SAMPLE** is high.
 
 ### Indicators
 `InitIndicators` switches every lamp on N2 off and sets the keyboard columns low, with the values the original firmware uses. The polarity differs per line; see the expander ports [N2 D201](../../PhilipsFirmware/Ports.md#n2-d201-keyboard-and-mode-leds) and [N2 D202](../../PhilipsFirmware/Ports.md#n2-d202-function-unit-sign-and-decimal-point) on the Ports page.

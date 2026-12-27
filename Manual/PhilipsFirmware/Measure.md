@@ -71,7 +71,7 @@ After a range step, the step sets R7 = 4 (the next conversion with **HSM**, no m
 Step 0x20 (`stepEvaluate`) decides what happens with the reading:
 - **Settle check pending:** see below.
 - **Overload:** straight to Compute, which passes the overload on to the display.
-- **HR in VDC, Ω2W, Ω4W or A DC** (two-sample flag, Mode bit 0): a second conversion follows, without a new settling time. After it, Acc holds the sum of both and is halved: the reading is the average of two conversions.
+- **HR in V DC, Ω2W, Ω4W or A DC** (two-sample flag, Mode bit 0): a second conversion follows, without a new settling time. After it, Acc holds the sum of both and is halved: the reading is the average of two conversions.
 - **Otherwise:** the start request is cleared, TaskFlags bit 2 is cleared and bit 3 set: on to [Compute](Compute.md).
 
 ### Settle check

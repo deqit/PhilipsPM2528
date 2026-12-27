@@ -24,7 +24,7 @@ Use **cAL28-1**. All cards in, S1801A at 50 Hz. Let the meter warm up with the c
 > - Don't connect more than 2 V. The input is connected straight to N22, without the divider, and nothing switches to a higher range.
 
 ## What it does
-The relays are set as the original firmware does it for VDC 200 mV (gain ×10) and for VDC 2 V (gain ×1). The LED in the V DC key is on. They return to the start state when you go back to the menu.
+The relays are set as the original firmware does it for V DC 200 mV (gain ×10) and for V DC 2 V (gain ×1). The LED in the V DC key is on. They return to the start state when you go back to the menu.
 
 | Step | What it does | Trimmers | New result every |
 | - | - | - | - |

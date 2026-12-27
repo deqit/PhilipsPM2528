@@ -12,7 +12,7 @@ All numbers are signed BCD: a sign byte (0x00 = positive, 0xF0 = negative) follo
 ```mermaid
 flowchart TD
     START(["Compute"]) --> F{"Function"}
-    F -- "VDC 200 mV range" --> ZT["Subtract the zero trim"]
+    F -- "V DC 200 mV range" --> ZT["Subtract the zero trim"]
     F -- "Ω2W, Ω4W" --> POS["Force a positive sign"]
     F -- "Vpeak high, low" --> PK{"MAN or EXT:<br/>new extreme peak?"}
     PK -- "no" --> KEEP(["Keep the old reading,<br/>back to Reconfigure"])
@@ -29,7 +29,7 @@ flowchart TD
 ```
 
 ## Zero trim
-Input offset compensation for the most sensitive DC range. In VDC, autoranging, 200 mV range and HR on, pressing OFFSET twice (or IEC `O1O1`) stores the last two digits of the current reading, with their sign, in ZeroTrim (0x28): the first press sets RangeFlags bit 3, the second stores the value (`CheckZeroTrimSequence`, 0x047a). From then on every reading in the 200 mV range has this value subtracted (`applyZeroTrim`, 0x0e2b), so a small offset of the input amplifier is cancelled without touching a trimmer. The Programming Manual describes it as offset compensation.
+Input offset compensation for the most sensitive DC range. In V DC, autoranging, 200 mV range and HR on, pressing OFFSET twice (or IEC `O1O1`) stores the last two digits of the current reading, with their sign, in ZeroTrim (0x28): the first press sets RangeFlags bit 3, the second stores the value (`CheckZeroTrimSequence`, 0x047a). From then on every reading in the 200 mV range has this value subtracted (`applyZeroTrim`, 0x0e2b), so a small offset of the input amplifier is cancelled without touching a trimmer. The Programming Manual describes it as offset compensation.
 
 ## Ω sign
 In Ω2W and Ω4W the sign byte is cleared: a resistance is always shown as positive, whatever the polarity of the ADC.

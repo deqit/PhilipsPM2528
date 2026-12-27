@@ -47,7 +47,7 @@ After switching on, `PHILIPS 2528` runs in from the right, followed by the name:
 
 The other keys do nothing, also when their LED is on.
 
-Every time the menu appears, the relays and lamps return to their start state (VDC, highest range, all lamps off), and HSM is off.
+Every time the menu appears, the relays and lamps return to their start state (V DC, highest range, all lamps off), and HSM is off.
 
 **High Speed Mode (HSM)** is a mode of the ADC with a shorter conversion: a ramp-up of 40.000 clocks (20 ms) instead of 200.000 (100 ms). The original firmware uses it for quick readings and for autoranging.
 

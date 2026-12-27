@@ -40,8 +40,8 @@ Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on
 
 | Function | Case | Notes |
 | - | - | - |
-| VDC | `caseVdc` | Divider and N22 gain by range; ADC input NORM, or FAST in HSM |
-| VAC, VDC+AC | `BuildAcPath` | N24 and the RMS converter N25 |
+| V DC | `caseVdc` | Divider and N22 gain by range; ADC input NORM, or FAST in HSM |
+| V AC, V DC+AC | `BuildAcPath` | N24 and the RMS converter N25 |
 | Ω2W, Ω4W | `BuildOhmPath` | N23 current per range |
 | A DC, A DC+AC | `caseAdc`, `caseAdcAc` | Shunt relays per range (0x0aba) |
 | °C | `caseTemp` | Ω4W path with the Pt100 range |
@@ -55,8 +55,8 @@ The port bits are listed on the [Ports](Ports.md#expander-ports-8243) page, and 
 
 | Function | Settling time |
 | - | - |
-| DC (VDC, A DC) | 30 ms |
-| AC (VAC, VDC+AC, A DC+AC, Vhf) | 400 ms |
+| DC (V DC, A DC) | 30 ms |
+| AC (V AC, V DC+AC, A DC+AC, Vhf) | 400 ms |
 | Vpeak | 200 ms |
 | Ω2W, Ω4W, °C | none |
 | Ω2W, Ω4W from range 6, with MAN or EXT | 1.28 s |

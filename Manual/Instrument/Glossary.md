@@ -36,7 +36,7 @@ The terms and signal names that are used throughout this manual. The last column
 | **Measuring zero (▽1)** | The zero that the measured signal is taken against. It carries only small signal currents | [Introduction](Introduction.md#measuring-zero-and-supply-zero) |
 | **MOVX** | 8035 instruction for external memory. In the PM2528 it reaches the I/O devices, such as the counter and N30 | [Memory](../PhilipsFirmware/Memory.md#io-addresses-movx) |
 | **OFFSET** | Key that takes the present reading as reference: later readings show the difference (relative reference) | [Compute](../PhilipsFirmware/Compute.md#relative-reference) |
-| **One ROM** | Open-source ROM replacement: a small board in a ROM socket that behaves like the original chip | [Equipment](../Tools/Equipment.md#one-rom) |
+| **One ROM** | Open-source ROM replacement: a small board in a ROM socket that behaves like the original chip | [Equipment](../Tools/Equipment/OneRom.md) |
 | **One-shot** | Circuit that gives a single pulse of a fixed length after a trigger | [N30](../Hardware/N30/Operation.md#a-serial-transfer) |
 | **Option strap** | Wire link on N30 that can force High Speed Mode | [N30](../Hardware/N30/Operation.md#option-strap) |
 | **Outguard** | The isolated side, with the option boards N31, N32 and N34. It has its own supply and zero (GNDOG) | [Introduction](Introduction.md#outguard-zero) |

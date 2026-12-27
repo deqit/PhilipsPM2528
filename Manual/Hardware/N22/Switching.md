@@ -22,7 +22,7 @@ Both relays always switch together, so the table below shows them as one column.
 | - | - | :-: | :-: |
 | V DC | 200 mV |  | ×10 |
 | V DC | 2 V – 2000 V | ● | ×1 |
-| V AC, V AC+DC | all |  | — |
+| V AC, V DC+AC | all |  | — |
 | Ω 2-wire | 200 Ω – 2000 MΩ | ● | ×1 |
 | Ω 4-wire | 200 Ω – 2000 kΩ |  | — |
 | °C | |  | — |

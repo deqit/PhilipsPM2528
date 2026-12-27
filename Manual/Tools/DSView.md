@@ -1,10 +1,10 @@
 # Tools · DSView decoders
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [**Tools**](README.md)<br>
-**Tools:** [Overview](README.md) · [Equipment and software](Equipment.md) · [Risercard](Risercard/README.md) · **DSView decoders**
+**Tools:** [Overview](README.md) · [Equipment and software](Equipment/README.md) · [Risercard](Risercard/README.md) · **DSView decoders**
 <!-- /menu -->
 
-This page describes the DSView decoders that were made for the PM2528: how to install and connect them, and what they show. [DSView](Equipment.md#dslogic-plus-and-dsview) is the program of the DreamSourceLab logic analysers.
+This page describes the DSView decoders that were made for the PM2528: how to install and connect them, and what they show. [DSView](Equipment/Bench.md#dslogic-plus-and-dsview) is the program of the DreamSourceLab logic analysers.
 
 There are two groups. **PM2528 SA** is a signature analyser for the dIAG28 Testrom. The others show what the CPU sends to the option boards behind the galvanic separation, and most of them work without those boards.
 
@@ -163,5 +163,5 @@ This is a signature analyser for the tests of the [dIAG28 Testrom](../CustomFirm
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Tools:** [Overview](README.md) · [Equipment and software](Equipment.md) · [Risercard](Risercard/README.md) · **DSView decoders**
+**Tools:** [Overview](README.md) · [Equipment and software](Equipment/README.md) · [Risercard](Risercard/README.md) · **DSView decoders**
 <!-- /menu -->

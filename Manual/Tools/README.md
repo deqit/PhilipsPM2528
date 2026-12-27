@@ -1,7 +1,7 @@
 # Tools
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · **Tools**<br>
-**Tools:** **Overview** · [Equipment and software](Equipment.md) · [Risercard](Risercard/README.md) · [DSView decoders](DSView.md)
+**Tools:** **Overview** · [Equipment and software](Equipment/README.md) · [Risercard](Risercard/README.md) · [DSView decoders](DSView.md)
 <!-- /menu -->
 
 This part describes what was used to examine the meter, and the tools that were made for it.
@@ -9,7 +9,7 @@ This part describes what was used to examine the meter, and the tools that were 
 ## Contents
 | Chapter | What you find there |
 | - | - |
-| [Equipment and software](Equipment.md) | The programmer, analyser, oscilloscope and programs that were used, with links |
+| [Equipment and software](Equipment/README.md) | The programmer, analyser, oscilloscope and programs that were used, with links |
 | [Risercard](Risercard/README.md) | A board that lifts an expansion board out of the meter, with test points and jumpers in all lines |
 | [DSView decoders](DSView.md) | Decoders for the logic analyser: signature analysis, and the traffic to the option boards N30, N31, N32 and N34 |
 
@@ -22,5 +22,5 @@ This part describes what was used to examine the meter, and the tools that were 
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Tools:** **Overview** · [Equipment and software](Equipment.md) · [Risercard](Risercard/README.md) · [DSView decoders](DSView.md)
+**Tools:** **Overview** · [Equipment and software](Equipment/README.md) · [Risercard](Risercard/README.md) · [DSView decoders](DSView.md)
 <!-- /menu -->

@@ -18,7 +18,7 @@ How to use the dIAG28 Testrom: preparing the meter, building the trigger button,
   | `diag28_lo.bin` | D1810 | 2514.5 |
   | `diag28_hi.bin` | D1813 | 2515.6 |
 
-  Instead of two EPROMs you can use a single [One ROM](../../Tools/Equipment.md#one-rom) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/OneromSet.json` holds a set with the Philips firmware, one with this testrom and one with the [cAL28 Testrom](../cAL28/README.md); in all three, the second file is the one selected through X1.
+  Instead of two EPROMs you can use a single [One ROM](../../Tools/Equipment/OneRom.md) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/OneromSet.json` holds a set with the Philips firmware, one with this testrom and one with the [cAL28 Testrom](../cAL28/README.md); in all three, the second file is the one selected through X1.
 - A trigger button: a pushbutton and a 10 kΩ resistor (see [The trigger button](#the-trigger-button)).
 - For tests 2, 4 and 7 (and optionally 3): a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Data/DSView`).
 

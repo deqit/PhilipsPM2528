@@ -54,7 +54,7 @@ The testrom now fills two ROM images of 2 KB each, 4 KB in total. That's all the
 - **More than signatures.** The option-card tests don't only send patterns for the analyser. Most of them also check the card themselves and show the result on the display, so you can often find a fault without an analyser.
 - **Both images are needed.** They belong together: always fit both, from the same build. If tests 0-4 work but tests 5-11 crash, look at the EPROM in D1813, its socket and its select line.
 
-The price is that the two images belong together: always program both from the same build, and always replace both EPROMs. One [One ROM](../../Tools/Equipment.md#one-rom) can also serve both images (see [What you need](Manual.md#what-you-need)). How the program jumps between the two is on the [Internals](Internals.md#two-rom-banks) page.
+The price is that the two images belong together: always program both from the same build, and always replace both EPROMs. One [One ROM](../../Tools/Equipment/OneRom.md) can also serve both images (see [What you need](Manual.md#what-you-need)). How the program jumps between the two is on the [Internals](Internals.md#two-rom-banks) page.
 
 ## Signature analysis
 Signature analysis writes fixed bit streams to the outputs and lets an analyser compress what it sees on a line into four characters. A correct signature means the line works from the CPU to the probe; a wrong one means the fault lies somewhere in between. With a few signatures along a signal path you can find the point where it goes wrong. All you need is a signature analyser, or a logic analyser with a signature decoder: for DSView this repository has one that works with the PM2528 directly. See [Signature analysis](SignatureAnalysis.md).

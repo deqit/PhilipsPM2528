@@ -23,7 +23,7 @@ On every pass of the main loop (about 12 ms) the test scans the matrix: it pulls
 
 The rows have the pull-ups R202-R205, **/INTX** has R201. After the scan all columns are low again, as in the menu.
 
-Each scan starts with a pulse on **SRUP** and always covers all five columns, also when a key is found, so every analyser window holds the same 17 accesses to D201. The display shows `t03`, with the key behind it (see [What to expect](#what-to-expect)). Select it in the menu (see the [Manual](Manual.md#the-test-menu)); the trigger button on **XC20** ([The trigger button](Manual.md#the-trigger-button)) leaves the test.
+Each scan starts with a pulse on **SRUP** and always covers all five columns, also when a key is found, so every analyser window holds the same 17 accesses to D201. The display shows `t03  SA`, or the key instead of `SA` (see [What to expect](#what-to-expect)). Select it in the menu (see the [Manual](Manual.md#the-test-menu)); the trigger button on **XC20** ([The trigger button](Manual.md#the-trigger-button)) leaves the test.
 
 ## Setup
 For the display check you need nothing else. For signatures, START, STOP, CLOCK and the ground are on the motherboard N1, around the CPU D1809; QUAL and DATA are on the display unit N2. These are the general settings of the [Manual](Manual.md#connecting-the-analyser), with QUAL on D201.
@@ -41,7 +41,7 @@ For the display check you need nothing else. For signatures, START, STOP, CLOCK 
 
 ![N2 /CS lines](assets/Testrom_N2_CSLines.png "N2 PCB: the /CS lines of D201 and D202 (QUAL)")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc`: see [DSView decoders](../../Tools/DSView/SA.md). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz, clock on the falling edge). On the rising edge the last bit isn't stable.
+**With DSView.** Load `PM2528-SA.dsc`: see [DSView decoders](../../Tools/DSView/SA.md). The configuration fits this test as it is (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz, clock on the falling edge). On the rising edge the last bit isn't stable.
 
 **First check.** Put DATA on pin 24 of D201 (VCC, 0 V = logic 1): the decoder must show `UFP6 (17 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 
@@ -50,7 +50,7 @@ For the display check you need nothing else. For signatures, START, STOP, CLOCK 
 
 | Display | Meaning |
 | - | - |
-| `t03` | No key pressed |
+| `t03  SA` | No key pressed |
 | `t03.2xx` | Key S2xx is closed, e.g. `t03.214` for MAN. The decimal point (of H204) separates the test number from the key |
 
 Press every key in turn and check the number. With two keys down the display shows the first one in the scan order (P40, P41, P42, P43, P60; then P50 … P53).

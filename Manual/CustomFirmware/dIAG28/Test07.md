@@ -56,7 +56,7 @@ The analyser settings differ from the general ones in the [Manual](Manual.md#con
 
 **Threshold.** The outputs of D3005 (pins 3, 5, 7 and 9) drive the LEDs of the optocouplers and don't go fully low: their logic 0 is about 1.5 V above -5 V. Set the threshold of the analyser above that, for example at 2.5 V.
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and change it for this test:
+**With DSView.** Load `PM2528-SA.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and change it for this test:
 1. Connect TP1009 to a free channel and name it /WR. Channels 1 (**PROG**) and 2 (/CS) are not used.
 2. In the PM2528 SA decoder: CLOCK = **/WR**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on N30.
 3. Sample faster than for the other tests, at 20 MHz or more. The CPU takes its data off the bus shortly after the rising edge of **/WR**, and the latches of N30 switch at that same edge: with slow sampling the decoder may catch the new value instead of the old one.
@@ -64,7 +64,7 @@ The analyser settings differ from the general ones in the [Manual](Manual.md#con
 **First check.** Put DATA on pin 11 of N30 (supply zero, logic 1): the decoder must show `3951 (32 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong, not the card.
 
 ## What to expect
-The display shows `t07.ABC`. The first result comes after one round; from then on every round gives a new one. Digits A and B use only their horizontal bars, as in [test 5](Test05.md).
+The display shows `t07.ABC`. The menu shows `t07  SA`; the first result takes the place of `SA`. The first result comes after one round; from then on every round gives a new one. Digits A and B use only their horizontal bars, as in [test 5](Test05.md).
 
 | Digit | Top bar | Middle bar | Bottom bar |
 | - | - | - | - |

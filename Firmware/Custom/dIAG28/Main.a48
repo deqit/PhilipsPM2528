@@ -113,13 +113,14 @@ MainLoop
         .in Tests/Test_11/Test_11_Start.a48                 ; fits in the gap before the next page
         .no $0400                                           ; page start: test 9, for the same reason
         .in Tests/Test_09/Test_09.a48
+        .in Tests/Shared/TestSaMark.a48                     ; fits in the gap before the next page
         .no $0500                                           ; page start: the pin finder of test 9, for the same reason
         .in Tests/Test_09/Test_09_FindPin.a48
         .in Tests/Shared/SendWord.a48
         .in Tests/Shared/TestDispatch.a48
         .no $0600                                           ; page start: test 10, for the same reason
         .in Tests/Test_10/Test_10.a48
-        .in Tests/Test_10/Test_10_PartA.a48
+        .in Tests/Test_10/Test_10_Part1.a48
         .in Tests/Test_10/Test_10_Send.a48
         .in Tests/Shared/KeyPress.a48
         .in Tests/Test_10/Test_10_Readings.a48

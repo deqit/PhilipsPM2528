@@ -1,12 +1,12 @@
 ;****************************************************************************************
-; Test 10, parts b, C and d: the fixed readings. Must be in the page of the MOVP in TST_Test10Step.
+; Test 10, parts 2, 3 and 4: the fixed readings. Must be in the page of the MOVP in TST_Test10Step.
 ;****************************************************************************************
 
 ; Readings, D1 D0 first
 T10Readings
-        .db $56,$34,$17                                       ; b: 173456 (Philips: 1734 in the counters)
-        .db $00,$00,$00                                       ; C: 000000
-        .db $99,$99,$23                                       ; d: 239999, the largest without overload
+        .db $56,$34,$17                                       ; 2: 173456 (Philips: 1734 in the counters)
+        .db $00,$00,$00                                       ; 3: 000000
+        .db $99,$99,$23                                       ; 4: 239999, the largest without overload
 T10ReadingsEnd
 T10PgMovp       .EQ     T10MovpEnd-1/$100
 T10PgTable      .EQ     T10Readings/$100

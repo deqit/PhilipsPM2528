@@ -74,9 +74,14 @@ TestShowBars
 ; Show "t" and R3-R7 with the point after digit 3.
 ; Destroys: A, R1, R2
 TestShowDigits
+        MOV        A,#%00001011                               ; point after "t0n" (P72)
+                                                              ; falls into TestShowPointed
+;**********************
+; The same with the decimal points in A (see WritePoints).
+; Destroys: A, R1, R2
+TestShowPointed
         SEL        MB0
         MOV        R2,#SEG_T
-        MOV        A,#%00001011                               ; point after "t0n" (P72)
         CALL       WritePoints
         CALL       Update7SegmentDisplay
         SEL        MB1

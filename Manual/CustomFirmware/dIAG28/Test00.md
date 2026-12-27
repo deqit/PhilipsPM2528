@@ -11,7 +11,7 @@ Test 0 checks the CPU itself, like the Philips test 0 (microprocessor). Phase 1 
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
 ## What it does
-**Phase 1: self-test**, once, when the test starts. The display shows `t00.0`.
+**Phase 1: self-test**, once, when the test starts. The display shows `t00.0.SA`.
 
 | Check | How | On a fault |
 | - | - | - |
@@ -43,7 +43,7 @@ The timer shares its register with the trigger counter: a button press during th
 | P1.5 | **WDOG** | 0 (the main loop pulses it between steps) |
 | P1.0, P1.4, P1.7 | **AZ**, **POL**, **/INT0** (inputs) | 1 (inputs must stay high) |
 
-A step every 5 passes of the main loop (about 50 ms), so one round of 16 steps takes 0.84 s. The display shows `t00.1` while phase 2 runs. It is written once, before the first round marker, and not touched during the rounds: every display write is an expander write with its own **PROG** pulse, and **PROG** is the analyser clock here. Select the test in the menu (see the [Manual](Manual.md#the-test-menu)).
+A step every 5 passes of the main loop (about 50 ms), so one round of 16 steps takes 0.84 s. The display shows `t00.1.SA` while phase 2 runs. It is written once, before the first round marker, and not touched during the rounds: every display write is an expander write with its own **PROG** pulse, and **PROG** is the analyser clock here. Select the test in the menu (see the [Manual](Manual.md#the-test-menu)).
 
 **End of the test.** Press the button, in phase 2 or after an error. Test 0 is then finished and the menu goes on with **test 1** (`t01`), with the usual countdown, instead of returning to `t00` as the other tests do.
 
@@ -61,12 +61,12 @@ Phase 1 needs no analyser: it shows its result on the display. For phase 2 all c
 
 ![N1 analyser connection points](assets/Testrom_N1_AnalyserPoints.png "N1 PCB: the connection points of the signature analyser")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and remove the QUAL channel from the PM2528 SA decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
+**With DSView.** Load `PM2528-SA.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and remove the QUAL channel from the PM2528 SA decoder: with channel 2 left open, it would gate the clock at random. 5 MHz is enough.
 
 **First check.** Put DATA on an input pin, P1.0 (pin 27), P1.4 (pin 31) or P1.7 (pin 34): it's 1 all the time, so the decoder must show `UP73 (16 clocks)` and "Logic 1". Another clock count or signature means the setup is wrong, not the board.
 
 ## What to expect
-**What you see.** `t00.0` only flashes by: phase 1 takes about 25 ms. If it stays on, the CPU hangs in the self-test. `t00.1`: phase 1 passed and phase 2 runs; nothing else changes on N2 or the motherboard. `E1…` or `E2…`: the self-test failed; suspect the CPU (D1809).
+**What you see.** `t00.0.SA` only flashes by: phase 1 takes about 25 ms. If it stays on, the CPU hangs in the self-test. `t00.1.SA`: phase 1 passed and phase 2 runs; nothing else changes on N2 or the motherboard. `E1…` or `E2…`: the self-test failed; suspect the CPU (D1809).
 
 **What you measure.** In phase 2, the signature of each P1 pin, as in the table below.
 

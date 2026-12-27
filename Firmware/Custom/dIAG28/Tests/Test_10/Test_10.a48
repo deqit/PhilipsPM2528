@@ -4,29 +4,29 @@
 ;
 ; Preparation: N30 and N31 in their sockets. A key on the front panel goes to the next part, the
 ; display shows which one:
-;   t10.A   Philips test 10A, the receiver (DIGIT SELECT in position C): signature analysis with the
-;           data of the original Philips test ROM, recovered from the signatures printed in the SA
-;           manual (2026-12-22).
-;           10 words of 26 writes: select, 24 bits (LSB first), select off. The bytes are $55 and then
-;           always $23 more. START/STOP = SRUP, CLOCK = /WR (TP1009, rising), no QUAL: 260 clocks,
-;           logic 1 = C340. All writes are in the round, so the edges of START and STOP don't matter.
-;           GROUND is -5 V: link X3001 pin 12 to pin 8, as in test 7.
-;   t10.b   Philips test 10B, the counters (DIGIT SELECT in position A): the reading 173456, always the
-;           same, so the PWM counters repeat every period. START/STOP = LOAD, CLOCK = oscillator.
-;           Also for a voltmeter on the output HI/LO.
-;   t10.C   The reading 000000 and
-;   t10.d   the reading 239999, for a voltmeter.
+;   t10.1.SA  Philips test 10A, the receiver (DIGIT SELECT in position C): signature analysis with the
+;             data of the original Philips test ROM, recovered from the signatures printed in the SA
+;             manual (2026-12-22).
+;             10 words of 26 writes: select, 24 bits (LSB first), select off. The bytes are $55 and then
+;             always $23 more. START/STOP = SRUP, CLOCK = /WR (TP1009, rising), no QUAL: 260 clocks,
+;             logic 1 = C340. All writes are in the round, so the edges of START and STOP don't matter.
+;             GROUND is -5 V: link X3001 pin 12 to pin 8, as in test 7.
+;   t10.2.SA  Philips test 10B, the counters (DIGIT SELECT in position A): the reading 173456, always the
+;             same, so the PWM counters repeat every period. START/STOP = LOAD, CLOCK = oscillator.
+;             Also for a voltmeter on the output HI/LO.
+;   t10.3     The reading 000000 and
+;   t10.4     the reading 239999, for a voltmeter.
 ; The fixed readings are sent again every 0.5 s: another position of DIGIT SELECT needs a new transfer.
 ;
 ; The select goes off 10 us after the last bit, while its CLOCK pulse (15 us) is still high. The
 ; Philips test ROM did that too: the counter D3103 then stops at 23 (signatures of D3103 and D3101 pin 10).
-; T_STATUS00 = part (0-3), T_STATUS01 = next byte of part A, T_KEY_DOWN = 1: a key was down.
+; T_STATUS00 = part (0-3), T_STATUS01 = next byte of part 1, T_KEY_DOWN = 1: a key was down.
 ;****************************************************************************************
 
 T10_WORDS       .EQ     10              ; words per round
 T10_FIRST       .EQ     $55             ; first byte of the round
 T10_ADD         .EQ     $23             ; from byte to byte
-T10_TICKS       .EQ     2               ; passes (10 ms) per word, part A
+T10_TICKS       .EQ     2               ; passes (10 ms) per word, part 1
 T10_REPEAT      .EQ     50              ; passes between two transfers of a fixed reading
 
 ;**********************
@@ -48,7 +48,7 @@ T10Start
         MOV        @R0,A
         MOV        R0,#T_STATUS00
         MOV        A,@R0
-        ADD        A,#$0A                                     ; "A", "b", "C", "d"
+        INC        A                                          ; "1" ... "4"
         SEL        MB0                                        ; helpers in bank 0
         CALL       Lookup7SegmentCodeForDigit
         SEL        MB1
@@ -57,6 +57,13 @@ T10Start
         MOV        R4,#SEG_0
         MOV        R6,#SEG_BLANK
         MOV        R7,#SEG_BLANK
+        MOV        A,@R0                                      ; the part again
+        JB1        .noSa                                      ; parts 3 and 4: voltmeter only
+        MOV        R6,#SEG_5                                  ; 'S'
+        MOV        R7,#SEG_A
+        MOV        A,#%00000011                               ; points after "t10" (P72) and the part (P73): "t10.1.SA"
+        JMP        TestShowPointed                            ; returns to our caller
+.noSa
         JMP        TestShowDigits                             ; returns to our caller
 
 ;**********************
@@ -79,7 +86,7 @@ TST_Test10Step
 .due
         MOV        R0,#T_STATUS00
         MOV        A,@R0
-        JZ         T10PartA
+        JZ         T10Part1
         MOV        R0,#T_TICKS                                ; a fixed reading
         MOV        @R0,#T10_REPEAT
         DEC        A

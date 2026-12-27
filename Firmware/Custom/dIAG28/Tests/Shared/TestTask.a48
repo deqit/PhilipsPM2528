@@ -5,7 +5,7 @@
 ;
 ; States (T_STATE):
 ; ** T_TestState_MENU
-; Shows "t" and the test number (t01).
+; Shows "t" and the test number (t01), with "SA" behind it for a signature-analysis test (t02  SA).
 ; Starts with 4 decimal points, counting down to 0 decimal points.
 ; When countdown finished, call <test>Init of the selected test -> T_TestState_RUN
 ;
@@ -258,8 +258,9 @@ TestEnterMenu
         JMP        TestShowPoints                             ; returns to our caller
 
 ;**********************
-; Show "t" and test number A (two digits, left-aligned: t01).
-; Destroys: A, R1-R7
+; Show "t" and test number A (two digits, left-aligned: t01), and "SA" for a signature-analysis test (t02  SA).
+; A must be T_NUMBER: TestSaMark reads that.
+; Destroys: A, R0-R7
 TestShowNumber
         CALL       TwoDigits
         MOV        A,R3
@@ -267,9 +268,9 @@ TestShowNumber
         MOV        A,R2
         MOV        R3,A                                       ; tens
         MOV        R2,#SEG_T                                  ; 't'
-        MOV        R5,#SEG_BLANK
-        MOV        R6,#SEG_BLANK
-        MOV        R7,#SEG_BLANK
+        SEL        MB1
+        CALL       TestSaMark                                 ; R5-R7: blank, or " SA"
+        SEL        MB0
         JMP        Update7SegmentDisplay                      ; returns to our caller
 
 ;************************************************************************************************************************************

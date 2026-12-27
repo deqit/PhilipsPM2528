@@ -57,7 +57,7 @@ The analyser settings are the same as in test 7, including the [connection point
 Don't measure a signature on an output while the wire links it to pin 46. The input of START DVM pulls the high level down to about 2.7 V, and the analyser may not see that as a 1.
 
 ## What to expect
-The display shows `t09.APP`: digit A is the probe, PP the pin number. Digit A uses only its horizontal bars, as in [test 5](Test05.md). The first result comes after one complete round. After you move the wire, wait two rounds (about 2 seconds).
+The display shows `t09.APP`: digit A is the probe, PP the pin number. The menu shows `t09  SA`; the first result takes the place of `SA`. Digit A uses only its horizontal bars, as in [test 5](Test05.md). The first result comes after one complete round. After you move the wire, wait two rounds (about 2 seconds).
 
 | Digit | Shows |
 | - | - |

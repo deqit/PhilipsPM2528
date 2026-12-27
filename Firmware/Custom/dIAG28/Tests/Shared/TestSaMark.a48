@@ -1,0 +1,29 @@
+;****************************************************************************************
+; "SA" on the last two digits: this test gives signatures. For the menu (TestShowNumber), so it's in bank 1,
+; where there is room.
+;****************************************************************************************
+
+;**********************
+; Digits 4-6 behind the test number T_NUMBER: blank, S, A for a test with signatures (0, 2, 3, 4, 7, 9-12),
+; three blanks for the others (1, 5, 6, 8, 99).
+; Output: R5-R7 = 7-segment codes. Destroys: A, R0
+TestSaMark
+        MOV        R5,#SEG_BLANK
+        MOV        R6,#SEG_BLANK
+        MOV        R7,#SEG_BLANK
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#1
+        JZ         .exit
+        XRL        A,#1!5
+        JZ         .exit
+        XRL        A,#5!6
+        JZ         .exit
+        XRL        A,#6!8
+        JZ         .exit
+        XRL        A,#8!99
+        JZ         .exit
+        MOV        R6,#SEG_5                                  ; 'S'
+        MOV        R7,#SEG_A
+.exit
+        RET

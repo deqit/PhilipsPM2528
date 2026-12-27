@@ -31,7 +31,7 @@ Normally a controller sends the commands on the bus. Here the card does it itsel
 The HEF4738V sees a normal bus with commands and data, and answers as it would to a real controller. After every step the CPU reads the status register D3207 and the received byte D3206 with **DLEN2**, and compares both with what they should be. See [Status and control words](../../Hardware/N32/Operation.md#status-and-control-words) for the bits.
 
 ## What to expect
-Within two seconds the display changes to `t11.APP`, and every round updates it:
+The menu shows `t11  SA`; the first result takes the place of `SA`. Within two seconds the display changes to `t11.APP`, and every round updates it:
 
 | Digit | Shows |
 | :-: | - |

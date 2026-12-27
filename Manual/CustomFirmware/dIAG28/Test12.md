@@ -21,7 +21,7 @@ The loop, 64 bytes:
 | 0x7CB-0x7FD | NOPs |
 | 0x7FE | JMP 0x7C0 |
 
-Every instruction in the loop is fetched in all its cycles and no byte is skipped, so there is one **ALE** pulse per address: 64 clocks per round, one round every 160 µs. The way out (a RET) lies outside the loop: a jump over a byte inside it would leave that address out and give 63 clocks. The display shows `t12`; the button ends the test.
+Every instruction in the loop is fetched in all its cycles and no byte is skipped, so there is one **ALE** pulse per address: 64 clocks per round, one round every 160 µs. The way out (a RET) lies outside the loop: a jump over a byte inside it would leave that address out and give 63 clocks. The display shows `t12  SA`; the button ends the test.
 
 ## Setup
 All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1810. The general settings are in the [Manual](Manual.md#connecting-the-analyser); test 12 differs in two ways: CLOCK is **ALE** instead of **PROG**, and there is no QUAL.
@@ -43,7 +43,7 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 2716 pin | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 23 | 22 | 19 |
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and change it for this test:
+**With DSView.** Load `PM2528-SA.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)) and change it for this test:
 1. Connect TP1008 to a free channel (for example channel 5) and name it ALE. Channels 1 (**PROG**) and 2 (/CS) are not used.
 2. In the PM2528 SA decoder: CLOCK = **ALE**, CLOCK edge **rising**, no QUAL channel; START = **SRUP**, DATA = the probe on the EPROM pin.
 3. Sample at **10 MHz**. At 5 MHz the **ALE** pulse (high for about 0.5 µs) is only 2-3 samples wide, and the decoder warns about short clock pulses.
@@ -55,7 +55,7 @@ All connections are on the motherboard N1, around the CPU D1809 and the EPROM D1
 - A logic analyser (DSView): clock on the **rising** edge. A logic analyser samples the data at the first sample after the edge, so on the falling edge it catches the old address in one window and the new one in the next, and the signatures jump (`A70F`, `0000`, `F5U7` on A0). A higher sample rate doesn't help: the address really changes at that edge. Between the rising and the falling edge the latch doesn't change, so the rising edge gives the same signatures as the analyser (measured: A0 `62UC` in every window).
 
 ## What to expect
-**What you see.** `t12` on the display, nothing else.
+**What you see.** `t12  SA` on the display, nothing else.
 
 ## Expected signatures
 64 clocks per round, logic 1 = **A70F**. The first clock of a window reads address 0x7C2.

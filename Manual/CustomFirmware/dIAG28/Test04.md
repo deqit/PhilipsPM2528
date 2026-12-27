@@ -7,6 +7,8 @@
 
 Test 4 checks the motherboard expanders D1701-D1703 and the lines to the relays and the option cards by signature analysis, like the Philips test 4 (analog control). The general description is on the [Signature analysis](SignatureAnalysis.md) page, the analyser settings are in the [Manual](Manual.md#connecting-the-analyser).
 
+![Test 4 on the PM2528](assets/Test04_PM2528Display.jpg "Test 4 on the PM2528: the display shows t04  SA, the logic analyser is connected")
+
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
@@ -17,7 +19,7 @@ Test 4 checks the motherboard expanders D1701-D1703 and the lines to the relays 
 | D1702 | P4-P7 |
 | D1703 | P5-P7 |
 
-D1703 P4 (status inputs) isn't written. A step every 2 passes of the main loop (about 20 ms), so the relays can follow; one round takes 0.37 s and the relays click along. Without an input signal the relay combinations are harmless (the Philips test 4 does the same). D1702 P60 (**/ES_Enable**, probe supply) and P70 (**/DH_SAMPLE**) toggle too; they are candidates for a mask later. The display shows `t04` while the test runs. Select it in the menu (see the [Manual](Manual.md#the-test-menu)).
+D1703 P4 (status inputs) isn't written. A step every 2 passes of the main loop (about 20 ms), so the relays can follow; one round takes 0.37 s and the relays click along. Without an input signal the relay combinations are harmless (the Philips test 4 does the same). D1702 P60 (**/ES_Enable**, probe supply) and P70 (**/DH_SAMPLE**) toggle too; they are candidates for a mask later. The display shows `t04  SA` while the test runs. Select it in the menu (see the [Manual](Manual.md#the-test-menu)).
 
 ## Setup
 All connections are on the motherboard N1: START, STOP, CLOCK and the ground around the CPU D1809, QUAL and DATA at the expanders D1701-D1703. These are the general settings of the [Manual](Manual.md#connecting-the-analyser).
@@ -35,13 +37,13 @@ All connections are on the motherboard N1: START, STOP, CLOCK and the ground aro
 
 ![N1 /CS lines](assets/Testrom_N1_CSLines.png "N1 PCB: the /CS lines of D1701-D1703 (QUAL)")
 
-**With DSView.** Load `PM2528-SA_DSView.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)); the channels and decoder fit this test as they are (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz). Only move the QUAL and DATA probes to the motherboard.
+**With DSView.** Load `PM2528-SA.dsc` (see [DSView decoders](../../Tools/DSView/SA.md)); the channels and decoder fit this test as they are (0 **SRUP**, 1 **PROG**, 2 /CS, 4 DATA, 5 MHz). Only move the QUAL and DATA probes to the motherboard.
 
 **First check.** Put DATA on pin 24 of the expander (VCC, 0 V = logic 1): the decoder must show the logic-1 value of that device (D1701 and D1702 `A70F (64 clocks)`, D1703 `59A4 (48 clocks)`) and "Logic 1". Another clock count or signature means the setup is wrong (most often QUAL on the wrong /CS), not the board.
 
 ## What to expect
 **What you see and hear.** The test writes its patterns to the relay drivers on the motherboard, so the relays on the motherboard and the cards click along: that's normal.
-- The digits keep showing `t04`; the test doesn't touch them, and the N2 lamps stay as the menu left them.
+- The digits keep showing `t04  SA`; the test doesn't touch them, and the N2 lamps stay as the menu left them.
 - The relays change every step, about 50 times a second, and the pattern repeats every 0.37 s (16 steps).
 - Without an input signal the relay combinations are harmless, as in the Philips test 4. Don't connect anything to the inputs while the test runs.
 - D1702 P60 (**/ES_Enable**, probe supply) and P70 (**/DH_SAMPLE**) toggle too.
@@ -74,6 +76,10 @@ Test 4 · 64 clocks per round · logic 1 = **A70F**
 | P71 | 14 | K1605 | `2P35` | `8939` |
 | P72 | 15 | K2201+K2202 | `02F2` | `A5FP` |
 | P73 | 16 | K1301+K1306 | `84UC` | `23U7` |
+
+Example: D1701 pin 2 (P40, K2306) in DSView. The decoder shows `3H28 (64 clocks)` in every round, the value in the table.
+
+![D1701 pin 2 in DSView](assets/Test04_D1701_2.png "Test 4 in DSView: D1701 pin 2 gives 3H28 (64 clocks) in every round of 0.37 s")
 
 ### D1702
 Test 4 · 64 clocks per round · logic 1 = **A70F**

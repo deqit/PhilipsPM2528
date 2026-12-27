@@ -61,7 +61,7 @@ On the motherboard the three test points sit near the CPU D1809 and the EPROM so
 After switching on:
 
 1. **Splash screen:** `PHILIPS 2528 dIAG28` runs in from the right, and `dIAG28` stays for 2 s. This takes about 6 s in all.
-2. **Menu:** `t01` (the test number; the menu starts with test 1, and test 0 comes after 99) with all four decimal points lit. Every second one point goes out.
+2. **Menu:** `t01` (the test number; the menu starts with test 1, and test 0 comes after 99) with all four decimal points lit. `SA` on the last two digits (`t02  SA`) means that the test gives signatures, so you can use the analyser. Every second one point goes out.
 3. When the last point is out, the test starts.
 
 ![Test menu showing t01](assets/Testrom_Menu_countdown.jpg "The test menu: test 1 selected, all four decimal points lit at the start of the countdown")
@@ -78,19 +78,19 @@ One press is one trigger, however long you hold it: after a press the button has
 ### The tests
 | Test | What you see | Page |
 | - | - | - |
-| 0 | `t00.0` while the CPU tests its RAM and timer (only a flash), then `t00.1`: the self-test passed and P1 runs the SA patterns. `E1.cc.bb` (RAM: cell and wrong bits) or `E2.  nn` (timer: round of the overflow, `--` = none): the CPU failed | [Test 0](Test00.md) |
+| 0 | `t00.0.SA` while the CPU tests its RAM and timer (only a flash), then `t00.1.SA`: the self-test passed and P1 runs the SA patterns. `E1.cc.bb` (RAM: cell and wrong bits) or `E2.  nn` (timer: round of the overflow, `--` = none): the CPU failed | [Test 0](Test00.md) |
 | 1 | Every digit, decimal point and lamp on N2 in turn, 0.5 s each (21.5 s per round). Check by eye | [Test 1](Test01.md) |
-| 2 | `t02` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
-| 3 | `t03`; hold a key and its number shows behind it (`t03.214` for MAN). Optionally measure the keys with the analyser | [Test 3](Test03.md) |
-| 4 | `t04` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
+| 2 | `t02  SA` stays on the display; the N2 lamps flicker with the SA patterns. Measure with the analyser | [Test 2](Test02.md) |
+| 3 | `t03  SA`; hold a key and its number takes the place of `SA` (`t03.214` for MAN). Optionally measure the keys with the analyser | [Test 3](Test03.md) |
+| 4 | `t04  SA` stays on the display; the motherboard relays click with the SA patterns. Measure with the analyser | [Test 4](Test04.md) |
 | 5 | `t05.ABC`: three digits of bars for the watchdog, the mains sync and the ADC TEST switch. For A and B all bars lit (≡) = good; the watchdog digit fills in over the first round (several seconds); C shows `-` with the switch in normal, `=` in TEST | [Test 5](Test05.md) |
 | 6 | `t06.ABC`: three digits of bars for the watchdog, key and EXT START interrupts. Press a key and short the rear EXT START BNC; the watchdog digit fills in by itself after about 9 s. All bars lit (≡) = good | [Test 6](Test06.md) |
 | 7 | `t07.ABC`: loop-back through N30 with a wire link to **DA1** (A: all bars lit (≡) = good), its speed (B: top bar = fast enough) and option strap (B: bottom bar = strap to X3012), and the signal it recognised (C: 0 = **DA0**, 1-3 = **DLEN1**-**DLEN3**). Measure N30 with the analyser (CLOCK on **/WR**, TP1009) | [Test 7](Test07.md) |
 | 8 | `t08.ABC`, blank until you short START DVM on the BCD socket of N34: the latch (A) and the interrupt (B), all bars lit (≡) = good, and what the original firmware would read (C: `0` or `1`) | [Test 8](Test08.md) |
 | 9 | `t09.APP`: link START DVM on the BCD socket of N34 to an output, and the display shows its pin number (PP); all bars of A lit (≡) = recognised. Measure N34 with the analyser (CLOCK on **/WR**, TP1009) | [Test 9](Test09.md) |
-| 10 | `t10.A`: measure the receiver of N31 with the analyser (CLOCK on **/WR**, TP1009). A key goes to `t10.b`, `t10.C` and `t10.d`: fixed readings, for a voltmeter on the analog output (`t10.b` also for the analyser, with the signals of N31 itself) | [Test 10](Test10.md) |
+| 10 | `t10.1.SA`: measure the receiver of N31 with the analyser (CLOCK on **/WR**, TP1009). A key goes to `t10.2.SA`, `t10.3` and `t10.4`: fixed readings, for a voltmeter on the analog output (`t10.2.SA` also for the analyser, with the signals of N31 itself) | [Test 10](Test10.md) |
 | 11 | `t11.APP`: N32 tests itself, with its jumper in TEST and two links on the bus socket. A = `≡`: good, otherwise the number of the first wrong check; PP = the IEC address on the switches. A key goes to `t11. SA`: signatures (CLOCK on **/WR**, TP1009), and back | [Test 11](Test11.md) |
-| 12 | `t12`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**, TP1008) | [Test 12](Test12.md) |
+| 12 | `t12  SA`; the CPU runs the free-run loop. Measure the address lines with the analyser (CLOCK on **ALE**, TP1008) | [Test 12](Test12.md) |
 | 99 | A demo of the 7-segment display and the LEDs in the buttons: text, a snake, a wave, a slot machine, lights, a big bang and a finale (about 28 s per round) | [Test 99](Test99.md) |
 
 ## Connecting the analyser
@@ -105,7 +105,7 @@ For the SA tests (0, 2, 3, 4, 7, 9, 10, 11 and 12) you connect a signature analy
 | QUAL | Low | /CS of the device under test (N2: from D212; motherboard: the D170x select) |
 | GROUND | | -5 V (logic 0, TP1003) |
 
-Some tests differ: tests 0, 7, 9, 10, 11 and 12 use no QUAL, tests 7, 9, 10 and 11 clock on the rising edge of **/WR** (TP1009) instead of **PROG** (see [Test 7](Test07.md#setup); part B of test 10 runs on the oscillator of N31, see [Test 10](Test10.md#part-b-the-counters)), and test 12 clocks on **ALE** (TP1008) (with a logic analyser on the rising edge, see [Test 12](Test12.md#setup)). The test's page gives the settings that apply.
+Some tests differ: tests 0, 7, 9, 10, 11 and 12 use no QUAL, tests 7, 9, 10 and 11 clock on the rising edge of **/WR** (TP1009) instead of **PROG** (see [Test 7](Test07.md#setup); part 2 of test 10 runs on the oscillator of N31, see [Test 10](Test10.md#part-2-the-counters)), and test 12 clocks on **ALE** (TP1008) (with a logic analyser on the rising edge, see [Test 12](Test12.md#setup)). The test's page gives the settings that apply.
 
 With a logic analyser, sample at **5 MHz or more**. A **PROG** pulse is only about 1.8 µs low: at 1 MHz it's just 1–2 samples, and a pulse can fall between samples, which gives a wrong signature.
 

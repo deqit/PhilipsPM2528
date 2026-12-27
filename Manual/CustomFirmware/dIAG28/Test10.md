@@ -12,12 +12,12 @@ Test 10 checks the analog output [N31](../../Hardware/N31/README.md), like the P
 
 | Display | Part | You need |
 | - | - | - |
-| `t10.A` | The receiver: the serial data, the digit selection and the +500 adder (Philips test 10A) | Analyser |
-| `t10.b` | The counters that make the pulse width (Philips test 10B). The reading is always 173456 | Analyser, or a voltmeter |
-| `t10.C` | The reading 000000 | Voltmeter |
-| `t10.d` | The reading 239999, the largest one without overload | Voltmeter |
+| `t10.1.SA` | The receiver: the serial data, the digit selection and the +500 adder (Philips test 10A) | Analyser |
+| `t10.2.SA` | The counters that make the pulse width (Philips test 10B). The reading is always 173456 | Analyser, or a voltmeter |
+| `t10.3` | The reading 000000 | Voltmeter |
+| `t10.4` | The reading 239999, the largest one without overload | Voltmeter |
 
-Start with the voltmeter in parts b, C and d: if the voltages are right in all positions of DIGIT SELECT, nearly the whole card works. The signatures are the ones Philips printed in its signature-analysis manual: as in [test 9](Test09.md#the-philips-data) the data of the original test ROM was derived from them (see [The Philips data](#the-philips-data)).
+Start with the voltmeter in parts 2, 3 and 4: if the voltages are right in all positions of DIGIT SELECT, nearly the whole card works. The signatures are the ones Philips printed in its signature-analysis manual: as in [test 9](Test09.md#the-philips-data) the data of the original test ROM was derived from them (see [The Philips data](#the-philips-data)).
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -32,9 +32,9 @@ Start with the voltmeter in parts b, C and d: if the voltages are right in all p
 > The link between pins 12 and 8 bridges the isolation between the measuring circuit and the outguard side. Connect nothing to the input terminals while it's in place, and remove it after the test. For the voltages you don't need it.
 
 ## The voltages
-In parts b, C and d the test sends the same reading twice per second, so after you turn DIGIT SELECT the output follows at the next transfer. Wait about a second before you read the voltmeter.
+In parts 2, 3 and 4 the test sends the same reading twice per second, so after you turn DIGIT SELECT the output follows at the next transfer. Wait about a second before you read the voltmeter.
 
-| DIGIT SELECT | `t10.b` (173456) | `t10.C` (000000) | `t10.d` (239999) |
+| DIGIT SELECT | `t10.2.SA` (173456) | `t10.3` (000000) | `t10.4` (239999) |
 | :-: | -: | -: | -: |
 | A | 0.694 V | 0.000 V | 0.960 V |
 | B | 0.734 V | 0.000 V | 0.399 V |
@@ -44,7 +44,7 @@ In parts b, C and d the test sends the same reading twice per second, so after y
 | F | 0.456 V | 0.000 V | 0.999 V |
 | G | 0.956 V | 0.500 V | 0.499 V |
 
-How the switch positions work is on the [N31 Operation](../../Hardware/N31/Operation.md#output-scaling) page. The values are calculated with a **Vref** of exactly 1.024 V. `t10.C` in position B shows the offset (**Voffset**, R3105), and `t10.d` in position D the full scale (**Cal**, R3103).
+How the switch positions work is on the [N31 Operation](../../Hardware/N31/Operation.md#output-scaling) page. The values are calculated with a **Vref** of exactly 1.024 V. `t10.3` in position B shows the offset (**Voffset**, R3105), and `t10.4` in position D the full scale (**Cal**, R3103).
 
 | Symptom | Look at |
 | - | - |
@@ -57,7 +57,7 @@ How the switch positions work is on the [N31 Operation](../../Hardware/N31/Opera
 | Only D and E, or only F and G are wrong | The clock gate: D3103, D3113B/C, D3110A |
 | One digit is wrong | Its counter, or the shift register D3101/D3102: go on with the signatures |
 
-## Part A: the receiver
+## Part 1: the receiver
 Set DIGIT SELECT to position **C** (only the [switch decoder](#the-switch-decoder) table needs the other positions). The analyser settings are the same as in test 7, including the [connection points](Test07.md#setup) on N1 and the changes in DSView:
 
 | Analyser input | Signal | Where | Edge / level |
@@ -74,7 +74,7 @@ Philips starts on the falling edge of **SRUP**. That gives the same signatures h
 **First check.** Put DATA on pin 5 of N31 (+5 V): the decoder must show `C340 (260 clocks)`. Another clock count or signature means the setup is wrong, not the card.
 
 ### Expected signatures
-Test 10 part A · DIGIT SELECT in position C · 260 clocks per round · logic 1 = **C340**
+Test 10 part 1 · DIGIT SELECT in position C · 260 clocks per round · logic 1 = **C340**
 
 | Signal | Where | Signature |
 | - | - | :-: |
@@ -118,7 +118,7 @@ In position A the two gates for D5 open: D3114 pin 10 then reads `F004` and pin 
 **CLOCK** has no useful signature. At the clock edge it's at rest, except at the end of a word: the device select goes off 10 µs after the last bit, while the **CLOCK** pulse of about 15 µs is still high. So the value behind the gate (D3113 pin 10) depends on the speed of the optocouplers. **DA0** can also change with slow optocouplers: with a delay of more than about 10 µs it reads `P8PA`.
 
 ### The switch decoder
-D3110A decides after how many clocks the shift registers stop: 24 (A, B, C), 20 (D, E) or 16 (F, G). Philips gives its signatures for every position of DIGIT SELECT. Stay in part A (`t10.A`) and turn the switch:
+D3110A decides after how many clocks the shift registers stop: 24 (A, B, C), 20 (D, E) or 16 (F, G). Philips gives its signatures for every position of DIGIT SELECT. Stay in part 1 (`t10.1.SA`) and turn the switch:
 
 | D3110A | A | B | C | D | E | F | G |
 | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -139,8 +139,8 @@ In F and G the counter stops at 16, so pin 13 never goes high.
 | Pins 12 and 2 are right, pin 1 or 13 is wrong | D3103, D3113B |
 | Only pin 3 is wrong | D3110 |
 
-## Part B: the counters
-Set DIGIT SELECT to position **A** and press a key until the display shows `t10.b`. This part of the card runs on its own oscillator, so the analyser gets its signals from N31. Only the ground stays the same.
+## Part 2: the counters
+Set DIGIT SELECT to position **A** and press a key until the display shows `t10.2.SA`. This part of the card runs on its own oscillator, so the analyser gets its signals from N31. Only the ground stays the same.
 
 | Analyser input | Signal | Where | Edge / level |
 | - | - | - | - |
@@ -156,7 +156,7 @@ The oscillator runs at about 850 kHz and **LOAD** is a pulse of about 1 µs, so 
 **First check.** DATA on +5 V must give `6009 (2561 clocks)`. The counter D3104 counts to 2560. The extra clock comes from R3117 and C3118: they delay the reset of D3104, so it misses one clock (the **Cal** trimmer takes care of that small difference in the output voltage). These two parts are a modification by Philips. They aren't in the KiCad schematic, and a card without the modification doesn't have them. If you get 2560 clocks, the table below doesn't apply.
 
 ### Expected signatures
-Test 10 part B · DIGIT SELECT in position A · 2561 clocks per period · logic 1 = **6009**
+Test 10 part 2 · DIGIT SELECT in position A · 2561 clocks per period · logic 1 = **6009**
 
 | Signal | Where | Signature |
 | - | - | :-: |
@@ -199,7 +199,7 @@ The logic-1 signature `C340` fits a round of 260 clocks: 10 words of 26 writes (
 
 The clock counter gave one more detail. Its signatures only fit when the last **CLOCK** pulse is still high at the last write, so the Philips test ROM switched the device select off very soon after the last bit. The testrom does the same.
 
-For part B the printed values at the counter inputs give the number 1734. Two printed values can't be reproduced. For D3104 pin 2 Philips gives `FHAF`, but the calculated value is `FAHF`, so that's probably a printing error. The other one is `2HUH` for the gated **CLOCK**, which depends on the optocouplers.
+For part 2 the printed values at the counter inputs give the number 1734. Two printed values can't be reproduced. For D3104 pin 2 Philips gives `FHAF`, but the calculated value is `FAHF`, so that's probably a printing error. The other one is `2HUH` for the gated **CLOCK**, which depends on the optocouplers.
 
 ---
 <!-- menu: made by a script, do not edit -->

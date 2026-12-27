@@ -4,7 +4,7 @@
 > [!NOTE]
 > I don't have the N30 and N34 cards, so test 8 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
 
-Test 8 checks the START DVM input of the BCD output [N34](../N34/README.md), like the Philips test 8. With this input a device on the BCD socket starts a measurement. The test uses no signature analysis: you need only a piece of wire, and the display shows the result. The BCD outputs themselves are in [test 9](Test09.md).
+Test 8 checks the START DVM input of the BCD output [N34](../../Manual/Hardware/N34/README.md), like the Philips test 8. With this input a device on the BCD socket starts a measurement. The test uses no signature analysis: you need only a piece of wire, and the display shows the result. The BCD outputs themselves are in [test 9](Test09.md).
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -17,7 +17,7 @@ Test 8 checks the START DVM input of the BCD output [N34](../N34/README.md), lik
 Remove the link between pins 12 and 8 of N30, if you used it for test 7. Test 8 doesn't need it.
 
 ## What it does
-A low level on START DVM does two things on N34 (see [START DVM](../N34/Operation.md#start-dvm)):
+A low level on START DVM does two things on N34 (see [START DVM](../../Manual/Hardware/N34/Operation.md#start-dvm)):
 
 | Path | Signals | Cleared by |
 | - | - | - |

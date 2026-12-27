@@ -23,7 +23,7 @@ flowchart TD
 ```
 
 ## Option strap
-Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on N30: with R3019 on -5 V (D6 = 0) the firmware switches High Speed Mode (HSM, Mode bit 2) on every time, so the instrument always measures with 20 ms integration. With the strap on LGND2 (D6 = 1) nothing changes. See [N30 Schematics](../N30/Schematics.md#read-buffer-and-strap).
+Every pass reads the N30 option bus (MOVX 0x08). D6 is the option strap X3010 on N30: with R3019 on -5 V (D6 = 0) the firmware switches High Speed Mode (HSM, Mode bit 2) on every time, so the instrument always measures with 20 ms integration. With the strap on LGND2 (D6 = 1) nothing changes. See [N30 Schematics](../../Manual/Hardware/N30/Schematics.md#read-buffer-and-strap).
 
 ## Signal path
 `BuildSignalPath` (0x0b21) jumps through `SignalPathJumpTable` (0x0b3f) to a case per function and returns the relay bytes in R2-R7:

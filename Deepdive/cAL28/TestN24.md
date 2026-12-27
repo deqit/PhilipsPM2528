@@ -1,7 +1,7 @@
 # cAL28 Testrom · Test N24
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
-Test N24 checks and adjusts the [AC Amplifier](../N24/README.md), together with its feedback networks on the [motherboard](../N1/MainSheet.md): the offset servo, the gain on four ranges and the crest factor detector. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
+Test N24 checks and adjusts the [AC Amplifier](../../Manual/Hardware/N24/README.md), together with its feedback networks on the [motherboard](../../Manual/Hardware/N1/MainSheet.md): the offset servo, the gain on four ranges and the crest factor detector. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
 
 > [!NOTE]
 > Work in progress: test N24 is new and hasn't been verified on a meter yet.
@@ -23,7 +23,7 @@ The voltage doesn't have to be exact, but it has to be stable, within 10 % of th
 ## What it does
 The relays are set as the original firmware does it for VAC. The LED in the V AC key is on. They return to the start state when you go back to the menu.
 
-N24 has no connection of its own to the ADC. Its output goes to the ADC through the [RMS Converter](../N25/README.md) (N25), so steps 2 to 5 measure N24, its feedback network and N25 together.
+N24 has no connection of its own to the ADC. Its output goes to the ADC through the [RMS Converter](../../Manual/Hardware/N25/README.md) (N25), so steps 2 to 5 measure N24, its feedback network and N25 together.
 
 | Step | What it does | Trimmers |
 | - | - | - |
@@ -49,7 +49,7 @@ Steps 2 to 5 only use conversions in High Speed Mode (HSM), so the lamp in the E
 The display shows `24.A.` and three digits; A is the step.
 
 ### Step 1: hold still
-The three digits stay blank. Use this step to adjust the offset servo: the chopper clock **xChopper** is on TP2401 (about 27 Hz), the demodulator on TP2402, the chopper amplifier on TP2406 and the output on TP2407, all against TP2405 (0V). Set **Spike** first, because it also moves the offset. After a change, wait a minute before you judge the offset: the servo is slow. See [N24 Schematics](../N24/Schematics.md).
+The three digits stay blank. Use this step to adjust the offset servo: the chopper clock **xChopper** is on TP2401 (about 27 Hz), the demodulator on TP2402, the chopper amplifier on TP2406 and the output on TP2407, all against TP2405 (0V). Set **Spike** first, because it also moves the offset. After a change, wait a minute before you judge the offset: the servo is slow. See [N24 Schematics](../../Manual/Hardware/N24/Schematics.md).
 
 ### Steps 2 to 5: the gain
 The first result is on its way when low bars appear: `_`, `__`, `___`.
@@ -99,12 +99,12 @@ The owner's manual (section 2.1.2) gives these limits for the error of the readi
 > - N25 is part of every result. If all ranges drop by the same amount at high frequencies, look at N25 or the generator, not at the capacitors.
 
 ### Step 6: crest factor
-The three digits are blank as long as the detector is quiet. When it trips, the last digit shows the crest factor mark of the original firmware: a small `c` in the upper half of the digit (see [Display Unit](../N2/Operation.md#codes)). The mark stays for half a second after the last peak. By calculation, the detector trips at a peak of about 9 V on the output of N24, which on the 2 V range is also about 9 V on the input.
+The three digits are blank as long as the detector is quiet. When it trips, the last digit shows the crest factor mark of the original firmware: a small `c` in the upper half of the digit (see [Display Unit](../../Manual/Hardware/N2/Operation.md#codes)). The mark stays for half a second after the last peak. By calculation, the detector trips at a peak of about 9 V on the output of N24, which on the 2 V range is also about 9 V on the input.
 
 ## When something is wrong
 | Symptom | Look at |
 | - | - |
-| Steps 2 to 5: `---` with -, whatever the input | Relay K1401 on the mainboard, the [AC amplifier input](../N1/MainSheet.md#ac-amplifier-input), N24, N25 |
+| Steps 2 to 5: `---` with -, whatever the input | Relay K1401 on the mainboard, the [AC amplifier input](../../Manual/Hardware/N1/MainSheet.md#ac-amplifier-input), N24, N25 |
 | One range is not flat, the others are | Its trimmer capacitor, see [Frequency response](#frequency-response) |
 | Only step 2 is good | Relay K1403: without it, N24 always has a gain of 10 |
 | Step 3, 4 or 5 is far too high | Relay K1404 (step 3), K1405 (step 4) or K1406 (step 5) |

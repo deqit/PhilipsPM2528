@@ -44,7 +44,7 @@ After each reading, the display task sends Result to the outguard option boards 
 |  | **DLEN3** | One SAA1060 word: D4, D5 bits 0-1, overload, polarity, function code (table at 0x0729) and range code (9 - range); blank digits stay 1111 |
 | IEC interface N32 (when fitted) | **DLEN2**/**DLEN3** | The reading as text, over the IEC bus handshake |
 
-The codes are described on the [N34 Operation page](../N34/Operation.md#the-codes), the analog output on the [N31 Operation page](../N31/Operation.md).
+The codes are described on the [N34 Operation page](../../Manual/Hardware/N34/Operation.md#the-codes), the analog output on the [N31 Operation page](../../Manual/Hardware/N31/Operation.md).
 
 With an IEC board, the reading goes out right away in mode `D0` when the meter is addressed as talker (`IecTalkReading`, 12 characters). In mode `D1` the task raises a service request instead, and the reading goes out when the controller asks for it. See [IEC](IEC.md#talking).
 

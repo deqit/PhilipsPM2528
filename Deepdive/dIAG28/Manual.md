@@ -47,7 +47,7 @@ Either in the empty N20 socket, or on the motherboard test points:
 | -5 V (logic 0) | pin 2 | TP1006 |
 | **XC20** | pin 15 | TP1013 |
 
-The socket is the easiest: a small plug-in board can carry the resistor and the button. See the [N20 edge connector](../N20/README.md#edge-connector) for the pin numbering.
+The socket is the easiest: a small plug-in board can carry the resistor and the button. See the [N20 edge connector](../../Manual/Hardware/N20/README.md#edge-connector) for the pin numbering.
 
 On the motherboard the three test points sit near the CPU D1809 and the EPROM sockets: TP1006 and TP1007 next to the display connector X201, TP1013 (marked XC20 on the board) in the row of test pins under D1810.
 

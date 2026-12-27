@@ -18,13 +18,13 @@ The testrom can't calibrate the meter by itself: the PM2528 stores no calibratio
 ## The tests
 | Menu | Card | Status | Use |
 | - | - | - | - |
-| `cAL.n20` | [ADC Control](../N20/README.md) | [Control, timing and counting, and a scope loop](TestN20.md) | cAL28-1 |
+| `cAL.n20` | [ADC Control](../../Manual/Hardware/N20/README.md) | [Control, timing and counting, and a scope loop](TestN20.md) | cAL28-1 |
 | `cAL.n21` | [ADC Analog](../../Manual/Hardware/N21/README.md) | [Noise, fixed error, references and auto-zero](TestN21.md) | cAL28-1 |
-| `cAL.n22` | [DC Amplifier](../N22/README.md) | [Chopper, zero and gain](TestN22.md) | cAL28-1 |
-| `cAL.n23` | [Current Source](../N23/README.md) | [Currents and MΩ ranges](TestN23.md) | cAL28-1 |
-| `cAL.n24` | [AC Amplifier](../N24/README.md) | [Offset, gain, frequency response and crest factor](TestN24.md) | cAL28-2 |
-| `cAL.n25` | [RMS Converter](../N25/README.md) | [Offsets, scale, balance, divider and response time](TestN25.md) | cAL28-2 |
-| `cAL.n01` | [Motherboard](../N1/README.md) | [DC input divider and current ranges](TestN01.md) | cAL28-2 |
+| `cAL.n22` | [DC Amplifier](../../Manual/Hardware/N22/README.md) | [Chopper, zero and gain](TestN22.md) | cAL28-1 |
+| `cAL.n23` | [Current Source](../../Manual/Hardware/N23/README.md) | [Currents and MΩ ranges](TestN23.md) | cAL28-1 |
+| `cAL.n24` | [AC Amplifier](../../Manual/Hardware/N24/README.md) | [Offset, gain, frequency response and crest factor](TestN24.md) | cAL28-2 |
+| `cAL.n25` | [RMS Converter](../../Manual/Hardware/N25/README.md) | [Offsets, scale, balance, divider and response time](TestN25.md) | cAL28-2 |
+| `cAL.n01` | [Motherboard](../../Manual/Hardware/N1/README.md) | [DC input divider and current ranges](TestN01.md) | cAL28-2 |
 
 The AC trimmers on N1 are part of test N24. The options N26 and N27 aren't in the list: I don't have these cards.
 

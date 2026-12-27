@@ -77,7 +77,7 @@ stateDiagram-v2
 The routines in `_common` are described on the [Internals](../dIAG28/Internals.md) page of the dIAG28 Testrom.
 
 ## Keys
-`KeyScan` reads two columns of the [keyboard](../N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (MAN and EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
+`KeyScan` reads two columns of the [keyboard](../../Manual/Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (MAN and EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
 
 | Event | When |
 | - | - |

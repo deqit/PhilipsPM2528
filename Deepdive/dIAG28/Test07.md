@@ -4,13 +4,13 @@
 > [!NOTE]
 > I don't have the N30 card, so test 7 has never run on real hardware. It's based on the schematic and was only checked in an emulator with a model of the card. The signatures are calculated, not measured.
 
-Test 7 checks the galvanic separation [N30](../N30/README.md), like the Philips test 7. N30 carries the serial data for the option boards across the isolation barrier, so test it before you suspect an option board. The test does two things at the same time: signature analysis of the card, and a loop-back check that needs only a piece of wire and shows its result on the display. Start with the loop-back: it covers most of the card without an analyser.
+Test 7 checks the galvanic separation [N30](../../Manual/Hardware/N30/README.md), like the Philips test 7. N30 carries the serial data for the option boards across the isolation barrier, so test it before you suspect an option board. The test does two things at the same time: signature analysis of the card, and a loop-back check that needs only a piece of wire and shows its result on the display. Start with the loop-back: it covers most of the card without an analyser.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
 ## What it does
-N30 sits on the CPU bus, at two I/O addresses (see [N30 Operation](../N30/Operation.md#how-it-works)). In each of the 16 steps the test writes both once:
+N30 sits on the CPU bus, at two I/O addresses (see [N30 Operation](../../Manual/Hardware/N30/Operation.md#how-it-works)). In each of the 16 steps the test writes both once:
 
 | Order | Address | Bits | Pattern | Goes to |
 | :-: | - | - | - | - |

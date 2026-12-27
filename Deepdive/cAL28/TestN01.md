@@ -1,7 +1,7 @@
 # cAL28 Testrom · Test N1
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · **Test N1** · [Internals](Internals.md)
 
-Test N1 checks the [DC input divider](../N1/MainSheet.md#vω-input-and-divider) and the [current shunts](../N1/MainSheet.md#current-shunts) on the motherboard. Run the tests of [N20](TestN20.md), [N21](TestN21.md) and [N22](TestN22.md) first: this test measures with the ADC, and through N22.
+Test N1 checks the [DC input divider](../../Manual/Hardware/N1/MainSheet.md#vω-input-and-divider) and the [current shunts](../../Manual/Hardware/N1/MainSheet.md#current-shunts) on the motherboard. Run the tests of [N20](TestN20.md), [N21](TestN21.md) and [N22](TestN22.md) first: this test measures with the ADC, and through N22.
 
 > [!NOTE]
 > Work in progress: test N1 is new and hasn't been verified on a meter yet.

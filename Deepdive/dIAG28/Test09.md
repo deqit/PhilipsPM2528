@@ -4,7 +4,7 @@
 > [!NOTE]
 > I don't have the N30 and N34 cards, so test 9 has never run on real hardware. It's based on the schematics and was only checked in an emulator with a model of the cards.
 
-Test 9 checks the outputs of the BCD output [N34](../N34/README.md), like the Philips test 9. It does two things at the same time: signature analysis of the card, and a pin finder that needs only a piece of wire. The pin finder shows on the display which output of the BCD socket you touched. Start with that one: it covers all the switching outputs without an analyser.
+Test 9 checks the outputs of the BCD output [N34](../../Manual/Hardware/N34/README.md), like the Philips test 9. It does two things at the same time: signature analysis of the card, and a pin finder that needs only a piece of wire. The pin finder shows on the display which output of the BCD socket you touched. Start with that one: it covers all the switching outputs without an analyser.
 
 The signatures are the ones Philips printed in its signature-analysis manual. The original test ROM is lost, but for this test its data was derived from the printed signatures (see [The Philips data](#the-philips-data)). So you can use this page and the Philips drawing side by side.
 
@@ -12,7 +12,7 @@ The signatures are the ones Philips printed in its signature-analysis manual. Th
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
 
 ## What it does
-N34 has two SAA1060 chips with 16 outputs each: D3404 for the low digits and D3401 for the high digits and the codes (see [N34 Operation](../N34/Operation.md#a-reading-from-n34s-perspective)). In each of the 16 steps the test sends the same 16 bits to both, first to D3404 with **DLEN2**, then to D3401 with **DLEN3**. The words have the same form as in the original firmware. After step 15 one more word goes to D3404, which changes nothing but belongs to the Philips pattern.
+N34 has two SAA1060 chips with 16 outputs each: D3404 for the low digits and D3401 for the high digits and the codes (see [N34 Operation](../../Manual/Hardware/N34/Operation.md#a-reading-from-n34s-perspective)). In each of the 16 steps the test sends the same 16 bits to both, first to D3404 with **DLEN2**, then to D3401 with **DLEN3**. The words have the same form as in the original firmware. After step 15 one more word goes to D3404, which changes nothing but belongs to the Philips pattern.
 
 A word is 21 writes, so 21 clocks for the analyser:
 

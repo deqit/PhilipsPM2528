@@ -4,7 +4,7 @@
 > [!NOTE]
 > I don't have the N30 and N32 cards, so test 11 has never run on real hardware. It's based on the schematics and the data sheets, and was only checked in an emulator with a model of the cards, including the HEF4738V.
 
-Test 11 checks the IEC bus interface [N32](../N32/README.md), like the Philips test 11. You need no controller: the card sends commands to itself, the CPU reads back what arrives, and the display shows the result. The test also finds the bus address that is set on the switches. A second part has [signatures](#part-sa-signatures) for almost every signal on the card.
+Test 11 checks the IEC bus interface [N32](../../Manual/Hardware/N32/README.md), like the Philips test 11. You need no controller: the card sends commands to itself, the CPU reads back what arrives, and the display shows the result. The test also finds the bus address that is set on the switches. A second part has [signatures](#part-sa-signatures) for almost every signal on the card.
 
 > [!WARNING]
 > **Take out the ADC Control card N20 (socket X20) before you run the testrom.** N20 drives **XC20**, the trigger-button line, and with N20 in place the **SRUP** round marker of the SA tests starts conversions. Switch the meter off and pull the mains plug first. See [Preparing the meter](Manual.md#preparing-the-meter).
@@ -24,7 +24,7 @@ Normally a controller sends the commands on the bus. Here the card does it itsel
 - **atn** makes **ATN** active, through jumper JP2.
 - **ENDS** makes **EOI** active, and through the link also **DAV**. That's how the test clocks a byte in.
 
-The HEF4738V sees a normal bus with commands and data, and answers as it would to a real controller. After every step the CPU reads the status register D3207 and the received byte D3206 with **DLEN2**, and compares both with what they should be. See [Status and control words](../N32/Operation.md#status-and-control-words) for the bits.
+The HEF4738V sees a normal bus with commands and data, and answers as it would to a real controller. After every step the CPU reads the status register D3207 and the received byte D3206 with **DLEN2**, and compares both with what they should be. See [Status and control words](../../Manual/Hardware/N32/Operation.md#status-and-control-words) for the bits.
 
 ## What to expect
 Within two seconds the display changes to `t11.APP`, and every round updates it:

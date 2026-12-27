@@ -1,7 +1,7 @@
 # cAL28 Testrom · Test N25
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Internals](Internals.md)
 
-Test N25 checks and adjusts the [RMS Converter](../N25/README.md): its offsets, scale and balance, the ÷10 output divider, and how fast it responds. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
+Test N25 checks and adjusts the [RMS Converter](../../Manual/Hardware/N25/README.md): its offsets, scale and balance, the ÷10 output divider, and how fast it responds. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
 
 > [!NOTE]
 > Work in progress: test N25 is new and hasn't been verified on a meter yet.
@@ -46,7 +46,7 @@ Steps 2 to 6 only use conversions in High Speed Mode (HSM), so the lamp in the E
 The display shows `25.A.` and three digits; A is the step.
 
 ### Step 1: hold still
-The three digits stay blank. Measure the virtual ground of the rectifier on TP2501 and the output on TP2503, both against TP2506. Both should be close to 0 V. See [N25 Schematics](../N25/Schematics.md).
+The three digits stay blank. Measure the virtual ground of the rectifier on TP2501 and the output on TP2503, both against TP2506. Both should be close to 0 V. See [N25 Schematics](../../Manual/Hardware/N25/Schematics.md).
 
 ### Steps 2 to 4
 The first result is on its way when low bars appear: `_`, `__`, `___`.
@@ -57,7 +57,7 @@ The first result is on its way when low bars appear: `_`, `__`, `___`.
 | `---` with + or - | More than 10 % too high or too low |
 | `---` | No usable conversion: far too much input voltage, or a fault |
 
-- **Step 2:** adjust **Cal 1** until the display shows the deviation of the voltage on TP2505. With 1.002 V there, that is `020` with +. If the trimmer runs out of range, use the jumpers A to D ([Scale](../N25/Schematics.md#scale)).
+- **Step 2:** adjust **Cal 1** until the display shows the deviation of the voltage on TP2505. With 1.002 V there, that is `020` with +. If the trimmer runs out of range, use the jumpers A to D ([Scale](../../Manual/Hardware/N25/Schematics.md#scale)).
 - **Step 3:** both polarities should give the same deviation from the voltage on TP2505. If not, adjust **Cal 2**. Measure TP2505 again after swapping the wires: an offset of N24 makes one polarity larger and the other smaller, which looks just like a bad balance.
 - **Step 4:** the offsets hardly matter at 1 V, but they do at 0.1 V. If step 2 is right and step 4 isn't, look at **Voff 1** and **Voff 2**. One clock pulse of the ADC is 0.05 % here, so the last digit says little.
 
@@ -90,7 +90,7 @@ K1401 disconnects the V/Ω socket from N24 for a second, and connects it again. 
 | `1.00` | S2501 at FAST: the output has settled already |
 | `---` | The input voltage is too low or too high, or there was no usable conversion |
 
-These values are calculated with an ideal converter ([Averaging](../N25/Operation.md#averaging)) and a relay that closes at once. Each millisecond that K1401 needs takes off about 0.01. The step tells that something is wrong with the filter, but not which capacitor it is.
+These values are calculated with an ideal converter ([Averaging](../../Manual/Hardware/N25/Operation.md#averaging)) and a relay that closes at once. Each millisecond that K1401 needs takes off about 0.01. The step tells that something is wrong with the filter, but not which capacitor it is.
 
 There's no trimmer for this either.
 

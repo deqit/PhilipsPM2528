@@ -130,7 +130,7 @@ K1403-K1406 select the feedback networks of the AC amplifier; with K1403 off, it
 |  | `..1.` | EXT LED |
 |  | `...1` | INT LED (all written inverted: 0 = on) |
 
-A pressed key reads 0 on its row. The key matrix is on the [N2](../N2/Operation.md#the-keyboard) page.
+A pressed key reads 0 on its row. The key matrix is on the [N2](../../Manual/Hardware/N2/Operation.md#the-keyboard) page.
 
 ### N2 D202: function, unit, sign and decimal point
 | Port | Mask | Meaning |

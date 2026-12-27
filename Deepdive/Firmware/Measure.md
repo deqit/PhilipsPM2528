@@ -46,7 +46,7 @@ Step 0x08 (`stepConvert`) calls `PerformOneMeasurement` (0x087f):
 6. Pulse **SAZ** (and switch **HSM** off).
 7. Combine the timer (steps of 20 000, converted to BCD and doubled) with the five digits of the counter D1806 (MOVX 0x00-0x04) into Reading (0x2C-0x2F). With **HSM** the result is halved and multiplied by 10, a net ×5, to make up for the shorter ramp-up.
 
-The ADC itself is described on the [ADC](../ADC/README.md) page.
+The ADC itself is described on the [ADC](../../Manual/Hardware/ADC/README.md) page.
 
 For Vpeak with MAN or EXT, the step then reads N27's **/BSY** (D1703 P4 bit 1). When the peak changed during the conversion, the reading is thrown away and Reconfigure waits for the next stable peak.
 

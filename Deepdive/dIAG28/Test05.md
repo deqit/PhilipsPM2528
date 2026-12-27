@@ -10,7 +10,7 @@ Test 5 checks the mains sync, the watchdog and the ADC TEST switch, like the Phi
 No analyser: the display shows the result. Take out N20 (see the warning above) and connect the trigger button to **XC20**, as described in [The trigger button](Manual.md#the-trigger-button); you need it only to leave the test. The meter must run on the mains: the sync pulses come from the mains transformer.
 
 ## What it does
-All three circuits come together in one byte: the status port D1814, which the CPU reads at address 0x20 (see [Mains sync and status port](../N1/Digital.md#mains-sync-and-status-port)).
+All three circuits come together in one byte: the status port D1814, which the CPU reads at address 0x20 (see [Mains sync and status port](../../Manual/Hardware/N1/Digital.md#mains-sync-and-status-port)).
 
 | Bit | Signal | Source |
 | - | - | - |

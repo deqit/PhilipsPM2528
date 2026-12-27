@@ -10,7 +10,7 @@ Test 6 checks the interrupt controller, like the Philips test 6. Philips shows `
 No analyser: the display shows the result. Take out N20 (see the warning above) and connect the trigger button to **XC20**, as described in [The trigger button](Manual.md#the-trigger-button); you need it only to leave the test. For the external start you need access to the rear EXT START BNC (X6).
 
 ## What it does
-Three sources share the single interrupt input **/INT** of the CPU (see [Interrupt controller](../N1/Digital.md#interrupt-controller)):
+Three sources share the single interrupt input **/INT** of the CPU (see [Interrupt controller](../../Manual/Hardware/N1/Digital.md#interrupt-controller)):
 
 | Source | Path | Latch |
 | - | - | - |

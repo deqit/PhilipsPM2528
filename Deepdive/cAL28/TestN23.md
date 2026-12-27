@@ -1,7 +1,7 @@
 # cAL28 Testrom · Test N23
 [⬆ Deepdive](../README.md) &nbsp;|&nbsp; cAL28 Testrom › [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · **Test N23** · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
 
-Test N23 checks and adjusts the [Current Source](../N23/README.md): the four currents for the resistance ranges, and the voltage on the MΩ ranges. Run the tests of [N20](TestN20.md), [N21](TestN21.md) and [N22](TestN22.md) first: this test measures with all three, and the current follows **+2VRef** of N21.
+Test N23 checks and adjusts the [Current Source](../../Manual/Hardware/N23/README.md): the four currents for the resistance ranges, and the voltage on the MΩ ranges. Run the tests of [N20](TestN20.md), [N21](TestN21.md) and [N22](TestN22.md) first: this test measures with all three, and the current follows **+2VRef** of N21.
 
 > [!NOTE]
 > Work in progress: test N23 is new and hasn't been verified on a meter yet.
@@ -52,7 +52,7 @@ Adjust the trimmer until the display shows the deviation of your own resistor. W
 ### Step 5: the MΩ ranges
 The value is the voltage across the resistor in **mV**, without its polarity. `---` with + is 1 V or more; `---` without a sign is no usable conversion, for example without a resistor.
 
-By calculation, 1 MΩ gives about 474 mV. This step is meant to check that calculation; see the note on the [N23 Operation](../N23/Operation.md) page.
+By calculation, 1 MΩ gives about 474 mV. This step is meant to check that calculation; see the note on the [N23 Operation](../../Manual/Hardware/N23/Operation.md) page.
 
 ## When something is wrong
 | Symptom | Look at |

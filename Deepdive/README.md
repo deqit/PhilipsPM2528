@@ -7,8 +7,8 @@ An explanation of how the PM2528 works, board by board. If you're new to the met
 ### Overview
 - See [PM2528 Overview](Overview/README.md "A very broad overview")
 ### Motherboard and display
-- See [Motherboard (N1)](N1/README.md "Motherboard (N1)")
-- See [Display Unit (N2)](N2/README.md "Display Unit (N2)")
+- See [Motherboard (N1)](../Manual/Hardware/N1/README.md "Motherboard (N1)")
+- See [Display Unit (N2)](../Manual/Hardware/N2/README.md "Display Unit (N2)")
 ### Firmware
 - See [Firmware: memory, I/O and ports](Firmware/README.md "Firmware: memory, I/O and ports")
 - See [dIAG28 Testrom: test firmware](dIAG28/README.md "dIAG28 Testrom: test firmware for repair and signature analysis")
@@ -29,22 +29,22 @@ There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for 
 For a repair, start with the dIAG28 Testrom: the cAL28 Testrom only works when the digital part is good. For the adjustments, go on with the cAL28 Testrom.
 
 ### ADC
-- See [ADC Overview](ADC/README.md "The ADC in more detail")
-- See [ADC Control (Expansionboard N20)](N20/README.md "ADC Control (Expansionboard N20)")
+- See [ADC Overview](../Manual/Hardware/ADC/README.md "The ADC in more detail")
+- See [ADC Control (Expansionboard N20)](../Manual/Hardware/N20/README.md "ADC Control (Expansionboard N20)")
 - See [ADC Analog (Expansionboard N21)](../Manual/Hardware/N21/README.md "ADC Analog (Expansionboard N21)")
 ### DC and resistance
-- See [DC Amplifier (Expansionboard N22)](N22/README.md "DC Amplifier (Expansionboard N22)")
-- See [Current Source (Expansionboard N23)](N23/README.md "Current Source (Expansionboard N23)")
+- See [DC Amplifier (Expansionboard N22)](../Manual/Hardware/N22/README.md "DC Amplifier (Expansionboard N22)")
+- See [Current Source (Expansionboard N23)](../Manual/Hardware/N23/README.md "Current Source (Expansionboard N23)")
 ### AC
-- See [AC Amplifier (Expansionboard N24)](N24/README.md "AC Amplifier (Expansionboard N24)")
-- See [RMS Converter (Expansionboard N25)](N25/README.md "RMS Converter (Expansionboard N25)")
-- See [HF Unit (Expansionboard N26)](N26/README.md "HF Unit (Expansionboard N26)")
-- See [Peak Detector (Expansionboard N27)](N27/README.md "Peak Detector (Expansionboard N27)")
+- See [AC Amplifier (Expansionboard N24)](../Manual/Hardware/N24/README.md "AC Amplifier (Expansionboard N24)")
+- See [RMS Converter (Expansionboard N25)](../Manual/Hardware/N25/README.md "RMS Converter (Expansionboard N25)")
+- See [HF Unit (Expansionboard N26)](../Manual/Hardware/N26/README.md "HF Unit (Expansionboard N26)")
+- See [Peak Detector (Expansionboard N27)](../Manual/Hardware/N27/README.md "Peak Detector (Expansionboard N27)")
 ### Outguard
-- See [Galvanic Separation (Expansionboard N30)](N30/README.md "Galvanic Separation (Expansionboard N30)")
-- See [Analog Output (Expansionboard N31)](N31/README.md "Analog Output (Expansionboard N31)")
-- See [IEC-Bus Interface (Expansionboard N32)](N32/README.md "IEC-Bus Interface (Expansionboard N32)")
-- See [BCD Output (Expansionboard N34)](N34/README.md "BCD Output (Expansionboard N34)")
+- See [Galvanic Separation (Expansionboard N30)](../Manual/Hardware/N30/README.md "Galvanic Separation (Expansionboard N30)")
+- See [Analog Output (Expansionboard N31)](../Manual/Hardware/N31/README.md "Analog Output (Expansionboard N31)")
+- See [IEC-Bus Interface (Expansionboard N32)](../Manual/Hardware/N32/README.md "IEC-Bus Interface (Expansionboard N32)")
+- See [BCD Output (Expansionboard N34)](../Manual/Hardware/N34/README.md "BCD Output (Expansionboard N34)")
 ### Risercard
 - See [PM2528 Risercard](Risercard/README.md "A Risercard for testing the Expansionboards")
 ### Tools

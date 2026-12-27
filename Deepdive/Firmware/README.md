@@ -3,7 +3,7 @@
 
 These pages describe the firmware of the PM2528: the overall program flow on this page, one page per task, and how the firmware sees the hardware (addresses, port bits and internal memory). The information comes from the disassembled firmware (Ghidra project in `Firmware/Philips/Ghidra`) and the schematics.
 
-The hardware itself is described on the [Motherboard (N1)](../N1/README.md) and [Display Unit (N2)](../N2/README.md) pages.
+The hardware itself is described on the [Motherboard (N1)](../../Manual/Hardware/N1/README.md) and [Display Unit (N2)](../../Manual/Hardware/N2/README.md) pages.
 
 For testing the hardware there's also separate test firmware, the [dIAG28 Testrom](../dIAG28/README.md): it replaces the two Philips EPROMs and offers a display test and signature-analysis tests, chosen with a menu. Its companion, the [cAL28 Testrom](../cAL28/README.md), is for checking and adjusting the analog cards.
 

@@ -15,6 +15,8 @@ It began with a half-working meter that I picked up without any manuals. There w
 - **I want to know how it works.** Read the parts below in order.
 - **I want to build or change something.** See [Custom firmware](Manual/CustomFirmware/README.md) and [Tools](Manual/Tools/README.md).
 
+The [Glossary](Manual/Instrument/Glossary.md) explains the terms and signal names.
+
 ## The parts
 | Part | What you find there |
 | - | - |

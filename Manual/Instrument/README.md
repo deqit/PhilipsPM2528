@@ -1,7 +1,7 @@
 # The instrument
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · **Instrument** · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** **Overview** · [Introduction](Introduction.md)
+**Instrument:** **Overview** · [Introduction](Introduction.md) · [Glossary](Glossary.md)
 <!-- /menu -->
 
 This part introduces the PM2528: what it measures, how it is built up, and which documents Philips made for it. Read it first if you're new to the meter.
@@ -10,6 +10,7 @@ This part introduces the PM2528: what it measures, how it is built up, and which
 | Chapter | What you find there |
 | - | - |
 | [Introduction](Introduction.md) | The measuring functions and ranges, the four functional blocks, and the zeros (measuring zero, supply zero, outguard zero) |
+| [Glossary](Glossary.md) | The terms, signal names and part numbers used in this manual |
 
 ## Philips documentation
 These documents are in this repository, as scans. The rest of this manual builds on them.
@@ -24,11 +25,9 @@ These documents are in this repository, as scans. The rest of this manual builds
 The data sheets of the components are in `Data/Documentation/Components`.
 
 ## Terms
-- **Reference unit:** the PM2528 that was examined and measured for this manual. A **reference card** is a card of that unit.
-- **Expansion board** or **card:** a plug-in board, N20 to N34. The number is also the number of its socket: N21 goes in X21.
-- **Inguard** and **outguard:** the measuring circuit, which floats with the input terminals, and the isolated side with the option boards at the back.
+A **reference unit** or **reference card** in this manual is the PM2528 that was examined and measured for it, or a card of that unit. All other terms are in the [Glossary](Glossary.md).
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** **Overview** · [Introduction](Introduction.md)
+**Instrument:** **Overview** · [Introduction](Introduction.md) · [Glossary](Glossary.md)
 <!-- /menu -->

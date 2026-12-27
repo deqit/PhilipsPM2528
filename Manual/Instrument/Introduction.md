@@ -1,7 +1,7 @@
 # Introduction: A Multimeter with a Microprocessor Soul
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [**Instrument**](README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** [Overview](README.md) · **Introduction**
+**Instrument:** [Overview](README.md) · **Introduction** · [Glossary](Glossary.md)
 <!-- /menu -->
 
 Unlike modern instruments that rely on integrated chips, the PM2528 is built with a mixture of analog and logic-level circuits driven by an Intel 8035 microcontroller.
@@ -64,5 +64,5 @@ The outguard logic runs between outguard zero and +5 V outguard: logic 0 = 0 V, 
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** [Overview](README.md) · **Introduction**
+**Instrument:** [Overview](README.md) · **Introduction** · [Glossary](Glossary.md)
 <!-- /menu -->

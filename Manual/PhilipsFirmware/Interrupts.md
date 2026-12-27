@@ -52,7 +52,7 @@ The **DA1** pattern tells the handler where the start came from. All zeros (`tri
 The keys are a matrix on N2: D201 P4 drives the key columns with a walking 0, P5 returns the rows (see [Ports](Ports.md#n2-d201-keyboard-and-mode-leds)). The handler reads all rows and then checks the keys in a fixed order; the first key found is handled.
 
 ### Function keys
-The eight standard function keys (VDC, VAC, VDC+AC, Ω2W, Ω4W, ADC, ADC+AC, °C) give function IDs 0-7. The handler stores the ID in FuncRange, then `ClampRangeToFunction` limits the range to what the function allows and switches the relative reference off.
+The eight standard function keys (VDC, VAC, VDC+AC, Ω2W, Ω4W, A DC, A DC+AC, °C) give function IDs 0-7. The handler stores the ID in FuncRange, then `ClampRangeToFunction` limits the range to what the function allows and switches the relative reference off.
 
 The option keys first check that the card is there:
 - **Vhf** (ID 8): reads D1702 P7 bit 3 (K2601 on N26). Without N26 the key is ignored.
@@ -70,7 +70,7 @@ The option keys first check that the card is there:
 ### After every key
 Whatever key was pressed, the handler then:
 1. switches High Speed Mode (HSM, Mode bit 2) on for the Vpeak functions and off for all others;
-2. updates the two-sample flag (`UpdateTwoSampleFlag`: Mode bit 0 = HR on in VDC, Ω2W, Ω4W or ADC);
+2. updates the two-sample flag (`UpdateTwoSampleFlag`: Mode bit 0 = HR on in VDC, Ω2W, Ω4W or A DC);
 3. refreshes the LEDs (`ShowModeIndicators`);
 4. requests a reconfigure, so the main loop sets the new signal path.
 

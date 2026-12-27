@@ -43,9 +43,9 @@ N22 is a chopper-stabilised amplifier: a fast DC-coupled path does the work, and
 | VDC | 200 mV | ×10 |
 | VDC | 2 V - 2000 V | ×1 |
 | Ω (2-wire) | all | ×1 |
-| ADC | all | ×10 |
-| ADC+AC | 2 µA - 2000 µA | ×10 |
-| ADC+AC | 20 mA - 2000 mA | ×1 |
+| A DC | all | ×10 |
+| A DC+AC | 2 µA - 2000 µA | ×10 |
+| A DC+AC | 20 mA - 2000 mA | ×1 |
 
 The relay states for every function and range are on the [Switching](Switching.md) page.
 

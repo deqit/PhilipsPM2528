@@ -77,12 +77,12 @@ K23xx are on the current source N23, K22xx on the DC amplifier N22.
 |  | `...1` | K1601 |
 | P6 | `111.` | ADC multiplexer D1101 (bit 3 = A1, bit 2 = A0, bit 1 = A2): |
 |  | `000.` | &emsp;Y0 ADC TEST: test loop only |
-|  | `001.` | &emsp;Y4 NORM: N22 output, filtered; VDC, ADC in HSM |
+|  | `001.` | &emsp;Y4 NORM: N22 output, filtered; VDC, A DC in HSM |
 |  | `010.` | &emsp;Y1 Ω 2-wire |
 |  | `011.` | &emsp;Y5 +2 V reference: not used |
 |  | `100.` | &emsp;Y2 N27 output: Vpeak |
-|  | `101.` | &emsp;Y6 FAST: N22 output, unfiltered; VDC in HSM, ADC |
-|  | `110.` | &emsp;Y3 N25 output (RMS): VAC, VDC+AC, ADC+AC, Vhf |
+|  | `101.` | &emsp;Y6 FAST: N22 output, unfiltered; VDC in HSM, A DC |
+|  | `110.` | &emsp;Y3 N25 output (RMS): VAC, VDC+AC, A DC+AC, Vhf |
 |  | `111.` | &emsp;Y7 4-wire sense: Ω 4W, °C |
 |  | `...1` | **/ES_Enable** (external supply) |
 | P7 | `1...` | K2601 (read back: N26 fitted) |
@@ -120,7 +120,7 @@ K1403-K1406 select the feedback networks of the AC amplifier; with K1403 off, it
 | P4 (out) | `1111` | Key columns, a walking 0: |
 |  | `0111` | &emsp;HR, INT, EXT, MAN |
 |  | `1011` | &emsp;Vpeak, Vhf |
-|  | `1101` | &emsp;°C, ADC+AC, ADC, Ω 4W |
+|  | `1101` | &emsp;°C, A DC+AC, A DC, Ω 4W |
 |  | `1110` | &emsp;Ω 2W, VDC+AC, VAC, VDC |
 |  | `1111` | &emsp;None (or the P6 column) |
 | P5 (in) | `1111` | Key rows: 0 = key pressed |
@@ -154,8 +154,8 @@ A pressed key reads 0 on its row. The key matrix is on the [N2](../Hardware/N2/O
 |  | `0010` | &emsp;VDC+AC |
 |  | `0011` | &emsp;Ω 2W |
 |  | `0100` | &emsp;Ω 4W |
-|  | `0101` | &emsp;ADC |
-|  | `0110` | &emsp;ADC+AC |
+|  | `0101` | &emsp;A DC |
+|  | `0110` | &emsp;A DC+AC |
 |  | `0111` | &emsp;°C |
 |  | `1000` | &emsp;Vhf |
 |  | `1001` | &emsp;Vpeak (IDs 9, 10 and 11) |

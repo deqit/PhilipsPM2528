@@ -45,8 +45,8 @@ The 8035 has 64 bytes. The firmware uses both register banks: the interrupt hand
 | `0010:....` | &emsp;VDC+AC |
 | `0011:....` | &emsp;Ω 2-wire |
 | `0100:....` | &emsp;Ω 4-wire |
-| `0101:....` | &emsp;ADC |
-| `0110:....` | &emsp;ADC+AC |
+| `0101:....` | &emsp;A DC |
+| `0110:....` | &emsp;A DC+AC |
 | `0111:....` | &emsp;°C |
 | `1000:....` | &emsp;Vhf |
 | `1001:....` | &emsp;Vpeak high |
@@ -69,7 +69,7 @@ Example: `0000:1011` = VDC, autoranging, range 3. At power-on Boot writes `0000:
 | `...1:....` | Relative reference (OFFSET) |
 | `....:1...` | HR (high resolution) |
 | `....:.1..` | HSM: 20 ms ramp-up instead of 100 ms |
-| `....:...1` | Two-sample flag, set with HR in VDC, Ω and ADC |
+| `....:...1` | Two-sample flag, set with HR in VDC, Ω and A DC |
 
 At power-on Boot writes `1000:0000`: start a measurement, internal trigger, no OFFSET, HR or HSM.
 

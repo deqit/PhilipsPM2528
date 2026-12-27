@@ -51,9 +51,9 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 | VDC+AC | all |  |  |  |  |  |
 | Ω 2-wire | all |  | ● | ● | ● |  |
 | Ω 4-wire | all | ● |  | ● | ● | ● |
-| ADC | 2 µA – 2000 µA |  |  |  |  |  |
-| ADC | 20 mA – 2000 mA |  |  | ● |  |  |
-| ADC+AC | all |  |  |  |  |  |
+| A DC | 2 µA – 2000 µA |  |  |  |  |  |
+| A DC | 20 mA – 2000 mA |  |  | ● |  |  |
+| A DC+AC | all |  |  |  |  |  |
 | °C |  | ● |  | ● | ● | ● |
 | Vpeak high, low, ampl | 2000 mV – 200 V |  |  | ● |  |  |
 | Vpeak high, low, ampl | 2000 V |  |  |  |  |  |
@@ -81,9 +81,9 @@ _Source: the relay routine in the firmware (0x0b21), run in an emulator, with th
 | VDC+AC | 20 V | ● | ● | ● |  | ● |  |
 | VDC+AC | 200 V – 2000 V | ● | ● | ● |  |  | ● |
 | Ω 2-wire, Ω 4-wire | all |  |  |  |  |  |  |
-| ADC | all |  |  |  |  |  |  |
-| ADC+AC | 2 µA – 2000 µA |  |  | ● |  | ● |  |
-| ADC+AC | 20 mA – 2000 mA |  |  | ● | ● |  |  |
+| A DC | all |  |  |  |  |  |  |
+| A DC+AC | 2 µA – 2000 µA |  |  | ● |  | ● |  |
+| A DC+AC | 20 mA – 2000 mA |  |  | ● | ● |  |  |
 | °C |  |  |  |  |  |  |  |
 | Vpeak high, low | 2000 mV | ● | ● | ● | ● |  |  |
 | Vpeak high, low | 20 V | ● | ● | ● |  | ● |  |
@@ -108,7 +108,7 @@ In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) conn
 | **K1607** | D1701 P61 | N22 output to R1610/R1611 (200 µA) |
 | **K1608** | D1701 P63 | N22 output to R1612/R1613 (20 µA) |
 | **K1609** | D1703 P51 | Ties N22 LO (the 0 socket) to measuring zero |
-| **K1610** | D1701 P60 | N22 output to R1614 and N26 pin 12 (2 µA, and all ADC+AC ranges) |
+| **K1610** | D1701 P60 | N22 output to R1614 and N26 pin 12 (2 µA, and all A DC+AC ranges) |
 
 | Function | Range | K1601 | K1602 | K1603 | K1604 | K1605 | K1606 | K1607 | K1608 | K1609 | K1610 |
 | - | - | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -116,20 +116,20 @@ In the 2000 V AC ranges K2501 on N25 adds a further ÷10. **V1401** (BSV79) conn
 | VAC | all |  |  |  |  |  |  |  |  | ● |  |
 | VDC+AC | all |  |  |  |  |  |  |  |  | ● |  |
 | Ω 2-wire, Ω 4-wire | all |  |  |  |  |  |  |  |  |  |  |
-| ADC | 2 µA |  |  |  |  | ● |  |  |  | ● | ● |
-| ADC | 20 µA |  |  |  |  | ● |  |  | ● | ● |  |
-| ADC | 200 µA |  |  |  |  | ● |  | ● |  | ● |  |
-| ADC | 2000 µA |  |  |  |  | ● | ● |  |  | ● |  |
-| ADC | 20 mA |  |  | ● | ● |  |  |  |  |  |  |
-| ADC | 200 mA |  | ● |  | ● |  |  |  |  |  |  |
-| ADC | 2000 mA | ● |  |  | ● |  |  |  |  |  |  |
-| ADC+AC | 2 µA |  |  |  |  | ● |  |  |  | ● | ● |
-| ADC+AC | 20 µA |  |  |  |  | ● |  |  | ● | ● | ● |
-| ADC+AC | 200 µA |  |  |  |  | ● |  | ● |  | ● | ● |
-| ADC+AC | 2000 µA |  |  |  |  | ● | ● |  |  | ● | ● |
-| ADC+AC | 20 mA |  |  | ● | ● |  |  |  |  |  | ● |
-| ADC+AC | 200 mA |  | ● |  | ● |  |  |  |  |  | ● |
-| ADC+AC | 2000 mA | ● |  |  | ● |  |  |  |  |  | ● |
+| A DC | 2 µA |  |  |  |  | ● |  |  |  | ● | ● |
+| A DC | 20 µA |  |  |  |  | ● |  |  | ● | ● |  |
+| A DC | 200 µA |  |  |  |  | ● |  | ● |  | ● |  |
+| A DC | 2000 µA |  |  |  |  | ● | ● |  |  | ● |  |
+| A DC | 20 mA |  |  | ● | ● |  |  |  |  |  |  |
+| A DC | 200 mA |  | ● |  | ● |  |  |  |  |  |  |
+| A DC | 2000 mA | ● |  |  | ● |  |  |  |  |  |  |
+| A DC+AC | 2 µA |  |  |  |  | ● |  |  |  | ● | ● |
+| A DC+AC | 20 µA |  |  |  |  | ● |  |  | ● | ● | ● |
+| A DC+AC | 200 µA |  |  |  |  | ● |  | ● |  | ● | ● |
+| A DC+AC | 2000 µA |  |  |  |  | ● | ● |  |  | ● | ● |
+| A DC+AC | 20 mA |  |  | ● | ● |  |  |  |  |  | ● |
+| A DC+AC | 200 mA |  | ● |  | ● |  |  |  |  |  | ● |
+| A DC+AC | 2000 mA | ● |  |  | ● |  |  |  |  |  | ● |
 | °C |  |  |  |  |  |  |  |  |  |  |  |
 | Vpeak high, low, ampl | all |  |  |  |  |  |  |  |  | ● |  |
 | Vhf | all |  |  |  |  |  |  |  |  |  |  |
@@ -140,10 +140,10 @@ The multiplexer input doesn't depend on the range, only on the function and on H
 | Function | ADC input | In HSM |
 | - | - | - |
 | VDC | Y4 NORM (N22, filtered) | Y6 FAST (N22, unfiltered) |
-| VAC, VDC+AC, ADC+AC, Vhf | Y3 N25 (RMS) | same |
+| VAC, VDC+AC, A DC+AC, Vhf | Y3 N25 (RMS) | same |
 | Ω 2-wire | Y1 Ω 2-wire | same |
 | Ω 4-wire, °C | Y7 4-wire sense | same |
-| ADC | Y6 FAST (N22, unfiltered) | Y4 NORM (N22, filtered) |
+| A DC | Y6 FAST (N22, unfiltered) | Y4 NORM (N22, filtered) |
 | Vpeak high, low, ampl | Y2 N27 (peak) | same |
 
 ## Other expander lines

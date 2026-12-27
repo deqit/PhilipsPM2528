@@ -23,7 +23,7 @@ N25 has one relay. It divides the output by 10 in the highest voltage range, on 
 | Vpeak high, low, ampl | 2000 V | ● |
 | All other functions |  |  |
 
-The ADC+AC and Vhf functions also use N25, but never with K2501.
+The A DC+AC and Vhf functions also use N25, but never with K2501.
 
 _Source: the relay routine in the firmware, run in an emulator, with the expander wiring of Fig 7.6 of the service manual._
 

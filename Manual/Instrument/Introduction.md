@@ -24,7 +24,24 @@ The PM2528 supports a broad range of measurements, including:
 - High-frequency AC voltage measurement
 
 ## System Overview: Four Functional Blocks
-The PM2528 is organized into four primary functional blocks, each with clearly defined responsibilities. The [block diagram](README.md#block-diagram) shows how they work together.
+The PM2528 is organized into four primary functional blocks, each with clearly defined responsibilities.
+
+```mermaid
+flowchart LR
+    IN(["Input"])
+    AFE["Analog<br/>front-end"]
+    ADC["Analog-to-digital<br/>converter"]
+    CPU["Control logic<br/>and CPU"]
+    UI["Display and<br/>user interface"]
+    IN --> AFE
+    AFE -- "scaled<br/>voltage" --> ADC
+    ADC -- "count" --> CPU
+    CPU -- "reading" --> UI
+    UI -- "keys" --> CPU
+    CPU -. "function, range" .-> AFE
+```
+
+The [block diagram](README.md#block-diagram) on the Overview page shows the same in more detail, with all boards.
 
 ### Analog Front-End
 

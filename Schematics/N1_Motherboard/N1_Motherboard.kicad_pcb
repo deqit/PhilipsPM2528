@@ -3365,7 +3365,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SSOP?14* TSSOP?14*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/d7d4653b-08d8-47a4-98d5-3d4e20217ec6")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/e32e9c92-63fb-4f93-ac02-b1f197d8cea9")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -3963,6 +3963,238 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
+		(layer "F.Cu")
+		(uuid "09f6f5a7-0c96-4845-af24-25a6ca0fdd68")
+		(at 210.5 83.5 180)
+		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
+		(tags "solder Pin_ with flat fork")
+		(property "Reference" "TP1004"
+			(at 0 1.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ef877ffe-d006-4c08-b8b9-ecc157638006")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SRUP"
+			(at 0 -2.05 0)
+			(layer "F.Fab")
+			(uuid "a1ddbe4d-8ccf-445b-8901-bbc60201fc4a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f857ffb0-1722-4710-99ba-a65d430da18f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c010931-f585-4d6d-970f-21c2b8a3237a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/70df9cb7-78c1-4959-83d6-7fccb8e8d47a")
+		(sheetname "/N1_Digital/")
+		(sheetfile "N1_Digital.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 1.3 1.1)
+			(end 1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "dbc9563c-85a2-45a2-9877-ed420a1185cf")
+		)
+		(fp_line
+			(start 1.3 -1.1)
+			(end -1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f36fbe48-4d82-47c0-984c-8ce4f2092794")
+		)
+		(fp_line
+			(start -1.3 1.1)
+			(end 1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d1ddc567-62f6-4f4a-9e79-970f6ea64506")
+		)
+		(fp_line
+			(start -1.3 0.6)
+			(end -1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "df443e15-e3fb-42f0-bc0d-f3461cf22f29")
+		)
+		(fp_line
+			(start -1.3 -1.1)
+			(end -1.3 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "62962093-8efe-4c8d-8bc6-511bb8dc340c")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "f3ea5900-c1d1-4eaa-ae91-034deccaf35b")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "412f49a9-f597-4b46-8cf1-71455caee48c")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "d6260db3-1d94-4c9a-9214-6d918df551ae")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "b99b9c39-351e-432e-a9cd-c76fd4416f4f")
+		)
+		(fp_line
+			(start 1.2 0.25)
+			(end 1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "944a58b4-4fa5-4e50-a0d3-ee2b977af991")
+		)
+		(fp_line
+			(start 1.2 -0.25)
+			(end -1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "bd6ef503-b490-4a47-82cf-d8fded85ac83")
+		)
+		(fp_line
+			(start -1.2 0.25)
+			(end 1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "20e8a9e6-f443-4431-a8a4-0fecdd0823a3")
+		)
+		(fp_line
+			(start -1.2 -0.25)
+			(end -1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "eacd1d58-8b44-42a8-94c9-e0c610bb5d76")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.95 0)
+			(layer "F.Fab")
+			(uuid "d9c0d6f2-3944-4d55-b353-e22ae569fc37")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0 180)
+			(size 1.8 1.8)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/N1_Digital/SRUP")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "950e9808-ad7d-4a05-ad83-2902da8e2179")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6241,238 +6473,6 @@
 			)
 		)
 	)
-	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
-		(layer "F.Cu")
-		(uuid "0c369b5e-a4c1-43b1-8f4a-052e63739946")
-		(at 218.62 59 90)
-		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
-		(tags "solder Pin_ with flat fork")
-		(property "Reference" "TP1010"
-			(at 0 1.95 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "415399e6-2c95-4036-b01c-d7d19f98d399")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "~{PSEN}"
-			(at 0 -2.05 90)
-			(layer "F.Fab")
-			(uuid "01a436d7-e53e-4391-a384-d7a275445a60")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a434d9b6-7359-46be-874a-bbf99edf6a8e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "10bc7c12-bc26-4e9d-96f5-b1193d8b0b3d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/59e296d9-16a1-4a84-92e0-09fd52753ade")
-		(sheetname "/N1_Digital/")
-		(sheetfile "N1_Digital.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.3 -1.1)
-			(end -1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "db993a7a-9673-4bd3-8f1f-d8da5056bf0a")
-		)
-		(fp_line
-			(start -1.3 -1.1)
-			(end -1.3 0.6)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ed436af8-2321-4557-b0a2-a55d8806a48e")
-		)
-		(fp_line
-			(start -1.3 0.6)
-			(end -1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "28cc05ac-162a-4a1a-a815-459a07a3b33f")
-		)
-		(fp_line
-			(start 1.3 1.1)
-			(end 1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "83411f17-9fe0-4ffd-b11b-00d663e213fb")
-		)
-		(fp_line
-			(start -1.3 1.1)
-			(end 1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5d8784fc-41ae-4831-8cc2-e9379dd437c3")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "0821737c-e041-4e31-a603-090361ad1af5")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "c6797d4a-2ae8-4fcb-ad93-91c9a954767f")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "bb68c789-5760-41c4-a5c8-08225ba8574e")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "90fc6dd5-a86a-4659-b7fd-1be460358a5a")
-		)
-		(fp_line
-			(start 1.2 -0.25)
-			(end -1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "607227f1-c914-4a58-9c76-b89046a464af")
-		)
-		(fp_line
-			(start -1.2 -0.25)
-			(end -1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "165cf4c8-45e1-48cb-9285-f63f451377d6")
-		)
-		(fp_line
-			(start 1.2 0.25)
-			(end 1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "64b28207-c50f-46a2-af4a-b964aa45f9de")
-		)
-		(fp_line
-			(start -1.2 0.25)
-			(end 1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "864bb6a0-ca73-403a-99b3-b5e3ae082b59")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.95 90)
-			(layer "F.Fab")
-			(uuid "8a334d17-14ab-4e6d-94ca-39b733a47b14")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0 90)
-			(size 1.8 1.8)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/N1_Digital/~{PSEN}")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "f1bb546f-f981-459a-b9df-b6f4fc820011")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "0e6c11f7-5bba-4888-a643-7e47a08f1fb2")
@@ -7598,6 +7598,238 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD_DEQIT}/3DModels/ReedRelay.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
+		(layer "F.Cu")
+		(uuid "12102e76-87e2-4cb9-9236-159551de2a1a")
+		(at 216 59 90)
+		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
+		(tags "solder Pin_ with flat fork")
+		(property "Reference" "TP1009"
+			(at 0 1.95 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "50865f34-8887-4edc-ab20-5ea0057acd72")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "~{WR}"
+			(at 0 -2.05 90)
+			(layer "F.Fab")
+			(uuid "4f2173b2-9086-4244-8284-27c410655445")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da253360-e761-4aca-b584-ca5550f895d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0e2c32ac-b636-4a00-9bcf-713dbfaae431")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/9d8fd9a6-7aa4-42cb-a7b4-e5145c75dba7")
+		(sheetname "/N1_Digital/")
+		(sheetfile "N1_Digital.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 1.3 -1.1)
+			(end -1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "9b7a64af-0be4-4614-bc3d-17bee839cdb8")
+		)
+		(fp_line
+			(start -1.3 -1.1)
+			(end -1.3 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f65e6f5a-7d2e-4bd3-9fd8-fb826a994f52")
+		)
+		(fp_line
+			(start -1.3 0.6)
+			(end -1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "508bbdc8-720f-4863-a87d-4e2d69afee70")
+		)
+		(fp_line
+			(start 1.3 1.1)
+			(end 1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "42322aea-f4e8-49a8-bff4-a617fe8a702d")
+		)
+		(fp_line
+			(start -1.3 1.1)
+			(end 1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a4dd25c2-c67b-455e-b7b1-9a19fcab5be5")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "8b299a49-5921-4657-b0d6-cab5c12610f9")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "1797ab57-36d5-4378-9799-4ad25366c53d")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "a6d09115-bc71-4615-91de-1a036a190f22")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "a91a768c-acbc-4717-8455-ba784ec4ba2a")
+		)
+		(fp_line
+			(start 1.2 -0.25)
+			(end -1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a07451a2-62c3-4d4a-80c0-b82d8fb6fcb1")
+		)
+		(fp_line
+			(start -1.2 -0.25)
+			(end -1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "859571b5-8800-4116-bef5-ca520a1f2033")
+		)
+		(fp_line
+			(start 1.2 0.25)
+			(end 1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "9055b923-3d77-4c0e-bcc3-75b456a1ceb6")
+		)
+		(fp_line
+			(start -1.2 0.25)
+			(end 1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "9d3a06f3-cfc1-4f59-a88f-565d9c94b7cf")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.95 90)
+			(layer "F.Fab")
+			(uuid "5401b4f2-1e61-48f4-b37f-9847a94d7e20")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0 90)
+			(size 1.8 1.8)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/N1_Digital/~{WR}")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "d55f5a75-d37e-460d-bf49-3554c6fd5cdc")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15349,7 +15581,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(C1430-Pad2)")
+			(net "/N26_HFA")
 			(pintype "passive")
 			(uuid "2f5be859-f0ab-4b58-b644-50e70f80bbb9")
 		)
@@ -17485,7 +17717,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP?14*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/61910768-ba49-4d33-95e4-f195504e47ed")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/fc3cf5b7-ed18-4320-9f27-ce6e7b275049")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -29721,6 +29953,238 @@
 			)
 		)
 	)
+	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
+		(layer "F.Cu")
+		(uuid "4c0df620-2a8e-4824-a12b-c824fcf943b7")
+		(at 219 59 90)
+		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
+		(tags "solder Pin_ with flat fork")
+		(property "Reference" "TP1010"
+			(at 0 1.95 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7d7c7b2a-1219-4966-97eb-5f9e0489c229")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "~{PSEN}"
+			(at 0 -2.05 90)
+			(layer "F.Fab")
+			(uuid "835b332d-f78c-4fe0-9186-50457465dbf0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e69b0bac-1cfc-4399-a37c-0d9cfd8bedef")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "77c018b9-9ce1-431b-9f8c-f3dbf0141feb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/4ebc8b4f-fbc8-405c-b47a-3c0a272ca330")
+		(sheetname "/N1_Digital/")
+		(sheetfile "N1_Digital.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 1.3 -1.1)
+			(end -1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d383edb2-3183-48ee-86ca-f8258b3692a7")
+		)
+		(fp_line
+			(start -1.3 -1.1)
+			(end -1.3 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "9f660cab-9695-48ba-87e3-f4835d7298dc")
+		)
+		(fp_line
+			(start -1.3 0.6)
+			(end -1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "fe984ed8-f1ca-4183-a68a-e2bc1e789b24")
+		)
+		(fp_line
+			(start 1.3 1.1)
+			(end 1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f79b0574-36e7-4743-b821-ab6cb70a2fe8")
+		)
+		(fp_line
+			(start -1.3 1.1)
+			(end 1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "cf293d29-295c-4dfb-a37e-f630810a918b")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "9e22696b-0037-4d84-9741-5fb77d905786")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "ada858f8-6922-4daf-900b-c2a304273c09")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "8aca0edc-e629-47ec-9358-d7efd5f9d7bb")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "8c90612b-97dd-487e-b3db-c2b85fb33ac8")
+		)
+		(fp_line
+			(start 1.2 -0.25)
+			(end -1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "88f92fbd-593c-4c11-9478-7647b899d58d")
+		)
+		(fp_line
+			(start -1.2 -0.25)
+			(end -1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5bbc2d0b-16d3-42da-85ee-bf9a940ae9c3")
+		)
+		(fp_line
+			(start 1.2 0.25)
+			(end 1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "edee8b16-d0e4-401c-b0c8-484dd1ce5329")
+		)
+		(fp_line
+			(start -1.2 0.25)
+			(end 1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "1ed40f75-4445-4e23-921e-c286f9e63665")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.95 90)
+			(layer "F.Fab")
+			(uuid "08856349-34c3-42e7-8799-628bdf143182")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0 90)
+			(size 1.8 1.8)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/N1_Digital/~{PSEN}")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "f6bfad1f-cd8e-4806-8a2c-3b932875e4b4")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Diode_THT:D_DO-34_SOD68_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "4c2d568d-da68-47e4-b577-68ecde6f75fa")
@@ -33739,470 +34203,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-34_SOD68_P10.16mm_Horizontal.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
-		(layer "F.Cu")
-		(uuid "56f687b4-851b-432e-b256-4fa7985483fc")
-		(at 221.12 59 90)
-		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
-		(tags "solder Pin_ with flat fork")
-		(property "Reference" "TP1011"
-			(at 0 1.95 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "dd6f6cae-6faf-4992-a0d7-524ffa891221")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "~{RD}"
-			(at 0 -2.05 90)
-			(layer "F.Fab")
-			(uuid "3ada8907-2201-4223-ac5d-a2cc6cdd3235")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c3e5ec93-1585-406f-97e3-5ffc4ded006c")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eb0b8f11-788f-48f7-b55d-2522de40adb6")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/c028adf0-d9b3-4643-976b-50d610974c42")
-		(sheetname "/N1_Digital/")
-		(sheetfile "N1_Digital.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.3 -1.1)
-			(end -1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bf609455-2f81-4d00-95f6-3fecf7e6ce20")
-		)
-		(fp_line
-			(start -1.3 -1.1)
-			(end -1.3 0.6)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c0d8e639-a23d-4c95-9dae-107fa0b04e6a")
-		)
-		(fp_line
-			(start -1.3 0.6)
-			(end -1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b70a16c1-f202-4f75-9752-d9b1aae3a181")
-		)
-		(fp_line
-			(start 1.3 1.1)
-			(end 1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "74bd8476-4bb1-43d3-afb0-0fa2d404b0bc")
-		)
-		(fp_line
-			(start -1.3 1.1)
-			(end 1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5ae9627d-4676-4d0e-b36f-8dff911acb78")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "d4f0ec5e-28db-42a0-a478-ae871433ba5f")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "4ae925c9-7070-4e94-88c7-4ea6542e5bc5")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "5e683857-0f92-4153-a795-fe484801e0c0")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "612f42aa-a496-49ce-a8df-72b67876de62")
-		)
-		(fp_line
-			(start 1.2 -0.25)
-			(end -1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "8f5d2fec-bd04-4e84-afa5-04b857a22f3b")
-		)
-		(fp_line
-			(start -1.2 -0.25)
-			(end -1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "70e4e8c0-6de7-4cbc-be6c-5b6adab52f23")
-		)
-		(fp_line
-			(start 1.2 0.25)
-			(end 1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "09fa9da0-a317-4beb-993a-caea8bd8226a")
-		)
-		(fp_line
-			(start -1.2 0.25)
-			(end 1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "3d0d3d8c-e627-4551-8365-872ad25fafb3")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.95 90)
-			(layer "F.Fab")
-			(uuid "b15cce97-056b-4b3e-b735-9ae47f5ee796")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0 90)
-			(size 1.8 1.8)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/N1_Digital/~{RD}")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "6be82253-6ccf-4af9-83d8-982183f5b781")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
-		(layer "F.Cu")
-		(uuid "57838773-f779-4207-8477-0c681ae23eb5")
-		(at 211.12 83.5)
-		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
-		(tags "solder Pin_ with flat fork")
-		(property "Reference" "TP1004"
-			(at 0 1.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "5698ac53-83be-441d-a876-6efb1abb3540")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "SRUP"
-			(at 0 -2.05 0)
-			(layer "F.Fab")
-			(uuid "ac09a22a-9c69-4109-9897-cf56478d2727")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "02de8acd-36d9-4a68-8ef9-58861836722f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "93f37e8e-d5a8-440f-8c5a-118b9ea0e2cc")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/0152287a-adb0-4a75-9820-23f334fdfba5")
-		(sheetname "/N1_Digital/")
-		(sheetfile "N1_Digital.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.3 -1.1)
-			(end -1.3 0.6)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e83db721-0286-473b-982d-62a80c5b16c4")
-		)
-		(fp_line
-			(start -1.3 0.6)
-			(end -1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e23fe63a-bfa2-40b1-a08a-0b2674e35cf9")
-		)
-		(fp_line
-			(start -1.3 1.1)
-			(end 1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "541cec03-ed06-4947-9c4c-07659f63ba92")
-		)
-		(fp_line
-			(start 1.3 -1.1)
-			(end -1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "cea8fa7d-1881-46d8-8141-d21669cce7c8")
-		)
-		(fp_line
-			(start 1.3 1.1)
-			(end 1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6a5f469f-bc42-4384-a997-8fa3ecab4b1e")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "4f6ca65a-a055-45ae-b58b-4442330e5244")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "4d28be3b-b57d-49e2-b881-08b5371fa3ba")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "7a527ee3-9da7-48c8-a099-a27821d4e9e6")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "f327bd76-9f1b-4597-83a8-d12d329afe41")
-		)
-		(fp_line
-			(start -1.2 -0.25)
-			(end -1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "8f804e74-e23d-4f06-a1b1-fc21e780306a")
-		)
-		(fp_line
-			(start -1.2 0.25)
-			(end 1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "8645d4e0-427c-4103-a6c9-69fcde1031f2")
-		)
-		(fp_line
-			(start 1.2 -0.25)
-			(end -1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "7d096f38-3368-4593-ad63-ed4738d464d5")
-		)
-		(fp_line
-			(start 1.2 0.25)
-			(end 1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "058db5c0-77ad-4d54-908e-8d7bd767b877")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.95 0)
-			(layer "F.Fab")
-			(uuid "628aacb7-430b-4754-8c97-030a684bbdc5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 1.8 1.8)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/N1_Digital/SRUP")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "6ba0ea60-abe6-45b8-8fb6-42334fdd5b5f")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -39132,238 +39132,6 @@
 			)
 		)
 	)
-	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
-		(layer "F.Cu")
-		(uuid "60e73709-8d90-4c4d-8eb4-34586807fd62")
-		(at 226.12 59)
-		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
-		(tags "solder Pin_ with flat fork")
-		(property "Reference" "TP1012"
-			(at 0 1.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "36a310d4-c30a-4ccc-9aa2-35078a30a1eb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "~{INT}"
-			(at 0 -2.05 0)
-			(layer "F.Fab")
-			(uuid "6de55d96-bb9f-4925-b7e5-fddca6f8a220")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bbffef8f-fc29-43ec-8c1a-73727a991772")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5868c958-10ed-46ec-b3a7-20da31026758")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/62216e48-bd23-4f5b-9713-3856b6d4d9f9")
-		(sheetname "/N1_Digital/")
-		(sheetfile "N1_Digital.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.3 -1.1)
-			(end -1.3 0.6)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "77489982-fac6-4caa-98ad-0a4a1701f153")
-		)
-		(fp_line
-			(start -1.3 0.6)
-			(end -1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ce214221-4a44-49b6-92fd-30c0c8f82631")
-		)
-		(fp_line
-			(start -1.3 1.1)
-			(end 1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8e3e7036-16b2-469f-9af8-a9aa1ceb19d9")
-		)
-		(fp_line
-			(start 1.3 -1.1)
-			(end -1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5ebaafd1-9b41-4a68-a4ba-ea3b75e09489")
-		)
-		(fp_line
-			(start 1.3 1.1)
-			(end 1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "57f5a874-b3fd-485e-b176-19d28c91bb79")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "a553a7a8-8955-4d3e-abb5-b16fdbcc1ef8")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "0d363a0a-ba7f-4692-8e93-091cbe8648e6")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "143a244c-e817-4f74-bc6f-52b04aaa0966")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "4f5514f0-8c52-4975-bae0-30545b8c3000")
-		)
-		(fp_line
-			(start -1.2 -0.25)
-			(end -1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "3eae81d5-5569-4470-9bac-d56f3892c531")
-		)
-		(fp_line
-			(start -1.2 0.25)
-			(end 1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "a7b6ffb0-d077-4fd7-b133-7aa43d11b701")
-		)
-		(fp_line
-			(start 1.2 -0.25)
-			(end -1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "ba71e8f8-3a69-4dcf-9f1c-5102bbd73c7d")
-		)
-		(fp_line
-			(start 1.2 0.25)
-			(end 1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "b8b9e626-19c0-40e1-bc04-7cf4613c5d8a")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.95 0)
-			(layer "F.Fab")
-			(uuid "2599acd0-96f6-44ad-8a9f-37d6f92aaa44")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 1.8 1.8)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/N1_Digital/~{INT}")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "e721ea56-8cb0-4c0b-8671-c7d540ffabfc")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Diode_THT:D_DO-34_SOD68_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "616729bb-dbe6-4f54-913c-c86582b91e1f")
@@ -41868,6 +41636,238 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-34_SOD68_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
+		(layer "F.Cu")
+		(uuid "6bb47daa-54cd-4b89-950e-9e3e7cde25d8")
+		(at 226 59)
+		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
+		(tags "solder Pin_ with flat fork")
+		(property "Reference" "TP1012"
+			(at 0 1.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "181874f3-03d5-431b-9086-be993fe40f0f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "~{INT}"
+			(at 0 -2.05 0)
+			(layer "F.Fab")
+			(uuid "984c0870-1d46-48b4-9da3-1a2e0d22a884")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e75ac8c0-1909-4631-86e0-d919d4384483")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7ee9bb6-ae6f-4d1c-87e3-1b5f5b712781")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/12fda774-8019-4ef4-9caa-88b0e7efb909")
+		(sheetname "/N1_Digital/")
+		(sheetfile "N1_Digital.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.3 -1.1)
+			(end -1.3 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "719ad1e6-d3e2-4a26-90dd-2fddd746b5c5")
+		)
+		(fp_line
+			(start -1.3 0.6)
+			(end -1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "60d943e1-d548-47db-8a84-f8587f3aff19")
+		)
+		(fp_line
+			(start -1.3 1.1)
+			(end 1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4194c105-6a17-4f51-a1dd-a1a70354a90e")
+		)
+		(fp_line
+			(start 1.3 -1.1)
+			(end -1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6b3a1348-19dc-4163-ba4d-9a4cdc5c2a06")
+		)
+		(fp_line
+			(start 1.3 1.1)
+			(end 1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d125d5fd-76c4-46cd-8301-2fc30b382602")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "5c04159d-3f1f-4327-9ba9-b36021419ad1")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "73c45b19-2e88-4f87-9d08-520f850d5d74")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "8924e213-c256-412d-8157-8f2683572427")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "40a8e3bd-9670-4a68-bd3c-550da9e9656e")
+		)
+		(fp_line
+			(start -1.2 -0.25)
+			(end -1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "bc92678f-76e5-43a6-88f1-1cc7db107e4c")
+		)
+		(fp_line
+			(start -1.2 0.25)
+			(end 1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d5009930-565a-4769-b82e-8a68b640658c")
+		)
+		(fp_line
+			(start 1.2 -0.25)
+			(end -1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "aff778ef-5e5e-4356-be99-445fa91d7dc4")
+		)
+		(fp_line
+			(start 1.2 0.25)
+			(end 1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0302b077-2cb2-49cd-85d3-9695b5b1e570")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.95 0)
+			(layer "F.Fab")
+			(uuid "cfa62630-cfc9-4b14-af8a-ad5d16cf010b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/N1_Digital/~{INT}")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "5b256a5e-4d7e-4aed-a3a5-ea78a6b48e1c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -52665,238 +52665,6 @@
 			)
 		)
 	)
-	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
-		(layer "F.Cu")
-		(uuid "90a78ad1-1195-4c7a-a7ee-4b5aee82fa9c")
-		(at 216.12 59 90)
-		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
-		(tags "solder Pin_ with flat fork")
-		(property "Reference" "TP1009"
-			(at 0 1.95 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1fb4a34f-1686-4658-90f0-ddba4dd8d1fb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "~{WR}"
-			(at 0 -2.05 90)
-			(layer "F.Fab")
-			(uuid "02b82f75-77a0-4b05-bf4e-13e3c15943bc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8eac46b2-6b13-4f81-bf88-afe69b575f58")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "60001d5d-0214-428c-8103-ed263344aa56")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/766ffc1a-c1da-42d9-8ec5-78aa377b9793")
-		(sheetname "/N1_Digital/")
-		(sheetfile "N1_Digital.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.3 -1.1)
-			(end -1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4cad75e4-453f-473d-8270-c1dda244c53c")
-		)
-		(fp_line
-			(start -1.3 -1.1)
-			(end -1.3 0.6)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7d2ef714-fda3-4dfa-8afd-0433e6a58cff")
-		)
-		(fp_line
-			(start -1.3 0.6)
-			(end -1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "73ee117b-a5b1-4144-9501-d79e41902de5")
-		)
-		(fp_line
-			(start 1.3 1.1)
-			(end 1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "9bbee1b6-9e47-46fc-8488-b668ab3bcade")
-		)
-		(fp_line
-			(start -1.3 1.1)
-			(end 1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e4a0cd13-b38a-41e4-bc46-3f09a2dc2e44")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "37afd2db-33e3-4c79-ac1b-fa253fe545e2")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "c18cbeda-3a07-4f1f-ab5a-e9ac3d3118f0")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "724c2178-13d3-4ad1-9361-9eb2512e12e9")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "803968cd-7027-42c5-9be6-0bef6fec0f87")
-		)
-		(fp_line
-			(start 1.2 -0.25)
-			(end -1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "8601d521-9b5e-4dae-af1d-63f3617465ed")
-		)
-		(fp_line
-			(start -1.2 -0.25)
-			(end -1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "52b17462-affc-49a6-9a6f-65d28449c846")
-		)
-		(fp_line
-			(start 1.2 0.25)
-			(end 1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "e1e9a4f2-7596-4afd-b47d-c0c6261859cc")
-		)
-		(fp_line
-			(start -1.2 0.25)
-			(end 1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "6be38535-9cc8-4edd-b056-b5747cec0292")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.95 90)
-			(layer "F.Fab")
-			(uuid "37fca74c-5a10-4ad0-92cf-8e3fa2017417")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0 90)
-			(size 1.8 1.8)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/N1_Digital/~{WR}")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "37a7805d-ae76-4d24-8ab2-8535a480d65e")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "F.Cu")
 		(uuid "916fd548-1e8d-42ac-924a-0d79d1b68edc")
@@ -52974,7 +52742,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/14af7feb-c7cb-4b9c-86cc-06a548048fd4")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/0d09928b-1574-4dc2-9b2c-bff7e3461bf5")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -53741,7 +53509,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/956a7cf8-415c-487a-a87a-22edb6a853d5")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/f8a660e8-782a-4e77-a908-414f13468ec3")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -59810,7 +59578,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(C1430-Pad2)")
+			(net "/N26_HFA")
 			(pintype "passive")
 			(uuid "b9d525ea-4c6a-4fad-b0e4-17b68b458c00")
 		)
@@ -64068,7 +63836,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(C1430-Pad2)")
+			(net "/N26_HFA")
 			(pintype "passive")
 			(uuid "048d6696-f755-41a0-8f82-63436927b367")
 		)
@@ -66115,7 +65883,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(C1430-Pad2)")
+			(net "/N26_HFA")
 			(pinfunction "3_3")
 			(pintype "passive")
 			(uuid "4735b80d-763d-493b-8643-c94e5042afb5")
@@ -66887,7 +66655,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/be69461e-e6a3-442d-b1ac-5b7293ffa052")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/604208ea-d8ee-4cd7-9caa-d98576b8a7cb")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -67224,238 +66992,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-16_W7.62mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
-		(layer "F.Cu")
-		(uuid "bbb85fbb-5967-45a8-8db9-465c0369c2d2")
-		(at 204.62 83.5)
-		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
-		(tags "solder Pin_ with flat fork")
-		(property "Reference" "TP1005"
-			(at 0 1.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d1239530-0791-4056-81a9-4b1571afc60d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "PROG"
-			(at 0 -2.05 0)
-			(layer "F.Fab")
-			(uuid "99751e62-4ae8-4267-9334-2658778daadb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "14e49bf7-88f3-445f-acfc-03d959c240cd")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2901ebb2-d5ae-4eae-89e2-bbd8cddd2bff")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/980e7bc9-40cd-4389-8049-eddf723e0f65")
-		(sheetname "/N1_Digital/")
-		(sheetfile "N1_Digital.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.3 -1.1)
-			(end -1.3 0.6)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8bbcfc7a-8360-4a86-aa92-20ede5d25151")
-		)
-		(fp_line
-			(start -1.3 0.6)
-			(end -1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4a75790a-51aa-496e-a6c8-594550a7eaa9")
-		)
-		(fp_line
-			(start -1.3 1.1)
-			(end 1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "51654283-1bdd-428f-80f1-b4884a2b6742")
-		)
-		(fp_line
-			(start 1.3 -1.1)
-			(end -1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "fff5994d-2da9-46c2-8c01-5456b848fa7b")
-		)
-		(fp_line
-			(start 1.3 1.1)
-			(end 1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "babb3f53-5d8a-4cbd-8fc5-337a44d77b16")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "f4a66aa7-0212-4068-b35d-217422887bf1")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "b317f3d3-c16f-4a44-b3ea-debb6f38487c")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "9db2ded1-b01d-4271-9812-492d4ce633ee")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "084cb176-cb15-4337-95e4-6a0b4e18fc8a")
-		)
-		(fp_line
-			(start -1.2 -0.25)
-			(end -1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "b6f7ce78-e39c-4378-92a1-c8f1935eda81")
-		)
-		(fp_line
-			(start -1.2 0.25)
-			(end 1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "96117eba-6144-4419-bc9e-f8f7d5c19544")
-		)
-		(fp_line
-			(start 1.2 -0.25)
-			(end -1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "1cb24965-edd1-4cb3-af5b-a0e4422dae52")
-		)
-		(fp_line
-			(start 1.2 0.25)
-			(end 1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "f5e349ad-501f-4f5e-85db-4ee2d177e26c")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.95 0)
-			(layer "F.Fab")
-			(uuid "64be3e91-fcab-4ef4-8b70-bee760d5c5de")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 1.8 1.8)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/PROG")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "0cfb98ca-e1aa-48d7-8a18-da0e6a1082b2")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -69799,7 +69335,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/8ad4b251-1558-4d5b-bc3b-dbd25ee61527")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/a25411d9-036b-43c9-bc07-e6601fb0897e")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -75340,238 +74876,6 @@
 			)
 		)
 	)
-	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
-		(layer "F.Cu")
-		(uuid "d0adee03-6080-448f-b02b-0f0ab3d1a5fc")
-		(at 231.12 59)
-		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
-		(tags "solder Pin_ with flat fork")
-		(property "Reference" "TP1013"
-			(at 0 1.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "059237e3-01ef-47c1-9aeb-3ff6e34ef806")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "XC20"
-			(at 0 -2.05 0)
-			(layer "F.Fab")
-			(uuid "5d7da45d-5db7-4117-8c4c-fc17dbcb3f15")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "21f31dd8-e04e-40f3-a954-d4087c8626d1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b943842-6556-4758-8678-1412be2421f1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/bde885bf-7bfe-4de4-8fba-17f0e02f161e")
-		(sheetname "/N1_Digital/")
-		(sheetfile "N1_Digital.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.3 -1.1)
-			(end -1.3 0.6)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "995117cc-cb3a-4078-b991-5fc6341c2bb6")
-		)
-		(fp_line
-			(start -1.3 0.6)
-			(end -1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "dd1b4d54-ce40-4d22-95a5-292416a665fb")
-		)
-		(fp_line
-			(start -1.3 1.1)
-			(end 1.3 1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4bb67189-1902-4244-a42e-6a3eae5d9315")
-		)
-		(fp_line
-			(start 1.3 -1.1)
-			(end -1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ac8716c9-c20f-4cea-bc5e-5d2232d0f342")
-		)
-		(fp_line
-			(start 1.3 1.1)
-			(end 1.3 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "75e7987d-cfff-4834-9070-10a59758fd03")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "fad4214e-0e4d-4b41-8a9f-d43bae15a701")
-		)
-		(fp_line
-			(start -1.7 -1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "927b03d7-739b-4990-a595-7bc7d1078a28")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end -1.7 1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "c618bcca-0afd-4bbe-bbed-4d650fb4d239")
-		)
-		(fp_line
-			(start 1.7 1.4)
-			(end 1.7 -1.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "df79c04d-f5a7-4ad1-9a95-51d7c07d4394")
-		)
-		(fp_line
-			(start -1.2 -0.25)
-			(end -1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "f830a75f-d2b4-4a3c-b411-122d268d69ce")
-		)
-		(fp_line
-			(start -1.2 0.25)
-			(end 1.2 0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "6d65f545-03ba-44ec-b596-7e520bcd9443")
-		)
-		(fp_line
-			(start 1.2 -0.25)
-			(end -1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "5f8d4746-0af2-46e2-8796-688f3fa0f2d9")
-		)
-		(fp_line
-			(start 1.2 0.25)
-			(end 1.2 -0.25)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "fbd0115c-1a18-44b3-b92b-0e2cd9e443e5")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.95 0)
-			(layer "F.Fab")
-			(uuid "3b8bea80-c2eb-4df3-a52e-bf69b182e709")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 1.8 1.8)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/N1_Digital/XC20")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "8f23c335-476b-474e-bf73-d12c6fefcea8")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "d12eb536-692b-4abf-b96a-c5c2900da816")
@@ -78944,6 +78248,238 @@
 			)
 		)
 	)
+	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
+		(layer "F.Cu")
+		(uuid "d908db6f-d918-46f4-a1c6-e2c9b447200c")
+		(at 231 59)
+		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
+		(tags "solder Pin_ with flat fork")
+		(property "Reference" "TP1013"
+			(at 0 1.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "11f6b007-957c-47f8-b931-71be39d7fde8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "XC20"
+			(at 0 -2.05 0)
+			(layer "F.Fab")
+			(uuid "3876fa36-6ee0-4855-bf92-cf1ee7089d2a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "185968cc-f123-443c-8665-2e66baf3c664")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35837460-d96d-4b30-a403-8ef79e264c57")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/bee6c4fb-1ac6-4261-b59d-a3913848ddcd")
+		(sheetname "/N1_Digital/")
+		(sheetfile "N1_Digital.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.3 -1.1)
+			(end -1.3 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "864791a0-b886-41b1-b7af-f1e590715a5c")
+		)
+		(fp_line
+			(start -1.3 0.6)
+			(end -1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3f3081a9-ce60-4ccd-b935-33e2efa022d7")
+		)
+		(fp_line
+			(start -1.3 1.1)
+			(end 1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a9caf83f-bb82-422a-9ea4-213c1e8f26db")
+		)
+		(fp_line
+			(start 1.3 -1.1)
+			(end -1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b0e24be2-1e2f-4ae4-aaab-4e601ca7716e")
+		)
+		(fp_line
+			(start 1.3 1.1)
+			(end 1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "15a10cb7-d4c0-4274-9e6c-39eb2125ed13")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "5577d4af-8bd4-41cb-84b0-72ae8d8a0312")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "6d7f3d10-afcc-4357-9fef-cc2bffda1623")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "95d26cd8-0249-42ce-823b-d240a9b24c74")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "0ff316ce-93a1-45ae-90de-16fbf11c8862")
+		)
+		(fp_line
+			(start -1.2 -0.25)
+			(end -1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7f62988d-8091-42cf-ae10-29fe786623a7")
+		)
+		(fp_line
+			(start -1.2 0.25)
+			(end 1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "aad64538-c094-4bb6-9bd4-f11406b5af19")
+		)
+		(fp_line
+			(start 1.2 -0.25)
+			(end -1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0d20f02d-b488-4c57-9a37-aa4c39a0db60")
+		)
+		(fp_line
+			(start 1.2 0.25)
+			(end 1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "8c73804f-81a6-4176-a90e-9445446db8d9")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.95 0)
+			(layer "F.Fab")
+			(uuid "b29fdf0c-4211-46ab-ba2d-05d403b04b6c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/N1_Digital/XC20")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "874c0fc5-f7e1-46a0-b500-a4934d2898cc")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Package_DIP:DIP-40_W15.24mm"
 		(layer "F.Cu")
 		(uuid "dbf4911b-2271-4bb6-82be-673f5496296a")
@@ -80851,7 +80387,7 @@
 			)
 		)
 		(property ki_fp_filters "SO14* DIP*W7.62mm*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/c517c2cf-ed02-4d4d-b076-cd2c1cfc2369")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/65c875dc-cbb1-4139-bf8f-d938ffd50e16")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -81250,7 +80786,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm*")
-		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/f47c1884-5a7b-4026-a82a-4b04f5b3e914")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/803d5d50-bd25-47f5-b7f5-8cc4786b824f")
 		(sheetname "/N1_Digital/")
 		(sheetfile "N1_Digital.kicad_sch")
 		(units
@@ -83056,6 +82592,470 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
+		(layer "F.Cu")
+		(uuid "e4f0404d-24be-486c-a198-a6ca668f70d3")
+		(at 205 83.5)
+		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
+		(tags "solder Pin_ with flat fork")
+		(property "Reference" "TP1005"
+			(at 0 1.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "29b674f8-b6b1-4db0-a740-1067504a1fa8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "PROG"
+			(at 0 -2.05 0)
+			(layer "F.Fab")
+			(uuid "4fd4d51d-48ef-4a1c-b5c4-1676495975df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "584f551d-e47f-40b7-9698-f77545e7edc8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85080f97-2931-454e-82a7-de92c325d8d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/a49d6e91-3974-43f1-9181-9f9a0d858c23")
+		(sheetname "/N1_Digital/")
+		(sheetfile "N1_Digital.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.3 -1.1)
+			(end -1.3 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e050e227-c9b6-467c-a341-74fd77285f30")
+		)
+		(fp_line
+			(start -1.3 0.6)
+			(end -1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "30269339-7670-4ac5-9469-d058fccb111a")
+		)
+		(fp_line
+			(start -1.3 1.1)
+			(end 1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a2fabd4b-45fc-4661-b34b-22f6b88bd341")
+		)
+		(fp_line
+			(start 1.3 -1.1)
+			(end -1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "80b2a835-1035-4bf4-8ef4-7815564ba236")
+		)
+		(fp_line
+			(start 1.3 1.1)
+			(end 1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "9cb81a8b-8a50-40fd-984b-2366e5eea53d")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "9c8cf810-2376-4c42-bf65-25a5044e0399")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "557f4277-8a62-41c9-aabc-da0c87409da2")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "e21b7ea3-e4b6-4b9e-aa77-6cbcc3ba6f69")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "682ff7ca-b015-4fba-999f-573fd59595c8")
+		)
+		(fp_line
+			(start -1.2 -0.25)
+			(end -1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "497cb223-5aea-4b7f-99c1-2658574f2d0d")
+		)
+		(fp_line
+			(start -1.2 0.25)
+			(end 1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "978f06b1-e629-4bb9-940e-fe9c457e2cf1")
+		)
+		(fp_line
+			(start 1.2 -0.25)
+			(end -1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "db591145-5101-4679-b9ee-cea4f98a32ee")
+		)
+		(fp_line
+			(start 1.2 0.25)
+			(end 1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "35976097-f1be-477b-9e18-2f7b5c45fcdd")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.95 0)
+			(layer "F.Fab")
+			(uuid "89a8315d-e78c-42c4-9dc4-0284af1780ae")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 1.8 1.8)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/PROG")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "35c72059-8566-463b-a3f9-30a3a599f0d1")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Pin:Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork"
+		(layer "F.Cu")
+		(uuid "e4f4ff7e-89b7-4f07-8454-a0a99d0fa14a")
+		(at 222 59 90)
+		(descr "solder Pin_ with flat fork, hole diameter 0.9mm, length 10.0mm, width 2.4mm")
+		(tags "solder Pin_ with flat fork")
+		(property "Reference" "TP1011"
+			(at 0 1.95 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bb6cdb17-a5a4-457f-a06a-24c2c7436621")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "~{RD}"
+			(at 0 -2.05 90)
+			(layer "F.Fab")
+			(uuid "55f2787a-9d1f-4b68-b41c-e1458b1154a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7dfc2151-227f-493d-9568-36419f117189")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ebece960-9480-46c1-a604-74aef8948223")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e75f8948-7bb5-4183-bd39-b9cbaa34ab6a/8f971e05-a456-4404-b6c2-bab1de0ed9e5")
+		(sheetname "/N1_Digital/")
+		(sheetfile "N1_Digital.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 1.3 -1.1)
+			(end -1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "45c837e1-2e2b-46d2-a71a-9ad2fbf9cb6c")
+		)
+		(fp_line
+			(start -1.3 -1.1)
+			(end -1.3 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "dd75d0b9-15a4-43b4-8f26-3d6f5f5a8b71")
+		)
+		(fp_line
+			(start -1.3 0.6)
+			(end -1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "dc7ef1a1-1308-42b8-be02-3ea48746d9a6")
+		)
+		(fp_line
+			(start 1.3 1.1)
+			(end 1.3 -1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "493778cc-b22a-44ee-a5d9-c53583919ffe")
+		)
+		(fp_line
+			(start -1.3 1.1)
+			(end 1.3 1.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6ea097cc-eb90-43ff-8f4d-3f292bf03e74")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "ef1b6091-65ac-4648-b26e-a1dc39a3afbf")
+		)
+		(fp_line
+			(start -1.7 -1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "1430d404-9adc-4814-a442-99942d538219")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end 1.7 -1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "bf890f38-d643-4d4d-8f51-5e991a95caeb")
+		)
+		(fp_line
+			(start 1.7 1.4)
+			(end -1.7 1.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "7e722b92-5301-46d8-88ae-a3efb53defc7")
+		)
+		(fp_line
+			(start 1.2 -0.25)
+			(end -1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3d125e2b-157f-4e34-88ee-2554ad40c65d")
+		)
+		(fp_line
+			(start -1.2 -0.25)
+			(end -1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "78050b0b-7f9a-4fb9-92a3-cfc745fde7b3")
+		)
+		(fp_line
+			(start 1.2 0.25)
+			(end 1.2 -0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "1d51ae1f-2b5a-4ca2-8cc7-e273ebd1ebe0")
+		)
+		(fp_line
+			(start -1.2 0.25)
+			(end 1.2 0.25)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "96348e9d-52b8-4bf4-94e4-0beb8b404271")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.95 90)
+			(layer "F.Fab")
+			(uuid "9a732558-89ca-434b-a58f-b24f2d499971")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0 90)
+			(size 1.8 1.8)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/N1_Digital/~{RD}")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "6d377647-0e87-4629-a406-525c989b1abe")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Pin.3dshapes/Pin_D0.9mm_L10.0mm_W2.4mm_FlatFork.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -93273,7 +93273,7 @@
 		(uuid "eeea3474-9152-4737-a55e-f387baa0ff34")
 	)
 	(image
-		(at 308.64 198.5)
+		(at 160.877497 141)
 		(layer "Dwgs.User")
 		(scale 1.00279)
 		(data "iVBORw0KGgoAAAANSUhEUgAADa0AAAviCAIAAAB6UMlQAAAAA3NCSVQICAjb4U/gAAAACXBIWXMA"

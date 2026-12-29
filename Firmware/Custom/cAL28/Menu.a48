@@ -1,5 +1,5 @@
 ;****************************************************************************************
-; The main menu: one test per card. Shows "cAL.n20" and waits.
+; The main menu: one test per card, and in cAL28-2 also the relay test ("cAL.rEL"). Shows "cAL.n20" and waits.
 ;   UP / DOWN   next / previous card of this ROM, round and round
 ;   AUTO        start the test: "20." and four digits for the test (ShowTest)
 ; In a test:
@@ -24,14 +24,14 @@ MenuTask
 .done
         RET
 
-.up                                                           ; TEST_FIRST ... TEST_LAST, N1 if it's there, TEST_FIRST
+.up                                                           ; TEST_FIRST ... TEST_LAST, N1 and the relays if they're there, TEST_FIRST
         MOV        R0,#T_NUMBER
         MOV        A,@R0
         XRL        A,#TEST_LAST
         .DO MENU_N1
         JZ         .n1
         MOV        A,@R0
-        XRL        A,#TEST_N1
+        XRL        A,#TEST_REL
         .FI
         JZ         .first
         INC        @R0
@@ -45,7 +45,7 @@ MenuTask
         MOV        A,@R0
         XRL        A,#TEST_FIRST
         .DO MENU_N1
-        JZ         .n1
+        JZ         .relays
         MOV        A,@R0
         XRL        A,#TEST_N1
         .FI
@@ -58,6 +58,9 @@ MenuTask
         MOV        @R0,#TEST_LAST
         JMP        MenuShow                                   ; returns to our caller
         .DO MENU_N1
+.relays
+        MOV        @R0,#TEST_REL
+        JMP        MenuShow                                   ; returns to our caller
 .n1
         MOV        @R0,#TEST_N1
         JMP        MenuShow                                   ; returns to our caller
@@ -104,6 +107,14 @@ MenuEnter
 ; Show the menu: "cAL.n20".
 ; Destroys: A, C, R0-R7
 MenuShow
+        .DO MENU_N1
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#TEST_REL
+        JNZ        .card
+        JMP        RelMenu                                    ; returns to our caller
+.card
+        .FI
         CALL       CardDigits
         MOV        A,R2
         MOV        R6,A                                       ; tens

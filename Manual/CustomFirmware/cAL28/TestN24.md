@@ -2,7 +2,7 @@
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
 **Custom firmware:** [Overview](../README.md) · [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · [Internals](Internals.md)
 <!-- /menu -->
 
 Test N24 checks and adjusts the [AC Amplifier](../../Hardware/N24/README.md), together with its feedback networks on the [motherboard](../../Hardware/N1/MainSheet.md): the offset servo, the gain on four ranges and the crest factor detector. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
@@ -120,5 +120,5 @@ The three digits are blank as long as the detector is quiet. When it trips, the 
 
 ---
 <!-- menu: made by a script, do not edit -->
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · **Test N24** · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · [Internals](Internals.md)
 <!-- /menu -->

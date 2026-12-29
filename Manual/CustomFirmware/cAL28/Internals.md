@@ -2,7 +2,7 @@
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
 **Custom firmware:** [Overview](../README.md) · [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · **Internals**
 <!-- /menu -->
 
 How the cAL28 Testrom works inside. The source is in the folder `Firmware/Custom/cAL28` of this repository. How to use the testrom is in the [Manual](Manual.md).
@@ -15,7 +15,7 @@ Every test has its own folder in `Tests`, with `Test_Nxx.a48` as the main file: 
 | | cAL28-1 | cAL28-2 |
 | - | - | - |
 | Main file | `Main1.a48` | `Main2.a48` |
-| Tests | N20, N21, N22, N23 | N24, N25, N1 |
+| Tests | N20, N21, N22, N23 | N24, N25, N1, relay test |
 | Choice of the test | `Tests/Shared/Dispatch1.a48`, `Tests/Shared/Dispatch1_High.a48` | `Tests/Shared/Dispatch2.a48`, `Tests/Shared/Dispatch2_High.a48` |
 
 | Shared file | Contents |
@@ -82,11 +82,11 @@ stateDiagram-v2
 The routines in `_common` are described on the [Internals](../dIAG28/Internals.md) page of the dIAG28 Testrom.
 
 ## Keys
-`KeyScan` reads two columns of the [keyboard](../../Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (INT and HR). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
+`KeyScan` reads two columns of the [keyboard](../../Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (INT and HR, in cAL28-2 also MAN). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
 
 | Event | When |
 | - | - |
-| `KEY_OFFSET`, `KEY_UP`, `KEY_DOWN`, `KEY_AUTO`, `KEY_INT`, `KEY_HR` | The key was just pressed. Two equal scans in a row count, which takes care of the bounce |
+| `KEY_OFFSET`, `KEY_UP`, `KEY_DOWN`, `KEY_AUTO`, `KEY_INT`, `KEY_HR`, `KEY_MAN` | The key was just pressed. Two equal scans in a row count, which takes care of the bounce |
 | The same with `KEY_LONG` | The key has been down for `KEY_LONG_TICKS` passes (1 s). Once per press |
 
 The press that starts a test can't become a long press: `MenuTask` clears the hold counter. So if you hold AUTO a little too long in the menu, you don't fall back into it.
@@ -189,6 +189,15 @@ Test N1 (`Tests/Test_N01/Test_N01.a48`) is mostly a table with the relay setting
 
 Step 3 of test N1 (`Tests/Test_N01/Test_N01_Step3.a48`) has its own measuring routine, because 30 mV is only 600 clock pulses in HSM. It takes 8 conversions without HSM of the zero of N22 (line `T01_ZERO` of the table) and 8 of the range; `T01_HALF` tells which half it is. The difference minus 24 000 is the deviation, and × 5 / 12 makes that 0.01 %.
 
+### Relay test
+The [relay test](TestRelays.md) (`Tests/Test_Relays`) is in bank 0 of cAL28-2, and doesn't use the ADC. Its number in `T_NUMBER` is 2 (`TEST_REL`), and `StopKey` leaves its keys alone.
+
+- `RelayTable.a48` has three bytes per relay: the number in two parts, and one byte with the expander, the port and the value that switches it on.
+- `RelOff` writes all relay ports with every relay off, `RelOn` writes the one port of the relay on the display. `RelStep` always calls `RelOff` before it goes to another relay.
+- A run has four phases of 50 passes per relay: off, on, off, on.
+- `K_STOP` holds `REL_RUN`, `REL_OFF` or `REL_ON`. `IntLamp` writes it to the lamps, so INT and MAN follow by themselves.
+- A press on AUTO switches the relay off at once, before the long press leads to the menu. `MenuEnter` closes K2201 and K2202, and those must not be closed together with K1609.
+
 ## Memory
 ### Internal RAM
 | Address | Name | Contents |
@@ -228,8 +237,8 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | 0x200 | 7-segment table, display, menu, text of the splash screen | 7-segment table, display, menu |
 | 0x300 | Conversions, start of a result | The same |
 | 0x400 | Test N20 | Result on the display, splash screen and its text |
-| 0x500 | Test N20 | Free |
-| 0x600 | Test N21 | Free |
+| 0x500 | Test N20 | Relay test |
+| 0x600 | Test N21 | Table of the relays |
 | 0x700 | Test N21, result on the display | Free |
 | 0x800 | Bank 1: choice of the test, calls to bank 0, test N22 | Bank 1: choice of the test, calls to bank 0, ratio |
 | 0x900 | Test N22, the INT key | Reading and arithmetic |
@@ -254,5 +263,5 @@ The two files of a version belong together: always program both from the same bu
 
 ---
 <!-- menu: made by a script, do not edit -->
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · **Internals**
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · **Internals**
 <!-- /menu -->

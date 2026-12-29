@@ -70,6 +70,7 @@ flowchart LR
 
 ## Testing
 - [Test N23](../../CustomFirmware/cAL28/TestN23.md) (cAL28): the currents and the MΩ ranges
+- [Relay test](../../CustomFirmware/cAL28/TestRelays.md) (cAL28): K2301 to K2307
 
 ---
 <!-- menu: made by a script, do not edit -->

@@ -17,7 +17,7 @@ WriteSign
 ;**********************
 ; The INT lamp: the step measures by itself. Off in the menu, in step 1 (hold still) of N22, N24 and N25, and
 ; when stopped with the key INT.
-; D201 P70, 0 = on. EXT, MAN and AUTO (P71-P73) stay off. The end of KeyDeselect.
+; D201 P70, 0 = on. EXT and AUTO (P71, P73) stay off, and MAN (P72) too, except in the relay test (K_STOP = REL_ON). The end of KeyDeselect.
 ; Prereq: D201 selected; deselects all expanders. Not a routine to CALL from KeyDeselect: the stack is nearly full.
 ; Destroys: A, R0
 IntLamp

@@ -2,7 +2,7 @@
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
 **Custom firmware:** [Overview](../README.md) · [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · [Internals](Internals.md)
 <!-- /menu -->
 
 Test N20 checks the [ADC Control](../../Hardware/N20/README.md): the logic that starts and ends a conversion, times the ramp-up and passes the clock pulses to the counter. N20 has no trimmers, so there's nothing to adjust: this test shows whether the ADC can be trusted before you go on with the other cards.
@@ -118,5 +118,5 @@ The middle bar of C in step 2 is coarse: its steps are 1 ms, or 2.5 % of the con
 
 ---
 <!-- menu: made by a script, do not edit -->
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Internals](Internals.md)
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · **Test N20** · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · [Test N25](TestN25.md) · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · [Internals](Internals.md)
 <!-- /menu -->

@@ -1,0 +1,62 @@
+;****************************************************************************************
+; The relays of the relay test (Test_Relays.a48), in the order of their numbers. Bank 0.
+; Three bytes per relay: the number in two parts, and what to write to switch it on:
+;   xx..:....   expander: 00 = D1701, 01 = D1702, 10 = D1703
+;   ..xx:....   port: 00 = P4 ... 11 = P7
+;   ....:xxxx   value of the port: this relay on, all others off (as in RelOff)
+;****************************************************************************************
+
+REL_LAST        .EQ     37              ; number of relays (lines) in the table
+
+;**********************
+; Read the table: column A (0-2) of relay S_STEP. Must stay in the page of the table (MOVP).
+; Output: A. Destroys: C, R0, R1
+RelRead
+        MOV        R1,A
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        RL         A
+        ADD        A,@R0                                      ; 3 bytes per relay
+        ADD        A,R1
+        ADD        A,#RelTable-3
+        MOVP       A,@A
+        RET
+
+RelTable
+        .db 12, 1,%01011010                                   ; K1201
+        .db 12, 2,%10111011                                   ; K1202
+        .db 12, 3,%10111101                                   ; K1203
+        .db 12, 4,%10111110                                   ; K1204
+        .db 13, 1,%00110111                                   ; K1301 + K1306
+        .db 13, 2,%01000100                                   ; K1302
+        .db 13, 3,%10110111                                   ; K1303 + K2701 (N27)
+        .db 13, 4,%00111110                                   ; K1304 + K1305
+        .db 13, 7,%00010111                                   ; K1307
+        .db 14, 1,%01000001                                   ; K1401
+        .db 14, 2,%01011100                                   ; K1402
+        .db 14, 3,%10101110                                   ; K1403
+        .db 14, 4,%10101101                                   ; K1404
+        .db 14, 5,%10101011                                   ; K1405
+        .db 14, 6,%10100111                                   ; K1406
+        .db 16, 1,%01011001                                   ; K1601
+        .db 16, 2,%01000010                                   ; K1602
+        .db 16, 3,%01001000                                   ; K1603
+        .db 16, 4,%01010000                                   ; K1604
+        .db 16, 5,%00111101                                   ; K1605
+        .db 16, 6,%00101011                                   ; K1606
+        .db 16, 7,%00101101                                   ; K1607
+        .db 16, 8,%00100111                                   ; K1608
+        .db 16, 9,%10011100                                   ; K1609
+        .db 16,10,%00101110                                   ; K1610
+        .db 22, 1,%00111011                                   ; K2201 + K2202
+        .db 23, 1,%00011011                                   ; K2301
+        .db 23, 2,%00011101                                   ; K2302
+        .db 23, 3,%00000111                                   ; K2303
+        .db 23, 4,%00001011                                   ; K2304
+        .db 23, 5,%00001101                                   ; K2305
+        .db 23, 6,%00001110                                   ; K2306
+        .db 23, 7,%00011110                                   ; K2307
+        .db 25, 1,%10011010                                   ; K2501
+        .db 26, 1,%01111001                                   ; K2601
+        .db 26, 2,%01110101                                   ; K2602 + K2603
+        .db 26, 4,%01110011                                   ; K2604 + K2605

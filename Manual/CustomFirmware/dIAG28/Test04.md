@@ -48,7 +48,7 @@ All connections are on the motherboard N1: START, STOP, CLOCK and the ground aro
 - Without an input signal the relay combinations are harmless, as in the Philips test 4. Don't connect anything to the inputs while the test runs.
 - D1702 P60 (**/ES_Enable**, probe supply) and P70 (**/DH_SAMPLE**) toggle too.
 
-A relay that never clicks points to that relay, its driver or its expander line. To find out which, measure.
+A relay that never clicks points to that relay, its driver or its expander line. To find out which, use the [relay test](../cAL28/TestRelays.md) of the cAL28 Testrom: it switches them one by one.
 
 **What you measure.** After the first check (see [Setup](#setup)), probe the pins in the tables below. A wrong signature on a pin means a fault between the CPU and that pin; a right one at the expander pin and a relay that doesn't switch means the fault is further on (driver, relay).
 

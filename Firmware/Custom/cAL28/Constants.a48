@@ -13,7 +13,7 @@
 
 ;**********************
 ; Memory-locations
-K_STOP          .EQ     $1F             ; 1 = the conversions are stopped (key INT, StopKey.a48)
+K_STOP          .EQ     $1F             ; 1 = the conversions are stopped (key INT, StopKey.a48); relay test: REL_*
 T_NUMBER        .EQ     $20             ; current test = card number, decimal (20 = N20)
 T_STATE         .EQ     $21             ; state of the main loop, TS_*
 K_RAW           .EQ     $22             ; keys: the previous scan (KEY_* mask)
@@ -79,8 +79,15 @@ TS_MENU         .EQ     0               ; main menu: waits for a key, no time-ou
 TS_RUN          .EQ     1               ; a test runs
 
 ;**********************
+; K_STOP in the relay test (Tests/Test_Relays/Test_Relays.a48). IntLamp shows them on the lamps of INT and MAN.
+REL_RUN         .EQ     %0000           ; runs through all relays
+REL_OFF         .EQ     %0001           ; stopped, relay off
+REL_ON          .EQ     %0101           ; stopped, relay on: bit 2 lights the lamp of MAN
+
+;**********************
 ; Global Settings
 TEST_N1         .EQ     1               ; the motherboard N1: after TEST_LAST, if MENU_N1 = 1 (Main1.a48, Main2.a48)
+TEST_REL        .EQ     2               ; the relay test: after N1
 KEY_LONG_TICKS  .EQ     100             ; long press: main-loop passes (about 10 ms each) = 1 second
 
 ;**********************
@@ -90,12 +97,15 @@ KEY_UP          .EQ     %00000010       ; row P51
 KEY_DOWN        .EQ     %00000100       ; row P52
 KEY_AUTO        .EQ     %00001000       ; row P53
 KEY_LONG        .EQ     %00010000       ; added to the key in K_EVENT: long press
+KEY_MAN         .EQ     %00100000       ; column P43, row P50: relay on / off (relay test, only in cAL28-2)
 KEY_INT         .EQ     %01000000       ; column P43, row P52: stop and start the conversions
 KEY_HR          .EQ     %10000000       ; column P43, row P53: HSM on / off
 
 ;**********************
 ; 7-segment codes SEG_*
         .in ../_common/Segments.a48
+
+SEG_R           .EQ     %00101111       ; r: e, g
 
 ; The name on the splash screen (../_common/SplashText.a48); the last digit, SPLASH_6, is in Main1.a48 and Main2.a48
 SPLASH_1        .EQ     SEG_C

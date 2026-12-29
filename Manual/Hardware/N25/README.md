@@ -66,6 +66,7 @@ flowchart LR
 
 ## Testing
 - [Test N25](../../CustomFirmware/cAL28/TestN25.md) (cAL28): scale, balance, small signals, output divider and response time
+- [Relay test](../../CustomFirmware/cAL28/TestRelays.md) (cAL28): K2501
 
 ---
 <!-- menu: made by a script, do not edit -->

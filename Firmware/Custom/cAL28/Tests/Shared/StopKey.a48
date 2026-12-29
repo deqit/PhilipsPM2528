@@ -3,6 +3,7 @@
 ; While stopped, the test is only called for a key; a test never converts while a key is down. So the display holds and
 ; auto-zero goes on. UP and DOWN start the next step, and that measures again.
 ; Not in the steps without conversions, and not in N25 step 6, which has its own timing.
+; The relay test has no conversions: it handles INT itself, and uses K_STOP in its own way.
 ; Bank 1; must stay in one page (conditional jumps).
 ;****************************************************************************************
 
@@ -10,6 +11,12 @@
 ; Every pass of a test. Output: A = 0: skip the test in this pass.
 ; Destroys: A, C, R0-R7
 StopKey
+        .DO MENU_N1
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        XRL        A,#TEST_REL
+        JZ         .step
+        .FI
         MOV        R0,#K_EVENT
         MOV        A,@R0
         JZ         .noevent

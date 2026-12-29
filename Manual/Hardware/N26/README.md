@@ -74,6 +74,7 @@ flowchart LR
 There is no test for the card itself.
 
 - [Test 4](../../CustomFirmware/dIAG28/Test04.md) (dIAG28): only the relay lines to the card
+- [Relay test](../../CustomFirmware/cAL28/TestRelays.md) (cAL28): K2601 to K2605
 
 ---
 <!-- menu: made by a script, do not edit -->

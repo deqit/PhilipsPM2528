@@ -73,6 +73,7 @@ The firmware side of all this (port bits, addresses, internal memory) is describ
 - [Test 12](../../CustomFirmware/dIAG28/Test12.md) (dIAG28): the address lines of the CPU
 - [Test N1](../../CustomFirmware/cAL28/TestN01.md) (cAL28): the DC input divider and the current ranges
 - [Test N24](../../CustomFirmware/cAL28/TestN24.md) (cAL28): the AC trimmers
+- [Relay test](../../CustomFirmware/cAL28/TestRelays.md) (cAL28): all relays one by one
 
 ---
 <!-- menu: made by a script, do not edit -->

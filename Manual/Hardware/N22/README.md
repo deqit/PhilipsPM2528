@@ -76,6 +76,7 @@ flowchart LR
 
 ## Testing
 - [Test N22](../../CustomFirmware/cAL28/TestN22.md) (cAL28): zero and gain
+- [Relay test](../../CustomFirmware/cAL28/TestRelays.md) (cAL28): K2201 and K2202
 
 ---
 <!-- menu: made by a script, do not edit -->

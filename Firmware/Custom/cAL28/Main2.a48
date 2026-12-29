@@ -1,4 +1,4 @@
-; cAL28-2 Testrom for the Philips PM2528: calibration of the analog cards. This ROM: N24, N25 and N1; the other: Main1.a48.
+; cAL28-2 Testrom for the Philips PM2528: calibration of the analog cards. This ROM: N24, N25, N1 and the relays; the other: Main1.a48.
 ; Start, menu, display, keys and ADC are shared with the other ROM: a change there needs a new build of both.
 ; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
         .cr 8048
@@ -8,7 +8,7 @@
 
 TEST_FIRST      .EQ     24              ; first card in the menu
 TEST_LAST       .EQ     25              ; last expansion card in the menu
-MENU_N1         .EQ     1               ; 1 = N1 in the menu, after TEST_LAST
+MENU_N1         .EQ     1               ; 1 = N1 and the relay test in the menu, after TEST_LAST
 
         .in Constants.a48                                     ; RAM-map, other global constants
 SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
@@ -34,6 +34,16 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .in ../_common/SplashText.a48
         .DO *>$0500
         .ER F,Result.a48 runs past its page
+        .FI
+        .no $0500                                             ; page start
+        .in Tests/Test_Relays/Test_Relays.a48
+        .DO *>$0600
+        .ER F,Test_Relays.a48 runs past its page
+        .FI
+        .no $0600                                             ; page start
+        .in Tests/Test_Relays/RelayTable.a48
+        .DO *>$0700
+        .ER F,RelayTable.a48 runs past its page
         .FI
         .no $0800,$00                                         ; fill the 2716
 

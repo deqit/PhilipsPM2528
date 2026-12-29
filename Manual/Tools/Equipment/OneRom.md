@@ -24,7 +24,7 @@ One board serves both ROMs of the PM2528:
 | 1 | [Philips firmware](../../PhilipsFirmware/README.md) | `Philips/2514.5.BIN`, `Philips/2515.6.BIN` |
 | 2 | [dIAG28 Testrom](../../CustomFirmware/dIAG28/README.md) | `Custom/dIAG28/diag28_lo.bin`, `diag28_hi.bin` |
 | 3 | [cAL28-1 Testrom](../../CustomFirmware/cAL28/README.md) (N20 to N23) | `Custom/cAL28/cal28-1_lo.bin`, `cal28-1_hi.bin` |
-| 4 | [cAL28-2 Testrom](../../CustomFirmware/cAL28/README.md) (N24, N25 and N1) | `Custom/cAL28/cal28-2_lo.bin`, `cal28-2_hi.bin` |
+| 4 | [cAL28-2 Testrom](../../CustomFirmware/cAL28/README.md) (N24, N25, N1 and the relays) | `Custom/cAL28/cal28-2_lo.bin`, `cal28-2_hi.bin` |
 
 For the dIAG28 Testrom, the card N20 has to come out first: see [Preparing the meter](../../CustomFirmware/dIAG28/Manual.md#preparing-the-meter).
 

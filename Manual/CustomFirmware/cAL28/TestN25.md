@@ -2,7 +2,7 @@
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [**Custom firmware**](../README.md) · [Tools](../../Tools/README.md)<br>
 **Custom firmware:** [Overview](../README.md) · [dIAG28 Testrom](../dIAG28/README.md) · [**cAL28 Testrom**](README.md)<br>
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Internals](Internals.md)
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · [Internals](Internals.md)
 <!-- /menu -->
 
 Test N25 checks and adjusts the [RMS Converter](../../Hardware/N25/README.md): its offsets, scale and balance, the ÷10 output divider, and how fast it responds. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
@@ -114,5 +114,5 @@ There's no trimmer for this either.
 
 ---
 <!-- menu: made by a script, do not edit -->
-**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Internals](Internals.md)
+**cAL28 Testrom:** [Overview](README.md) · [Manual](Manual.md) · [Test N20](TestN20.md) · [Test N21](TestN21.md) · [Test N22](TestN22.md) · [Test N23](TestN23.md) · [Test N24](TestN24.md) · **Test N25** · [Test N1](TestN01.md) · [Relay test](TestRelays.md) · [Internals](Internals.md)
 <!-- /menu -->

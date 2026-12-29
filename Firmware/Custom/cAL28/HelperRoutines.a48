@@ -3,7 +3,7 @@
         .in ../_common/Points.a48
 
 ;**********************
-; Sign lamp: A = SIGN_OFF, SIGN_PLUS or SIGN_MINUS. D202 P6, 1 = on; the Vpeak marks (P62, P63) go off.
+; Sign lamps and Vpeak marks: A = SIGN_OFF, SIGN_PLUS, SIGN_MINUS, MARK_LOW or MARK_HIGH. D202 P6, 1 = on; the others go off.
 ; Destroys: A, R1
 WriteSign
         MOV        R1,A

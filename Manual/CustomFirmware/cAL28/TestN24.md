@@ -7,9 +7,6 @@
 
 Test N24 checks and adjusts the [AC Amplifier](../../Hardware/N24/README.md), together with its feedback networks on the [motherboard](../../Hardware/N1/MainSheet.md): the offset servo, the gain on four ranges and the crest factor detector. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
 
-> [!NOTE]
-> Work in progress: test N24 is new and hasn't been verified on a meter yet.
-
 ## Setup
 Use **cAL28-2**. All cards in, S1801A at 50 Hz. Let the meter warm up with the cover on before you adjust anything. What goes on the V/Ω and 0 sockets depends on the step:
 
@@ -61,7 +58,7 @@ The first result is on its way when low bars appear: `_`, `__`, `___`.
 | Display | Meaning |
 | - | - |
 | `000` to `999` with + or - | How far the measured value is from the voltage in the table, in 0.01 %: `015` with + is 0.15 % too high |
-| `---` with + or - | More than 10 % too high or too low |
+| `---` with ▲ or ▼ | More than 10 % too high (▲) or too low (▼) |
 | `---` | No usable conversion: far too much input voltage, or a fault |
 
 Adjust the trimmer until the display shows the deviation of your own voltage. With 1.002 V that is `020` with +, not `000`.
@@ -108,7 +105,7 @@ The three digits are blank as long as the detector is quiet. When it trips, the 
 ## When something is wrong
 | Symptom | Look at |
 | - | - |
-| Steps 2 to 5: `---` with -, whatever the input | Relay K1401 on the motherboard, the [AC amplifier input](../../Hardware/N1/MainSheet.md#ac-amplifier-input), N24, N25 |
+| Steps 2 to 5: `---` with ▼, whatever the input | Relay K1401 on the motherboard, the [AC amplifier input](../../Hardware/N1/MainSheet.md#ac-amplifier-input), N24, N25 |
 | One range is not flat, the others are | Its trimmer capacitor, see [Frequency response](#frequency-response) |
 | Only step 2 is good | Relay K1403: without it, N24 always has a gain of 10 |
 | Step 3, 4 or 5 is far too high | Relay K1404 (step 3), K1405 (step 4) or K1406 (step 5) |

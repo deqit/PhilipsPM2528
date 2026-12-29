@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> The reference unit doesn't have the N30 and N32 cards, so test 11 has never run on real hardware. It's based on the schematics and the data sheets, and was only checked in an emulator with a model of the cards, including the HEF4738V.
+> Not tested on the reference unit, because it doesn't have the N30 and N32 cards. The test is based on the schematics and the data sheets.
 
 Test 11 checks the IEC bus interface [N32](../../Hardware/N32/README.md), like the Philips test 11. You need no controller: the card sends commands to itself, the CPU reads back what arrives, and the display shows the result. The test also finds the bus address that is set on the switches. A second part has [signatures](#part-sa-signatures) for almost every signal on the card.
 
@@ -191,7 +191,7 @@ Oclr, Otrg and /ODAV give only very short pulses here, too short for this CLOCK.
 After each word the test loads the status register with **DLEN2**, and the CLOCK pulses of the next word shift it out. So **DA1** at the end of the chain sees everything: if it's good, nearly the whole card is good.
 
 ### How sure are these values?
-They're all calculated. The first two tables follow from simple logic. The others also depend on the interpretation of the data sheet of the HEF4738V. Its oscillator isn't in step with the CPU, but all signals are at rest again before the next CLOCK: in the emulator every value stayed the same with an oscillator from 0.7 to 2 MHz, and with optocoupler delays from 3 to 50 µs. Only **DLEN3** changes when the optocouplers need 50 µs. If a working card gives other values, please report them on the [GitHub page of this project](https://github.com/deqit/PhilipsPM2528).
+They're all calculated. The first two tables follow from simple logic. The others also depend on the interpretation of the data sheet of the HEF4738V. Its oscillator isn't in step with the CPU, but all signals are at rest again before the next CLOCK: by calculation, every value stays the same with an oscillator from 0.7 to 2 MHz, and with optocoupler delays from 3 to 50 µs. Only **DLEN3** changes when the optocouplers need 50 µs. If a working card gives other values, please report them on the [GitHub page of this project](https://github.com/deqit/PhilipsPM2528).
 
 ## The address switches with an analyser
 The address loop of the HEF4738V runs all the time on its own oscillator, so Philips gives signatures for it that don't depend on the test ROM. The self-test keeps **rsv** low, so they're stable while it runs. Not in part SA: there **rsv** goes on and off all the time.

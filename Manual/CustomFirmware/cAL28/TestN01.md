@@ -7,9 +7,6 @@
 
 Test N1 checks the [DC input divider](../../Hardware/N1/MainSheet.md#vω-input-and-divider) and the [current shunts](../../Hardware/N1/MainSheet.md#current-shunts) on the motherboard. Run the tests of [N20](TestN20.md), [N21](TestN21.md) and [N22](TestN22.md) first: this test measures with the ADC, and through N22.
 
-> [!NOTE]
-> Work in progress: test N1 is new and hasn't been verified on a meter yet.
-
 ## Setup
 Use **cAL28-2**. All cards in, S1801A at 50 Hz. Let the meter warm up with the cover on before you adjust anything. Steps 1 to 3 use the V/Ω and 0 sockets, all others the A and 0 sockets:
 
@@ -67,7 +64,7 @@ The display shows `01.A.` and three digits; A is the step; the display shows ste
 | Display | Meaning |
 | - | - |
 | `000` to `999` with + or - | How far the reading is from the value in the table under Setup, in 0.01 %: `015` with + is 0.15 % too high |
-| `---` with + or - | More than 10 % too high or too low. With - too when nothing is connected |
+| `---` with ▲ or ▼ | More than 10 % too high (▲) or too low (▼). Also ▼ when nothing is connected |
 | `---` | No usable conversion: far too much on the input, or a fault |
 
 - Compare the result with the reference DMM: with 10.02 V on the input, `020` with + is right.
@@ -84,12 +81,12 @@ After a change on the input, wait for the second result.
 | Symptom | Look at |
 | - | - |
 | All steps are off by the same amount | The ADC ([test N21](TestN21.md)) |
-| Step 1, 2 or 3: `---` with - | Relay K1202 (step 1), K1203 (step 2) or K1204 (step 3), or the divider R1201 |
-| Step 3: `---` with + at 30 V, steps 1 and 2 are good | The 2000 V tap doesn't reach N22, so its input floats: the contact of K1204, the wiper of R1204, or a solder joint |
-| Step 3: `---` without a sign, steps 1 and 2 are good | The measurement of the zero fails: K1604, or the zero of N22 or the ADC without HSM is more than 5 mV off |
-| Steps 4 to A: `---` with - | The fuse F1601 |
-| Steps 4 to 6: `---` with -, steps 7 to A are good | K1604; or K1303, which makes the gain of N22 about 8.5 |
-| One of steps 4 to 6: `---` with - | K1603 (step 4), K1602 (step 5) or K1601 (step 6), or the shunt R1604 |
+| Step 1, 2 or 3: `---` with ▼ | Relay K1202 (step 1), K1203 (step 2) or K1204 (step 3), or the divider R1201 |
+| Step 3: `---` with ▲ at 30 V, steps 1 and 2 are good | The 2000 V tap doesn't reach N22, so its input floats: the contact of K1204, the wiper of R1204, or a solder joint |
+| Step 3: `---` without an arrow, steps 1 and 2 are good | The measurement of the zero fails: K1604, or the zero of N22 or the ADC without HSM is more than 5 mV off |
+| Steps 4 to A: `---` with ▼ | The fuse F1601 |
+| Steps 4 to 6: `---` with ▼, steps 7 to A are good | K1604; or K1303, which makes the gain of N22 about 8.5 |
+| One of steps 4 to 6: `---` with ▼ | K1603 (step 4), K1602 (step 5) or K1601 (step 6), or the shunt R1604 |
 | Steps 7 to A: `---`, steps 4 to 6 are good | K1605 or K1609 |
 | One of steps 7 to A: `---` | K1606 (step 7), K1607 (step 8), K1608 (step 9) or K1610 (step A) |
 | Steps 7 to A: wrong from one step on | The resistors are in series, so look at the first one that's added: R1608 (step 7), R1609 and R1610 (step 8), R1611 and R1612 (step 9), R1613 and R1614 (step A) |

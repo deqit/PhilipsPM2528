@@ -7,9 +7,6 @@
 
 Test N23 checks and adjusts the [Current Source](../../Hardware/N23/README.md): the four currents for the resistance ranges, and the voltage on the MΩ ranges. Run the tests of [N20](TestN20.md), [N21](TestN21.md) and [N22](TestN22.md) first: this test measures with all three, and the current follows **+2VRef** of N21.
 
-> [!NOTE]
-> Work in progress: test N23 is new and hasn't been verified on a meter yet.
-
 ## Setup
 Use **cAL28-1**. All cards in, S1801A at 50 Hz. Let the meter warm up with the cover on before you adjust anything. Connect one resistor to the V/Ω and 0 sockets, and nothing else:
 
@@ -43,7 +40,7 @@ The display shows `23.A.` and three digits; A is the step. In step 5 the mV lamp
 | Display | Meaning |
 | - | - |
 | `000` to `999` with + or - | How far the measured value is from the resistor value in the table, in 0.01 %: `015` with + is 0.15 % too high |
-| `---` with + or - | More than 10 % too high or too low |
+| `---` with ▲ or ▼ | More than 10 % too high (▲) or too low (▼) |
 | `---` | No usable conversion, for example without a resistor |
 
 Adjust the trimmer until the display shows the deviation of your own resistor. With a resistor of 100.12 Ω that is `012` with +, not `000`.
@@ -54,7 +51,7 @@ Adjust the trimmer until the display shows the deviation of your own resistor. W
 > - The offset of N22 counts as well: 100 µV is one digit.
 
 ### Step 5: the MΩ ranges
-The value is the voltage across the resistor in **mV**, without its polarity. `---` with + is 1 V or more; `---` without a sign is no usable conversion, for example without a resistor.
+The value is the voltage across the resistor in **mV**, without its polarity. `---` with ▲ is 1 V or more; `---` without an arrow is no usable conversion, for example without a resistor.
 
 By calculation, 1 MΩ gives about 474 mV. This step is meant to check that calculation; see the note on the [N23 Operation](../../Hardware/N23/Operation.md) page.
 

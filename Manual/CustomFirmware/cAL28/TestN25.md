@@ -7,9 +7,6 @@
 
 Test N25 checks and adjusts the [RMS Converter](../../Hardware/N25/README.md): its offsets, scale and balance, the ÷10 output divider, and how fast it responds. Run the tests of [N20](TestN20.md) and [N21](TestN21.md) first: this test measures with the ADC.
 
-> [!NOTE]
-> Work in progress: test N25 is new and hasn't been verified on a meter yet.
-
 ## Setup
 Use **cAL28-2**. All cards in, S1801A at 50 Hz, the switch S2501 on N25 in its normal position (SLOW). Let the meter warm up with the cover on before you adjust anything. What goes on the V/Ω and 0 sockets depends on the step:
 
@@ -58,7 +55,7 @@ The first result is on its way when low bars appear: `_`, `__`, `___`.
 | Display | Meaning |
 | - | - |
 | `000` to `999` with + or - | How far the output is from 1 V (step 4: 0.1 V), in 0.01 %: `015` with + is 0.15 % too high |
-| `---` with + or - | More than 10 % too high or too low |
+| `---` with ▲ or ▼ | More than 10 % too high (▲) or too low (▼) |
 | `---` | No usable conversion: far too much input voltage, or a fault |
 
 - **Step 2:** adjust **Cal 1** until the display shows the deviation of the voltage on TP2505. With 1.002 V there, that is `020` with +. If the trimmer runs out of range, use the jumpers A to D ([Scale](../../Hardware/N25/Schematics.md#scale)).
@@ -77,8 +74,8 @@ One low bar means that the first half is done.
 | - | - |
 | `000` to `999` with + or - | How far the ratio is from 10, in 0.01 %. This is good to about 0.05 % |
 | A value with a decimal point, such as `8.52` | The ratio itself: it's 10 % or more too low |
-| `---` with + | The ratio is 11 or more |
-| `---` with - | The output hardly changes when K2501 closes |
+| `---` with ▲ | The ratio is 11 or more |
+| `---` with ▼ | The output hardly changes when K2501 closes |
 | `---` | The input voltage is too low or too high, or there was no usable conversion |
 
 There's no trimmer for this: the divider is part of the thin-film network R2501.
@@ -101,11 +98,11 @@ There's no trimmer for this either.
 ## When something is wrong
 | Symptom | Look at |
 | - | - |
-| Steps 2 and 4: `---` with -, whatever the input | Is the signal on TP2505? If not: N24 and relay K1401. If it is: N25 |
-| Step 3: `---` with -, step 2 is good | Relay K1402 on the motherboard |
+| Steps 2 and 4: `---` with ▼, whatever the input | Is the signal on TP2505? If not: N24 and relay K1401. If it is: N25 |
+| Step 3: `---` with ▼, step 2 is good | Relay K1402 on the motherboard |
 | Step 3: one polarity is far too low | The rectifier: A2501, V2501 to V2503, V2508, V2509 |
 | Steps 2 and 3 are off by the same amount | **Cal 1**, and the ADC ([test N21](TestN21.md)) |
-| Step 5: `---` with -, or no click | Relay K2501, or **/DIV10** |
+| Step 5: `---` with ▼, or no click | Relay K2501, or **/DIV10** |
 | Step 6: `1.00` | Switch S2501 is at FAST |
 | Step 6: 0.6 or more, but not `1.00` | Switch S2501 (both contacts), then C2506, C2515 and C2516 |
 | Step 6: `1.00` with S2501 at SLOW | Relay K1401 stays closed, or both contacts of S2501 are open |

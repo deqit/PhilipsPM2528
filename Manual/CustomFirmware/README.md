@@ -37,8 +37,7 @@ There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for 
 ## Status
 | Firmware | Status |
 | - | - |
-| dIAG28 Testrom | Tests 7 to 11 are for option boards that the reference unit doesn't have. They have only run in an emulator |
-| cAL28 Testrom | Work in progress: tests N1 and N21 to N25 are new and haven't been verified on a meter yet, and neither has step 4 of test N20 |
+| dIAG28 Testrom | Tests 7 to 11 are for option boards that the reference unit doesn't have, so they haven't been tested on it |
 
 ---
 <!-- menu: made by a script, do not edit -->

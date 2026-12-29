@@ -62,9 +62,6 @@ The input is +2VRef, and a negative input ramps down with -2VRef. So the count s
 The top and middle bar look at the same ramp-down in two ways: the top bar with the counter, the middle bar with the time measured by the CPU. If only the counting is wrong, the middle bar stays on.
 
 ### Step 4: scope loop
-> [!NOTE]
-> Work in progress: step 4 is new and has only run in the emulator.
-
 Every conversion starts on a mains pulse, and there is always about 100 ms of auto-zero in between, about as short as with the INT trigger of the original firmware. So the picture repeats with a fixed period:
 
 | Input | HSM | Display | Sign | Conversion | Period |

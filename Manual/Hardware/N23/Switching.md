@@ -36,7 +36,7 @@ N23 has seven relays. They set the measuring current for the Ω ranges and °C. 
 
 °C uses the same relays as the 2000 Ω range (1 mA). The currents and full-scale voltages per range are on the [Operation](Operation.md) page.
 
-_Source: the relay routine in the firmware, run in an emulator, with the expander wiring of Fig 7.6 of the service manual._
+_Source: the relay routine in the firmware, with the expander wiring of Fig 7.6 of the service manual._
 
 ---
 <!-- menu: made by a script, do not edit -->

@@ -38,7 +38,7 @@ T25Half
         CALL       RatioShow
         JMP        T25First                                   ; returns to our caller
 .nodivider
-        MOV        A,#SIGN_MINUS
+        MOV        A,#MARK_LOW
         CALL       HighDashes                                 ; falls through
 
 T25First                                                      ; start again with the first half

@@ -7,9 +7,6 @@
 
 Test N21 checks and adjusts the [ADC Analog](../../Hardware/N21/README.md): the integrator, the comparator and the two references. Run [test N20](TestN20.md) first: this test relies on its timing and counting.
 
-> [!NOTE]
-> Work in progress: test N21 is new and hasn't been verified on a meter yet.
-
 ## Setup
 Use **cAL28-1**. All cards in, S1801A at 50 Hz, nothing on the input sockets. Let the meter warm up with the cover on before you adjust anything.
 
@@ -46,8 +43,8 @@ The display shows `21.A.` and a value of three digits; A is the step. The sign l
 | - | - |
 | `_`, `__`, `___` | The first result is on its way: one bar per quarter. In step 5: per quarter of the pause |
 | `000` to `999` | The result |
-| `---` | No usable conversion: it didn't end, the polarity is wrong, or the count is more than 5 % off (in step 2 also with HSM). In step 1 also: more than 999 |
-| `---` with + or - | The value is too large to show; the sign is right |
+| `---` | No usable conversion: it didn't end, the polarity is wrong, or the count is more than 5 % off (in step 2 also with HSM) |
+| `---` with ▲ or ▼ | The value is too large to show: above +999 (▲) or below -999 (▼). In step 1 only ▲ |
 
 ### Step 1: noise
 A low value is good, and it should stay about the same. With HSM on, one clock pulse is 50 µV instead of 10 µV.
@@ -110,7 +107,7 @@ To see on a scope what auto-zero does, use [step 4 of test N20](TestN20.md#step-
 | `---` in steps 2 and 3 only | HSM: run test N20 with HSM on |
 | Step 1: a high value (step 4 shows more) | Noise on a reference (TP2101, TP2102) or the supplies, the integrator, or a leaking auto-zero switch V2102 or C2104 |
 | Step 5: a high value | The auto-zero circuit: the switch V2102 and its drive, C2104, R2111 |
-| Step 3: `---` with a sign | A reference is far off: measure TP2101 and TP2102, and check the jumpers |
+| Step 3: `---` with ▲ or ▼ | A reference is far off: measure TP2101 and TP2102, and check the jumpers |
 
 > [!NOTE]
 > This table is worked out from the schematics.

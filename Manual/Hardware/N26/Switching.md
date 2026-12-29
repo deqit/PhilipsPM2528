@@ -28,7 +28,7 @@ N26 has five relays on three drive lines. They connect the HF probe loop in Vhf,
 
 Why each relay is needed is explained on the [Operation](Operation.md) page.
 
-_Source: the relay routine in the firmware, run in an emulator, with the expander wiring of Fig 7.6 of the service manual._
+_Source: the relay routine in the firmware, with the expander wiring of Fig 7.6 of the service manual._
 
 ---
 <!-- menu: made by a script, do not edit -->

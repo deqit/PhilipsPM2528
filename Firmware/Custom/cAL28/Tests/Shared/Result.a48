@@ -6,7 +6,7 @@
 
 ;**********************
 ; Show R7:R6 (not negative) as three digits with the sign of S_SIGN, and start the next result. 000 gets no sign.
-; 1000 or more: "---".
+; 1000 or more: "---" with the arrow down if S_SIGN is -, otherwise with the arrow up.
 ResultDigits
         MOV        A,R6
         ORL        A,R7
@@ -31,7 +31,8 @@ ResultDigits
         JNZ        .hundreds
         MOV        R0,#S_SIGN                                 ; 1000 or more
         MOV        A,@R0
-        JMP        ResultDashes                               ; returns to our caller
+        JB1        ResultLow                                  ; -; returns to our caller
+        JMP        ResultHigh                                 ; returns to our caller
 .tens
         MOV        R3,#0
         MOV        A,R6
@@ -58,7 +59,7 @@ ResultDigits
         JMP        ResultFinish
 
 ;**********************
-; "---" with sign A (SIGN_*), and start the next result.
+; "---" with A = SIGN_OFF, MARK_LOW or MARK_HIGH, and start the next result.
 ResultDashes
         MOV        R2,A
         MOV        A,#SEG_DASH
@@ -116,18 +117,19 @@ ResultClear
         RET
 
 ;**********************
-; No usable conversion: "---" without a sign.
+; No usable conversion: "---" without an arrow.
 ResultFail
         CLR        A                                          ; SIGN_OFF
         JMP        ResultDashes                               ; returns to our caller
 
 ;**********************
-; R7:R6 is out of range: "---" with its sign.
+; R7:R6 is out of range: "---" with the arrow down if it is negative, otherwise with the arrow up.
 ResultOver
         MOV        A,R7
-        JB7        .minus
-        MOV        A,#SIGN_PLUS
+        JB7        ResultLow
+ResultHigh
+        MOV        A,#MARK_HIGH
         JMP        ResultDashes                               ; returns to our caller
-.minus
-        MOV        A,#SIGN_MINUS
+ResultLow
+        MOV        A,#MARK_LOW
         JMP        ResultDashes                               ; returns to our caller

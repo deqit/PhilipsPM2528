@@ -23,7 +23,7 @@ T22Pair
         SEL        MB1
         JNC        .add
         SEL        MB0
-        JMP        ResultOver                                 ; "---" with its sign; returns to our caller
+        JMP        ResultOver                                 ; "---" with an arrow; returns to our caller
 
 .gain
         MOV        A,R7                                       ; step 3: without the sign

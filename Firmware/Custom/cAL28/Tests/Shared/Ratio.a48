@@ -29,7 +29,7 @@ RatioFirst
 ;**********************
 ; The second half, 8 pairs with a voltage about 10 x lower, is done as well: show how far the ratio is from 10.
 ; P = S_LOW = the first sum / 16, Q = 10 x the second sum / 16 (must be below 32768).
-; |P - Q| / Q is the deviation, in 0.01 %. 10 % or more too low: the ratio itself. Too high: "---" with +.
+; |P - Q| / Q is the deviation, in 0.01 %. 10 % or more too low: the ratio itself. Too high: "---" with the arrow up.
 ; Destroys: A, C, R0-R7
 RatioShow
         MOV        R0,#S_SUM
@@ -80,7 +80,8 @@ RatioShow
         CALL       WritePoints
         SEL        MB1
         RET
-.high                                                         ; a ratio of 11 or more: "---" with +
+.high                                                         ; a ratio of 11 or more: "---" with the arrow up
+        MOV        A,#MARK_HIGH
         SEL        MB0
         CALL       ResultDashes
         SEL        MB1

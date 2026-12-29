@@ -23,9 +23,9 @@ Every test has its own folder in `Tests`, with `Test_Nxx.a48` as the main file: 
 | `Start.a48` | Vectors, start and main loop |
 | `Menu.a48`, `Keyboard.a48` | Menu and keys |
 | `Constants.a48` | RAM map and constants |
-| `HelperRoutines.a48` | Sign lamp; includes the delay, the watchdog pulse and the decimal points from `_common` |
+| `HelperRoutines.a48` | Sign lamps and arrows; includes the delay, the watchdog pulse and the decimal points from `_common` |
 | `Adc.a48`, `Arithmetic.a48` | Conversions, 16-bit arithmetic |
-| `Tests/Shared/ResultStart.a48`, `Tests/Shared/Result.a48` | Three digits and a sign on the display |
+| `Tests/Shared/ResultStart.a48`, `Tests/Shared/Result.a48` | Three digits and a sign on the display, or `---` with an arrow |
 | `Tests/Shared/ConvertOrLeave.a48` | A conversion that a key can break off, for tests N20 and N21 |
 | `Bridge.a48` | Calls from bank 1 to routines in bank 0 |
 | `Tests/Shared/StepKeys.a48` | UP and DOWN in a test with steps, its waiting time, and its function LED |
@@ -144,7 +144,9 @@ Test N21 (`Tests/Test_N21/Test_N21.a48`) does one conversion per pass, and works
 | 3 | Adds d1 - d2, where e drops out | The sum × 5 / 16, after 4 pairs |
 | 4 | d1 (d2 with HSM on) | d1 / 10, after every conversion |
 
-The sums are 16 bits. A pair that would make them overflow isn't added: the display then shows `---` with the sign, and the step starts again. The 16-bit routines are in `Arithmetic.a48`; the numbers are in R7:R6. After a key press the pair starts again, and the sum so far is kept.
+The sums are 16 bits. A pair that would make them overflow isn't added: the display then shows `---` with ▲ or ▼, and the step starts again. The 16-bit routines are in `Arithmetic.a48`; the numbers are in R7:R6. After a key press the pair starts again, and the sum so far is kept.
+
+`WriteSign` writes the sign lamps and the arrows (the Vpeak marks) together: they share port P6 of D202, so switching one on switches the others off. `ResultOver` shows `---` with ▲ or ▼, `ResultFail` shows it without an arrow, and `ResultDigits` goes to ▲ or ▼ by itself for a value of 1000 or more.
 
 `MainsSync` (`MainsSync.a48`) lets every conversion of test N21 start on a mains pulse of the status port D1814, as the [original firmware](../../PhilipsFirmware/Measure.md#mains-sync) does for its normal conversions. Step 1 always uses the pulse on D7. Steps 2 and 3 use D7 and D6 in turn, pair by pair: they are half a period apart, so an error by hum averages out. Without pulses it goes on after 26 ms.
 

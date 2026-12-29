@@ -4,8 +4,8 @@
 ; - the zero of N22 is measured too. K1604 connects its input to the shunt R1604. K1601-K1603 are open, so nothing
 ;   flows there, whatever is connected to the A socket.
 ; One result: 8 conversions of the zero, then 8 in the range. Shows how far the difference is from 30 mV, in 0.01 %.
-; First result: one low bar per 4 conversions. "---" without a sign: the zero is not usable; with +: the range is too
-; high or overloads (also when K1204 is open: then the input of N22 floats).
+; First result: one low bar per 4 conversions. "---" without an arrow: the zero is not usable; arrow up: the range is
+; too high or overloads (also when K1204 is open: then the input of N22 floats).
 ; Data: S_COUNT, S_SUM = this half; S_DEV = the sum of the zero; T01_HALF.
 ; Bank 1; must stay in one page (conditional jumps).
 ;****************************************************************************************
@@ -71,11 +71,11 @@ T01High
 .wait
         JMP        HighWait                                   ; returns to our caller
 
-.far                                                          ; range: "---" with +; zero: "---" without a sign
+.far                                                          ; range: "---" with the arrow up; zero: "---" without an arrow
         MOV        R0,#T01_HALF
         MOV        A,@R0
         JZ         .fail
-        MOV        A,#SIGN_PLUS
+        MOV        A,#MARK_HIGH
         CALL       HighDashes
         JMP        T01HighZero                                ; returns to our caller
 .fail
@@ -116,7 +116,7 @@ T01HighResult
         SEL        MB1
         JNC        .digits
         SEL        MB0
-        CALL       ResultOver                                 ; "---" with its sign
+        CALL       ResultOver                                 ; "---" with an arrow
         SEL        MB1
         JMP        T01HighZero                                ; returns to our caller
 .digits

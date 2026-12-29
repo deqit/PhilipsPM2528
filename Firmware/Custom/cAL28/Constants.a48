@@ -110,7 +110,6 @@ POINT_RATIO     .EQ     %00000001       ; P71, P72 and P73: also behind the firs
 POINT_3         .EQ     %00001011       ; P72: only the point behind the third digit (menu)
 
 ;**********************
-; Sign lamp (WriteSign)
 ; Function LED (low nibble, D202 P5) and unit lamp (high nibble, D202 P4) for WriteFunction. The menu switches them off.
 LAMP_VDC        .EQ     %11110000       ; V DC, no unit
 LAMP_VAC        .EQ     %11110001       ; V AC, no unit
@@ -119,6 +118,10 @@ LAMP_OHM2W      .EQ     %11110011       ; Ohm 2W, no unit
 LAMP_OHM2W_MV   .EQ     %10000011       ; Ohm 2W, and mV
 LAMP_ADC        .EQ     %11110101       ; A DC, no unit
 
+;**********************
+; Sign lamps and Vpeak marks (WriteSign), 1 = on. The marks only go with "---": out of range
 SIGN_OFF        .EQ     %0000
 SIGN_PLUS       .EQ     %0001
 SIGN_MINUS      .EQ     %0010
+MARK_LOW        .EQ     %0100           ; arrow down: too low
+MARK_HIGH       .EQ     %1000           ; arrow up: too high

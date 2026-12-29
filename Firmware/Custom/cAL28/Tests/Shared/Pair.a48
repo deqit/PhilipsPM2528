@@ -5,7 +5,7 @@
 ;          SCALE_TENTH: the deviation from 0.1 V, in 0.01 %
 ;          SCALE_MV: the voltage in mV
 ;          SCALE_SUM: no result, no bars. The test takes over when S_COUNT = PAIRS: the sum is in S_SUMX:S_SUM
-; "---": no usable conversion, or (with sign) out of range: 10 % or more, or 1000 mV or more.
+; "---": no usable conversion, or (with an arrow) out of range: 10 % or more, or 1000 mV or more.
 ; Bank 1. PairAdd must stay in one page, and so must PairTask (conditional jumps).
 ;****************************************************************************************
 
@@ -45,7 +45,7 @@ PairAdd
         SEL        MB1
         JNC        .add
         SEL        MB0
-        JMP        ResultOver                                 ; "---" with its sign; returns to our caller
+        JMP        ResultOver                                 ; "---" with an arrow; returns to our caller
 
 .tenth                                                        ; SCALE_TENTH: x 10 first
         MOV        A,R7
@@ -74,7 +74,7 @@ PairAdd
 .far
         MOV        R7,#$7F                                    ; +
         SEL        MB0
-        JMP        ResultOver                                 ; "---" with +; returns to our caller
+        JMP        ResultOver                                 ; "---" with the arrow up; returns to our caller
 
 .add                                                          ; (S_SUMX: only right with SCALE_MV)
         CALL       PairSum
@@ -149,7 +149,7 @@ PairAdd
         MOV        @R0,#SIGN_OFF
         CALL       RatioDigits
         JMP        HighFinish                                 ; returns to our caller
-.over                                                         ; 1000 mV or more: "---" with +
-        MOV        A,#SIGN_PLUS
+.over                                                         ; 1000 mV or more: "---" with the arrow up
+        MOV        A,#MARK_HIGH
         SEL        MB0
         JMP        ResultDashes                               ; returns to our caller

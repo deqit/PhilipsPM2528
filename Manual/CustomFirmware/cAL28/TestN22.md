@@ -7,9 +7,6 @@
 
 Test N22 checks and adjusts the [DC Amplifier](../../Hardware/N22/README.md): the chopper, the zero and the gain. Run [test N20](TestN20.md) and [test N21](TestN21.md) first, because this test measures with the ADC.
 
-> [!NOTE]
-> Work in progress: test N22 is new and hasn't been verified on a meter yet.
-
 ## Setup
 Use **cAL28-1**. All cards in, S1801A at 50 Hz. Let the meter warm up with the cover on before you adjust anything. What goes on the V/Ω and 0 sockets depends on the step:
 
@@ -48,7 +45,7 @@ The three digits stay blank. Use this step to adjust the chopper with a scope: *
 ### Step 2: zero
 The value is the offset in **µV at the input**, with the sign lamp for + or -. Turn **Voff** (R2217) until it's as close to `000` as possible.
 
-`---` with a sign means that the offset is too large to show. Without a sign there was no usable conversion.
+`---` with ▲ or ▼ means that the offset is too large to show: ▲ for a positive offset, ▼ for a negative one. Without an arrow there was no usable conversion.
 
 > [!NOTE]
 > With HSM, one clock pulse of the ADC is 5 µV at the input. If the ADC sees measuring zero as negative and the output of N22 as positive, or the other way round, its fixed error counts double: 10 µV per clock pulse. For the last few µV, use a DMM on TP2204 against TP2205: 50 µV there is 5 µV at the input.
@@ -64,7 +61,7 @@ Step 2 can also be used to set the front-panel trimmer **R1207** (I offset), whi
 | - | - |
 | `000` to `999` with + or - | The ratio is less than 10 % away from 10. The value is the deviation in 0.01 %: `020` with + is a ratio of 10.02 |
 | A value with a decimal point, such as `8.52` | The ratio itself: it's 10 % or more too low |
-| `---` with + | The ratio is 11 or more |
+| `---` with ▲ | The ratio is 11 or more |
 | `---` | The input voltage is too low or too high, or there was no usable conversion |
 
 This step is a check: a fixed error of one clock pulse can already change the result by about 0.05 %. For the final setting of **Gain ×10** (R2232), compare the 200 mV range of the original firmware with a reference DMM.
@@ -75,7 +72,7 @@ This step is a check: a fixed error of one clock pulse can already change the re
 ## When something is wrong
 | Symptom | Look at |
 | - | - |
-| Step 2: `---` without a sign | Run test N20 first. If that is good: is the input shorted, and does TP2204 stay near 0 V? |
+| Step 2: `---` without an arrow | Run test N20 first. If that is good: is the input shorted, and does TP2204 stay near 0 V? |
 | Step 2: a large value that **Voff** can't bring to zero | The trimmer only covers about ±30 µV. Check **Ioff** and the chopper first |
 | Step 2: the value keeps moving | Draught, a short of another metal than copper, or the chopper |
 | Step 3: about `8.5` | K1303 on the motherboard doesn't close, or R1201 |

@@ -62,6 +62,16 @@ The LED in a function key shows which function the relays are set for, and so wh
 
 Many results are bars, as in the dIAG28 Testrom: a digit uses only its three horizontal segments, and each bar is one check. All three lit (≡) means good. A test that measures a polarity also uses the + and - signs on the display. The tests from N21 on show values: three digits, with the sign lamp for + or -.
 
+When there's no value to show, the digits are `---`. The arrows of Vpeak, ▲ and ▼, then tell why:
+
+| Display | Meaning |
+| - | - |
+| `---` with ▲ | Too high to show |
+| `---` with ▼ | Too low to show |
+| `---` without an arrow | No usable conversion, or in some steps an input voltage that the step can't use |
+
+The limits are on the page of each test. So + and - always belong to a value or a polarity, and an arrow always means out of range. [Test 1](../dIAG28/Test01.md) of the dIAG28 Testrom checks the arrows themselves.
+
 ## Troubleshooting
 | Symptom | Check |
 | - | - |

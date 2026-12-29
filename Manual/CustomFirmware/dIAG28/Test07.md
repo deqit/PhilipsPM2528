@@ -6,7 +6,7 @@
 <!-- /menu -->
 
 > [!NOTE]
-> The reference unit doesn't have the N30 card, so test 7 has never run on real hardware. It's based on the schematic and was only checked in an emulator with a model of the card. The signatures are calculated, not measured.
+> Not tested on the reference unit, because it doesn't have the N30 card. The test is based on the schematic. The signatures are calculated, not measured.
 
 Test 7 checks the galvanic separation [N30](../../Hardware/N30/README.md), like the Philips test 7. N30 carries the serial data for the option boards across the isolation barrier, so test it before you suspect an option board. The test does two things at the same time: signature analysis of the card, and a loop-back check that needs only a piece of wire and shows its result on the display. Start with the loop-back: it covers most of the card without an analyser.
 

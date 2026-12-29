@@ -4,7 +4,8 @@
 ;   AUTO        start the test: "20." and four digits for the test (ShowTest)
 ; In a test:
 ;   AUTO long   back to the main menu, same test
-;   EXT         HSM on / off, for the tests that use the ADC; the lamp in the key shows it
+;   HR          HSM on / off, for the tests that use the ADC; the lamp in the key shows it
+;   INT         stop / start the conversions (StopKey); the lamp in the key is on while the step measures by itself
 ;****************************************************************************************
 
 ;**********************
@@ -79,6 +80,10 @@ MenuTask
         MOV        A,@R0
         XRL        A,#KEY_AUTO+KEY_LONG
         JZ         MenuEnter
+        SEL        MB1
+        CALL       StopKey
+        SEL        MB0
+        JZ         .done                                      ; stopped
         JMP        TestStep                                   ; returns to our caller
 
 ;**********************
@@ -90,6 +95,8 @@ MenuEnter
         CALL       InitIndicators
         MOV        R0,#A_MODE
         MOV        @R0,#0                                     ; HSM off (ADC_NORMAL)
+        MOV        R0,#K_STOP
+        MOV        @R0,#0
         MOV        R0,#T_STATE
         MOV        @R0,#TS_MENU                               ; falls through
 

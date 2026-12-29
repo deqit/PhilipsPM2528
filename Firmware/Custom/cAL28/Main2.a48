@@ -73,8 +73,9 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .no $0400                                             ; page start
         .in Tests/Test_N24/Test_N24.a48
         .in Tests/Shared/AcRelays.a48
+        .in Tests/Shared/StopResume.a48
         .DO *>$0500
-        .ER F,AcRelays.a48 runs past its page
+        .ER F,StopResume.a48 runs past its page
         .FI
         .no $0500                                             ; page start
         .in Tests/Test_N25/Test_N25.a48
@@ -90,4 +91,8 @@ SPLASH_6        .EQ     SEG_2           ; splash screen: "cAL282"
         .FI
         .no $0700                                             ; page start
         .in Tests/Test_N01/Test_N01.a48
+        .in Tests/Shared/StopKey.a48
+        .DO *>$0800
+        .ER F,StopKey.a48 runs past its page
+        .FI
         .no $0800,$00                                         ; fill the 2716

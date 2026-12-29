@@ -38,14 +38,27 @@ After switching on, `PHILIPS 2528` runs in from the right, followed by the name:
 
 | Key | In the menu | During a test |
 | - | - | - |
-| UP | Next card. cAL28-1: N20 → N21 → N22 → N23 → N20. cAL28-2: N24 → N25 → N1 → N24 | For the test, usually the next step |
-| DOWN | Previous card | For the test, usually the previous step |
+| UP | Next card. cAL28-1: N20 → N21 → N22 → N23 → N20. cAL28-2: N24 → N25 → N1 → N24 | Next step |
+| DOWN | Previous card | Previous step |
 | AUTO | Starts the test | Hold for 1 s: back to the menu, same card |
-| EXT | - | HSM on or off, in the steps that allow it. The lamp in the key is lit while HSM is on; some steps switch HSM themselves |
-| OFFSET | - | Steps 2 to 5 of test N24: show the deviation from the last result. The lamp in the key is lit while that is on. Step 4 of test N20: the other input (no lamp) |
-| MAN | - | Only in step 5 of test N21: start the round again |
 
-The other keys do nothing, also when their LED is on.
+Every test has extra keys. The link leads to the details on the page of the test:
+
+| Test | INT | HR | OFFSET |
+| - | - | - | - |
+| [N20](TestN20.md#keys) | All steps | Step 4: HSM on or off | Step 4: the other input |
+| [N21](TestN21.md#keys) | All steps | Steps 1, 4 and 5: HSM on or off | - |
+| [N22](TestN22.md#keys) | Steps 2 and 3 | - | - |
+| [N23](TestN23.md#keys) | All steps | - | - |
+| [N24](TestN24.md#keys) | Steps 2 to 5 | - | Steps 2 to 5: show the deviation from the last result; again: back to the normal reading |
+| [N25](TestN25.md#keys) | Steps 2 to 5 | - | - |
+| [N1](TestN01.md#keys) | All steps | - | - |
+
+- INT stops the conversions, and pressing it again starts them. While stopped, the LED in the key is off, the display holds the last result and auto-zero goes on. After the start a new average begins, so a result never mixes values from before and after the stop. UP and DOWN also start the conversions again, in the next or previous step.
+- INT does nothing in steps without conversions, or in step 6 of test N25, which has its own timing.
+- The LED in the HR key is on while HSM is on, in every test: also where the test switches HSM itself and the key does nothing.
+- The LED in the OFFSET key is only used in test N24: it's on while the display shows the deviation.
+- MAN, EXT and the function keys do nothing. The LEDs of the function keys show how the relays are set: see [Reading the display](#reading-the-display).
 
 Every time the menu appears, the relays and lamps return to their start state (V DC, highest range, all lamps off), and HSM is off.
 
@@ -59,6 +72,8 @@ Every time the menu appears, the relays and lamps return to their start state (V
 | `20.1.` and three digits | The test of N20 is running, step 1 (`01.` for N1); the meaning of the digits is on the page of the test |
 
 The LED in a function key shows which function the relays are set for, and so what to connect: V DC, V AC, V DC+AC, Ω2W or A DC. Tests N20 and N21 only measure inside the meter, so there all function LEDs are off. The unit lamps stay off as well, except mV in step 5 of test N23.
+
+The LED in the INT key is on while a step measures by itself, again and again. It's off in the menu, after a stop with the INT key, and in the "hold still" steps, where the meter does nothing and you adjust with a scope or a DMM. The LED in the HR key means HSM. That's the opposite of what HR stands for in the original firmware: with HSM the conversions are shorter, not more accurate.
 
 Many results are bars, as in the dIAG28 Testrom: a digit uses only its three horizontal segments, and each bar is one check. All three lit (≡) means good. A test that measures a polarity also uses the + and - signs on the display. The tests from N21 on show values: three digits, with the sign lamp for + or -.
 

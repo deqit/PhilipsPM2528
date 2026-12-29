@@ -35,22 +35,24 @@ N24 has no connection of its own to the ADC. Its output goes to the ADC through 
 | 5: gain | The same | On N1: R1419 |
 | 6: crest factor | Reads the crest factor latch on the motherboard (**/CFI**), and clears it again | - |
 
-Steps 2 to 5 only use conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. Each conversion is compared with measuring zero. There's a new result about every 4 seconds.
+Steps 2 to 5 only use conversions in High Speed Mode (HSM), so the lamp in the HR key is on. Each conversion is compared with measuring zero. There's a new result about every 4 seconds.
 
 > [!WARNING]
 > Step 5 uses the 200 V range, but it only needs 10 V. Don't connect a high voltage: the relays switch between the ranges as you go through the steps.
 
-| Key | What it does |
-| - | - |
-| UP, DOWN | Next or previous step |
-| OFFSET | Steps 2 to 5: show the deviation from the last result, for the [frequency response](#frequency-response). The lamp in the key is on. Again: back to the normal reading |
-| AUTO, 1 s | Back to the menu |
+## Keys
+| Key | Steps | What it does |
+| - | - | - |
+| INT | 2 to 5 | Stops the conversions: the display holds its value, and auto-zero goes on. Again: starts them, with a new average |
+| OFFSET | 2 to 5 | Shows the deviation from the last result, for the [frequency response](#frequency-response). The lamp in the key is on. Again: back to the normal reading |
+
+UP, DOWN and AUTO work as in every test: see [The menu](Manual.md#the-menu).
 
 ## What to expect
 The display shows `24.A.` and three digits; A is the step.
 
 ### Step 1: hold still
-The three digits stay blank. Use this step to adjust the offset servo: the chopper clock **xChopper** is on TP2401 (about 27 Hz), the demodulator on TP2402, the chopper amplifier on TP2406 and the output on TP2407, all against TP2405 (0V). Set **Spike** first, because it also moves the offset. After a change, wait a minute before you judge the offset: the servo is slow. See [N24 Schematics](../../Hardware/N24/Schematics.md).
+The three digits stay blank and the INT LED is off: nothing is measured. Use this step to adjust the offset servo: the chopper clock **xChopper** is on TP2401 (about 27 Hz), the demodulator on TP2402, the chopper amplifier on TP2406 and the output on TP2407, all against TP2405 (0V). Set **Spike** first, because it also moves the offset. After a change, wait a minute before you judge the offset: the servo is slow. See [N24 Schematics](../../Hardware/N24/Schematics.md).
 
 ### Steps 2 to 5: the gain
 The first result is on its way when low bars appear: `_`, `__`, `___`.

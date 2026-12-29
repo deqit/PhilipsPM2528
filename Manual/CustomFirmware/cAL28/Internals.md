@@ -23,11 +23,12 @@ Every test has its own folder in `Tests`, with `Test_Nxx.a48` as the main file: 
 | `Start.a48` | Vectors, start and main loop |
 | `Menu.a48`, `Keyboard.a48` | Menu and keys |
 | `Constants.a48` | RAM map and constants |
-| `HelperRoutines.a48` | Sign lamps and arrows; includes the delay, the watchdog pulse and the decimal points from `_common` |
+| `HelperRoutines.a48` | Sign lamps and arrows, INT lamp; includes the delay, the watchdog pulse and the decimal points from `_common` |
 | `Adc.a48`, `Arithmetic.a48` | Conversions, 16-bit arithmetic |
 | `Tests/Shared/ResultStart.a48`, `Tests/Shared/Result.a48` | Three digits and a sign on the display, or `---` with an arrow |
 | `Tests/Shared/ConvertOrLeave.a48` | A conversion that a key can break off, for tests N20 and N21 |
 | `Bridge.a48` | Calls from bank 1 to routines in bank 0 |
+| `Tests/Shared/StopKey.a48`, `Tests/Shared/StopResume.a48` | The INT key: stop and start the conversions |
 | `Tests/Shared/StepKeys.a48` | UP and DOWN in a test with steps, its waiting time, and its function LED |
 | `Tests/Shared/PairTask.a48`, `Tests/Shared/Pair.a48`, `Tests/Shared/PairMaths.a48` | Measuring in pairs: measuring zero, then the input |
 | `Tests/Shared/Ratio.a48` | The ratio of two voltages that should be 10 : 1, for tests N22 and N25 |
@@ -81,16 +82,20 @@ stateDiagram-v2
 The routines in `_common` are described on the [Internals](../dIAG28/Internals.md) page of the dIAG28 Testrom.
 
 ## Keys
-`KeyScan` reads two columns of the [keyboard](../../Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (MAN and EXT). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
+`KeyScan` reads two columns of the [keyboard](../../Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (INT and HR). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
 
 | Event | When |
 | - | - |
-| `KEY_OFFSET`, `KEY_UP`, `KEY_DOWN`, `KEY_AUTO`, `KEY_MAN`, `KEY_EXT` | The key was just pressed. Two equal scans in a row count, which takes care of the bounce |
+| `KEY_OFFSET`, `KEY_UP`, `KEY_DOWN`, `KEY_AUTO`, `KEY_INT`, `KEY_HR` | The key was just pressed. Two equal scans in a row count, which takes care of the bounce |
 | The same with `KEY_LONG` | The key has been down for `KEY_LONG_TICKS` passes (1 s). Once per press |
 
 The press that starts a test can't become a long press: `MenuTask` clears the hold counter. So if you hold AUTO a little too long in the menu, you don't fall back into it.
 
-`KeyDeselect`, the end of every scan, also writes the lamp in the EXT key (D201 P71) from `A_MODE`, so the lamp always shows the real mode. The scan only changes P60 of port P6 (`ANLD`, `ORLD`), so the lamp in the OFFSET key (P61) stays as `OffsetKey` set it.
+`KeyDeselect`, the end of every scan, also writes the lamp in the HR key (D201 P63) from `A_MODE`, so the lamp always shows the real mode. The scan only changes P60 and P63 of port P6 (`ANLD`, `ORLD`), so the lamp in the OFFSET key (P61) stays as `OffsetKey` set it.
+
+`IntLamp` (`HelperRoutines.a48`) follows right after that and writes the lamp in the INT key (D201 P70). It is on during every step that measures by itself: always when a test runs, except in step 1 of tests N22, N24 and N25, and while the conversions are stopped.
+
+`StopKey` (`Tests/Shared/StopKey.a48`) handles the INT key for all tests. `MenuTask` calls it on every pass, before the step of the test. While `K_STOP` is 1, `MenuTask` only calls the test when there is a key event. A test never converts while a key is down, so nothing is measured, and the tests need no code of their own for it. At the start, `StopResume` (`Tests/Shared/StopResume.a48`) drops the unfinished average, and puts the relays and the input back for the first conversion of a new one.
 
 `WriteFunction` writes the function LED (D202 P5) and the unit lamp (D202 P4) in one go, from a `LAMP_*` value in `Constants.a48`. A test calls it when a step starts; `InitIndicators` switches both off when the menu appears.
 
@@ -188,6 +193,7 @@ Step 3 of test N1 (`Tests/Test_N01/Test_N01_Step3.a48`) has its own measuring ro
 ### Internal RAM
 | Address | Name | Contents |
 | - | - | - |
+| 0x1F | `K_STOP` | Conversions stopped with the INT key |
 | 0x20 | `T_NUMBER` | Card in the menu, or of the running test |
 | 0x21 | `T_STATE` | State of `MenuTask` |
 | 0x22-0x25 | `K_RAW`, `K_DOWN`, `K_HOLD`, `K_EVENT` | Keys: last scan, debounced, passes until the long press, event |
@@ -196,7 +202,7 @@ Step 3 of test N1 (`Tests/Test_N01/Test_N01_Step3.a48`) has its own measuring ro
 | 0x2C-0x3E | `T_STATUS00` to `T_STATUS18` | Status cells: the data of the running test |
 | 0x3F | `S_RELATIVE` | Measuring in pairs: show the deviation from a stored result |
 
-Register bank 1 (0x18-0x1F) is only used by the splash screen, so the tests have 8 free bytes. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
+Register bank 1 (0x18-0x1F) is only used by the splash screen, so 7 bytes are free for the tests; the last one, 0x1F, is `K_STOP`. The stack (0x08-0x17) is never more than 7 levels deep; there's room for 8.
 
 Only one test runs at a time, so all tests share the status cells, as in the [dIAG28 Testrom](../dIAG28/Internals.md). Each test gives them its own meaning, and sets them when it starts:
 
@@ -226,13 +232,13 @@ The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names
 | 0x600 | Test N21 | Free |
 | 0x700 | Test N21, result on the display | Free |
 | 0x800 | Bank 1: choice of the test, calls to bank 0, test N22 | Bank 1: choice of the test, calls to bank 0, ratio |
-| 0x900 | Test N22 | Reading and arithmetic |
+| 0x900 | Test N22, the INT key | Reading and arithmetic |
 | 0xA00 | Test N22, ratio | Measuring in pairs: sum and result |
 | 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys; the key OFFSET; result of step 6 of test N25 |
-| 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays |
+| 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays, start after a stop |
 | 0xD00 | Measuring in pairs: conversions; step keys | Test N25 |
 | 0xE00 | Test N23, step 5 of test N21 | Step 3 of test N1 |
-| 0xF00 | Step 4 of test N20 | Test N1 |
+| 0xF00 | Step 4 of test N20 | Test N1, the INT key |
 
 Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for the [dIAG28 Testrom](../dIAG28/Internals.md#two-rom-banks).
 

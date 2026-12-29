@@ -13,3 +13,37 @@ WriteSign
         MOVD       P6,A
         ANL        P2,#%00001111                              ; deselect all expanders
         RET
+
+;**********************
+; The INT lamp: the step measures by itself. Off in the menu, in step 1 (hold still) of N22, N24 and N25, and
+; when stopped with the key INT.
+; D201 P70, 0 = on. EXT, MAN and AUTO (P71-P73) stay off. The end of KeyDeselect.
+; Prereq: D201 selected; deselects all expanders. Not a routine to CALL from KeyDeselect: the stack is nearly full.
+; Destroys: A, R0
+IntLamp
+        MOV        R0,#T_STATE
+        MOV        A,@R0                                      ; TS_MENU = 0
+        JZ         .write
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        DEC        A
+        JNZ        .measures
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        .DO MENU_N1
+        XRL        A,#24                                      ; cAL28-2
+        JZ         .write
+        XRL        A,#1                                       ; 24 XOR 25
+        .EL
+        XRL        A,#22                                      ; cAL28-1
+        .FI
+        JZ         .write
+.measures
+        MOV        R0,#K_STOP
+        MOV        A,@R0
+        XRL        A,#1
+.write
+        CPL        A
+        MOVD       P7,A                                       ; bits 0-3 only
+        ANL        P2,#%00001111
+        RET

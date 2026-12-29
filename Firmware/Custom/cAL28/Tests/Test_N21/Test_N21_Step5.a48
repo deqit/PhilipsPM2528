@@ -6,7 +6,7 @@
 ;   4  shows tired - rested, in units of 10 clock pulses: 100 uV, one count of the 2 V range (HSM: 500 uV)
 ; The input is +2VRef, and every conversion starts on the mains pulse of D7.
 ;
-; MAN starts the round again, and so does EXT (HSM on / off, Tests/Test_N21/Test_N21.a48). Other keys don't: they are ignored
+; INT (stop and start, StopKey.a48) starts the round again, and so does HR (HSM on / off, Tests/Test_N21/Test_N21.a48). Other keys don't: they are ignored
 ; during the pause. Later on they do break off a conversion or make auto-zero longer, so then only the part they spoil is
 ; done again: the last quarter of the pause, or the nine conversions.
 ;
@@ -20,13 +20,9 @@ T21_SHORT_AZ    .EQ     8               ; passes: auto-zero in the row; with the
 T21_ROW         .EQ     9               ; conversions in the row
 
 ;**********************
-; Every pass of step 5. UP, DOWN and EXT are already handled.
+; Every pass of step 5. UP, DOWN and HR are already handled.
 ; Destroys: A, C, R0-R7
 T21Recovery
-        MOV        R0,#K_EVENT
-        MOV        A,@R0
-        XRL        A,#KEY_MAN
-        JZ         .restart                                   ; just pressed; a long press has no meaning
         MOV        R0,#S_PHASE
         MOV        A,@R0
         JB2        .keys                                      ; phases 4 and 5
@@ -37,8 +33,6 @@ T21Recovery
         DEC        A
         MOV        @R0,A
         RET
-.restart
-        JMP        HighRestart                                ; returns to our caller
 
 .keys                                                         ; no conversions while a key is down
         MOV        R0,#K_RAW

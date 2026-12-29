@@ -29,18 +29,20 @@ The relays are set as the original firmware does it for V DC 200 mV (gain ×10) 
 | 2: zero | Measures the output of N22 at gain ×10 | R2217 (**Voff**) | 4 s |
 | 3: gain | Measures the same input at gain ×10 and at ×1, and works out the ratio | R2232 (**Gain ×10**) | 9.5 s; the relays click twice |
 
-Steps 2 and 3 only use conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. Every conversion of N22 follows one of measuring zero, and only the difference counts.
+Steps 2 and 3 only use conversions in High Speed Mode (HSM), so the lamp in the HR key is on. Every conversion of N22 follows one of measuring zero, and only the difference counts.
 
-| Key | What it does |
-| - | - |
-| UP, DOWN | Next or previous step |
-| AUTO, 1 s | Back to the menu |
+## Keys
+| Key | Steps | What it does |
+| - | - | - |
+| INT | 2 and 3 | Stops the conversions: the display holds its value, and auto-zero goes on. Again: starts them, with a new average |
+
+UP, DOWN and AUTO work as in every test: see [The menu](Manual.md#the-menu).
 
 ## What to expect
 The display shows `22.A.` and three digits; A is the step. The first result is on its way when low bars appear: `_`, `__`, `___`.
 
 ### Step 1: hold still
-The three digits stay blank. Use this step to adjust the chopper with a scope: **/Chopper** on TP2201, the demodulator on TP2202 and the chopper amplifier on TP2203, against TP2205 (measuring zero). See [N22 Schematics](../../Hardware/N22/Schematics.md).
+The three digits stay blank and the INT LED is off: nothing is measured. Use this step to adjust the chopper with a scope: **/Chopper** on TP2201, the demodulator on TP2202 and the chopper amplifier on TP2203, against TP2205 (measuring zero). See [N22 Schematics](../../Hardware/N22/Schematics.md).
 
 ### Step 2: zero
 The value is the offset in **µV at the input**, with the sign lamp for + or -. Turn **Voff** (R2217) until it's as close to `000` as possible.

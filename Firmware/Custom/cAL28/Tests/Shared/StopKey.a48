@@ -1,0 +1,61 @@
+;****************************************************************************************
+; The key INT: stop and start the conversions of a step. For all tests, called by MenuTask before the step of the test.
+; While stopped, the test is only called for a key; a test never converts while a key is down. So the display holds and
+; auto-zero goes on. UP and DOWN start the next step, and that measures again.
+; Not in the steps without conversions, and not in N25 step 6, which has its own timing.
+; Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; Every pass of a test. Output: A = 0: skip the test in this pass.
+; Destroys: A, C, R0-R7
+StopKey
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JZ         .noevent
+        JB4        .step                                      ; long press: no meaning here
+        JB6        .int
+        ANL        A,#KEY_UP+KEY_DOWN
+        JZ         .step
+        MOV        R0,#K_STOP                                 ; another step: it measures
+        MOV        @R0,#0
+.step
+        MOV        A,#1
+        RET
+.noevent
+        MOV        R0,#K_STOP
+        MOV        A,@R0
+        XRL        A,#1
+        RET
+
+.int
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        MOV        R2,A
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        .DO MENU_N1
+        XRL        A,#TEST_N1                                 ; cAL28-2. N1: every step
+        JZ         .toggle
+        MOV        A,R2                                       ; N24 and N25: steps 2 to 5
+        DEC        A
+        JZ         .step
+        XRL        A,#5
+        JZ         .step
+        .EL
+        XRL        A,#22                                      ; cAL28-1. N20, N21 and N23: every step
+        JNZ        .toggle
+        MOV        A,R2                                       ; N22: not step 1
+        DEC        A
+        JZ         .step
+        .FI
+.toggle
+        MOV        R0,#K_STOP
+        MOV        A,@R0
+        XRL        A,#1
+        MOV        @R0,A
+        JNZ        .stopped
+        CALL       StopResume
+.stopped
+        CLR        A
+        RET

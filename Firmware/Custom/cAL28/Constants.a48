@@ -2,7 +2,8 @@
 ; Internal RAM map (8035: 64 bytes, $00-$3F)
 ;   $00-$07  register bank 0, R0-R7 (R2-R7 also the digit registers of Update7SegmentDisplay)
 ;   $08-$17  stack
-;   $18-$1F  register bank 1 (free: 8 bytes)
+;   $18-$1E  register bank 1 (free: 7 bytes)
+;   $1F      stopped with the key INT
 ;   $20-$25  menu and keys
 ;   $26-$2A  result of the last conversion
 ;   $2B      ADC mode
@@ -12,13 +13,14 @@
 
 ;**********************
 ; Memory-locations
+K_STOP          .EQ     $1F             ; 1 = the conversions are stopped (key INT, StopKey.a48)
 T_NUMBER        .EQ     $20             ; current test = card number, decimal (20 = N20)
 T_STATE         .EQ     $21             ; state of the main loop, TS_*
 K_RAW           .EQ     $22             ; keys: the previous scan (KEY_* mask)
 K_DOWN          .EQ     $23             ; keys: held down, debounced (KEY_* mask)
 K_HOLD          .EQ     $24             ; keys: passes left until the long press, 0 = done
 K_EVENT         .EQ     $25             ; keys: event of this pass, 0 = none (see KeyTask)
-A_MODE          .EQ     $2B             ; ADC mode for all tests: ADC_NORMAL or ADC_HSM (key EXT)
+A_MODE          .EQ     $2B             ; ADC mode for all tests: ADC_NORMAL or ADC_HSM (key HR)
 A_FLAGS         .EQ     $26             ; conversion: result flags, ADC_* (see AdcConvert)
 A_MS            .EQ     $27             ; conversion: duration in ms
 A_READ          .EQ     $28             ; conversion: counts, 3 bytes BCD ($28 = high)
@@ -88,8 +90,8 @@ KEY_UP          .EQ     %00000010       ; row P51
 KEY_DOWN        .EQ     %00000100       ; row P52
 KEY_AUTO        .EQ     %00001000       ; row P53
 KEY_LONG        .EQ     %00010000       ; added to the key in K_EVENT: long press
-KEY_MAN         .EQ     %01000000       ; column P43, row P50: start again (test N21, step 5)
-KEY_EXT         .EQ     %10000000       ; column P43, row P51: HSM on / off
+KEY_INT         .EQ     %01000000       ; column P43, row P52: stop and start the conversions
+KEY_HR          .EQ     %10000000       ; column P43, row P53: HSM on / off
 
 ;**********************
 ; 7-segment codes SEG_*

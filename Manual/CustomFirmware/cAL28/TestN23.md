@@ -26,12 +26,14 @@ The resistor doesn't have to be exact, but it has to be stable, within 10 % of t
 ## What it does
 The relays are set as the original firmware does it for the 2-wire resistance ranges, with N22 at gain ×1. The LED in the Ω2W key is on. They return to the start state when you go back to the menu. The ADC measures the voltage on the 0 socket, which is the voltage across the resistor: 1 V in steps 1 to 4.
 
-The test only uses conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. A result is the average of 8 conversions, each one compared with measuring zero. There's a new one about every 4 seconds.
+The test only uses conversions in High Speed Mode (HSM), so the lamp in the HR key is on. A result is the average of 8 conversions, each one compared with measuring zero. There's a new one about every 4 seconds.
 
-| Key | What it does |
-| - | - |
-| UP, DOWN | Next or previous step |
-| AUTO, 1 s | Back to the menu |
+## Keys
+| Key | Steps | What it does |
+| - | - | - |
+| INT | All | Stops the conversions: the display holds its value, and auto-zero goes on. Again: starts them, with a new average |
+
+UP, DOWN and AUTO work as in every test: see [The menu](Manual.md#the-menu).
 
 ## What to expect
 The display shows `23.A.` and three digits; A is the step. In step 5 the mV lamp is on, because the value is a voltage. The first result is on its way when low bars appear: `_`, `__`, `___`.

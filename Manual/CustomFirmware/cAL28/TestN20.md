@@ -21,14 +21,16 @@ The CPU sees four things of N20: **AZ**, **POL**, the **XC20** pulses, and, thro
 | 2: counting | The +2 V reference, so the ramp-down takes as long as the ramp-up | Y5 (**VREF_2V**), which the original firmware never uses |
 | 4: scope loop | The +2 V reference, or measuring zero (key OFFSET) | Y5 or Y0 |
 
-Within steps 1 and 2 the test repeats its conversions endlessly, with 200 ms of auto-zero in between, and updates the display after each one. Both steps do one round without High Speed Mode (HSM) and one with HSM in turn, so the lamp in the EXT key goes on and off.
+Within steps 1 and 2 the test repeats its conversions endlessly, with 200 ms of auto-zero in between, and updates the display after each one. Both steps do one round without High Speed Mode (HSM) and one with HSM in turn, so the lamp in the HR key goes on and off.
 
-| Key | What it does |
-| - | - |
-| UP, DOWN | Next or previous step |
-| EXT | Only in step 4: HSM on or off |
-| OFFSET | Only in step 4: the other input |
-| AUTO, 1 s | Back to the menu |
+## Keys
+| Key | Steps | What it does |
+| - | - | - |
+| INT | All | Stops the conversions: the display holds its value, and auto-zero goes on. Again: starts them |
+| HR | 4 | HSM on or off |
+| OFFSET | 4 | The other input: the +2 V reference or measuring zero. The lamp in the key stays off |
+
+UP, DOWN and AUTO work as in every test: see [The menu](Manual.md#the-menu).
 
 ## What to expect
 The display shows `20.`, the step with a decimal point, and three result digits A, B and C. A bar is lit while its check is good.

@@ -1,7 +1,7 @@
 ;****************************************************************************************
-; The keys OFFSET, UP, DOWN and AUTO (keyboard column P60 of N2 / D201, rows P50-P53), MAN and EXT
-; (column P43, rows P50 and P51). The function keys, INT and HR aren't used.
-; The scan also refreshes the EXT lamp, which is lit in HSM.
+; The keys OFFSET, UP, DOWN and AUTO (keyboard column P60 of N2 / D201, rows P50-P53), INT and HR
+; (column P43, rows P52 and P53). The function keys, MAN and EXT aren't used.
+; The scan also refreshes the lamps of HR (lit in HSM) and INT (IntLamp, HelperRoutines.a48).
 ;****************************************************************************************
 
 ;**********************
@@ -78,9 +78,8 @@ KeyScan
         MOV        A,#%00000111
         MOVD       P4,A                                       ; column P43 low: MAN, EXT, INT, HR
         CALL       KeyRows
-        ANL        A,#%00000011
-        RR         A                                          ; row P50 -> KEY_MAN, row P51 -> KEY_EXT
-        RR         A
+        ANL        A,#%00001100
+        SWAP       A                                          ; row P52 -> KEY_INT, row P53 -> KEY_HR
         ORL        A,R2
         MOV        R2,A
         CALL       KeyDeselect
@@ -112,19 +111,16 @@ KeySelect
         RET
 
 ;**********************
-; Back to all columns but P60 low (D201 selected), refresh the EXT lamp, and deselect all expanders.
-; The lamp is P71, 0 = on: lit in HSM. The other lamps on P7 (AUTO, MAN, INT) stay off.
-; Destroys: A, R0
+; Back to all columns but P60 low (D201 selected), refresh the lamps of HR and INT, and deselect all
+; expanders. HR is P63, 0 = on: lit in HSM. Destroys: A, R0
 KeyDeselect
-        MOV        A,#%00000001
-        ORLD       P6,A                                       ; P60 high, the lamps stay as they are
-        CLR        A
-        MOVD       P4,A
         MOV        R0,#A_MODE
         MOV        A,@R0                                      ; ADC_HSM = bit 3
-        RR         A
-        RR         A                                          ; bit 3 -> bit 1
         CPL        A
-        MOVD       P7,A                                       ; bits 0-3 only
-        ANL        P2,#%00001111
-        RET
+        ANLD       P6,A                                       ; HSM: P63 low
+        MOV        A,@R0
+        XRL        A,#%00001001
+        ORLD       P6,A                                       ; P60 high; not HSM: P63 high too. OFFSET, REMOTE stay
+        CLR        A
+        MOVD       P4,A
+        JMP        IntLamp                                    ; returns to our caller

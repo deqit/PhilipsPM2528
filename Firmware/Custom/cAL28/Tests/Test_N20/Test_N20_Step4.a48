@@ -6,7 +6,7 @@
 ; The display shows the duration of the conversion in ms, the sign lamp shows POL: 0 = -, 1 = +.
 ; "---": the conversion didn't end by itself. AdcConvert breaks it off after 255 ms, so the loop goes on, also without N21.
 ;
-; EXT: HSM on / off. OFFSET: the other input, +2VRef or measuring zero.
+; HR: HSM on / off. OFFSET: the other input, +2VRef or measuring zero.
 ; S_PHASE: bit 0 = 1: measuring zero. T20Start clears it, and selects +2VRef.
 ; In bank 1; must stay in one page (conditional jumps).
 ;****************************************************************************************
@@ -19,9 +19,9 @@ T20_SCOPE_AZ    .EQ     8               ; passes: with the mains sync 0.1 s of a
 T20Scope
         MOV        R0,#K_EVENT
         MOV        A,@R0
-        XRL        A,#KEY_EXT
+        XRL        A,#KEY_HR
         JZ         .hsm                                       ; just pressed; a long press has no meaning
-        XRL        A,#KEY_EXT+KEY_OFFSET
+        XRL        A,#KEY_HR+KEY_OFFSET
         JZ         .input
         MOV        R0,#K_RAW                                  ; no conversions while a key is down
         MOV        A,@R0

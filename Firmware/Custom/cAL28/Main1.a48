@@ -67,6 +67,11 @@ SPLASH_6        .EQ     SEG_1           ; splash screen: "cAL281"
         .in Tests/Test_N22/Test_N22.a48                       ; three pages, $0000-$02FF
         .no $0100                                             ; page start
         .in Tests/Test_N22/Test_N22_Pair.a48
+        .in Tests/Shared/StopKey.a48
+        .in Tests/Shared/StopResume.a48
+        .DO *>$0200
+        .ER F,StopResume.a48 runs past its page
+        .FI
         .no $0200                                             ; page start
         .in Tests/Test_N22/Test_N22_Result.a48
         .in Tests/Shared/Ratio.a48

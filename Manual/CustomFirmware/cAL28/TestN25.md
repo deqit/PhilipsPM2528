@@ -36,18 +36,20 @@ The relays are set as the original firmware does it for the 2 V range of V AC. S
 | 5: divider | Measures the output with K2501 open and closed, and works out the ratio | - | About 13 s; the relay clicks twice |
 | 6: response time | Switches the signal off and on with K1401, and measures how far the output is after 50 ms | - | About 2 s; the relay clicks twice |
 
-Steps 2 to 6 only use conversions in High Speed Mode (HSM), so the lamp in the EXT key is on. In steps 2 to 5, each conversion is compared with measuring zero, and a result is the average of 8 (step 5: 8 for each position of the relay).
+Steps 2 to 6 only use conversions in High Speed Mode (HSM), so the lamp in the HR key is on. In steps 2 to 5, each conversion is compared with measuring zero, and a result is the average of 8 (step 5: 8 for each position of the relay).
 
-| Key | What it does |
-| - | - |
-| UP, DOWN | Next or previous step |
-| AUTO, 1 s | Back to the menu |
+## Keys
+| Key | Steps | What it does |
+| - | - | - |
+| INT | 2 to 5 | Stops the conversions: the display holds its value, and auto-zero goes on. Again: starts them, with a new average |
+
+UP, DOWN and AUTO work as in every test: see [The menu](Manual.md#the-menu).
 
 ## What to expect
 The display shows `25.A.` and three digits; A is the step.
 
 ### Step 1: hold still
-The three digits stay blank. Measure the virtual ground of the rectifier on TP2501 and the output on TP2503, both against TP2506. Both should be close to 0 V. See [N25 Schematics](../../Hardware/N25/Schematics.md).
+The three digits stay blank and the INT LED is off: nothing is measured. Measure the virtual ground of the rectifier on TP2501 and the output on TP2503, both against TP2506. Both should be close to 0 V. See [N25 Schematics](../../Hardware/N25/Schematics.md).
 
 ### Steps 2 to 4
 The first result is on its way when low bars appear: `_`, `__`, `___`.

@@ -1,0 +1,51 @@
+;****************************************************************************************
+; INT was pressed again: measure on. The unfinished average is dropped, so a result never mixes conversions from before
+; and after the stop. The last result stays on the display, and so does the reference of the key OFFSET (test N24).
+; Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; Destroys: A, C, R0-R7
+StopResume
+        .DO MENU_N1
+        .EL
+        MOV        R0,#T_NUMBER                               ; N20 has no average, and its own data
+        MOV        A,@R0
+        XRL        A,#20
+        JZ         .done
+        .FI
+        MOV        R0,#S_FIRST
+        MOV        A,@R0
+        JZ         .result
+        CALL       HighRestart                                ; no result yet: the bars go off too
+        JMP        .test
+.result
+        CALL       HighClear
+        CALL       HighWait
+.test
+        MOV        R0,#T_NUMBER
+        MOV        A,@R0
+        .DO MENU_N1
+        XRL        A,#25
+        JZ         .n25
+        XRL        A,#24                                      ; 25 XOR 1
+        JNZ        .pair
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        XRL        A,#3
+        JNZ        .pair
+        JMP        T01HighStart                               ; N1 step 3: the zero first; returns to our caller
+.n25
+        CALL       PairSettle
+        JMP        T25First                                   ; K2501 off, first half; returns to our caller
+        .EL
+        XRL        A,#21
+        JZ         .done
+        XRL        A,#2                                       ; 21 XOR 23
+        JZ         .pair
+        JMP        T22Gain10                                  ; N22: gain x10 first; returns to our caller
+        .FI
+.pair
+        JMP        PairSettle                                 ; returns to our caller
+.done
+        RET

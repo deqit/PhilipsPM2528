@@ -26,15 +26,15 @@ The input of the ADC is the +2 V reference (multiplexer Y5, **VREF_2V**) in all 
 | 4: single conversions | How far each conversion is from its nominal count | - | 0.4 s (HSM: 0.25 s) |
 | 5: recovery | The error that builds up when conversions follow each other quickly | - | 13.4 s (HSM: 11.8 s) |
 
-| Key | What it does |
-| - | - |
-| UP, DOWN | Next or previous step |
-| EXT | Steps 1, 4 and 5: HSM on or off; the step starts again |
-| MAN | Step 5: start the round again |
-| OFFSET, held down | Steps 1 to 4: no conversions: the display holds its value, and auto-zero goes on |
-| AUTO, 1 s | Back to the menu |
+## Keys
+| Key | Steps | What it does |
+| - | - | - |
+| INT | All | Stops the conversions: the display holds its value, and auto-zero goes on. Again: starts them, with a new average (step 5: a new round) |
+| HR | 1, 4 and 5 | HSM on or off; the step starts again |
 
-Steps 2 and 3 switch HSM themselves, so the lamp in the EXT key goes on and off.
+Steps 2 and 3 switch HSM themselves, so the lamp in the HR key goes on and off.
+
+UP, DOWN and AUTO work as in every test: see [The menu](Manual.md#the-menu).
 
 ## What to expect
 The display shows `21.A.` and a value of three digits; A is the step. The sign lamp shows + or -. The unit is **one clock pulse**: 0.5 µs, or 10 µV on the 2 V range. That's a tenth of the last digit in normal use. Steps 4 and 5 use a unit that is ten times larger.
@@ -76,7 +76,7 @@ The full travel of **CAL+** is about 430 clock pulses (4.3 mV). If it runs out, 
 This step doesn't average or compare anything: every conversion shows how far its count is from 200 000, or from 40 000 with HSM. The unit is ten clock pulses: 100 µV, or 500 µV with HSM. So the range is ten times larger than in the other steps, up to 5 % off (25 % with HSM).
 
 Use it when the other steps show `---` or a high value:
-- **The values move steadily one way:** drift. Hold OFFSET for about ten seconds and let go. If the first value after that is back where it started, the 200 ms of auto-zero are too short: look at V2102 and C2104.
+- **The values move steadily one way:** drift. Press INT, wait about ten seconds and press INT again. If the first value after that is back where it started, the 200 ms of auto-zero are too short: look at V2102 and C2104.
 - **The values jump up and down:** noise, or an integrator that reaches its limits.
 - **Compare with HSM:** a difference between the references gives five times as high a value without HSM as with HSM. If the value without HSM is much further off than that, counts are lost in long conversions: look at the integrator.
 
@@ -91,7 +91,7 @@ After every conversion, auto-zero has to remove the error that is left on C2104.
 
 The display shows the tired value minus the rested one, in the unit of step 4: 100 µV, or 500 µV with HSM. A good ADC gives `000`, or close to it. A high value means that the reading drifts in continuous measurement, and is right again after a pause.
 
-- **MAN** starts the round again. The other keys don't, except EXT, UP and DOWN. If a key breaks off a conversion, the step only repeats the part that it spoiled.
+- **INT** stops the round, and pressing it again starts a new one, with the pause of 10 s first. HR also starts a new round. The other keys don't, except UP and DOWN, which go to another step. If a key breaks off a conversion, the step only repeats the part that it spoiled.
 - **Compare with HSM.** One count is then worth five times as much, so the same error in mV gives a value five times as low. If it drops much further than that, the error arises during the ramps, and those are five times shorter with HSM: think of a leak at C2104 or V2102.
 - **An error that's already in the first conversion** isn't in the result. Step 4 shows that one.
 - **`---`** also appears when a conversion is more than 5 % off (100 mV).

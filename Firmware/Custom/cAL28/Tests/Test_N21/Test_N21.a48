@@ -4,7 +4,7 @@
 ; The ADC input is always +2VRef. That's a negative input for the ADC, so -2VRef does the ramp-down.
 ;
 ; Step 1, noise: the difference between the highest and the lowest of 16 conversions.
-;         EXT: HSM on / off; the step starts again.
+;         HR: HSM on / off; the step starts again.
 ; Steps 2 and 3 convert in pairs, one without and one with HSM. With r = +2VRef / -2VRef (absolute)
 ; and e = an error that is the same in every conversion:
 ;         c1 = 200 000 r + e    c2 = 40 000 r + e    d1 = c1 - 200 000    d2 = c2 - 40 000
@@ -12,10 +12,10 @@
 ; Step 3, references (R2118): 200 000 (r - 1) = (d1 - d2) * 5 / 4, average of 4 pairs. + = +2VRef is too high.
 ;
 ; Step 4, single conversions: the deviation of each one, in units of 10 CP (Tests/Test_N21/Test_N21_Step4.a48).
-;         EXT: HSM on / off. OFFSET held: no conversions, so the display holds and auto-zero lasts longer.
+;         HR: HSM on / off.
 ;
 ; Step 5, recovery: how far the count moves in a row of conversions with short auto-zero (Tests/Test_N21/Test_N21_Step5.a48).
-;         EXT: HSM on / off. MAN: the round starts again.
+;         HR: HSM on / off. INT, as in every step: after a stop a new round starts.
 ;
 ; First result: one low bar per quarter of the work. "---": no usable conversion, or with an arrow (the Vpeak
 ; marks): the value is too high (up) or too low (down) to show.

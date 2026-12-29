@@ -1,0 +1,80 @@
+;****************************************************************************************
+; The paths for measuring the relays (Measure.a48). In the page of RelTable, bank 0.
+; A path is a list of relays. The last byte has bit 7 = 1 and the input of the ADC (ADC_IN_*). N23 draws a current from the
+; V/ohm line, or pulls it to a voltage; N22, or N24 and N25, turn it into a voltage for the ADC.
+;****************************************************************************************
+
+; Places in RelTable
+R_K1201         .EQ     1
+R_K1202         .EQ     2
+R_K1203         .EQ     3
+R_K1204         .EQ     4
+R_K1301         .EQ     5
+R_K1302         .EQ     6
+R_K1303         .EQ     7
+R_K1304         .EQ     8
+R_K1307         .EQ     9
+R_K1401         .EQ     10
+R_K1402         .EQ     11
+R_K1403         .EQ     12
+R_K1404         .EQ     13
+R_K1405         .EQ     14
+R_K1406         .EQ     15
+R_K1601         .EQ     16
+R_K1602         .EQ     17
+R_K1603         .EQ     18
+R_K1604         .EQ     19
+R_K1605         .EQ     20
+R_K1606         .EQ     21
+R_K1607         .EQ     22
+R_K1608         .EQ     23
+R_K1609         .EQ     24
+R_K1610         .EQ     25
+R_K2201         .EQ     26
+R_K2301         .EQ     27
+R_K2302         .EQ     28
+R_K2303         .EQ     29
+R_K2304         .EQ     30
+R_K2305         .EQ     31
+R_K2306         .EQ     32
+R_K2307         .EQ     33
+R_K2501         .EQ     34
+R_K2601         .EQ     35
+R_K2602         .EQ     36
+R_K2604         .EQ     37
+R_K1305         .EQ     38
+
+M_CURRENT8                                                    ; 10 uA through the feedback of N22: the shunt resistors, here with K1608
+        .db R_K1608
+M_CURRENT                                                     ; the same, without a feedback relay
+        .db R_K2305,R_K2304,R_K1302,R_K1201,R_K1609,R_K1605,ADC_IN_DCOUT+$80
+M_DIVIDER1                                                    ; about -8.3 V on the input divider, tap 20 V, N22 x1. N23 (1 mA) has no load there: V2309 limits it
+        .db R_K2201,R_K2305,R_K2302,R_K1302,ADC_IN_DCOUT+$80
+M_DIVIDER3                                                    ; the same with the tap 200 V, N22 x8.5
+        .db R_K1203
+M_DIVIDER                                                     ; the same, without a tap
+        .db R_K2305,R_K2302,R_K1302,ADC_IN_DCOUT+$80
+M_SMALL6                                                      ; 0.83 uA (the Mohm shunt of N23) through the feedback of N22 with K1606
+        .db R_K1606
+M_SMALL                                                       ; the same, without a feedback relay
+        .db R_K2302,R_K2306,R_K2307,R_K1302,R_K1201,R_K1609,R_K1605,ADC_IN_DCOUT+$80
+M_SMALL10                                                     ; the same with K1610
+        .db R_K1610,R_K2302,R_K2306,R_K2307,R_K1302,R_K1201,R_K1609,R_K1605,ADC_IN_DCOUT+$80
+M_SHUNT                                                       ; 0.83 uA through R1605 and R1607: N22 drives the 0 socket; x8.5
+        .db R_K2302,R_K2306,R_K2307,R_K1302,R_K1201,R_K1604,ADC_IN_DCOUT+$80
+M_LO                                                          ; 10 uA with K1608, but measure the 0 socket
+        .db R_K1608,R_K2305,R_K2304,R_K1302,R_K1201,R_K1605,ADC_IN_LO+$80
+M_LIMIT                                                       ; 46 uA: -8.3 V through R1205, with K1606
+        .db R_K2305,R_K1302,R_K1201,R_K1609,R_K1605,R_K1606,ADC_IN_DCOUT+$80
+M_AC1                                                         ; 0.47 V DC to the AC amplifier, x1, and N25
+        .db R_K2302,R_K2306,R_K2307,R_K1302,R_K1401,R_K1402,R_K1403,R_K1404,ADC_IN_RMS+$80
+M_AC10                                                        ; -8.3 V to the AC amplifier, x0.1, and N25
+        .db R_K1405
+M_AC                                                          ; the same, without a range relay
+        .db R_K2305,R_K2302,R_K1302,R_K1401,R_K1402,R_K1403,ADC_IN_RMS+$80
+
+;**********************
+; Read address A of this page. Output: A
+MeasByte
+        MOVP       A,@A
+        RET

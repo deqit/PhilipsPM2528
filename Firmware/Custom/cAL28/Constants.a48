@@ -87,7 +87,7 @@ REL_ON          .EQ     %0101           ; stopped, relay on: bit 2 lights the la
 ;**********************
 ; Global Settings
 TEST_N1         .EQ     1               ; the motherboard N1: after TEST_LAST, if MENU_N1 = 1 (Main1.a48, Main2.a48)
-TEST_REL        .EQ     2               ; the relay test: after N1
+TEST_REL        .EQ     2               ; the relay test, if MENU_REL = 1 (Main3.a48)
 KEY_LONG_TICKS  .EQ     100             ; long press: main-loop passes (about 10 ms each) = 1 second
 
 ;**********************
@@ -97,7 +97,7 @@ KEY_UP          .EQ     %00000010       ; row P51
 KEY_DOWN        .EQ     %00000100       ; row P52
 KEY_AUTO        .EQ     %00001000       ; row P53
 KEY_LONG        .EQ     %00010000       ; added to the key in K_EVENT: long press
-KEY_MAN         .EQ     %00100000       ; column P43, row P50: relay on / off (relay test, only in cAL28-2)
+KEY_MAN         .EQ     %00100000       ; column P43, row P50: relay on / off (relay test, only in cAL28-3)
 KEY_INT         .EQ     %01000000       ; column P43, row P52: stop and start the conversions
 KEY_HR          .EQ     %10000000       ; column P43, row P53: HSM on / off
 
@@ -106,6 +106,10 @@ KEY_HR          .EQ     %10000000       ; column P43, row P53: HSM on / off
         .in ../_common/Segments.a48
 
 SEG_R           .EQ     %00101111       ; r: e, g
+SEG_O           .EQ     %00100011       ; o: c, d, e, g
+SEG_BARS        .EQ     %00110110       ; three bars: a, d, g
+SEG_BAR_LOW     .EQ     %01110111       ; and-mask: adds the low bar, d
+SEG_BAR_HIGH    .EQ     %01111110       ; and-mask: adds the high bar, a
 
 ; The name on the splash screen (../_common/SplashText.a48); the last digit, SPLASH_6, is in Main1.a48 and Main2.a48
 SPLASH_1        .EQ     SEG_C
@@ -116,6 +120,7 @@ SPLASH_5        .EQ     SEG_8
 
 ;**********************
 ; Decimal points (WritePoints), 0 = on
+POINT_1         .EQ     %00001110       ; P70: only the point behind the first digit (relay test)
 POINT_2         .EQ     %00001101       ; P71: only the point behind the second digit (test)
 POINT_2_3       .EQ     %00001001       ; P71 and P72: behind the card and behind the step (test)
 POINT_RATIO     .EQ     %00000001       ; P71, P72 and P73: also behind the first result digit (test N22)

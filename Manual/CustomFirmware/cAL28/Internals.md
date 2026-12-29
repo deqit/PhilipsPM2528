@@ -7,16 +7,16 @@
 
 How the cAL28 Testrom works inside. The source is in the folder `Firmware/Custom/cAL28` of this repository. How to use the testrom is in the [Manual](Manual.md).
 
-## Two versions
-cAL28-1 and cAL28-2 are built from the same folder. `Main1.a48` and `Main2.a48` only say which cards are in the menu and which files go where; everything outside the folder `Tests`, and most of `Tests/Shared`, is used by both. So after a change in a shared file, build both.
+## Three versions
+cAL28-1, cAL28-2 and cAL28-3 are built from the same folder. `Main1.a48`, `Main2.a48` and `Main3.a48` only say which cards are in the menu and which files go where; everything outside the folder `Tests`, and most of `Tests/Shared`, is shared. So after a change in a shared file, build all three.
 
-Every test has its own folder in `Tests`, with `Test_Nxx.a48` as the main file: the description, the constants, Init and Step. A step with its own code has its own file, such as `Test_N21_Step5.a48`; steps that only differ in a table share one file. `Tests/Shared` holds the code for all tests. The place in the ROM is the order of the includes in `Main1.a48` and `Main2.a48`.
+Every test has its own folder in `Tests`, with `Test_Nxx.a48` as the main file: the description, the constants, Init and Step. A step with its own code has its own file, such as `Test_N21_Step5.a48`; steps that only differ in a table share one file. `Tests/Shared` holds the code for all tests. The place in the ROM is the order of the includes in the main file.
 
-| | cAL28-1 | cAL28-2 |
-| - | - | - |
-| Main file | `Main1.a48` | `Main2.a48` |
-| Tests | N20, N21, N22, N23 | N24, N25, N1, relay test |
-| Choice of the test | `Tests/Shared/Dispatch1.a48`, `Tests/Shared/Dispatch1_High.a48` | `Tests/Shared/Dispatch2.a48`, `Tests/Shared/Dispatch2_High.a48` |
+| | cAL28-1 | cAL28-2 | cAL28-3 |
+| - | - | - | - |
+| Main file | `Main1.a48` | `Main2.a48` | `Main3.a48` |
+| Tests | N20, N21, N22, N23 | N24, N25, N1 | Relay test |
+| Choice of the test | `Tests/Shared/Dispatch1.a48`, `Tests/Shared/Dispatch1_High.a48` | `Tests/Shared/Dispatch2.a48`, `Tests/Shared/Dispatch2_High.a48` | `Tests/Shared/Dispatch3.a48` |
 
 | Shared file | Contents |
 | - | - |
@@ -54,7 +54,7 @@ flowchart TD
     REL --> IND["InitIndicators<br/>all LEDs off, keyboard columns low"]
     IND --> KEYS["InitKeys<br/>no key down"]
     KEYS --> CLK["ENT0 CLK<br/>2 MHz ADC clock on T0"]
-    CLK --> SPL["Splashscreen<br/>text, then cAL281 or cAL282 for 2 s"]
+    CLK --> SPL["Splashscreen<br/>text, then cAL281, cAL282 or cAL283 for 2 s"]
     SPL --> MENU["MenuEnter<br/>first card"]
     MENU --> LOOP["Main loop, every 10 ms"]
     LOOP --> WD["PulseWatchdog"]
@@ -82,7 +82,7 @@ stateDiagram-v2
 The routines in `_common` are described on the [Internals](../dIAG28/Internals.md) page of the dIAG28 Testrom.
 
 ## Keys
-`KeyScan` reads two columns of the [keyboard](../../Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (INT and HR, in cAL28-2 also MAN). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
+`KeyScan` reads two columns of the [keyboard](../../Hardware/N2/Operation.md#the-keyboard): P60 (OFFSET, UP, DOWN and AUTO) and P43 (INT and HR, in cAL28-3 also MAN). `KeyTask` turns that into at most one event per pass, in `K_EVENT`:
 
 | Event | When |
 | - | - |
@@ -95,7 +95,7 @@ The press that starts a test can't become a long press: `MenuTask` clears the ho
 
 `IntLamp` (`HelperRoutines.a48`) follows right after that and writes the lamp in the INT key (D201 P70). It is on during every step that measures by itself: always when a test runs, except in step 1 of tests N22, N24 and N25, and while the conversions are stopped.
 
-`StopKey` (`Tests/Shared/StopKey.a48`) handles the INT key for all tests. `MenuTask` calls it on every pass, before the step of the test. While `K_STOP` is 1, `MenuTask` only calls the test when there is a key event. A test never converts while a key is down, so nothing is measured, and the tests need no code of their own for it. At the start, `StopResume` (`Tests/Shared/StopResume.a48`) drops the unfinished average, and puts the relays and the input back for the first conversion of a new one.
+`StopKey` (`Tests/Shared/StopKey.a48`) handles the INT key for all tests, except the relay test: that one has its own use for the key, so `StopKey` is not in cAL28-3. `MenuTask` calls it on every pass, before the step of the test. While `K_STOP` is 1, `MenuTask` only calls the test when there is a key event. A test never converts while a key is down, so nothing is measured, and the tests need no code of their own for it. At the start, `StopResume` (`Tests/Shared/StopResume.a48`) drops the unfinished average, and puts the relays and the input back for the first conversion of a new one.
 
 `WriteFunction` writes the function LED (D202 P5) and the unit lamp (D202 P4) in one go, from a `LAMP_*` value in `Constants.a48`. A test calls it when a step starts; `InitIndicators` switches both off when the menu appears.
 
@@ -190,13 +190,21 @@ Test N1 (`Tests/Test_N01/Test_N01.a48`) is mostly a table with the relay setting
 Step 3 of test N1 (`Tests/Test_N01/Test_N01_Step3.a48`) has its own measuring routine, because 30 mV is only 600 clock pulses in HSM. It takes 8 conversions without HSM of the zero of N22 (line `T01_ZERO` of the table) and 8 of the range; `T01_HALF` tells which half it is. The difference minus 24 000 is the deviation, and × 5 / 12 makes that 0.01 %.
 
 ### Relay test
-The [relay test](TestRelays.md) (`Tests/Test_Relays`) is in bank 0 of cAL28-2, and doesn't use the ADC. Its number in `T_NUMBER` is 2 (`TEST_REL`), and `StopKey` leaves its keys alone.
+The [relay test](TestRelays.md) (`Tests/Test_Relays`) is the only test in cAL28-3, mostly in bank 0. `MENU_REL` in the main file makes the menu show just this one. The first part doesn't use the ADC. Its number in `T_NUMBER` is 2 (`TEST_REL`).
 
 - `RelayTable.a48` has three bytes per relay: the number in two parts, and one byte with the expander, the port and the value that switches it on.
-- `RelOff` writes all relay ports with every relay off, `RelOn` writes the one port of the relay on the display. `RelStep` always calls `RelOff` before it goes to another relay.
+- `RelOff` writes all relay ports with every relay off, `RelAdd` switches one relay on and leaves the others as they are, `RelOn` does that for the relay on the display. `RelStep` always calls `RelOff` before it goes to another relay.
 - A run has four phases of 50 passes per relay: off, on, off, on.
 - `K_STOP` holds `REL_RUN`, `REL_OFF` or `REL_ON`. `IntLamp` writes it to the lamps, so INT and MAN follow by themselves.
 - A press on AUTO switches the relay off at once, before the long press leads to the menu. `MenuEnter` closes K2201 and K2202, and those must not be closed together with K1609.
+
+The second part (OFFSET) lets the meter measure. `M_MODE` = 1 means that `RelStep` hands over to `MeasStep`.
+
+- `MeasureTable_High.a48` has six bytes per relay: its place in `RelTable`, the path, and the lowest and highest good voltage in mV (BCD). `M_INVERSE` marks a relay that must make the voltage wrong, `M_SLOW` a path through N25.
+- `MeasurePaths.a48` has the paths: a list of relays, and the ADC input at the end. K1305 has its own entry after the last line of `RelTable`, because it shares the line of K1304.
+- `MeasPath` closes the whole path except the relay itself, `RelOn` adds that one. So only the relay under test switches between the two measurements.
+- After 1 s, or 2.5 s with N25 in the path, `MeasConvert` converts with HSM, until two conversions in a row are good, or sixteen have been done. `MeasTimes5` turns the counts into mV.
+- The parts are spread over the free space, in the order of `Main3.a48`. `RelAddHigh`, `MeasTimes5` and the table of limits are in bank 1.
 
 ## Memory
 ### Internal RAM
@@ -230,34 +238,35 @@ Only one test runs at a time, so all tests share the status cells, as in the [dI
 The code uses readable names for the cells, such as `S_SUM` for 04 and 05. Names that more than one test uses are in `Constants.a48`; the others, such as `T20_DIGITA` and `T25_HALF`, are in the file of the test.
 
 ### Program memory
-| Address | cAL28-1 | cAL28-2 |
-| - | - | - |
-| 0x000 | Reset, boot, main loop, initialisation, delays, 16-bit arithmetic, step 4 of test N21 | The same, without test N21 |
-| 0x100 | Keys, choice of the test, mains sync, splash screen | Keys, choice of the test |
-| 0x200 | 7-segment table, display, menu, text of the splash screen | 7-segment table, display, menu |
-| 0x300 | Conversions, start of a result | The same |
-| 0x400 | Test N20 | Result on the display, splash screen and its text |
-| 0x500 | Test N20 | Relay test |
-| 0x600 | Test N21 | Table of the relays |
-| 0x700 | Test N21, result on the display | Free |
-| 0x800 | Bank 1: choice of the test, calls to bank 0, test N22 | Bank 1: choice of the test, calls to bank 0, ratio |
-| 0x900 | Test N22, the INT key | Reading and arithmetic |
-| 0xA00 | Test N22, ratio | Measuring in pairs: sum and result |
-| 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys; the key OFFSET; result of step 6 of test N25 |
-| 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays, start after a stop |
-| 0xD00 | Measuring in pairs: conversions; step keys | Test N25 |
-| 0xE00 | Test N23, step 5 of test N21 | Step 3 of test N1 |
-| 0xF00 | Step 4 of test N20 | Test N1, the INT key |
+| Address | cAL28-1 | cAL28-2 | cAL28-3 |
+| - | - | - | - |
+| 0x000 | Reset, boot, main loop, initialisation, delays, 16-bit arithmetic, step 4 of test N21 | The same, without test N21 | The same, without test N21; setting a path |
+| 0x100 | Keys, choice of the test, mains sync, splash screen | Keys, choice of the test | Keys, choice of the test, comparing a voltage |
+| 0x200 | 7-segment table, display, menu, text of the splash screen | 7-segment table, display, menu | 7-segment table, display, menu |
+| 0x300 | Conversions, start of a result | The same | Conversions, sum of a pair of digits |
+| 0x400 | Test N20 | Result on the display, splash screen and its text | Splash screen and its text; relay test: voltage on the display, start of a measurement |
+| 0x500 | Test N20 | Free | Relay test: listening |
+| 0x600 | Test N21 | Free | Tables of the relays and the paths |
+| 0x700 | Test N21, result on the display | Free | Relay test: measuring |
+| 0x800 | Bank 1: choice of the test, calls to bank 0, test N22 | Bank 1: choice of the test, calls to bank 0, ratio | Bank 1: table of the limits |
+| 0x900 | Test N22, the INT key | Reading and arithmetic | Switching one relay on, counts to mV |
+| 0xA00 | Test N22, ratio | Measuring in pairs: sum and result | Free |
+| 0xB00 | Reading and arithmetic | Measuring in pairs: conversions; step keys; the key OFFSET; result of step 6 of test N25 | Free |
+| 0xC00 | Measuring in pairs: sum and result | Test N24, AC relays, start after a stop | Free |
+| 0xD00 | Measuring in pairs: conversions; step keys | Test N25 | Free |
+| 0xE00 | Test N23, step 5 of test N21 | Step 3 of test N1 | Free |
+| 0xF00 | Step 4 of test N20 | Test N1, the INT key | Free |
 
 Each block starts on a new page of 256 bytes, because the conditional jumps of the 8048 can't leave their page. How calls between the two banks work is described for the [dIAG28 Testrom](../dIAG28/Internals.md#two-rom-banks).
 
 ## Building
-The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware/Custom` in VS Code: the default build task ("Assemble all") builds both versions and the dIAG28 Testrom, and there is a separate task for each one. Each one gives two files of exactly 2 KB, next to the source:
+The code is written for sbasm 3 (`.cr 8048`). Open the folder `Firmware/Custom` in VS Code: the default build task ("Assemble all") builds the three versions and the dIAG28 Testrom, and there is a separate task for each one. Each one gives two files of exactly 2 KB, next to the source:
 
 | Source | Socket D1810 | Socket D1813 |
 | - | - | - |
 | `Main1.a48` | `cal28-1_lo.bin` | `cal28-1_hi.bin` |
 | `Main2.a48` | `cal28-2_lo.bin` | `cal28-2_hi.bin` |
+| `Main3.a48` | `cal28-3_lo.bin` | `cal28-3_hi.bin` |
 
 The two files of a version belong together: always program both from the same build. After a change in `Firmware/Custom/_common`, build the dIAG28 Testrom again as well.
 

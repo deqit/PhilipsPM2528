@@ -1,11 +1,12 @@
 ;****************************************************************************************
-; The relay test. Display: "rL" and the number of a relay; the point behind "rL" is on while the relay is energised.
+; The relay test. Display: "r" and the number of a relay; the point behind "r" is on while the relay is energised.
 ; All relays are off, and at most one line of the relay drivers is on. So no combination can short anything (K1609
 ; with K2201 and K2202 would short N22), and every click belongs to the number on the display.
 ;   INT         run: every relay goes on twice, 2 s per relay, round and round. Again: stop at this relay
 ;   UP / DOWN   next / previous relay; a run goes on from there
 ;   MAN         stop the run and switch this relay on; again: off
 ;   AUTO        relay off; long: back to the menu
+;   OFFSET      let the meter measure the contacts: Measure.a48. Again: back to this
 ; The lamps of INT (run) and MAN (relay on) follow K_STOP: see IntLamp. In bank 0.
 ; Relays that share a line switch together; the display shows the lowest number.
 ;****************************************************************************************
@@ -17,6 +18,8 @@ REL_PHASE       .EQ     50              ; passes (0.5 s) per phase
 ; Start: the first relay, off.
 ; Destroys: A, C, R0-R7
 RelInit
+        MOV        R0,#M_MODE
+        MOV        @R0,#0
         MOV        R0,#K_STOP
         MOV        @R0,#REL_OFF
         MOV        R0,#S_STEP
@@ -35,6 +38,14 @@ RelStart
         MOV        R0,#S_WAIT
         MOV        @R0,#REL_PHASE
         CALL       RelOff
+        MOV        R0,#M_BARS
+        MOV        @R0,#SEG_BLANK                             ; nothing is measured here: no bars
+        JMP        RelShow                                    ; returns to our caller
+
+;**********************
+; The number of relay S_STEP in R4-R7, 7-segment codes.
+; Destroys: A, C, R0-R3
+RelDigits
         MOV        A,#1
         CALL       RelRead
         CALL       TwoDigits
@@ -49,17 +60,21 @@ RelStart
         MOV        R4,A
         MOV        A,R3
         MOV        R5,A
-        MOV        R2,#SEG_R
-        MOV        R3,#SEG_L
-        JMP        Update7SegmentDisplay                      ; returns to our caller
+        RET
 
 ;**********************
 ; Every pass.
 ; Destroys: A, C, R0-R7
 RelStep
+        MOV        R0,#M_MODE
+        MOV        A,@R0
+        JZ         .listen
+        JMP        MeasStep                                   ; returns to our caller
+.listen
         MOV        R0,#K_EVENT
         MOV        A,@R0
         JB4        .run                                       ; long press: no meaning here
+        JB0        .measure                                   ; OFFSET
         JB1        .next
         JB2        .previous
         JB3        .off                                       ; AUTO, before its long press: K1609 opens before the menu closes K2201
@@ -85,6 +100,8 @@ RelStep
         JMP        RelOn                                      ; returns to our caller
 .done
         RET
+.measure
+        JMP        MeasStart                                  ; returns to our caller
 
 .next
         MOV        R0,#S_STEP
@@ -154,35 +171,14 @@ RelOff
 
 ;**********************
 ; Relay S_STEP on, and the point. All others must be off.
-; Destroys: A, R0, R1
+; Destroys: A, C, R0-R2
 RelOn
-        MOV        A,#2
-        CALL       RelRead
-        MOV        R1,A
-        ANL        A,#%11000000                               ; the expander, to P24 and P25
-        RR         A
-        RR         A
-        ORL        A,#%11001111
-        OUTL       P2,A
-        MOV        A,R1
-        JB5        .p67
-        JB4        .p5
-        MOVD       P4,A
-        JMP        .written
-.p5
-        MOVD       P5,A
-        JMP        .written
-.p67
-        JB4        .p7
-        MOVD       P6,A
-        JMP        .written
-.p7
-        MOVD       P7,A
-.written
-        ANL        P2,#%00001111                              ; deselect all expanders
-        MOV        A,#POINT_2
+        MOV        R0,#S_STEP
+        MOV        A,@R0
+        MOV        R2,A
+        CALL       RelAdd
+        MOV        A,#POINT_1
         JMP        WritePoints                                ; returns to our caller
-
 ;**********************
 ; The menu: "cAL.rEL". The end of MenuShow.
 ; Destroys: A, R1-R7

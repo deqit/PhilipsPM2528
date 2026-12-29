@@ -1,0 +1,102 @@
+;****************************************************************************************
+; Measuring the relays (Measure.a48): the conversion. Bank 0; must stay in one page (conditional jumps).
+;****************************************************************************************
+;**********************
+; One conversion with HSM, into M_OPEN or M_CLOSED, and compare it with MeasTable.
+; Output: A = 0: broken off by a key, nothing changed. Else C = 1: as it should be in this phase: with the relay on
+; between the two limits, with the relay off not; the other way round for a row with M_INVERSE.
+; Destroys: A, C, R0-R7
+MeasConvert
+        CALL       AdcConvert
+        MOV        R0,#A_FLAGS
+        MOV        A,@R0
+        XRL        A,#ADC_KEY
+        JZ         .key
+        MOV        R7,#MV_OVER
+        MOV        A,@R0
+        JB1        .ready
+        JMP        .store
+.ready
+        MOV        R7,#MV_MINUS
+        JB2        .times5
+        MOV        R7,#MV_PLUS
+.times5
+        SEL        MB1
+        CALL       MeasTimes5
+        SEL        MB0
+        JNC        .store
+        MOV        R7,#MV_OVER
+.store
+        CALL       MeasCell
+        MOV        A,R7
+        MOV        @R0,A
+        INC        R0
+        MOV        R1,#A_READ
+        MOV        A,@R1
+        MOV        @R0,A
+        MOV        R3,A
+        INC        R0
+        INC        R1
+        MOV        A,@R1
+        MOV        @R0,A
+        MOV        R2,A                                       ; R3:R2 = mV
+        MOV        R4,#0                                      ; 1 = between the limits
+        MOV        A,R7
+        XRL        A,#MV_OVER                                 ; the polarity doesn't matter
+        JZ         .compared
+        MOV        R5,#2
+        CALL       MeasBelow
+        JC         .compared                                  ; below the lowest
+        MOV        R5,#4
+        CALL       MeasBelow
+        JNC        .compared
+        MOV        R4,#1
+.compared
+        MOV        R0,#S_PHASE                                ; MP_OPEN = 1: must be outside, MP_CLOSED = 2: inside
+        MOV        A,@R0
+        XRL        A,R4
+        MOV        R4,A
+        CLR        A
+        CALL       MeasRead
+        JB7        .inverse
+        MOV        A,R4
+        JMP        .result
+.inverse
+        MOV        A,R4
+        CPL        A
+.result
+        RRC        A                                          ; bit 0 = 1: good
+        MOV        A,#1
+.key
+        RET
+
+;**********************
+; C = 1: R3:R2 is below the limit in column R5 and R5 + 1 of the row. BCD compares like binary.
+; Destroys: A, R0, R1, R6
+MeasBelow
+        MOV        A,R5
+        INC        A
+        CALL       MeasRead
+        MOV        R6,A
+        MOV        A,R5
+        CALL       MeasRead
+        XCH        A,R6
+        MOV        R1,A                                       ; the limit is in R6:R1
+        MOV        A,R2                                       ; not value + limit carries when the limit is the larger one
+        CPL        A
+        ADD        A,R1
+        MOV        A,R3
+        CPL        A
+        ADDC       A,R6
+        RET
+
+;**********************
+; R0 = the cells of this phase. Destroys: A
+MeasCell
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        MOV        R0,#M_OPEN
+        JB0        .open
+        MOV        R0,#M_CLOSED
+.open
+        RET

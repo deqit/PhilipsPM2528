@@ -1,4 +1,4 @@
-# Assemble all testroms: dIAG28, cAL28-1 and cAL28-2. Stops at the first one with an error.
+# Assemble all testroms: dIAG28, cAL28-1, cAL28-2 and cAL28-3. Stops at the first one with an error.
 #
 # Used by the Build and Flash buttons and by the task 'Assemble all' in VS Code.
 
@@ -13,6 +13,7 @@ $testroms = @(
     @{ Name = 'dIAG28';  Folder = 'dIAG28'; Main = 'Main.a48' }
     @{ Name = 'cAL28-1'; Folder = 'cAL28';  Main = 'Main1.a48' }
     @{ Name = 'cAL28-2'; Folder = 'cAL28';  Main = 'Main2.a48' }
+    @{ Name = 'cAL28-3'; Folder = 'cAL28';  Main = 'Main3.a48' }
 )
 
 foreach ($testrom in $testroms) {

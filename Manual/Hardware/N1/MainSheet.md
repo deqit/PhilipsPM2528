@@ -76,6 +76,9 @@ X1004 takes the logic winding TR1D: its ends TR1.13 (pin 4) and TR1.15 (pin 5) g
 ### Current shunts
 K1601-K1603 select the taps of shunt R1604, so each mA range gives a usable voltage; K1604 passes it (through R1605) to N22 HI. For the µA ranges, K1606-K1608 and K1610 connect N22's output (**N22_HIOUT1**) to R1608-R1614, and K1605 passes the voltage at R1615 to N22 HI. K1304/K1305 tie the shunt networks to measuring zero, K1609 ties N22 LO (the 0 socket) to it. Both paths reach N22 HI through R1607 (20k5).
 
+> [!NOTE]
+> **R1615:** the Philips drawing (Fig 7.4) gives 5k11, the parts list 5K9. The reference unit has 5.9 kΩ, so the schematic shows 5k9. The ordering code in the parts list is the one of R1614; the one in the schematic is from R2109 and R2111, the same resistor on N21. The value has no influence on the accuracy of the µA ranges.
+
 ![N1 Current shunts](assets/N1_Section_CurrentShunts.png "N1 Current shunts")
 
 ### I offset

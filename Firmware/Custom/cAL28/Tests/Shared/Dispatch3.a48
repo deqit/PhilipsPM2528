@@ -1,0 +1,13 @@
+;****************************************************************************************
+; cAL28-3: hooks for the tests. There is only one: the relay test.
+;****************************************************************************************
+
+;**********************
+; Called once, when a test starts.
+TestInit
+        JMP        RelInit                                    ; returns to our caller
+
+;**********************
+; Called on every main-loop pass (about 10 ms) while a test runs.
+TestStep
+        JMP        RelStep                                    ; returns to our caller

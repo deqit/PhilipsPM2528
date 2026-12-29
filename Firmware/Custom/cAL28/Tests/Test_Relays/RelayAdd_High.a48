@@ -1,0 +1,49 @@
+;****************************************************************************************
+; Switch on one relay, for the relay test. Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; Input: A = the third byte of the relay in RelTable. That value has one bit that differs from all off; the other relays
+; stay as they are. Destroys: A, R1
+RelAddHigh
+        MOV        R1,A
+        ANL        A,#%11000000                               ; the expander, to P24 and P25
+        RR         A
+        RR         A
+        ORL        A,#%11001111
+        OUTL       P2,A
+        MOV        A,R1
+        JB6        .d1702
+        JB5        .p67                                       ; 0 = on
+        JB4        .p5
+        ANLD       P4,A
+        JMP        .done
+.p5
+        ANLD       P5,A
+        JMP        .done
+.p67
+        JB4        .p7
+        ANLD       P6,A
+        JMP        .done
+.p7
+        ANLD       P7,A
+        JMP        .done
+.d1702 ; 1 = on
+        JB5        .orp7
+        JB4        .orp5
+        ORLD       P4,A
+        JMP        .done
+.orp7
+        ORLD       P7,A
+        JMP        .done
+.orp5
+        ANL        A,#%00001111
+        JZ         .k1604
+        ORLD       P5,A
+        JMP        .done
+.k1604 ; the only one with 0 = on
+        MOV        A,#%0111
+        ANLD       P5,A
+.done
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET

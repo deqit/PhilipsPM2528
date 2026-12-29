@@ -7,7 +7,7 @@
 
 The cAL28 Testrom is calibration firmware for the PM2528, developed for this project as the companion of the [dIAG28 Testrom](../dIAG28/README.md). It takes the place of the two original EPROMs, 2514.5 in socket D1810 and 2515.6 in D1813, and helps to check and adjust the analog side of the instrument: the expansion boards N20 to N25 and the motherboard N1. It is a new program, not a modified copy of the original firmware.
 
-The tests don't fit in one pair of EPROMs, so there are two versions: **cAL28-1** for N20 to N23, and **cAL28-2** for N24, N25, N1 and the relays. They look and work the same; only the menu differs. Each test page says which one to use.
+The tests don't fit in one pair of EPROMs, so there are three versions: **cAL28-1** for N20 to N23, **cAL28-2** for N24, N25 and N1, and **cAL28-3** for the relays. They look and work the same; only the menu differs. Each test page says which one to use.
 
 The cAL28 Testrom relies on the digital part: the CPU, the display, the keys and the relay drivers must work. If you're not sure of that, run the dIAG28 Testrom first. The [Custom firmware](../README.md#which-one-to-use) page compares the cAL28 Testrom with the dIAG28 Testrom and the original firmware.
 
@@ -29,7 +29,7 @@ The testrom can't calibrate the meter by itself: the PM2528 stores no calibratio
 | `cAL.n24` | [AC Amplifier](../../Hardware/N24/README.md) | [Offset, gain, frequency response and crest factor](TestN24.md) | cAL28-2 |
 | `cAL.n25` | [RMS Converter](../../Hardware/N25/README.md) | [Offsets, scale, balance, divider and response time](TestN25.md) | cAL28-2 |
 | `cAL.n01` | [Motherboard](../../Hardware/N1/README.md) | [DC input divider and current ranges](TestN01.md) | cAL28-2 |
-| `cAL.rEL` | All relays | [Switches the relays one by one](TestRelays.md) | cAL28-2 |
+| `cAL.rEL` | All relays | [Switches the relays one by one, and measures most of them](TestRelays.md) | cAL28-3 |
 
 The AC trimmers on N1 are part of test N24. The options N26 and N27 have no test of their own, because the reference unit doesn't have these cards; the relay test does switch their relays.
 
@@ -44,7 +44,7 @@ The AC trimmers on N1 are part of test N24. The options N26 and N27 have no test
 | [Test N24](TestN24.md) | The AC Amplifier: hold still for the scope, the gain and the frequency response on four ranges, and the crest factor detector |
 | [Test N25](TestN25.md) | The RMS Converter: hold still for the DMM, scale, balance, a small signal, the output divider and the response time |
 | [Test N1](TestN01.md) | The motherboard: the DC input divider and the current ranges |
-| [Relay test](TestRelays.md) | All relays one by one: listen, or measure at the contact |
+| [Relay test](TestRelays.md) | All relays one by one: listen, measure at the contact, or let the meter measure |
 | [Internals](Internals.md) | How the firmware works: program flow, keys, conversions, memory map and building |
 
 ---

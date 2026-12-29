@@ -1,0 +1,39 @@
+;****************************************************************************************
+; Measuring the relays (Measure.a48): show a voltage. Bank 0; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; "o" (relay open) or "c" (closed), and the voltage in mV with its sign; "----" and the arrow: overload. Input: A = M_VIEW.
+; Destroys: A, C, R0-R7
+MeasVoltage
+        MOV        R2,#SEG_O
+        MOV        R0,#M_OPEN
+        JB0        .cell
+        MOV        R2,#SEG_C
+        MOV        R0,#M_CLOSED
+.cell
+        MOV        A,@R0
+        CALL       WriteSign
+        MOV        A,@R0
+        MOV        R3,#SEG_BLANK
+        MOV        R4,#SEG_BLANK
+        JZ         .same                                      ; not measured yet
+        MOV        R4,#SEG_DASH
+        JB3        .same
+        INC        R0
+        MOV        A,@R0
+        CALL       MeasPair
+        MOV        A,R6
+        MOV        R4,A
+        MOV        A,R7
+        MOV        R5,A
+        INC        R0
+        MOV        A,@R0
+        CALL       MeasPair
+        JMP        Update7SegmentDisplay                      ; returns to our caller
+.same
+        MOV        A,R4
+        MOV        R5,A
+        MOV        R6,A
+        MOV        R7,A
+        JMP        Update7SegmentDisplay                      ; returns to our caller

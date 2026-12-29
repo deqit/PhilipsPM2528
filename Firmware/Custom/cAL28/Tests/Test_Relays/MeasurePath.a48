@@ -1,0 +1,54 @@
+;****************************************************************************************
+; Measuring the relays (Measure.a48): the path, and the first relay. Bank 0; must stay in one page.
+;****************************************************************************************
+;**********************
+; Set the path of this relay, without the relay itself (S_STEP).
+; Destroys: A, C, R0-R3
+MeasPath
+        CALL       RelOff
+        MOV        A,#1
+        CALL       MeasRead
+        MOV        R3,A                                       ; where the list is
+.relay
+        MOV        A,R3
+        CALL       MeasByte
+        INC        R3
+        JB7        .last
+        MOV        R2,A
+        MOV        R0,#S_STEP
+        XRL        A,@R0
+        JZ         .relay
+        CALL       RelAdd
+        JMP        .relay
+.last
+        ANL        A,#%00001111
+        JMP        AdcSelect                                  ; returns to our caller
+
+;**********************
+; M_ROW = the row of relay S_STEP, or the last one before it. The first row is the first relay, so this always ends.
+; Destroys: A, C, R0, R1
+MeasFind
+        MOV        R0,#M_ROW
+        MOV        @R0,#MEAS_LAST+1
+.row
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        CLR        A
+        CALL       MeasRead
+        ANL        A,#%00111111
+        DEC        A
+        CPL        A
+        MOV        R0,#S_STEP
+        ADD        A,@R0                                      ; carry: S_STEP is this relay or a later one
+        MOV        R0,#M_ROW
+        JNC        .row
+        RET
+
+;**********************
+; Column A (0-5) of row M_ROW in MeasTable. Output: A. Destroys: C, R0, R1
+MeasRead
+        SEL        MB1
+        CALL       MeasReadHigh
+        SEL        MB0
+        RET

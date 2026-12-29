@@ -8,7 +8,8 @@
 
 TEST_FIRST      .EQ     20              ; first card in the menu
 TEST_LAST       .EQ     23              ; last expansion card in the menu
-MENU_N1         .EQ     0               ; 1 = N1 and the relay test in the menu, after TEST_LAST
+MENU_N1         .EQ     0               ; 1 = N1 in the menu, after TEST_LAST
+MENU_REL        .EQ     0               ; 1 = only the relay test in the menu (cAL28-3)
 
         .in Constants.a48                                     ; RAM-map, other global constants
 SPLASH_6        .EQ     SEG_1           ; splash screen: "cAL281"

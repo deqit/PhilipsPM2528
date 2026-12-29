@@ -1,0 +1,38 @@
+;****************************************************************************************
+; Measuring the relays: from counts to mV. Bank 1; must stay in one page (conditional jumps).
+;****************************************************************************************
+
+;**********************
+; A_READ x 5 (BCD): with HSM one count is 0.05 mV, so the first two bytes are the voltage in mV.
+; Output: C = 1: too large. Destroys: A, R0, R2-R5
+MeasTimes5
+        MOV        R0,#A_READ+2
+        MOV        A,@R0
+        MOV        R2,A
+        DEC        R0
+        MOV        A,@R0
+        MOV        R3,A
+        DEC        R0
+        MOV        A,@R0
+        MOV        R4,A
+        MOV        R5,#4
+.add
+        MOV        R0,#A_READ+2
+        MOV        A,@R0
+        ADD        A,R2
+        DA         A
+        MOV        @R0,A
+        DEC        R0
+        MOV        A,@R0
+        ADDC       A,R3
+        DA         A
+        MOV        @R0,A
+        DEC        R0
+        MOV        A,@R0
+        ADDC       A,R4
+        DA         A
+        MOV        @R0,A
+        JC         .done
+        DJNZ       R5,.add
+.done
+        RET

@@ -1,0 +1,88 @@
+; cAL28-3 Testrom for the Philips PM2528: calibration of the analog cards. This ROM: the relay test; the others: Main1.a48 and Main2.a48.
+; Start, menu, display, keys and ADC are shared with the other ROMs: a change there needs a new build of all.
+; Using sbasm30312 (https://www.sbprojects.net/sbasm/)
+        .cr 8048
+        .TF cal28-3_lo.bin,BIN                                ; bank 0: D1810, $000-$7FF (bank 1: see below)
+
+        .or $0000
+
+TEST_FIRST      .EQ     2               ; the relay test
+TEST_LAST       .EQ     2               ; the only test
+MENU_N1         .EQ     0               ; 1 = N1 in the menu, after TEST_LAST
+MENU_REL        .EQ     1               ; 1 = only the relay test in the menu (cAL28-3)
+
+        .in Constants.a48                                     ; RAM-map, other global constants
+        .in Tests/Test_Relays/MeasureConstants.a48
+SPLASH_6        .EQ     SEG_3           ; splash screen: "cAL283"
+        .in Start.a48                                         ; vectors, start and main loop
+
+;****************************************************************************************
+; Conditional jumps must stay in their page (256 bytes).
+; Fixed: $0200, the 7-segment table (_common/Display.a48).
+        .in ../_common/Init.a48
+        .in HelperRoutines.a48
+        .in Tests/Test_Relays/MeasurePath.a48
+        .DO *>$0100
+        .ER F,MeasurePath.a48 runs past its page
+        .FI
+        .no $0100                                             ; page start
+        .in Keyboard.a48
+        .in Tests/Shared/Dispatch3.a48
+        .in Tests/Test_Relays/MeasureConvert.a48
+        .DO *>$0200
+        .ER F,MeasureConvert.a48 runs past its page
+        .FI
+        .in ../_common/Display.a48
+        .in Menu.a48
+        .no $0300                                             ; page start
+        .in Adc.a48
+        .in Tests/Test_Relays/MeasurePair.a48
+        .DO *>$0400
+        .ER F,MeasurePair.a48 runs past its page
+        .FI
+        .no $0400                                             ; page start
+        .in ../_common/Splashscreen.a48
+        .in ../_common/SplashText.a48
+        .in Tests/Test_Relays/MeasureVoltage.a48
+        .in Tests/Test_Relays/Measure.a48
+        .DO *>$0500
+        .ER F,Measure.a48 runs past its page
+        .FI
+        .no $0500                                             ; page start
+        .in Tests/Test_Relays/Test_Relays.a48
+        .DO *>$0600
+        .ER F,Test_Relays.a48 runs past its page
+        .FI
+        .no $0600                                             ; page start
+        .in Tests/Test_Relays/RelayTable.a48
+        .in Tests/Test_Relays/MeasurePaths.a48
+        .DO *>$0700
+        .ER F,MeasurePaths.a48 runs past its page
+        .FI
+        .no $0700                                             ; page start
+        .in Tests/Test_Relays/MeasureStep.a48
+        .DO *>$0800
+        .ER F,MeasureStep.a48 runs past its page
+        .FI
+        .no $0800,$00                                         ; fill the 2716
+
+;****************************************************************************************
+; Bank 1: the second ROM, D1813, $800-$FFF, in its own file. The sbasm 8048 overlay only knows
+; $000-$7FF, so the addresses start at $0000 again: the listing shows $000 for $800.
+; JMP and CALL go to the bank of the last SEL MBx, and sbasm doesn't check that:
+; - bank 0 calls bank 1:   SEL MB1, CALL, SEL MB0 (RET restores the address, not the MB setting)
+; - bank 1 calls bank 0:   SEL MB0, CALL, SEL MB1
+; Code in bank 0 always runs with MB0 selected, code in bank 1 with MB1.
+        .TF cal28-3_hi.bin,BIN                                ; before .or: .or closes an open BIN file
+        .or $0000
+        .in Tests/Test_Relays/MeasureTable_High.a48
+        .DO *>$0100
+        .ER F,MeasureTable_High.a48 runs past its page
+        .FI
+        .no $0100                                             ; page start
+        .in Tests/Test_Relays/RelayAdd_High.a48
+        .in Tests/Test_Relays/MeasureTimes5_High.a48
+        .DO *>$0200
+        .ER F,MeasureTimes5_High.a48 runs past its page
+        .FI
+        .no $0800,$00                                         ; fill the 2716

@@ -9,19 +9,31 @@
 REL_LAST        .EQ     37              ; number of relays (lines) in the table
 
 ;**********************
-; Read the table: column A (0-2) of relay S_STEP. Must stay in the page of the table (MOVP).
-; Output: A. Destroys: C, R0, R1
+; Read the table: column A (0-2) of relay S_STEP, or of relay R2 (RelGet). Must stay in the page of the table (MOVP).
+; Output: A. Destroys: C, R0-R2
 RelRead
-        MOV        R1,A
         MOV        R0,#S_STEP
-        MOV        A,@R0
-        RL         A
-        ADD        A,@R0                                      ; 3 bytes per relay
-        ADD        A,R1
+        XCH        A,@R0
+        MOV        R2,A
+        XCH        A,@R0
+RelGet
+        ADD        A,R2                                       ; 3 bytes per relay
+        ADD        A,R2
+        ADD        A,R2
         ADD        A,#RelTable-3
         MOVP       A,@A
         RET
 
+;**********************
+; Switch relay R2 on; the others stay as they are.
+; Destroys: A, C, R1
+RelAdd
+        MOV        A,#2
+        CALL       RelGet
+        SEL        MB1
+        CALL       RelAddHigh
+        SEL        MB0
+        RET
 RelTable
         .db 12, 1,%01011010                                   ; K1201
         .db 12, 2,%10111011                                   ; K1202
@@ -60,3 +72,5 @@ RelTable
         .db 26, 1,%01111001                                   ; K2601
         .db 26, 2,%01110101                                   ; K2602 + K2603
         .db 26, 4,%01110011                                   ; K2604 + K2605
+; Not a line of its own: only to measure and show the second relay of the line of K1304
+        .db 13, 5,%00111110                                   ; K1305

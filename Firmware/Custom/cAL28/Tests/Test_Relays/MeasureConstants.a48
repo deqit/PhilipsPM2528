@@ -1,0 +1,28 @@
+;****************************************************************************************
+; Measuring the relays (Measure.a48): cells and constants. No code.
+;****************************************************************************************
+
+; Status cells, next to S_STEP (place in RelTable), S_PHASE (MP_*) and S_WAIT
+M_VIEW          .EQ     T_STATUS03      ; what the display shows: 0 = the relay, 1 = open, 2 = closed
+M_BARS          .EQ     T_STATUS04      ; the bars, 7-segment code
+M_TRY           .EQ     T_STATUS05      ; conversions left
+M_HITS          .EQ     T_STATUS06      ; good conversions in a row
+M_OPEN          .EQ     T_STATUS07      ; 3 bytes: state (MV_*) and voltage (mV, BCD) with the relay off
+M_CLOSED        .EQ     T_STATUS10      ; 3 bytes: the same, relay on
+M_ROW           .EQ     T_STATUS13      ; row of MeasTable
+M_MODE          .EQ     T_STATUS14      ; 1 = this part of the test runs
+
+MP_START        .EQ     0               ; set the path, relay off
+MP_OPEN         .EQ     1               ; measure, relay off
+MP_CLOSED       .EQ     2               ; measure, relay on
+MP_DONE         .EQ     3               ; result on the display
+MP_HOLD         .EQ     4               ; a run stopped at a bad relay: waits for a key
+
+MV_PLUS         .EQ     SIGN_PLUS       ; state of a voltage: also the lamp for WriteSign
+MV_MINUS        .EQ     SIGN_MINUS
+MV_OVER         .EQ     MARK_HIGH       ; overload
+MV_NONE         .EQ     SIGN_OFF        ; not measured yet
+
+M_SETTLE        .EQ     100             ; passes (1 s) for the relays and N22
+M_SETTLE_AC     .EQ     250             ; the same with N25 in the path: 2.5 s, also with S2501 at SLOW
+M_TRIES         .EQ     16              ; two good conversions in a row, in at most this many

@@ -1,0 +1,189 @@
+;****************************************************************************************
+; Measuring the relays (Measure.a48): what happens in every pass. Bank 0; must stay in one page.
+;****************************************************************************************
+;**********************
+; Destroys: A, C, R0-R7
+MeasStep
+        MOV        R0,#K_EVENT
+        MOV        A,@R0
+        JB4        .run                                       ; long press: no meaning here
+        JB0        MeasLeave                                  ; OFFSET
+        JB1        .up
+        JB2        .down
+        JB3        .auto
+        JB5        .man
+        JB6        .int
+.run
+        MOV        R0,#S_WAIT
+        MOV        A,@R0
+        JZ         .phase
+        DEC        A
+        MOV        @R0,A
+        RET
+.phase
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JZ         .start
+        JB2        .hold
+        DEC        A
+        JZ         .measure
+        DEC        A
+        JZ         .measure
+        MOV        R0,#K_STOP                                 ; MP_DONE
+        MOV        A,@R0
+        JB0        .again
+        MOV        R0,#M_BARS
+        MOV        A,@R0
+        XRL        A,#SEG_BARS
+        JZ         .up
+        MOV        R0,#K_STOP                                 ; a bad relay: stop the run
+        INC        @R0
+        MOV        R0,#S_PHASE
+        MOV        @R0,#MP_HOLD
+.hold
+        RET
+.again
+        JMP        MeasBegin                                  ; returns to our caller
+
+.start
+        CALL       MeasPath
+        MOV        A,#MP_OPEN
+        JMP        MeasSettle                                 ; returns to our caller
+
+.measure
+        CALL       MeasConvert
+        JZ         .hold                                      ; broken off by a key
+        JC         .good
+        MOV        R0,#M_HITS
+        MOV        @R0,#0
+        MOV        R0,#M_TRY
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        JZ         .next                                      ; not good
+        JMP        AdcWait                                    ; returns to our caller
+.good
+        MOV        R0,#M_HITS
+        INC        @R0
+        MOV        A,@R0
+        JB1        .right
+        JMP        AdcWait                                    ; returns to our caller
+.right
+        MOV        R2,#SEG_BAR_LOW                            ; the bar of this phase
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB0        .bar
+        MOV        R2,#SEG_BAR_HIGH
+.bar
+        MOV        R0,#M_BARS
+        MOV        A,@R0
+        ANL        A,R2
+        MOV        @R0,A
+.next
+        CALL       MeasShow
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB1        .done
+        CALL       RelOn                                      ; only this relay switches
+        MOV        A,#MP_CLOSED
+        JMP        MeasSettle                                 ; returns to our caller
+.done
+        CALL       RelOff
+        MOV        A,#MP_DONE
+        MOV        R1,#M_SETTLE
+        JMP        MeasPhase                                  ; returns to our caller
+
+.auto ; relays off before the menu; a short press only starts again
+        CALL       MeasBegin
+        MOV        R0,#S_WAIT
+        MOV        @R0,#KEY_LONG_TICKS+50
+        RET
+.int
+        MOV        R0,#K_STOP
+        MOV        A,@R0
+        XRL        A,#1
+        MOV        @R0,A
+        MOV        R0,#S_PHASE
+        MOV        A,@R0
+        JB2        .up                                        ; it held a bad relay
+        RET
+.up
+        MOV        R0,#M_ROW
+        MOV        A,@R0
+        INC        @R0
+        XRL        A,#MEAS_LAST
+        JNZ        .row
+        MOV        @R0,#1
+.row
+        JMP        MeasRow                                    ; returns to our caller
+.down
+        MOV        R0,#M_ROW
+        MOV        A,@R0
+        DEC        A
+        MOV        @R0,A
+        JNZ        .row
+        MOV        @R0,#MEAS_LAST
+        JMP        MeasRow                                    ; returns to our caller
+.man
+        MOV        R0,#K_STOP
+        MOV        A,@R0
+        ANL        A,#REL_OFF                                 ; the lamp of MAN off
+        MOV        @R0,A
+        MOV        R0,#M_VIEW
+        MOV        A,@R0
+        INC        @R0
+        JB1        .first
+        MOV        R0,#K_STOP                                 ; and on: IntLamp takes bit 2
+        MOV        A,@R0
+        ORL        A,#%00000100
+        MOV        @R0,A
+        JMP        MeasShow                                   ; returns to our caller
+.first
+        MOV        @R0,#0
+        JMP        MeasShow                                   ; returns to our caller
+
+;**********************
+; OFFSET again: back to the first part, with the same relay. A run goes on.
+; Destroys: A, C, R0-R7
+MeasLeave
+        CLR        A
+        MOV        R0,#M_MODE
+        MOV        @R0,A
+        MOV        R0,#A_MODE
+        MOV        @R0,A
+        CALL       WriteSign                                  ; A = SIGN_OFF
+        MOV        R7,#%00001111                              ; off
+        CALL       MeasLamp
+        MOV        R0,#S_STEP                                 ; K1305 has no line of its own
+        MOV        A,@R0
+        XRL        A,#R_K1305
+        JNZ        .line
+        MOV        @R0,#R_K1304
+.line
+        JMP        RelStart                                   ; returns to our caller
+
+;**********************
+; The display: "r", the relay and the bars, or a voltage. RelShow: always the relay (also for the first part).
+; Destroys: A, C, R0-R7
+MeasShow
+        MOV        R0,#M_VIEW
+        MOV        A,@R0
+        JZ         .relay
+        JMP        MeasVoltage                                ; returns to our caller
+.relay
+        CALL       WriteSign                                  ; off
+RelShow
+        CALL       RelDigits
+        MOV        A,R4                                       ; one place to the left
+        MOV        R3,A
+        MOV        A,R5
+        MOV        R4,A
+        MOV        A,R6
+        MOV        R5,A
+        MOV        A,R7
+        MOV        R6,A
+        MOV        R0,#M_BARS
+        MOV        A,@R0
+        MOV        R7,A
+        MOV        R2,#SEG_R
+        JMP        Update7SegmentDisplay                      ; returns to our caller

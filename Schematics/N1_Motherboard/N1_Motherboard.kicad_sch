@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "Philips PM2528 - N1 (Motherboard)")
-		(date "2026-12-20")
+		(date "2026-12-29")
 		(rev "1.0")
 		(company "D. Kupers")
 	)
@@ -12555,6 +12555,16 @@
 	)
 	(wire
 		(pts
+			(xy 391.16 346.71) (xy 474.98 346.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fd9f9a0-a930-45c1-a20c-05839bef1a9f")
+	)
+	(wire
+		(pts
 			(xy 207.01 43.18) (xy 212.09 43.18)
 		)
 		(stroke
@@ -14212,16 +14222,6 @@
 			(type default)
 		)
 		(uuid "b098e3f7-acc2-4647-af6b-eae0c092f64d")
-	)
-	(wire
-		(pts
-			(xy 391.16 346.71) (xy 474.98 346.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fd9f9a0-a930-45c1-a20c-05839bef1a9f")
 	)
 	(wire
 		(pts
@@ -16724,16 +16724,6 @@
 		(uuid "8668ab21-1214-457c-9936-5e6a22cf34ae")
 	)
 	(label "N26_HFA"
-		(at 391.16 346.71 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8c13f7c1-76f0-4200-a263-ee96f9d1102b")
-	)
-	(label "N26_HFA"
 		(at 320.04 299.72 180)
 		(effects
 			(font
@@ -16752,6 +16742,16 @@
 			(justify left bottom)
 		)
 		(uuid "89fab485-8754-4adb-9d04-241a5952b4eb")
+	)
+	(label "N26_HFA"
+		(at 391.16 346.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c13f7c1-76f0-4200-a263-ee96f9d1102b")
 	)
 	(label "N20_CP"
 		(at 393.7 170.18 180)
@@ -37313,7 +37313,7 @@
 				)
 			)
 		)
-		(property "Value" "5k11"
+		(property "Value" "5k9"
 			(at 241.3 330.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37357,6 +37357,17 @@
 			)
 		)
 		(property "Philips_Value" "5K9 1% 0.4W"
+			(at 241.3 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Philips_PN" "5322 116 50583"
 			(at 241.3 330.2 0)
 			(hide yes)
 			(show_name no)

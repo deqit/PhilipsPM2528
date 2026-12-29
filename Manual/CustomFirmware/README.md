@@ -15,7 +15,7 @@ This part covers the firmware that was developed for this project. It doesn't re
 ## Which one to use
 For a repair, start with the dIAG28 Testrom: the cAL28 Testrom only works when the digital part is good. For the adjustments, go on with the cAL28 Testrom.
 
-There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. The cAL28 Testrom comes in two versions, because its tests don't fit in one pair. One [One ROM](../Tools/Equipment/OneRom.md) can hold them all.
+There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for the sockets D1810 and D1813, so you use one at a time. The cAL28 Testrom comes in three versions, because its tests don't fit in one pair. One [One ROM](../Tools/Equipment/OneRom.md) can hold them all.
 
 | | [Philips](../PhilipsFirmware/README.md) | [dIAG28 Testrom](dIAG28/README.md) | [cAL28 Testrom](cAL28/README.md) |
 | - | - | - | - |
@@ -25,7 +25,7 @@ There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for 
 | Operated with | The front keys, or the IEC bus | A trigger button on **XC20** | The front keys |
 | You need | - | For most tests a signature analyser | For test N20 nothing; a reference meter for N21; a scope and a stable voltage for N22; five resistors for N23; a function generator, a scope and a true rms meter for N24 and N25, and a current source up to 1 A for N1 |
 | Images in `Firmware` | `Philips` | `Custom/dIAG28` | `Custom/cAL28` |
-| Tests | - | 0 to 12, and 99 | cAL28-1: N20 to N23; cAL28-2: N24, N25, N1 and the relays |
+| Tests | - | 0 to 12, and 99 | cAL28-1: N20 to N23; cAL28-2: N24, N25 and N1; cAL28-3: the relays |
 
 ## Files
 | What | Where |

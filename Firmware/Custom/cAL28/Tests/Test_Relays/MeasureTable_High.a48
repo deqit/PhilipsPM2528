@@ -1,0 +1,60 @@
+;****************************************************************************************
+; The relays that the meter can measure (Measure.a48), in the order of their numbers. Bank 1.
+; A path has everything but the relay itself; when that is in the list too, it is skipped.
+; Per row: the relay, its path, and the lowest and highest good voltage in mV (BCD, about 30 % below and above the
+; calculated value). M_INVERSE: the voltage must be good with the relay OFF, and wrong with the relay on.
+; M_SLOW: N25 is in the path and needs more time (M_SETTLE_AC).
+;****************************************************************************************
+
+M_INVERSE       .EQ     %10000000
+M_SLOW          .EQ     %01000000
+MEAS_LAST       .EQ     33              ; number of rows
+
+;**********************
+; Column A (0-5) of row M_ROW. Must stay in the page of the table (MOVP). Output: A. Destroys: C, R0, R1
+MeasReadHigh
+        MOV        R1,A
+        MOV        R0,#M_ROW
+        MOV        A,@R0
+        RL         A
+        ADD        A,@R0
+        RL         A                                          ; row x 6
+        ADD        A,R1
+        ADD        A,#MeasTable-6
+        MOVP       A,@A
+        RET
+
+MeasTable
+        .db R_K1201,M_CURRENT8\256,$08,$85,$16,$43            ; 1264 mV
+        .db R_K1202,M_DIVIDER1\256,$06,$45,$11,$99            ; 922 mV
+        .db R_K1203,M_DIVIDER3\256,$04,$99,$09,$27            ; 713 mV
+        .db R_K1204,M_DIVIDER\256,$00,$49,$00,$91             ; 70 mV
+        .db R_K1302,M_CURRENT8\256,$08,$85,$16,$43            ; 1264 mV
+        .db R_K1303+M_INVERSE,M_DIVIDER3\256,$04,$99,$09,$27  ; 713 mV
+        .db R_K1304+M_INVERSE,M_SHUNT\256,$01,$62,$03,$00     ; 231 mV
+        .db R_K1305+M_INVERSE,M_CURRENT8\256,$08,$85,$16,$43  ; 1264 mV
+        .db R_K1401+M_SLOW,M_AC1\256,$03,$32,$06,$16          ; 474 mV
+        .db R_K1402+M_SLOW,M_AC1\256,$03,$32,$06,$16          ; 474 mV
+        .db R_K1403+M_SLOW,M_AC1\256,$03,$32,$06,$16          ; 474 mV
+        .db R_K1404+M_SLOW,M_AC1\256,$03,$32,$06,$16          ; 474 mV
+        .db R_K1405+M_SLOW,M_AC10\256,$05,$81,$10,$79         ; 830 mV
+        .db R_K1406+M_SLOW,M_AC\256,$00,$58,$01,$08           ; 83 mV
+        .db R_K1601,M_SMALL6\256,$01,$69,$03,$15              ; 242 mV
+        .db R_K1602,M_SMALL6\256,$01,$68,$03,$12              ; 240 mV
+        .db R_K1603,M_SMALL6\256,$01,$55,$02,$89              ; 222 mV
+        .db R_K1604,M_SHUNT\256,$01,$62,$03,$00               ; 231 mV
+        .db R_K1605,M_CURRENT8\256,$08,$85,$16,$43            ; 1264 mV
+        .db R_K1606,M_CURRENT\256,$02,$00,$03,$20             ; 274 mV
+        .db R_K1607,M_CURRENT\256,$02,$70,$04,$60             ; 364 mV
+        .db R_K1608,M_CURRENT8\256,$08,$85,$16,$43            ; 1264 mV
+        .db R_K1609,M_LO\256,$00,$00,$00,$50                  ; 0 mV
+        .db R_K1610,M_SMALL10\256,$05,$95,$11,$05             ; 850 mV
+        .db R_K2201,M_DIVIDER3\256,$00,$59,$01,$09            ; 84 mV
+        .db R_K2301,M_LIMIT\256,$08,$82,$16,$38               ; 1260 mV
+        .db R_K2302,M_LIMIT\256,$08,$82,$16,$38               ; 1260 mV
+        .db R_K2303,M_LIMIT\256,$08,$82,$16,$38               ; 1260 mV
+        .db R_K2304,M_CURRENT8\256,$08,$85,$16,$43            ; 1264 mV
+        .db R_K2305,M_CURRENT8\256,$08,$85,$16,$43            ; 1264 mV
+        .db R_K2306,M_SMALL10\256,$05,$95,$11,$05             ; 850 mV
+        .db R_K2307,M_SMALL10\256,$05,$95,$11,$05             ; 850 mV
+        .db R_K2501+M_SLOW,M_AC10\256,$00,$58,$01,$08         ; 83 mV

@@ -2,7 +2,7 @@
 ; Splash screen: the text of SplashText.a48 runs in from the right, and the name of the testrom stays for 2 s.
 ; The decimal points stay off, as InitIndicators left them. Pulses the watchdog every 10 ms while it waits.
 ; Must stay in one page (conditional jumps).
-; Shared by dIAG28, cAL28-1 and cAL28-2: after a change here, build all three again.
+; Shared by dIAG28 and cAL28-1 to cAL28-3: after a change here, build all four again.
 ; Destroys: A, C, R0-R7; register bank 1: R1, R6, R7
 ;****************************************************************************************
 

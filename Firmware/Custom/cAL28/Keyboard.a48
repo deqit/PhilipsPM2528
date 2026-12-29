@@ -1,6 +1,6 @@
 ;****************************************************************************************
 ; The keys OFFSET, UP, DOWN and AUTO (keyboard column P60 of N2 / D201, rows P50-P53), INT and HR
-; (column P43, rows P52 and P53). cAL28-2 also reads MAN (row P50), for the relay test. The function keys and EXT
+; (column P43, rows P52 and P53). cAL28-3 also reads MAN (row P50), for the relay test. The function keys and EXT
 ; aren't used.
 ; The scan also refreshes the lamps of HR (lit in HSM) and INT (IntLamp, HelperRoutines.a48).
 ;****************************************************************************************
@@ -79,7 +79,7 @@ KeyScan
         MOV        A,#%00000111
         MOVD       P4,A                                       ; column P43 low: MAN, EXT, INT, HR
         CALL       KeyRows
-        .DO MENU_N1
+        .DO MENU_REL
         ANL        A,#%00001101
         SWAP       A                                          ; rows P50, P52, P53 -> KEY_MAN, KEY_INT, KEY_HR:
         ADD        A,#%00010000                               ; bit 4 carries to bit 5, bits 6 and 7 stay

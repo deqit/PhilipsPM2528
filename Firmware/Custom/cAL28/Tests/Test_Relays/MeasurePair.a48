@@ -1,0 +1,15 @@
+;****************************************************************************************
+; Measuring the relays (Measure.a48): two digits of a voltage. Bank 0.
+;****************************************************************************************
+
+;**********************
+; Two BCD digits in A to R6 and R7, 7-segment codes. Destroys: A, R1
+MeasPair
+        MOV        R1,A
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R7,A
+        MOV        A,R1
+        SWAP       A
+        CALL       Lookup7SegmentCodeForDigit
+        MOV        R6,A
+        RET

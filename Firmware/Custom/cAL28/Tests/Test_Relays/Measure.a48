@@ -1,0 +1,94 @@
+;****************************************************************************************
+; The relay test, second part: the meter measures the contacts. The key OFFSET switches it on and off, its lamp shows it.
+; Each relay sits in a path that gives a known voltage at the output of N22 (MeasurePaths.a48 and MeasureTable_High.a48). The path is measured
+; without and with the relay: the voltage must be wrong first, and then right. With HSM: only factors count here.
+; Display: "r", the number of the relay and a digit: a middle bar, a low bar when the contact opens, a high bar when it
+; closes. The point behind "r" is on while the relay is on.
+;   INT         run: relay after relay; stops at a bad one. Again: go on with the next
+;   UP / DOWN   next / previous relay. Without a run, one relay is measured again and again
+;   MAN         show "o" and the voltage in mV of the open relay, "c" and that of the closed one, and the relay again
+;   AUTO        relays off; long: back to the menu
+; Bank 0. The parts are where there was room: see Main3.a48.
+;****************************************************************************************
+;**********************
+; OFFSET in the first part. Starts with the relay on the display, no run; if it has no path, with the one before it.
+; Destroys: A, C, R0-R7
+MeasStart
+        MOV        R0,#M_MODE
+        MOV        @R0,#1
+        MOV        R0,#A_MODE
+        MOV        @R0,#ADC_HSM
+        MOV        R0,#K_STOP
+        MOV        @R0,#REL_OFF
+        MOV        R0,#M_VIEW
+        MOV        @R0,#0
+        MOV        R7,#%00001101                              ; P61 = 0: on
+        CALL       MeasLamp
+        CALL       MeasFind                                   ; falls through
+
+;**********************
+; Another relay: nothing measured yet.
+; Destroys: A, C, R0-R7
+MeasRow
+        CLR        A                                          ; = MV_NONE
+        MOV        R0,#M_OPEN
+        MOV        @R0,A
+        MOV        R0,#M_CLOSED
+        MOV        @R0,A
+        CALL       MeasRead
+        ANL        A,#%00111111
+        MOV        R0,#S_STEP
+        MOV        @R0,A                                      ; falls through
+
+;**********************
+; Measure this relay from the start.
+; Destroys: A, C, R0-R7
+MeasBegin
+        MOV        R0,#M_BARS
+        MOV        @R0,#SEG_DASH
+        MOV        A,#MP_START
+        MOV        R1,#5                                      ; all relays open first
+        CALL       MeasPhase
+        CALL       RelOff
+        JMP        MeasShow                                   ; returns to our caller
+
+;**********************
+; Phase A, after the time that the path needs. Destroys: A, C, R0-R2
+MeasSettle
+        MOV        R2,A
+        CLR        A
+        CALL       MeasRead
+        MOV        R1,#M_SETTLE
+        JB6        .slow
+        JMP        .set
+.slow
+        MOV        R1,#M_SETTLE_AC
+.set
+        MOV        A,R2                                       ; falls through
+
+;**********************
+; Phase A, after R1 passes. Destroys: A, R0
+MeasPhase
+        MOV        R0,#S_PHASE
+        MOV        @R0,A
+        MOV        R0,#S_WAIT
+        MOV        A,R1
+        MOV        @R0,A
+        MOV        R0,#M_TRY
+        MOV        @R0,#M_TRIES
+        MOV        R0,#M_HITS
+        MOV        @R0,#0
+        RET
+
+;**********************
+; The lamp in the key OFFSET: D201 P61 = bit 1 of R7, 0 = on. The other bits of P6 stay, so they must be 1 in R7.
+; Destroys: A
+MeasLamp
+        MOV        A,#%01001111
+        OUTL       P2,A                                       ; select N2 / D201
+        MOV        A,#%00000010
+        ORLD       P6,A                                       ; off
+        MOV        A,R7
+        ANLD       P6,A
+        ANL        P2,#%00001111                              ; deselect all expanders
+        RET

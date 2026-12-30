@@ -1,478 +1,17 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(uuid "867fc32d-7306-532f-a490-57c8552ebab6")
 	(paper "A4")
-	(title_block (title "PM2528 - Replacement reed relay") (date "2026-12-29") (rev "1.0") (company "D. Kupers"))
+	(title_block
+		(title "PM2528 - Replacement reed relay")
+		(date "2026-12-30")
+		(rev "1.0")
+		(company "D. Kupers")
+		(comment 1 "Replacement for the Philips reed relay assembly 5322 280 80459")
+	)
 	(lib_symbols
-		(symbol "PM2528:PM2528_ReedRelay_Pins" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
-			(property "Reference" "X" (at 0 8.89 0)  (effects (font (size 1.27 1.27))))
-			(property "Value" "PM2528_ReedRelay_Pins" (at 0 6.35 0)  (effects (font (size 1.27 1.27))))
-			(property "Footprint" "PhilipsPM2528:PM2528_ReedRelay_Pins" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Description" "The four pins of the Philips reed relay assembly 5322 280 80459: coil 6 and 10, contact 1 and 5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "PM2528_ReedRelay_Pins_1_1" (rectangle (start -7.62 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background))) (pin passive line (at 7.62 2.54 180) (length 2.54) (name "Coil" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin passive line (at 7.62 -2.54 180) (length 2.54) (name "Coil" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))))
-			(symbol "PM2528_ReedRelay_Pins_2_1" (rectangle (start -5.08 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background))) (pin passive line (at -7.62 2.54 0) (length 2.54) (name "Contact" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "Contact" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))))
-		)
-		(symbol "PM2528:Pickering_101-1-A"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "K"
-				(at 8.89 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "Pickering_101-1-A"
-				(at 8.89 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "PhilipsPM2528:Relay_SPST_Pickering_101_SIL_Form1A"
-				(at 8.89 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" "https://www.pickeringrelay.com/pdfs/101-cmos-drive-sil-reed-relays.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Pickering series 101 SIL reed relay, SPST, closing contact, 1600 ohm coil at 5 V, no diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Single Pole Reed Relay SPST"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Relay*Pickering*101*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Pickering_101-1-A_0_0"
-				(polyline
-					(pts
-						(xy 5.08 5.08) (xy 5.08 2.54) (xy 4.445 3.175) (xy 5.08 3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Pickering_101-1-A_0_1"
-				(rectangle
-					(start -10.16 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -8.255 1.905)
-					(end -1.905 -1.905)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -7.62 -1.905) (xy -2.54 1.905)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy -5.08 1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 -5.08) (xy -5.08 -1.905)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 0) (xy -1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.635 0) (xy 0 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.635 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.905 0) (xy 2.54 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.175 0) (xy 3.81 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 -2.54) (xy 3.175 3.81)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 -2.54) (xy 5.08 -5.08)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Pickering_101-1-A_1_1"
-				(pin passive line
-					(at 5.08 -7.62 90)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 90)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 7.62 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 7.62 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:R"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R"
-				(at 0 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "R res resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "R_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -674,115 +213,1496 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "PM2528:MEDER_MS05-1A87-75LHR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "K"
+				(at 8.89 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "MS05-1A87-75LHR"
+				(at 8.89 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "PhilipsPM2528:Relay_SPST_MEDER_MS_or_SIL_Form1A"
+				(at 8.89 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Reed relay, 1 make contact, 5 V coil 500 ohm, no diode, contact 200 V 0.5 A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "reed relay SPST-NO MEDER"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Relay*MEDER*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MEDER_MS05-1A87-75LHR_0_0"
+				(polyline
+					(pts
+						(xy 5.08 5.08) (xy 5.08 2.54) (xy 4.445 3.175) (xy 5.08 3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MEDER_MS05-1A87-75LHR_0_1"
+				(rectangle
+					(start -10.16 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -8.255 1.905)
+					(end -1.905 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -7.62 -1.905) (xy -2.54 1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy -5.08 1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -5.08) (xy -5.08 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 0) (xy 0 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.905 0) (xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.175 0) (xy 3.81 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 -2.54) (xy 3.175 3.81)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 -2.54) (xy 5.08 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MEDER_MS05-1A87-75LHR_1_1"
+				(pin passive line
+					(at 5.08 -7.62 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 7.62 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "PM2528:PM2528_ReedRelay_Pins"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "X"
+				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PM2528_ReedRelay_Pins"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "PhilipsPM2528:PM2528_ReedRelay_Pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "The four pins of the Philips reed relay assembly 5322 280 80459: coil 6 and 10, contact 1 and 5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PM2528_ReedRelay_Pins_1_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name "Coil"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "Coil"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PM2528_ReedRelay_Pins_2_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "Contact"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "Contact"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
-	(text "Replacement for the Philips reed relay assembly 5322 280 80459" (exclude_from_sim no) (at 68.58 63.5 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "8e3caee2-dd61-522e-9d83-947c556db879"))
-	(text "D1 next to pin 10: on when pin 10 is the high side\nD2 next to pin 6: on when pin 6 is the high side" (exclude_from_sim no) (at 68.58 121.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9a0db6b8-5d72-5571-94af-d2c2367f5fbb"))
-	(text "Coil 3.1 mA + LED about 0.9 mA = 4.0 mA at 5 V.\nThe 8243 expanders drive most of these relays directly: 5 mA at 0.45 V on every line." (exclude_from_sim no) (at 68.58 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "30fb868a-4426-5432-82a7-a6844b099688"))
-	(text "K1 without the diode (suffix D): with a diode the coil works in one direction only.\nThe coil diodes are in the meter." (exclude_from_sim no) (at 68.58 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d2dcf7bf-e1a1-57cc-9f63-3d8384b7bf2d"))
-	(junction (at 116.84 76.2) (diameter 0) (color 0 0 0 0) (uuid "e29702a0-fdbd-5141-a3b2-7ca9a6a3771a"))
-	(junction (at 116.84 86.36) (diameter 0) (color 0 0 0 0) (uuid "44a771c5-a21a-530d-93f2-7a49d950f328"))
-	(junction (at 109.22 106.68) (diameter 0) (color 0 0 0 0) (uuid "440ab691-025a-508f-8da2-e3f58fcce706"))
-	(junction (at 124.46 106.68) (diameter 0) (color 0 0 0 0) (uuid "b3f0458e-fac7-541f-8c21-9406c7a4de3e"))
-	(wire (pts (xy 83.82 88.9) (xy 88.9 88.9)) (stroke (width 0) (type default)) (uuid "cb6ad9a2-4f66-5f6e-88ee-2800c302eb8e"))
-	(wire (pts (xy 88.9 88.9) (xy 88.9 76.2)) (stroke (width 0) (type default)) (uuid "721d5bb5-a87d-5bb8-b4d9-dc69e93103ad"))
-	(wire (pts (xy 88.9 76.2) (xy 116.84 76.2)) (stroke (width 0) (type default)) (uuid "f5e289e3-2b0a-5cde-ae8d-8a77611aaa86"))
-	(wire (pts (xy 116.84 76.2) (xy 154.94 76.2)) (stroke (width 0) (type default)) (uuid "e7814d37-2d6f-5fe8-aaa2-148509d8ca54"))
-	(wire (pts (xy 154.94 76.2) (xy 154.94 83.82)) (stroke (width 0) (type default)) (uuid "46f21b63-b86f-59e5-b209-116d8d702b9d"))
-	(wire (pts (xy 83.82 93.98) (xy 88.9 93.98)) (stroke (width 0) (type default)) (uuid "0ce5ad70-a696-5f37-ae88-56d2d3cf35ef"))
-	(wire (pts (xy 88.9 93.98) (xy 88.9 106.68)) (stroke (width 0) (type default)) (uuid "155d12cd-6dbc-5b7a-b761-9cca55da8b18"))
-	(wire (pts (xy 88.9 106.68) (xy 109.22 106.68)) (stroke (width 0) (type default)) (uuid "82df4cc3-b3f0-5d68-a4b1-596c3813e2ac"))
-	(wire (pts (xy 109.22 106.68) (xy 124.46 106.68)) (stroke (width 0) (type default)) (uuid "3390c502-f3ff-5adc-98f6-39e41155cda8"))
-	(wire (pts (xy 124.46 106.68) (xy 154.94 106.68)) (stroke (width 0) (type default)) (uuid "9bdc694d-1411-527c-a4b0-38c4c0b46b9c"))
-	(wire (pts (xy 154.94 106.68) (xy 154.94 99.06)) (stroke (width 0) (type default)) (uuid "0443ad85-0259-5935-b7c5-8139df55697c"))
-	(wire (pts (xy 116.84 83.82) (xy 116.84 86.36)) (stroke (width 0) (type default)) (uuid "e6ce6791-0948-5f58-b870-32e6cb14289a"))
-	(wire (pts (xy 109.22 90.17) (xy 109.22 86.36)) (stroke (width 0) (type default)) (uuid "3e317a96-f74e-5c73-8955-a228258b7050"))
-	(wire (pts (xy 109.22 86.36) (xy 116.84 86.36)) (stroke (width 0) (type default)) (uuid "36d934b6-cffe-5ca0-9e7c-5facfb650095"))
-	(wire (pts (xy 116.84 86.36) (xy 124.46 86.36)) (stroke (width 0) (type default)) (uuid "90a31e87-7c1a-53d8-ba9d-81edb7040e51"))
-	(wire (pts (xy 124.46 86.36) (xy 124.46 90.17)) (stroke (width 0) (type default)) (uuid "e7ac007a-9c24-54ce-a997-bb85f99246bc"))
-	(wire (pts (xy 109.22 97.79) (xy 109.22 106.68)) (stroke (width 0) (type default)) (uuid "01e62174-4fe0-592e-8aff-5edabcbaf52f"))
-	(wire (pts (xy 124.46 97.79) (xy 124.46 106.68)) (stroke (width 0) (type default)) (uuid "3c456b17-42a2-54bb-a497-8b38eb47a4be"))
-	(wire (pts (xy 165.1 83.82) (xy 165.1 76.2)) (stroke (width 0) (type default)) (uuid "a241c7f2-932b-5881-b64d-f88cec5bc142"))
-	(wire (pts (xy 165.1 76.2) (xy 190.5 76.2)) (stroke (width 0) (type default)) (uuid "85599b09-eab3-5334-8ffa-0b8dd0407df0"))
-	(wire (pts (xy 190.5 76.2) (xy 190.5 88.9)) (stroke (width 0) (type default)) (uuid "0ad6c2f4-de54-5d20-b79c-132bed5083b4"))
-	(wire (pts (xy 190.5 88.9) (xy 195.58 88.9)) (stroke (width 0) (type default)) (uuid "053d9f89-8455-54a6-a7b5-e6048acd53ab"))
-	(wire (pts (xy 165.1 99.06) (xy 165.1 106.68)) (stroke (width 0) (type default)) (uuid "90144823-7436-5916-888c-5af80c85c2d0"))
-	(wire (pts (xy 165.1 106.68) (xy 190.5 106.68)) (stroke (width 0) (type default)) (uuid "c6262042-9482-5679-9bfe-70ed7ad34461"))
-	(wire (pts (xy 190.5 106.68) (xy 190.5 93.98)) (stroke (width 0) (type default)) (uuid "dccb4163-b241-5ee9-a93e-6fdf89854ad2"))
-	(wire (pts (xy 190.5 93.98) (xy 195.58 93.98)) (stroke (width 0) (type default)) (uuid "074381cf-473b-591c-9623-ef614e44c6ed"))
-	(label "COIL_10" (at 91.44 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f432e934-7ead-525f-8298-a5f04fff5932"))
-	(label "COIL_6" (at 91.44 106.68 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6c7300af-0e07-5310-95da-917c76104a9c"))
-	(label "LED_R" (at 110.49 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "20780000-7600-5709-a394-60c8c392c12f"))
-	(label "CONTACT_1" (at 170.18 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dacd3787-f170-51b5-8ef8-c9b8aa4aa9bc"))
-	(label "CONTACT_5" (at 170.18 106.68 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "20c43e4a-b3cc-5956-bd41-ba4ce584aed6"))
-	(symbol (lib_id "PM2528:PM2528_ReedRelay_Pins") (at 76.2 91.44 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "61815130-ee84-507a-9734-01ca9478bdd0")
-		(property "Reference" "X1" (at 68.58 82.55 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "Relay pins" (at 68.58 85.09 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "PhilipsPM2528:PM2528_ReedRelay_Pins" (at 76.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 76.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "The four pins of the Philips reed relay assembly 5322 280 80459: coil 6 and 10, contact 1 and 5" (at 76.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Philips_PN" "5322 280 80459" (at 76.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "10" (uuid "b10dc4d3-c5d3-5e57-9549-883e9180c5e6"))
-	(pin "6" (uuid "14f6ff27-66d9-5149-95ec-2c92ebcad4f1"))
-		(instances (project "PM2528ReedRelay" (path "/867fc32d-7306-532f-a490-57c8552ebab6" (reference "X1") (unit 1))))
+	(text "Coil 10 mA + LED about 0.9 mA = 10.9 mA at 5 V.\nThe 8243 expanders: port 7 sinks 20 mA at 1 V, the other ports are specified for 5 mA at 0.45 V.\nTwo relays on one line: leave R1 out."
+		(exclude_from_sim no)
+		(at 177.038 151.765 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30fb868a-4426-5432-82a7-a6844b099688")
 	)
-	(symbol (lib_id "PM2528:PM2528_ReedRelay_Pins") (at 203.2 91.44 0) (unit 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cbe242d0-2a00-5818-97bf-3a321f9ac3b2")
-		(property "Reference" "X1" (at 198.12 82.55 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "Relay pins" (at 198.12 85.09 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "PhilipsPM2528:PM2528_ReedRelay_Pins" (at 203.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 203.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "The four pins of the Philips reed relay assembly 5322 280 80459: coil 6 and 10, contact 1 and 5" (at 203.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Philips_PN" "5322 280 80459" (at 203.2 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "0d4bfe7d-9d2d-5d02-bc79-93e99edfc706"))
-	(pin "5" (uuid "05ec9655-ceee-5a38-96c8-b43b8e38e6fb"))
-		(instances (project "PM2528ReedRelay" (path "/867fc32d-7306-532f-a490-57c8552ebab6" (reference "X1") (unit 2))))
+	(text "D1 next to pin 10: on when pin 10 is the high side\nD2 next to pin 6: on when pin 6 is the high side"
+		(exclude_from_sim no)
+		(at 177.038 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a0db6b8-5d72-5571-94af-d2c2367f5fbb")
 	)
-	(symbol (lib_id "PM2528:Pickering_101-1-A") (at 160.02 91.44 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "45fe8749-2aed-5235-9fc4-5d85c65239c3")
-		(property "Reference" "K1" (at 168.91 90.17 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "101-1-A-5/2" (at 168.91 92.71 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "PhilipsPM2528:Relay_SPST_Pickering_101_SIL_Form1A" (at 160.02 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.pickeringrelay.com/pdfs/101-cmos-drive-sil-reed-relays.pdf" (at 160.02 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Reed relay, 1 make contact, 5 V coil 1600 ohm, no diode, magnetic screen" (at 160.02 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "Pickering Electronics" (at 160.02 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-	(property "MPN" "101-1-A-5/2" (at 160.02 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "b27c85d9-a8d3-5cdf-991b-86425ddd3392"))
-	(pin "3" (uuid "e1a3c5fe-470e-575e-8a79-f9991d17dc8f"))
-	(pin "5" (uuid "35de2fc1-6bd6-53d3-8852-ab4e774d3ceb"))
-	(pin "7" (uuid "fbb8a60a-182f-591b-a137-1f554ecfea83"))
-		(instances (project "PM2528ReedRelay" (path "/867fc32d-7306-532f-a490-57c8552ebab6" (reference "K1") (unit 1))))
+	(junction
+		(at 129.54 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "44a771c5-a21a-530d-93f2-7a49d950f328")
 	)
-	(symbol (lib_id "Device:R") (at 116.84 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ca1b961a-3f25-536a-a751-86064f52ecc3")
-		(property "Reference" "R1" (at 118.11 78.74 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "3k3" (at 118.11 81.28 0)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 116.84 80.01 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 116.84 80.01 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Resistor 0603, 5 %" (at 116.84 80.01 0) (hide yes) (effects (font (size 1.27 1.27))))
-		
-		(pin "1" (uuid "4e24711d-52c8-5e4d-8f82-8f7e92a18f31"))
-	(pin "2" (uuid "fdbb7189-0aa5-5bda-9187-8748ba9e7659"))
-		(instances (project "PM2528ReedRelay" (path "/867fc32d-7306-532f-a490-57c8552ebab6" (reference "R1") (unit 1))))
+	(junction
+		(at 121.92 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7d99a71e-3fa7-4eb0-9925-78f675cb3750")
 	)
-	(symbol (lib_id "Device:LED") (at 109.22 93.98 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2769c6a5-007e-5651-a23e-cdfe6a4571f3")
-		(property "Reference" "D1" (at 106.68 92.71 90)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "Red" (at 106.68 95.25 90)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 109.22 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 109.22 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "LED 0603, red, bright at 1 mA; on when pin 10 is the high side" (at 109.22 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		
-		(pin "1" (uuid "a690e045-2d88-5a36-983f-0cc541305a1e"))
-	(pin "2" (uuid "0645b3ce-73d3-5053-b4ae-354c65813d2f"))
-		(instances (project "PM2528ReedRelay" (path "/867fc32d-7306-532f-a490-57c8552ebab6" (reference "D1") (unit 1))))
+	(junction
+		(at 137.16 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b3f0458e-fac7-541f-8c21-9406c7a4de3e")
 	)
-	(symbol (lib_id "Device:LED") (at 124.46 93.98 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7ee4f9c4-3409-53d2-9b49-ff671190a9be")
-		(property "Reference" "D2" (at 127 92.71 90)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "Red" (at 127 95.25 90)  (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 124.46 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 124.46 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "LED 0603, red, bright at 1 mA; on when pin 6 is the high side" (at 124.46 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		
-		(pin "1" (uuid "2c686219-733a-5e2f-8771-ede31d6a11fe"))
-	(pin "2" (uuid "f4cbd196-ff9f-5f4f-807d-01e74c09fa2c"))
-		(instances (project "PM2528ReedRelay" (path "/867fc32d-7306-532f-a490-57c8552ebab6" (reference "D2") (unit 1))))
+	(junction
+		(at 129.54 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e29702a0-fdbd-5141-a3b2-7ca9a6a3771a")
 	)
-	(sheet_instances (path "/" (page "1")))
+	(wire
+		(pts
+			(xy 185.42 92.71) (xy 185.42 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00979127-fde7-42d5-8db3-57ffda4409b8")
+	)
+	(wire
+		(pts
+			(xy 121.92 99.06) (xy 121.92 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01e62174-4fe0-592e-8aff-5edabcbaf52f")
+	)
+	(wire
+		(pts
+			(xy 154.94 100.33) (xy 154.94 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0443ad85-0259-5935-b7c5-8139df55697c")
+	)
+	(wire
+		(pts
+			(xy 185.42 87.63) (xy 186.69 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "053d9f89-8455-54a6-a7b5-e6048acd53ab")
+	)
+	(wire
+		(pts
+			(xy 185.42 80.01) (xy 185.42 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ad6c2f4-de54-5d20-b79c-132bed5083b4")
+	)
+	(wire
+		(pts
+			(xy 114.3 92.71) (xy 114.3 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ee3498b-d424-42d9-a1ab-618a40d7ddc6")
+	)
+	(wire
+		(pts
+			(xy 129.54 80.01) (xy 129.54 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "250e18ad-c8cd-454c-bcca-1a49bbf1f9ef")
+	)
+	(wire
+		(pts
+			(xy 121.92 100.33) (xy 137.16 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3390c502-f3ff-5adc-98f6-39e41155cda8")
+	)
+	(wire
+		(pts
+			(xy 121.92 90.17) (xy 129.54 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36d934b6-cffe-5ca0-9e7c-5facfb650095")
+	)
+	(wire
+		(pts
+			(xy 137.16 99.06) (xy 137.16 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c456b17-42a2-54bb-a497-8b38eb47a4be")
+	)
+	(wire
+		(pts
+			(xy 121.92 91.44) (xy 121.92 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e317a96-f74e-5c73-8955-a228258b7050")
+	)
+	(wire
+		(pts
+			(xy 186.69 92.71) (xy 185.42 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40791648-969a-49f3-a755-c03b5b0556fe")
+	)
+	(wire
+		(pts
+			(xy 154.94 80.01) (xy 154.94 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46f21b63-b86f-59e5-b209-116d8d702b9d")
+	)
+	(wire
+		(pts
+			(xy 114.3 87.63) (xy 114.3 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "721d5bb5-a87d-5bb8-b4d9-dc69e93103ad")
+	)
+	(wire
+		(pts
+			(xy 114.3 100.33) (xy 121.92 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78c5c4a5-0393-49e3-a01c-0cd2a12340bb")
+	)
+	(wire
+		(pts
+			(xy 165.1 80.01) (xy 185.42 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85599b09-eab3-5334-8ffa-0b8dd0407df0")
+	)
+	(wire
+		(pts
+			(xy 165.1 100.33) (xy 165.1 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90144823-7436-5916-888c-5af80c85c2d0")
+	)
+	(wire
+		(pts
+			(xy 129.54 90.17) (xy 137.16 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90a31e87-7c1a-53d8-ba9d-81edb7040e51")
+	)
+	(wire
+		(pts
+			(xy 137.16 100.33) (xy 154.94 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bdc694d-1411-527c-a4b0-38c4c0b46b9c")
+	)
+	(wire
+		(pts
+			(xy 165.1 82.55) (xy 165.1 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a241c7f2-932b-5881-b64d-f88cec5bc142")
+	)
+	(wire
+		(pts
+			(xy 165.1 100.33) (xy 185.42 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6262042-9482-5679-9bfe-70ed7ad34461")
+	)
+	(wire
+		(pts
+			(xy 113.03 87.63) (xy 114.3 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb6ad9a2-4f66-5f6e-88ee-2800c302eb8e")
+	)
+	(wire
+		(pts
+			(xy 113.03 92.71) (xy 114.3 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d24d40e4-c466-4d17-b003-cc07fb44510a")
+	)
+	(wire
+		(pts
+			(xy 129.54 88.9) (xy 129.54 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6ce6791-0948-5f58-b870-32e6cb14289a")
+	)
+	(wire
+		(pts
+			(xy 129.54 80.01) (xy 154.94 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7814d37-2d6f-5fe8-aaa2-148509d8ca54")
+	)
+	(wire
+		(pts
+			(xy 137.16 90.17) (xy 137.16 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7ac007a-9c24-54ce-a997-bb85f99246bc")
+	)
+	(wire
+		(pts
+			(xy 114.3 80.01) (xy 129.54 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5e289e3-2b0a-5cde-ae8d-8a77611aaa86")
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 121.92 95.25 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2769c6a5-007e-5651-a23e-cdfe6a4571f3")
+		(property "Reference" "D1"
+			(at 119.38 93.98 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Red"
+			(at 119.38 96.52 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 121.92 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LED 0603, red, bright at 1 mA; on when pin 10 is the high side"
+			(at 121.92 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a690e045-2d88-5a36-983f-0cc541305a1e")
+		)
+		(pin "2"
+			(uuid "0645b3ce-73d3-5053-b4ae-354c65813d2f")
+		)
+		(instances
+			(project "PM2528ReedRelay"
+				(path "/867fc32d-7306-532f-a490-57c8552ebab6"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PM2528:MEDER_MS05-1A87-75LHR")
+		(at 160.02 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "45fe8749-2aed-5235-9fc4-5d85c65239c3")
+		(property "Reference" "K1"
+			(at 158.496 97.282 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MS05-1A87-75LHR"
+			(at 149.86 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "PhilipsPM2528:Relay_SPST_MEDER_MS_or_SIL_Form1A"
+			(at 160.02 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Reed relay, 1 make contact, 5 V coil 500 ohm, no diode, contact 200 V 0.5 A"
+			(at 160.02 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Standex-Meder"
+			(at 160.02 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MS05-1A87-75LHR"
+			(at 160.02 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b27c85d9-a8d3-5cdf-991b-86425ddd3392")
+		)
+		(pin "3"
+			(uuid "e1a3c5fe-470e-575e-8a79-f9991d17dc8f")
+		)
+		(pin "5"
+			(uuid "35de2fc1-6bd6-53d3-8852-ab4e774d3ceb")
+		)
+		(pin "7"
+			(uuid "fbb8a60a-182f-591b-a137-1f554ecfea83")
+		)
+		(instances
+			(project "PM2528ReedRelay"
+				(path "/867fc32d-7306-532f-a490-57c8552ebab6"
+					(reference "K1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PM2528:PM2528_ReedRelay_Pins")
+		(at 105.41 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "61815130-ee84-507a-9734-01ca9478bdd0")
+		(property "Reference" "X1"
+			(at 97.79 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Relay pins"
+			(at 97.79 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "PhilipsPM2528:PM2528_ReedRelay_Pins"
+			(at 105.41 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "The four pins of the Philips reed relay assembly 5322 280 80459: coil 6 and 10, contact 1 and 5"
+			(at 105.41 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Philips_PN" "5322 280 80459"
+			(at 105.41 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "10"
+			(uuid "b10dc4d3-c5d3-5e57-9549-883e9180c5e6")
+		)
+		(pin "6"
+			(uuid "14f6ff27-66d9-5149-95ec-2c92ebcad4f1")
+		)
+		(pin "5"
+			(uuid "8acacfc8-6ff4-41cf-8bf4-5608ff9bb780")
+		)
+		(pin "1"
+			(uuid "d8d2e62d-609b-407c-92f7-f7da9cbd40e4")
+		)
+		(instances
+			(project "PM2528ReedRelay"
+				(path "/867fc32d-7306-532f-a490-57c8552ebab6"
+					(reference "X1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 137.16 95.25 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7ee4f9c4-3409-53d2-9b49-ff671190a9be")
+		(property "Reference" "D2"
+			(at 139.7 93.98 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Red"
+			(at 139.7 96.52 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 137.16 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LED 0603, red, bright at 1 mA; on when pin 6 is the high side"
+			(at 137.16 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2c686219-733a-5e2f-8771-ede31d6a11fe")
+		)
+		(pin "2"
+			(uuid "f4cbd196-ff9f-5f4f-807d-01e74c09fa2c")
+		)
+		(instances
+			(project "PM2528ReedRelay"
+				(path "/867fc32d-7306-532f-a490-57c8552ebab6"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 129.54 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ca1b961a-3f25-536a-a751-86064f52ecc3")
+		(property "Reference" "R1"
+			(at 127.254 86.106 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3k3"
+			(at 129.54 86.868 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 129.54 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor 0603, 5 %"
+			(at 129.54 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e24711d-52c8-5e4d-8f82-8f7e92a18f31")
+		)
+		(pin "2"
+			(uuid "fdbb7189-0aa5-5bda-9187-8748ba9e7659")
+		)
+		(instances
+			(project "PM2528ReedRelay"
+				(path "/867fc32d-7306-532f-a490-57c8552ebab6"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PM2528:PM2528_ReedRelay_Pins")
+		(at 194.31 90.17 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cbe242d0-2a00-5818-97bf-3a321f9ac3b2")
+		(property "Reference" "X1"
+			(at 189.23 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Relay pins"
+			(at 189.23 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "PhilipsPM2528:PM2528_ReedRelay_Pins"
+			(at 194.31 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 194.31 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "The four pins of the Philips reed relay assembly 5322 280 80459: coil 6 and 10, contact 1 and 5"
+			(at 194.31 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Philips_PN" "5322 280 80459"
+			(at 194.31 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0d4bfe7d-9d2d-5d02-bc79-93e99edfc706")
+		)
+		(pin "5"
+			(uuid "05ec9655-ceee-5a38-96c8-b43b8e38e6fb")
+		)
+		(pin "10"
+			(uuid "4c3abdfd-fcf7-41b7-a6f7-ff3153a65b41")
+		)
+		(pin "6"
+			(uuid "3c914066-1c1f-4bcc-ac47-1d2ba4bdf360")
+		)
+		(instances
+			(project "PM2528ReedRelay"
+				(path "/867fc32d-7306-532f-a490-57c8552ebab6"
+					(reference "X1")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
 	(embedded_fonts no)
 )

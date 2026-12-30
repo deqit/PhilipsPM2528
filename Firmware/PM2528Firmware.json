@@ -2,12 +2,13 @@
     "$schema": "https://images.onerom.org/configs/schema.json",
     "version": 1,
     "name": "Philips PM2528",
-    "description": "Firmware for the Philips PM2528, Original + dIAG28 + cAL28-1 + cAL28-2 + cAL28-3",
-    "boot_logging" : true,
+    "description": "Firmware for the Philips PM2528 (Original + Testroms)",
+    "detail": "Original Philips, dIAG28, cAL28-1, cAL28-2, cAL28-3",
+    "boot_logging": true,
     "categories": [
         "firmware"
     ],
-    "rom_sets": [
+    "chip_sets": [
         {
             "type": "single",
             "chips": [
@@ -18,26 +19,35 @@
             ]
         },
         {
+            "type": "single",
+            "chips": [
+                {
+                    "type": "user_plugin",
+                    "plugin": "slot-colour"
+                }
+            ]
+        },
+        {
             "type": "multi",
             "description": "Original Philips Firmware",
-            "roms": [
+            "chips": [
                 {
-                    "description": "2514.5",
+                    "description": "2514.5 (D1810)",
                     "file": "Philips\\2514.5.BIN",
                     "type": "2716"
                 },
                 {
-                    "description": "2515.6",
+                    "description": "2515.6 (D1813)",
                     "file": "Philips\\2515.6.BIN",
                     "type": "2716",
-                    "oe":"ignore"
+                    "oe": "ignore"
                 }
             ]
         },
         {
             "type": "multi",
             "description": "dIAG28 Testrom",
-            "roms": [
+            "chips": [
                 {
                     "description": "dIAG28 lo (D1810)",
                     "file": "Custom\\dIAG28\\diag28_lo.bin",
@@ -47,14 +57,14 @@
                     "description": "dIAG28 hi (D1813)",
                     "file": "Custom\\dIAG28\\diag28_hi.bin",
                     "type": "2716",
-                    "oe":"ignore"
+                    "oe": "ignore"
                 }
             ]
         },
         {
             "type": "multi",
             "description": "cAL28-1 Testrom (N20 to N23)",
-            "roms": [
+            "chips": [
                 {
                     "description": "cAL28-1 lo (D1810)",
                     "file": "Custom\\cAL28\\cal28-1_lo.bin",
@@ -64,14 +74,14 @@
                     "description": "cAL28-1 hi (D1813)",
                     "file": "Custom\\cAL28\\cal28-1_hi.bin",
                     "type": "2716",
-                    "oe":"ignore"
+                    "oe": "ignore"
                 }
             ]
         },
         {
             "type": "multi",
             "description": "cAL28-2 Testrom (N24, N25 and N1)",
-            "roms": [
+            "chips": [
                 {
                     "description": "cAL28-2 lo (D1810)",
                     "file": "Custom\\cAL28\\cal28-2_lo.bin",
@@ -81,14 +91,14 @@
                     "description": "cAL28-2 hi (D1813)",
                     "file": "Custom\\cAL28\\cal28-2_hi.bin",
                     "type": "2716",
-                    "oe":"ignore"
+                    "oe": "ignore"
                 }
             ]
         },
         {
             "type": "multi",
-            "description": "cAL28-3 Testrom (relays)",
-            "roms": [
+            "description": "cAL28-3 Testrom (Relays)",
+            "chips": [
                 {
                     "description": "cAL28-3 lo (D1810)",
                     "file": "Custom\\cAL28\\cal28-3_lo.bin",
@@ -98,7 +108,7 @@
                     "description": "cAL28-3 hi (D1813)",
                     "file": "Custom\\cAL28\\cal28-3_hi.bin",
                     "type": "2716",
-                    "oe":"ignore"
+                    "oe": "ignore"
                 }
             ]
         }

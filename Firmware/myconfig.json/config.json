@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "description": "",
+  "chip_sets": [
+    {
+      "type": "single",
+      "chips": [
+        {
+          "plugin": "usb",
+          "type": "system_plugin"
+        }
+      ]
+    },
+    {
+      "type": "single",
+      "chips": [
+        {
+          "plugin": "slot-colour",
+          "type": "user_plugin"
+        }
+      ]
+    },
+    {
+      "type": "multi",
+      "chips": [
+        {
+          "file": "myconfig.json\\slot0-chip0-2514.5.bin",
+          "type": "2716",
+          "label": "Philips\\2514.5.BIN"
+        },
+        {
+          "file": "myconfig.json\\slot0-chip1-2515.6.bin",
+          "type": "2716",
+          "oe": "ignore",
+          "label": "Philips\\2515.6.BIN"
+        }
+      ]
+    },
+    {
+      "type": "multi",
+      "chips": [
+        {
+          "file": "myconfig.json\\slot1-chip0-diag28_lo.bin",
+          "type": "2716",
+          "label": "Custom\\dIAG28\\diag28_lo.bin"
+        },
+        {
+          "file": "myconfig.json\\slot1-chip1-diag28_hi.bin",
+          "type": "2716",
+          "oe": "ignore",
+          "label": "Custom\\dIAG28\\diag28_hi.bin"
+        }
+      ]
+    },
+    {
+      "type": "multi",
+      "chips": [
+        {
+          "file": "myconfig.json\\slot2-chip0-cal28-1_lo.bin",
+          "type": "2716",
+          "label": "Custom\\cAL28\\cal28-1_lo.bin"
+        },
+        {
+          "file": "myconfig.json\\slot2-chip1-cal28-1_hi.bin",
+          "type": "2716",
+          "oe": "ignore",
+          "label": "Custom\\cAL28\\cal28-1_hi.bin"
+        }
+      ]
+    },
+    {
+      "type": "multi",
+      "chips": [
+        {
+          "file": "myconfig.json\\slot3-chip0-cal28-2_lo.bin",
+          "type": "2716",
+          "label": "Custom\\cAL28\\cal28-2_lo.bin"
+        },
+        {
+          "file": "myconfig.json\\slot3-chip1-cal28-2_hi.bin",
+          "type": "2716",
+          "oe": "ignore",
+          "label": "Custom\\cAL28\\cal28-2_hi.bin"
+        }
+      ]
+    },
+    {
+      "type": "multi",
+      "chips": [
+        {
+          "file": "myconfig.json\\slot4-chip0-cal28-3_lo.bin",
+          "type": "2716",
+          "label": "Custom\\cAL28\\cal28-3_lo.bin"
+        },
+        {
+          "file": "myconfig.json\\slot4-chip1-cal28-3_hi.bin",
+          "type": "2716",
+          "oe": "ignore",
+          "label": "Custom\\cAL28\\cal28-3_hi.bin"
+        }
+      ]
+    }
+  ],
+  "boot_logging": true,
+  "boot_slot": 6
+}

@@ -8,7 +8,7 @@
 
 param(
     [string]$OneRom = 'D:\tools\onerom.exe',
-    [string]$Config = (Join-Path $PSScriptRoot 'OneromSet.json'),
+    [string]$Config = (Join-Path $PSScriptRoot 'PM2528Firmware.json'),
     [int]$Slot = -1,
     [switch]$Build
 )
@@ -18,8 +18,8 @@ $ErrorActionPreference = 'Stop'
 $json = Get-Content -LiteralPath $Config -Raw -Encoding UTF8 | ConvertFrom-Json
 
 # --boot-slot numbers the ROM slots from 0 and doesn't count plugins.
-$slots = @($json.rom_sets | Where-Object {
-    @(@($_.chips) + @($_.roms) | Where-Object { $_.type -like '*_plugin' }).Count -eq 0
+$slots = @($json.chip_sets | Where-Object {
+    @(@($_.chips) + @($_.chips) | Where-Object { $_.type -like '*_plugin' }).Count -eq 0
 })
 
 if ($Slot -gt $slots.Count) {
@@ -31,7 +31,7 @@ if ($choice -lt 0) {
     Write-Host ''
     Write-Host "$($json.name) - which ROM should One ROM boot?"
     Write-Host ''
-    Write-Host '  0: Clear selection, use the SEL jumpers (default)'
+    Write-Host '  0: Clear selection (boot selected by SEL jumpers)'
     for ($i = 0; $i -lt $slots.Count; $i++) {
         Write-Host "  $($i + 1): $($slots[$i].description)"
     }
@@ -61,8 +61,6 @@ $arguments = @('firmware', 'program', '--config-file', $Config, '-v')
 if ($choice -gt 0) {
     $arguments += @('--boot-slot', "$($choice - 1)")
 }
-# Without --boot-slot the new firmware has no boot slot set, so One ROM reads
-# the jumpers. That also clears a boot slot set by an earlier run.
 
 # The ROM file paths in the config are relative to this folder.
 Push-Location -LiteralPath $PSScriptRoot

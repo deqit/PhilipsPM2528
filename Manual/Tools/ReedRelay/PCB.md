@@ -16,7 +16,7 @@ The front, with an MS05-1A87-75LHR in the **MS** row:
 
 ![Reed relay PCB 3D](assets/ReedRelay_PCB-3D.png "Reed relay PCB 3D")
 
-The back, with the four pins that go into the meter:
+The back, with **R1** and the four pins that go into the meter:
 
 ![Reed relay PCB 3D, back](assets/ReedRelay_PCB-3D-Back.png "Reed relay PCB 3D, back")
 
@@ -24,12 +24,12 @@ The back, with the four pins that go into the meter:
 | Part | Quantity | What |
 | - | :-: | - |
 | K1 | 1 | Reed relay, see [Which relay](README.md#which-relay) |
-| D1, D2 | 2 | Red LED, SMD 0603 |
-| R1 | 1 | 3.3 kΩ, SMD 0603. Not everywhere, see [Where it can be used](README.md#where-it-can-be-used) |
+| D1, D2 | 2 | Red LED, SMD 0805 |
+| R1 | 1 | 3.3 kΩ, SMD 0805, on the back. Not everywhere, see [Where it can be used](README.md#where-it-can-be-used) |
 | X1 | 4 | Round pin or tinned copper wire, 0.8 mm |
 
 ## Assembly
-1. Solder **D1**, **D2** and **R1**.
+1. Solder **D1** and **D2** on the front, and **R1** on the back. R1 has to come before the pins: it sits between pins 6 and 10.
 2. Put the four pins in a piece of 2.54 mm perfboard to keep them straight, and solder them to the board. They stick out at the back.
 3. For a relay in the **SIL** row: cut pins 1 and 5 flush with the front, because the relay lies partly over them.
 4. Fit the relay on the front, and cut its leads short at the back.

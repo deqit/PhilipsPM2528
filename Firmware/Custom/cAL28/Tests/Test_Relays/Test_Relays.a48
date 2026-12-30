@@ -151,12 +151,12 @@ RelOff
         MOVD       P6,A
         MOVD       P7,A
         MOV        A,#%11011111
-        OUTL       P2,A                                       ; select D1702: 1 = on
+        OUTL       P2,A                                       ; select D1702: P4 and P5 1 = on
         MOV        A,#%0000
         MOVD       P4,A
         MOV        A,#%1000                                   ; K1604: 0 = on
         MOVD       P5,A
-        MOV        A,#%0001                                   ; /DH_SAMPLE high
+        MOV        A,#%1111                                   ; N26: 0 = on; /DH_SAMPLE high
         MOVD       P7,A
         MOV        A,#%11101111
         OUTL       P2,A                                       ; select D1703: 0 = on

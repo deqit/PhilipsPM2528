@@ -1,7 +1,7 @@
 # Motherboard (N1) · Switching
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [**Hardware**](../README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [Tools](../../Tools/README.md)<br>
-**Hardware:** [Overview](../README.md) · [**N1**](README.md) · [N2](../N2/README.md) · [ADC](../ADC/README.md) · [N20](../N20/README.md) · [N21](../N21/README.md) · [N22](../N22/README.md) · [N23](../N23/README.md) · [N24](../N24/README.md) · [N25](../N25/README.md) · [N26](../N26/README.md) · [N27](../N27/README.md) · [N30](../N30/README.md) · [N31](../N31/README.md) · [N32](../N32/README.md) · [N34](../N34/README.md)<br>
+**Hardware:** [Overview](../README.md) · [**N1**](README.md) · [N2](../N2/README.md) · [N20](../N20/README.md) · [N21](../N21/README.md) · [N22](../N22/README.md) · [N23](../N23/README.md) · [N24](../N24/README.md) · [N25](../N25/README.md) · [N26](../N26/README.md) · [N27](../N27/README.md) · [N30](../N30/README.md) · [N31](../N31/README.md) · [N32](../N32/README.md) · [N34](../N34/README.md)<br>
 **N1:** [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · [Analog](Analog.md) · [Power](Power.md) · **Switching** · [PCB](PCB.md)
 <!-- /menu -->
 
@@ -11,7 +11,7 @@ The motherboard holds 27 of the relays, the ADC input multiplexer D1101 and the 
 
 How the relays are driven (see [Analog sheet](Analog.md#sections)):
 - **D1701** and **D1703**: directly, a relay is on when its port bit is 0.
-- **D1702**: through the ULN2003 D1704, a relay is on when its bit is 1. K1604 is the exception: it is on when its bit is 0.
+- **D1702**: through the ULN2003 D1704, a relay is on when its bit is 1. The exceptions are K1604 and the relays on N26: D1702 drives them directly, and they are on when their bit is 0.
 
 _Source: the relay routine in the firmware (0x0b21), with the expander wiring of Fig 7.6. A few derived values are still to be verified._
 

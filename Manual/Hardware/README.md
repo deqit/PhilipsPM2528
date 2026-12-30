@@ -1,7 +1,7 @@
 # Hardware
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [Instrument](../Instrument/README.md) · **Hardware** · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Hardware:** **Overview** · [N1](N1/README.md) · [N2](N2/README.md) · [ADC](ADC/README.md) · [N20](N20/README.md) · [N21](N21/README.md) · [N22](N22/README.md) · [N23](N23/README.md) · [N24](N24/README.md) · [N25](N25/README.md) · [N26](N26/README.md) · [N27](N27/README.md) · [N30](N30/README.md) · [N31](N31/README.md) · [N32](N32/README.md) · [N34](N34/README.md)
+**Hardware:** **Overview** · [N1](N1/README.md) · [N2](N2/README.md) · [N20](N20/README.md) · [N21](N21/README.md) · [N22](N22/README.md) · [N23](N23/README.md) · [N24](N24/README.md) · [N25](N25/README.md) · [N26](N26/README.md) · [N27](N27/README.md) · [N30](N30/README.md) · [N31](N31/README.md) · [N32](N32/README.md) · [N34](N34/README.md)
 <!-- /menu -->
 
 This part describes the electronics, board by board. Every board has the same set of pages, so you know where to look. All schematics are also in [one PDF](../../Schematics/PM2528_Schematics.pdf), to print or to zoom in.
@@ -13,7 +13,7 @@ This part describes the electronics, board by board. Every board has the same se
 | [N1](N1/README.md) | Motherboard: power supply, CPU, input relays and the sockets for all boards |
 | [N2](N2/README.md) | Display unit: digits, lamps and keys |
 | **ADC** | |
-| [ADC](ADC/README.md) | How the dual-slope converter works, over N20 and N21 together |
+| [ADC](../Instrument/ADC.md) | How the dual-slope converter works, over N20 and N21 together |
 | [N20](N20/README.md) | ADC Control: the digital half |
 | [N21](N21/README.md) | ADC Analog: integrator, comparator and voltage reference |
 | **DC and resistance** | |
@@ -61,5 +61,5 @@ The KiCad files are in [`Schematics`](../../Schematics), with one folder per boa
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Hardware:** **Overview** · [N1](N1/README.md) · [N2](N2/README.md) · [ADC](ADC/README.md) · [N20](N20/README.md) · [N21](N21/README.md) · [N22](N22/README.md) · [N23](N23/README.md) · [N24](N24/README.md) · [N25](N25/README.md) · [N26](N26/README.md) · [N27](N27/README.md) · [N30](N30/README.md) · [N31](N31/README.md) · [N32](N32/README.md) · [N34](N34/README.md)
+**Hardware:** **Overview** · [N1](N1/README.md) · [N2](N2/README.md) · [N20](N20/README.md) · [N21](N21/README.md) · [N22](N22/README.md) · [N23](N23/README.md) · [N24](N24/README.md) · [N25](N25/README.md) · [N26](N26/README.md) · [N27](N27/README.md) · [N30](N30/README.md) · [N31](N31/README.md) · [N32](N32/README.md) · [N34](N34/README.md)
 <!-- /menu -->

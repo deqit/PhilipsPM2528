@@ -197,7 +197,7 @@ Switch the relay on with MAN, and measure the coil (pins 6 and 10):
 
 | Symptom | Look at |
 | - | - |
-| No click, no voltage across the coil | The line: the driver pin in the table, the ULN2003 D1704 for the relays on D1702 (not for K1604), the edge connector for the relays on a card. [Test 4](../dIAG28/Test04.md) of the dIAG28 Testrom checks the expander |
+| No click, no voltage across the coil | The line: the driver pin in the table, the ULN2003 D1704 for the relays on D1702 (not for K1604 and the relays on N26), the edge connector for the relays on a card. [Test 4](../dIAG28/Test04.md) of the dIAG28 Testrom checks the expander |
 | No click, but there is voltage across the coil | The relay: the coil is open |
 | A click, but no contact or a varying one | The relay, or a solder joint at the contact |
 | Closed, also when the relay is off | The contact sticks, or the line is always on: measure the coil |

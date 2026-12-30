@@ -1,7 +1,7 @@
 # The instrument · Zeros
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [**Instrument**](README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · **Zeros** · [Glossary](Glossary.md)
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [ADC](ADC.md) · **Zeros** · [Glossary](Glossary.md)
 <!-- /menu -->
 
 The PM2528 has more than one zero. This page describes which ones there are and what each one is for.
@@ -27,5 +27,5 @@ The outguard logic runs between outguard zero and +5 V outguard: logic 0 = 0 V, 
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · **Zeros** · [Glossary](Glossary.md)
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [ADC](ADC.md) · **Zeros** · [Glossary](Glossary.md)
 <!-- /menu -->

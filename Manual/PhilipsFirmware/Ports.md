@@ -85,12 +85,12 @@ K23xx are on the current source N23, K22xx on the DC amplifier N22.
 |  | `110.` | &emsp;Y3 N25 output (RMS): V AC, V DC+AC, A DC+AC, Vhf |
 |  | `111.` | &emsp;Y7 4-wire sense: Ω 4W, °C |
 |  | `...1` | **/ES_Enable** (external supply) |
-| P7 | `1...` | K2601 (read back: N26 fitted) |
-|  | `.1..` | K2602+K2603 |
-|  | `..1.` | K2604+K2605 |
+| P7 | `1...` | K2601 (active low; read back: N26 fitted) |
+|  | `.1..` | K2602+K2603 (active low) |
+|  | `..1.` | K2604+K2605 (active low) |
 |  | `...1` | **/DH_SAMPLE** |
 
-K26xx are on the HF unit N26. **/DH_SAMPLE** low samples the data-hold line of the probe.
+K26xx are on the HF unit N26; D1702 drives them directly, like K1604. **/DH_SAMPLE** low samples the data-hold line of the probe.
 
 ### D1703: relays (active low) and status inputs
 | Port | Mask | Meaning |

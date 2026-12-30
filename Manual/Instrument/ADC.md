@@ -1,7 +1,7 @@
 # The ADC: Dual-Slope Precision from Discrete Parts
 <!-- menu: made by a script, do not edit -->
-**Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [**Hardware**](../README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [Tools](../../Tools/README.md)<br>
-**Hardware:** [Overview](../README.md) · [N1](../N1/README.md) · [N2](../N2/README.md) · **ADC** · [N20](../N20/README.md) · [N21](../N21/README.md) · [N22](../N22/README.md) · [N23](../N23/README.md) · [N24](../N24/README.md) · [N25](../N25/README.md) · [N26](../N26/README.md) · [N27](../N27/README.md) · [N30](../N30/README.md) · [N31](../N31/README.md) · [N32](../N32/README.md) · [N34](../N34/README.md)
+**Manual:** [Preface](../../README.md) · [**Instrument**](README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · **ADC** · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->
 
 At the heart of the PM2528 is a **dual-slope integrating ADC**, a method widely used in precision multimeters of this era for its excellent noise rejection and accuracy. Unlike modern designs that use a single-chip ADC, the PM2528 implements most of this function across multiple components on multiple modules.
@@ -122,11 +122,11 @@ When you offer a small voltage (but in the same measurement range), the Ramp-dow
 ### High Speed Mode (HSM)
 In High Speed Mode the ramp-up phase is reduced from 200 000 counts to 40 000 counts (20 ms instead of 100 ms), so a conversion is 5 times faster. The CPU switches it on with the **HSM** signal to the ADC Control. The original firmware uses HSM:
 - after the command `S1` on the IEC bus (`S0` switches it off again);
-- always, when the [option strap on N30](../N30/Operation.md#option-strap) forces it;
+- always, when the [option strap on N30](../Hardware/N30/Operation.md#option-strap) forces it;
 - for the Vpeak functions;
-- for a short while after an autorange step, during the [settle check](../../PhilipsFirmware/Measure.md#settle-check).
+- for a short while after an autorange step, during the [settle check](../PhilipsFirmware/Measure.md#settle-check).
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Hardware:** [Overview](../README.md) · [N1](../N1/README.md) · [N2](../N2/README.md) · **ADC** · [N20](../N20/README.md) · [N21](../N21/README.md) · [N22](../N22/README.md) · [N23](../N23/README.md) · [N24](../N24/README.md) · [N25](../N25/README.md) · [N26](../N26/README.md) · [N27](../N27/README.md) · [N30](../N30/README.md) · [N31](../N31/README.md) · [N32](../N32/README.md) · [N34](../N34/README.md)
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · **ADC** · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->

@@ -1,7 +1,7 @@
 # Tools · Equipment and software · On the bench
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [**Tools**](../README.md)<br>
-**Tools:** [Overview](../README.md) · [**Equipment and software**](README.md) · [Risercard](../Risercard/README.md) · [DSView decoders](../DSView/README.md)<br>
+**Tools:** [Overview](../README.md) · [**Equipment and software**](README.md) · [Risercard](../Risercard/README.md) · [Reed relay](../ReedRelay/README.md) · [DSView decoders](../DSView/README.md)<br>
 **Equipment and software:** [Overview](README.md) · **On the bench** · [Ghidra](Ghidra.md) · [Assembler and editor](Assembler.md) · [One ROM](OneRom.md) · [KiCad](KiCad.md)
 <!-- /menu -->
 
@@ -19,7 +19,7 @@ The DSLogic Plus is a 16-channel USB logic analyser from DreamSourceLab; DSView 
 
 ## Siglent SDS2000X Plus
 A mixed-signal oscilloscope: analog and digital channels on one screen. That's just what the ADC needs, where the ramp of the integrator and the logic that controls it belong together.
-- Results: the traces of [ADC Control N20](../../Hardware/N20/Operation.md#scope-traces), [ADC Analog N21](../../Hardware/N21/Operation.md#scope-traces) and the [ADC overview](../../Hardware/ADC/README.md)
+- Results: the traces of [ADC Control N20](../../Hardware/N20/Operation.md#scope-traces), [ADC Analog N21](../../Hardware/N21/Operation.md#scope-traces) and the [ADC overview](../../Instrument/ADC.md)
 - Website: [Siglent SDS2000X Plus](https://www.siglenteu.com/digital-oscilloscopes/sds2000xp/)
 
 ## Risercard

@@ -1,7 +1,7 @@
 # The instrument
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · **Instrument** · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** **Overview** · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
+**Instrument:** **Overview** · [How it works](HowItWorks.md) · [ADC](ADC.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->
 
 This part introduces the PM2528: what it measures, how it is built up, and which documents Philips made for it. Read it first if you're new to the meter.
@@ -66,6 +66,7 @@ The PM2528 supports a broad range of measurements, including:
 | Chapter | What you find there |
 | - | - |
 | [How it works](HowItWorks.md) | The block diagram with all boards, the path per function, and an example that follows one measurement from input to display |
+| [ADC](ADC.md) | How the dual-slope converter works, over N20, N21, the CPU and the counter, with scope traces |
 | [Zeros](Zeros.md) | Measuring zero, supply zero, the zeros on the cards and outguard zero |
 | [Glossary](Glossary.md) | The terms, signal names and part numbers used in this manual |
 
@@ -86,5 +87,5 @@ A **reference unit** or **reference card** in this manual is the PM2528 that was
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** **Overview** · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
+**Instrument:** **Overview** · [How it works](HowItWorks.md) · [ADC](ADC.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->

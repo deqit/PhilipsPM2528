@@ -28,20 +28,20 @@ RelAddHigh
 .p7
         ANLD       P7,A
         JMP        .done
-.d1702 ; 1 = on
-        JB5        .orp7
+.d1702 ; P4 and P5: 1 = on
+        JB5        .p7n26
         JB4        .orp5
         ORLD       P4,A
         JMP        .done
-.orp7
-        ORLD       P7,A
+.p7n26 ; the relays on N26, without the ULN2003: 0 = on
+        ANLD       P7,A
         JMP        .done
 .orp5
         ANL        A,#%00001111
         JZ         .k1604
         ORLD       P5,A
         JMP        .done
-.k1604 ; the only one with 0 = on
+.k1604 ; the only one on P5 with 0 = on
         MOV        A,#%0111
         ANLD       P5,A
 .done

@@ -1,7 +1,7 @@
 # Risercard
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [Hardware](../../Hardware/README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [**Tools**](../README.md)<br>
-**Tools:** [Overview](../README.md) · [Equipment and software](../Equipment/README.md) · **Risercard** · [DSView decoders](../DSView/README.md)<br>
+**Tools:** [Overview](../README.md) · [Equipment and software](../Equipment/README.md) · **Risercard** · [Reed relay](../ReedRelay/README.md) · [DSView decoders](../DSView/README.md)<br>
 **Risercard:** **Overview** · [Schematics](Schematics.md) · [PCB](PCB.md) · [Photo](Photo.md)
 <!-- /menu -->
 

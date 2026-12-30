@@ -1,7 +1,7 @@
 # Motherboard (N1) · Analog sheet
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../../README.md) · [Instrument](../../Instrument/README.md) · [**Hardware**](../README.md) · [Philips firmware](../../PhilipsFirmware/README.md) · [Custom firmware](../../CustomFirmware/README.md) · [Tools](../../Tools/README.md)<br>
-**Hardware:** [Overview](../README.md) · [**N1**](README.md) · [N2](../N2/README.md) · [ADC](../ADC/README.md) · [N20](../N20/README.md) · [N21](../N21/README.md) · [N22](../N22/README.md) · [N23](../N23/README.md) · [N24](../N24/README.md) · [N25](../N25/README.md) · [N26](../N26/README.md) · [N27](../N27/README.md) · [N30](../N30/README.md) · [N31](../N31/README.md) · [N32](../N32/README.md) · [N34](../N34/README.md)<br>
+**Hardware:** [Overview](../README.md) · [**N1**](README.md) · [N2](../N2/README.md) · [N20](../N20/README.md) · [N21](../N21/README.md) · [N22](../N22/README.md) · [N23](../N23/README.md) · [N24](../N24/README.md) · [N25](../N25/README.md) · [N26](../N26/README.md) · [N27](../N27/README.md) · [N30](../N30/README.md) · [N31](../N31/README.md) · [N32](../N32/README.md) · [N34](../N34/README.md)<br>
 **N1:** [Overview](README.md) · [Main sheet](MainSheet.md) · [Digital](Digital.md) · **Analog** · [Power](Power.md) · [Switching](Switching.md) · [PCB](PCB.md)
 <!-- /menu -->
 
@@ -52,7 +52,7 @@ D1702 drives seven relays through the ULN2003 D1704; these relays are on when th
 
 Each coil has a series resistor with a capacitor across it: the capacitor gives the full voltage at switch-on, the resistor lowers the holding current. K1604 is the exception: P53 drives it directly, like the D1701 relays, so it is on when its bit is 0.
 
-The other bits are logic lines: P60 **/ES_Enable** (external supply for the probe), P61-P63 the multiplexer select **ADCTRL_C/A/B**, P70 **/DH_SAMPLE**, and P71-P73 the relays on N26 (**N26_/INTEGRATE**, **N26_/VHF**, **N26_/SUM_ZERO**). R1707 pulls **N26_/SUM_ZERO** to -5 V.
+The other bits are logic lines: P60 **/ES_Enable** (external supply for the probe), P61-P63 the multiplexer select **ADCTRL_C/A/B**, P70 **/DH_SAMPLE**, and P71-P73 the relays on N26 (**N26_/INTEGRATE**, **N26_/VHF**, **N26_/SUM_ZERO**), which D1702 drives directly: they are on when their bit is 0. R1707 pulls **N26_/SUM_ZERO** to -5 V.
 
 ![N1 Relay drivers 2](assets/N1_Section_RelayDrivers2.png "N1 Relay drivers 2 (D1702, D1704)")
 

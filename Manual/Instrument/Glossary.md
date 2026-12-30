@@ -1,7 +1,7 @@
 # Glossary
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [**Instrument**](README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · **Glossary**
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [ADC](ADC.md) · [Zeros](Zeros.md) · **Glossary**
 <!-- /menu -->
 
 The terms and signal names that are used throughout this manual. The last column leads to the page with the full explanation.
@@ -11,22 +11,22 @@ The terms and signal names that are used throughout this manual. The last column
 | - | - | - |
 | **8243** | I/O expander chip: gives the CPU four extra 4-bit ports. There are three on the motherboard (D1701-D1703) and two on the display unit (D201, D202) | [Ports](../PhilipsFirmware/Ports.md#expander-ports-8243) |
 | **A DC, A DC+AC** | The functions for direct current, and for the RMS value of direct and alternating current together. In names from the firmware they are written as "Adc", such as `caseAdc` | [N1](../Hardware/N1/MainSheet.md#current-shunts) |
-| **ADC** | Analog-to-digital converter: N20, N21 and the counter on the motherboard | [ADC](../Hardware/ADC/README.md) |
+| **ADC** | Analog-to-digital converter: N20, N21 and the counter on the motherboard | [ADC](ADC.md) |
 | **ADC TEST** | Switch S1801B on the motherboard. In the TEST position the firmware runs the ADC in a loop, apart from normal measuring | [Boot](../PhilipsFirmware/Boot.md#adc-test-loop) |
 | **Auto-zero** | The resting phase of the ADC, between conversions. The ADC looks at measuring zero and stores a correction for its own offset | [N21](../Hardware/N21/Switching.md#auto-zero-switch-v2102-bsv80) |
 | **Autorange** | The meter chooses the range itself | [Measure](../PhilipsFirmware/Measure.md#range-check) |
 | **BCD** | Binary Coded Decimal: each decimal digit in four bits. The counter, the firmware and the output of N34 work with it | [N34](../Hardware/N34/README.md) |
 | **Bitwise notation** | How this manual writes the bits of a byte, for example `1...:....`: bit 7 on the left, a dot for a bit that doesn't matter | [Memory](../PhilipsFirmware/Memory.md) |
 | **Chopper** | A switch that shorts a signal to zero at a fixed rate, so a slow DC error can be amplified as AC. N22 uses it to correct its own offset and drift | [N22](../Hardware/N22/Operation.md#the-chopper-channel) |
-| **Conversion** | One run of the ADC: ramp-up, then ramp-down. The reading is computed from one conversion, or from two with HR | [ADC](../Hardware/ADC/README.md#the-theory) |
+| **Conversion** | One run of the ADC: ramp-up, then ramp-down. The reading is computed from one conversion, or from two with HR | [ADC](ADC.md#the-theory) |
 | **Crest factor** | The ratio between the peak and the RMS value of a signal. If the peaks are too high for N24, the crest factor indicator (CFI) warns that the reading isn't reliable | [N24](../Hardware/N24/Operation.md#crest-factor-indicator) |
 | **Data hold** | The display keeps the last reading while the hold button of the probe is pressed | [Reconfigure](../PhilipsFirmware/Reconfigure.md#data-hold) |
 | **DBZ** | Text on the Philips drawing of N21, without explanation. In this manual it is read as a small shift of the comparator threshold | [N21](../Hardware/N21/Schematics.md#comparator) |
-| **Dual-slope** | Type of ADC that charges a capacitor from the input for a fixed time, and then measures how long a reference takes to discharge it | [ADC](../Hardware/ADC/README.md#the-theory) |
+| **Dual-slope** | Type of ADC that charges a capacitor from the input for a fixed time, and then measures how long a reference takes to discharge it | [ADC](ADC.md#the-theory) |
 | **Expansion board, card** | A plug-in board, N20 to N34. The number is also that of its socket: N21 goes in X21 | [Hardware](../Hardware/README.md) |
 | **EXT** | Trigger mode: a measurement starts on a signal from outside, for example on the BNC at the back | [Interrupts](../PhilipsFirmware/Interrupts.md#external-start) |
 | **Galvanic separation** | No electrical connection between two circuits: signals cross by optocoupler. N30 separates the measuring circuit from the option boards at the back | [N30](../Hardware/N30/README.md) |
-| **High Speed Mode (HSM)** | Mode of the ADC with a ramp-up of 20 ms instead of 100 ms: faster, with less resolution | [ADC](../Hardware/ADC/README.md#high-speed-mode-hsm) |
+| **High Speed Mode (HSM)** | Mode of the ADC with a ramp-up of 20 ms instead of 100 ms: faster, with less resolution | [ADC](ADC.md#high-speed-mode-hsm) |
 | **HR** | High resolution: key that shows one more digit. In the DC and resistance functions the reading is then the average of two conversions | [Measure](../PhilipsFirmware/Measure.md#evaluate) |
 | **IEC bus** | The European name of the GPIB (IEEE-488) bus, for controlling instruments with a computer. The PM2528 needs option board N32 for it | [N32](../Hardware/N32/README.md) |
 | **Inguard** | The side of the measuring circuit and the CPU. It floats with the input terminals. Its logic runs between -5 V (0) and 0 V (1) | [N1 Power](../Hardware/N1/Power.md#supply-rails) |
@@ -41,7 +41,7 @@ The terms and signal names that are used throughout this manual. The last column
 | **Option strap** | Wire link on N30 that can force High Speed Mode | [N30](../Hardware/N30/Operation.md#option-strap) |
 | **Outguard** | The isolated side, with the option boards N31, N32 and N34. It has its own supply and zero (GNDOG) | [Zeros](Zeros.md#outguard-zero) |
 | **Pt100** | Temperature sensor of platinum, 100 Ω at 0 °C. The meter measures its resistance and converts it to °C | [Compute](../PhilipsFirmware/Compute.md#pt100-linearizer) |
-| **Ramp-up, ramp-down** | The two phases of a conversion: charging the integrator from the input, and discharging it with a reference | [ADC](../Hardware/ADC/README.md#the-theory) |
+| **Ramp-up, ramp-down** | The two phases of a conversion: charging the integrator from the input, and discharging it with a reference | [ADC](ADC.md#the-theory) |
 | **Reference unit, reference card** | The PM2528 that was examined and measured for this manual, and a card of that unit | [Instrument](README.md) |
 | **Riser, risercard** | Board that lifts a card out of the meter and brings all its signals to test pins | [Risercard](../Tools/Risercard/README.md) |
 | **RMS** | Root Mean Square: the value of a DC voltage that gives the same heat. N25 computes the true RMS value, so it is also right for signals that aren't sine waves | [N25](../Hardware/N25/Operation.md#how-it-works) |
@@ -107,5 +107,5 @@ The letter shows the kind of part:
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [Zeros](Zeros.md) · **Glossary**
+**Instrument:** [Overview](README.md) · [How it works](HowItWorks.md) · [ADC](ADC.md) · [Zeros](Zeros.md) · **Glossary**
 <!-- /menu -->

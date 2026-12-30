@@ -1,7 +1,7 @@
 # The instrument · How it works
 <!-- menu: made by a script, do not edit -->
 **Manual:** [Preface](../../README.md) · [**Instrument**](README.md) · [Hardware](../Hardware/README.md) · [Philips firmware](../PhilipsFirmware/README.md) · [Custom firmware](../CustomFirmware/README.md) · [Tools](../Tools/README.md)<br>
-**Instrument:** [Overview](README.md) · **How it works** · [Zeros](Zeros.md) · [Glossary](Glossary.md)
+**Instrument:** [Overview](README.md) · **How it works** · [ADC](ADC.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->
 
 This page follows a measurement through the meter, from the input to the display, board by board. The functional blocks are described on the [Overview](README.md) page. The [Hardware](../Hardware/README.md) part describes each board.
@@ -96,7 +96,7 @@ The multiplexer connects one of these signals to the converter. The converter go
 2. **Ramp-up:** the input voltage charges a capacitor for a fixed time, 200 000 clock pulses or 100 ms. A higher voltage gives a higher charge.
 3. **Ramp-down:** a reference voltage of 2 V, with the opposite polarity, discharges the capacitor again. The counter counts the clock pulses until it is empty.
 
-The number of pulses in the ramp-down is the measured value: 200 000 pulses stand for 2 V. The ramp-up takes exactly five periods of a 50 Hz mains voltage, so hum from the mains cancels out. The [ADC](../Hardware/ADC/README.md) page shows this with scope traces.
+The number of pulses in the ramp-down is the measured value: 200 000 pulses stand for 2 V. The ramp-up takes exactly five periods of a 50 Hz mains voltage, so hum from the mains cancels out. The [ADC](ADC.md) page shows this with scope traces.
 
 The CPU reads the counter and checks whether the value fits the range. Then it applies corrections if needed, such as OFFSET, and sends the digits to the display. If options are fitted, the same reading goes through the galvanic separation N30 to the analog output N31, and to the IEC bus N32 or the BCD output N34.
 
@@ -126,5 +126,5 @@ The [Philips firmware](../PhilipsFirmware/README.md) part describes each of thes
 
 ---
 <!-- menu: made by a script, do not edit -->
-**Instrument:** [Overview](README.md) · **How it works** · [Zeros](Zeros.md) · [Glossary](Glossary.md)
+**Instrument:** [Overview](README.md) · **How it works** · [ADC](ADC.md) · [Zeros](Zeros.md) · [Glossary](Glossary.md)
 <!-- /menu -->

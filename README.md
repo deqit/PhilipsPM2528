@@ -37,7 +37,7 @@ The [Glossary](Manual/Instrument/Glossary.md) explains the terms and signal name
 | [Hardware](Manual/Hardware/README.md) | Every board: operation, schematics and PCB |
 | [Philips firmware](Manual/PhilipsFirmware/README.md) | The original program, from switching on to showing a reading |
 | [Custom firmware](Manual/CustomFirmware/README.md) | The dIAG28 and cAL28 Testroms, for finding faults and for adjusting the meter |
-| [Tools](Manual/Tools/README.md) | The risercard, the decoders for a logic analyser, and the equipment used |
+| [Tools](Manual/Tools/README.md) | The risercard, a replacement reed relay, the decoders for a logic analyser, and the equipment used |
 
 Every page has a menu at the top: the first line has the parts, the second the chapters of the part, and the third the pages of the chapter. The last line is repeated at the bottom.
 

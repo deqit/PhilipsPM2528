@@ -33,7 +33,7 @@ A read makes a **CLOCK** pulse too, but no **/WR** pulse, so it doesn't count in
 
 ## Setup
 1. Switch the meter off and pull the mains plug.
-2. Put N30 in its socket X30, on an extender card if you want to measure on it. The [Risercard](../../Tools/Risercard/README.md#n30-in-socket-x30) needs a small change first.
+2. Put N30 in its socket X30, on an extender card if you want to measure on it. The [Risercard](../../Tools/Risercard/README.md#n30-in-socket-x30) can be used for that: remove its LED jumpers **JP20** and **JP21** first.
 3. Disconnect the option boards: take N31 out of socket X31 and unplug the flat cable of N32 or N34 from X1901. The test sends them random data, and N32 and N34 drive **DA1**.
 4. For the loop-back: link pin 2 of the N30 connector X3001 (**DA1**) to pin 1 (**DA0**). Later you move the wire from pin 1 to pins 6, 5 and 4 (see [What to expect](#what-to-expect)).
 5. For signatures on the outguard side: link pin 12 (-5 V) to pin 8 (outguard zero), as in the Philips procedure. Both sides of N30 then have the same logic 0, so one analyser ground fits both.

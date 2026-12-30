@@ -18,8 +18,8 @@ How to use the dIAG28 Testrom: preparing the meter, building the trigger button,
   | `diag28_lo.bin` | D1810 | 2514.5 |
   | `diag28_hi.bin` | D1813 | 2515.6 |
 
-  Instead of two EPROMs you can use a single [One ROM](../../Tools/Equipment/OneRom.md) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/OneromSet.json` holds five sets: the Philips firmware, this testrom, and the three versions of the [cAL28 Testrom](../cAL28/README.md); in all five, the second file is the one selected through X1.
-- A trigger button: a pushbutton and a 10 kΩ resistor (see [The trigger button](#the-trigger-button)).
+  Instead of two EPROMs you can use a single [One ROM](../../Tools/Equipment/OneRom.md) that serves both files: put it in D1810, leave D1813 empty, and run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. `Firmware/PM2528OneromConfig.json` holds five sets: the Philips firmware, this testrom, and the three versions of the [cAL28 Testrom](../cAL28/README.md); in all five, the second file is the one selected through X1.
+- A trigger button: a pushbutton and a 10 kΩ resistor, or the [risercard](../../Tools/Risercard/README.md#switch-connector-j1) with a pushbutton in a 3-pin plug (see [The trigger button](#the-trigger-button)).
 - For tests 0, 2, 4, 7, 9, 10, 11 and 12 (and optionally 3): a signature analyser, or a logic analyser with a signature decoder (see [Connecting the analyser](#connecting-the-analyser); for DSView there's a decoder, a configuration and an example capture in `Data/DSView`).
 
 ## Preparing the meter
@@ -51,7 +51,30 @@ Either in the empty N20 socket, or on the motherboard test points:
 | -5 V (logic 0) | pin 2 | TP1006 |
 | **XC20** | pin 15 | TP1013 |
 
-The socket is the easiest: a small plug-in board can carry the resistor and the button. See the [N20 edge connector](../../Hardware/N20/README.md#edge-connector) for the pin numbering.
+The socket is the easiest, with the [risercard](../../Tools/Risercard/README.md#switch-connector-j1) (revision 2.2) in it:
+
+1. Put the empty riser in X20, with the jumpers **JP1**, **JP2** and **JP15** in.
+2. Put the plug with the pushbutton on **J1**, the 3-pin connector on the back of the riser.
+
+The 10 kΩ resistor is already on the riser. The plug is a 3-pin socket (2.54 mm pitch) with a link and the pushbutton:
+
+| J1 | On the riser | In the plug |
+| :-: | - | - |
+| 1 | 10 kΩ to 0 V | Linked to 3 |
+| 2 | -5 V | Pushbutton (normally open), to 1 and 3 |
+| 3 | **XC20** | Linked to 1 |
+
+```text
+J1-1 ──┬──── pushbutton ──── J1-2
+J1-3 ──┘
+```
+
+The link connects the resistor to **XC20**; without it the line has no pull-up. The plug fits either way round, because -5 V is on the middle pin. Take it off when the riser is used for anything else.
+
+> [!WARNING]
+> Don't put a loose jumper on J1: on pins 2 and 3 it connects **XC20** directly to -5 V.
+
+Any other small plug-in board with the resistor and the button works too. See the [N20 edge connector](../../Hardware/N20/README.md#edge-connector) for the pin numbering.
 
 On the motherboard the three test points sit near the CPU D1809 and the EPROM sockets: TP1006 and TP1007 next to the display connector X201, TP1013 (marked XC20 on the board) in the row of test pins under D1810.
 

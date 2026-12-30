@@ -14,6 +14,13 @@
 ## 3D view
 ![Risercard PCB 3D](assets/Risercard_PCB-3D.png "Risercard PCB 3D")
 
+The back, with the switch connector J1 and its resistor R3 behind socket X2:
+
+![Risercard PCB 3D, back](assets/Risercard_PCB-3D-Back.png "Risercard PCB 3D, back")
+
+## Assembly
+Fit **R3** and **J1** before socket **X2**. J1 sits on the back and is soldered from that side: cut its pins flush with the front of the board, because the body of X2 covers them.
+
 ---
 <!-- menu: made by a script, do not edit -->
 **Risercard:** [Overview](README.md) · [Schematics](Schematics.md) · **PCB** · [Photo](Photo.md)

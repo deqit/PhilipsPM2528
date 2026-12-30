@@ -21,8 +21,12 @@ With a jumper removed, the card side can be driven from a pin header or a test l
 ## Power LEDs
 - **D1** with **R1** (470 Ω) sits between pin 1 (supply zero) and pin 2 (-5V) on the instrument side: it lights when the PM2528 supplies the slot.
 - **D2** with **R2** (470 Ω) does the same on the card side: it lights only when **JP1** and **JP2** are in, so the card under test gets its supply.
+- **JP20** and **JP21** are in series with D1 and D2. Remove them with N30 in the riser: pins 1 and 2 are **DA0** and **DA1** there. See [N30 in socket X30](README.md#n30-in-socket-x30).
 
 The LED current is about (5 V - V<sub>LED</sub>) / 470 Ω. Pick other values for R1/R2 to change the brightness.
+
+## Switch connector
+**J1** is for the trigger button of the dIAG28 Testrom. **R3** (10 kΩ) goes from supply zero to pin 1, -5V is on pin 2, and edge connector pin 15 on pin 3. R3 is only connected to pin 15 through the link in the plug. See [Switch connector J1](README.md#switch-connector-j1).
 
 ---
 <!-- menu: made by a script, do not edit -->

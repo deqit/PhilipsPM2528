@@ -17,7 +17,7 @@ One board serves both ROMs of the PM2528:
 4. Run a flying lead from **X1** on the One ROM to pin 18 (/CE) of socket D1813. This line tells the One ROM that the CPU wants the second ROM.
 
 ## The firmwares
-`Firmware/OneromSet.json` describes what goes into the One ROM. In every set, the second file is the one selected through X1.
+`Firmware/PM2528OneromConfig.json` describes what goes into the One ROM. In every set, the second file is the one selected through X1.
 
 | Number | Firmware | Files in `Firmware` |
 | - | - | - |

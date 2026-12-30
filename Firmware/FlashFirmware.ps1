@@ -1,4 +1,4 @@
-# Program the One ROM with OneromSet.json, asking first which ROM slot to boot.
+# Program the One ROM with PM2528OneromConfig.json, asking first which ROM slot to boot.
 #
 # The menu is built from the config, so it follows any change made there.
 #

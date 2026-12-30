@@ -31,7 +31,7 @@ There are three firmwares for the PM2528. Each one is a pair of 2 KB EPROMs for 
 | What | Where |
 | - | - |
 | Source code and ROM images | [`Firmware/Custom`](../../Firmware/Custom) |
-| Configuration for the One ROM, with all firmwares | [`Firmware/OneromSet.json`](../../Firmware/OneromSet.json) |
+| Configuration for the One ROM, with all firmwares | [`Firmware/PM2528OneromConfig.json`](../../Firmware/PM2528OneromConfig.json) |
 | Script that programs the One ROM | [`Firmware/FlashFirmware.ps1`](../../Firmware/FlashFirmware.ps1) |
 
 ## Status

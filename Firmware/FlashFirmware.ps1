@@ -8,7 +8,7 @@
 
 param(
     [string]$OneRom = 'D:\tools\onerom.exe',
-    [string]$Config = (Join-Path $PSScriptRoot 'PM2528Firmware.json'),
+    [string]$Config = (Join-Path $PSScriptRoot 'PM2528OneromConfig.json'),
     [int]$Slot = -1,
     [switch]$Build
 )
